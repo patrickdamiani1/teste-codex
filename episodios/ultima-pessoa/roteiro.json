@@ -1,0 +1,146 @@
+{
+ "title": "E se você fosse a última pessoa do planeta?",
+ "search": "Desenho animado infantil em português: o Léo acorda e a cidade está vazia. Ele faz amizade com um pombo e com a cachorrinha Pipoca, brinca no jardim, olha as estrelas, sente saudade e descobre que tudo era um sonho. Episódio curto e alegre para crianças pequenas, com narração, falas dos personagens e musiquinha.",
+ "eplabel": "Série “E se…” · Episódio 1",
+ "section": "<section class=\"dur\">\n  <div class=\"wrap\">\n    <h3>Conheça a turma</h3>\n    <p class=\"lead\">Os amigos que aparecem neste episódio.</p>\n    <div class=\"turma\" id=\"turma\"></div>\n  </div>\n</section>\n<style>.turma{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.turma>div{background:#fffaf0;border-radius:18px;padding:10px 12px 14px;text-align:center;box-shadow:0 2px 0 rgba(26,18,8,.08)}.turma svg{width:100%;height:auto;display:block}.turma b{display:block;font-size:17px;margin-top:4px}.turma span{font-size:14px;color:#5a4d3a}</style>",
+ "footer": "<footer class=\"wrap\">\n  <p>Desenho original da série “E se…”, feito para crianças pequenas assistirem junto com a família.</p>\n  <p>Vozes geradas com a voz neural Kokoro, de código aberto. Troque o narrador (Alex ou Dora) no botão ao lado do som. Cada personagem tem uma voz própria, e a musiquinha de fundo é feita na própria página.</p>\n</footer>",
+ "bars": "/* ---------- turma ---------- */\nconst TURMA=[[\"Léo\", \"Um menino curioso\", \"leo\"], [\"Pipoca\", \"Uma cachorrinha que ama biscoito\", \"pipoca\"], [\"Seu Pombo\", \"Mora na praça\", \"pombo\"], [\"Mamãe\", \"A mãe do Léo\", \"mae\"]];\n$('turma').innerHTML=TURMA.map(([n,d,svg])=>`<div><svg viewBox=\"0 0 220 260\">${svg==='lua'?moonFace(110,135,70):svg==='pipoca'?pet(110,230,1.6,{who:'g-pipoca',c:'#e2a050',bow:'#ff5d8f'}):svg==='pombo'?pigeon(110,200,2.2):svg==='coruja'?owl(110,140,1.7):svg==='polvo'?octopus(110,150,1.35):hero(110,250,.97,{who:'g-'+svg,cast:svg})}</svg><b>${n}</b><span>${d}</span></div>`).join('');\n",
+ "roteiro": [
+  {
+   "t": "Era uma vez",
+   "h": "E se você fosse a última pessoa do mundo?",
+   "n": "Era uma vez um menino chamado Léo. Um dia, ele acordou, abriu a janela, e… ué! A rua tava vazia. Sem carro, sem buzina, sem ninguém. Só um silêncio enooorme.",
+   "L": [
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Ôôô de casa! Tem alguééém aí?"
+    }
+   ]
+  },
+  {
+   "t": "Cadê todo mundo?",
+   "h": "Cadê todo mundo?",
+   "n": "O Léo procurou pra lá… procurou pra cá… e quem apareceu? Um pombo gordinho, balançando a cabeça. Pru-pru!",
+   "L": [
+    {
+     "w": "Pombo",
+     "who": "pombo",
+     "t": "Bom dia, menino! Eu também tô procurando todo mundo. Pru-pru!"
+    },
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Então vamos procurar juntos!"
+    }
+   ]
+  },
+  {
+   "t": "O mercado só pra mim",
+   "h": "O mercado só pra mim",
+   "n": "Aí o Léo entrou no mercado. Uau! Era tudo dele! Biscoito, suco, fruta… ele encheu o carrinho até lá em cima. Mas comer sozinho… não tem graça nenhuma.",
+   "L": [
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Hum… biscoito de chocolate! Mas quem vai dividir comigo?"
+    }
+   ]
+  },
+  {
+   "t": "Uma amiga de quatro patas",
+   "h": "Uma amiga de quatro patas",
+   "n": "De repente… tec, tec, tec! Que barulhinho é esse? Era uma cachorrinha caramelo, com um lacinho cor-de-rosa, abanando o rabo bem rapidinho.",
+   "L": [
+    {
+     "w": "Pipoca",
+     "who": "pipoca",
+     "t": "Au au! Oi! Eu sou a Pipoca! Você tem biscoito?"
+    },
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Tenho, sim! Quer ser minha amiga?"
+    },
+    {
+     "w": "Pipoca",
+     "who": "pipoca",
+     "t": "Quero! Au!"
+    }
+   ]
+  },
+  {
+   "t": "A cidade virou jardim",
+   "h": "A cidade virou jardim",
+   "n": "Sem ninguém pra cortar a grama, a cidade foi ficando verdinha, cheia de flor e borboleta. Os passarinhos cantavam: piu, piu, piu!",
+   "L": [
+    {
+     "w": "Pipoca",
+     "who": "pipoca",
+     "t": "Olha, Léo! Uma borboleta! Vou pegar!"
+    },
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Ela é rápida demais, Pipoca! Ha ha ha!"
+    }
+   ]
+  },
+  {
+   "t": "Noite de estrelas",
+   "h": "Noite de estrelas",
+   "n": "Quando chegou a noite, as luzes da rua estavam apagadas. E sabe o que aconteceu? O céu ficou cheinho de estrelas! Brilha, brilha, estrelinha…",
+   "L": [
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Pipoca, qual estrela você acha mais bonita?"
+    },
+    {
+     "w": "Pipoca",
+     "who": "pipoca",
+     "t": "Aquela ali! Parece um biscoito!"
+    }
+   ]
+  },
+  {
+   "t": "Saudade",
+   "h": "Saudade",
+   "n": "Perto da fogueirinha, o Léo ficou quietinho. Ele tava com saudade da mamãe, do papai e dos amigos da escola.",
+   "L": [
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Sabe, Pipoca? Brincar é mais legal quando tem gente pra brincar junto."
+    },
+    {
+     "w": "Pipoca",
+     "who": "pipoca",
+     "t": "Mas eu tô aqui! E eu sou ótima de pega-pega!"
+    }
+   ]
+  },
+  {
+   "t": "Que sonho!",
+   "h": "Foi tudo um sonho!",
+   "n": "Aí… o Léo abriu os olhos. Era tudo um sonho! Lá fora, a rua tava cheia de gente, de cachorro e de barulho bom. E sabe o que o Léo aprendeu? Que brincar junto é muito mais gostoso! Tchau, tchau!",
+   "L": [
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Mamãe! Que bom que você tá aqui!"
+    },
+    {
+     "w": "Mamãe",
+     "who": "mae",
+     "t": "Bom dia, filho! Vamos tomar café?"
+    },
+    {
+     "w": "Pipoca",
+     "who": "pipoca",
+     "t": "E eu também quero! Au au!"
+    }
+   ]
+  }
+ ]
+}

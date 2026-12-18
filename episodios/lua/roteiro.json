@@ -1,0 +1,156 @@
+{
+ "title": "E se a Lua desaparecesse?",
+ "search": "Desenho animado infantil em português: numa noite, a Lua some do céu e o Léo, a Bia e seus amigos saem para procurá-la. Eles encontram uma coruja, um morcego, um peixinho e um polvo, fazem um cartaz e descobrem que a Lua só estava dormindo. Episódio curto e alegre para crianças pequenas, com narração, falas dos personagens e musiquinha.",
+ "eplabel": "Série “E se…” · Episódio 2",
+ "section": "<section class=\"dur\">\n  <div class=\"wrap\">\n    <h3>Conheça a turma</h3>\n    <p class=\"lead\">Os amigos que aparecem neste episódio.</p>\n    <div class=\"turma\" id=\"turma\"></div>\n  </div>\n</section>\n<style>.turma{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.turma>div{background:#fffaf0;border-radius:18px;padding:10px 12px 14px;text-align:center;box-shadow:0 2px 0 rgba(26,18,8,.08)}.turma svg{width:100%;height:auto;display:block}.turma b{display:block;font-size:17px;margin-top:4px}.turma span{font-size:14px;color:#5a4d3a}</style>",
+ "footer": "<footer class=\"wrap\">\n  <p>Desenho original da série “E se…”, feito para crianças pequenas assistirem junto com a família.</p>\n  <p>Vozes geradas com a voz neural Kokoro, de código aberto. Troque o narrador (Alex ou Dora) no botão ao lado do som. Cada personagem tem uma voz própria, e a musiquinha de fundo é feita na própria página.</p>\n</footer>",
+ "bars": "/* ---------- turma ---------- */\nconst TURMA=[[\"Léo\", \"Adora olhar o céu\", \"leo\"], [\"Bia\", \"A melhor amiga do Léo\", \"bia\"], [\"Davi\", \"Inventa mil planos\", \"davi\"], [\"Dona Cida\", \"Vende picolé na praia\", \"cida\"], [\"Tico\", \"Desenha muito bem\", \"tico\"], [\"Dona Coruja\", \"Mora numa árvore\", \"coruja\"], [\"Polvo\", \"Tem oito braços\", \"polvo\"], [\"Lúcia\", \"Astronauta\", \"lucia\"], [\"A Lua\", \"Dorminhoca e brilhante\", \"lua\"]];\n$('turma').innerHTML=TURMA.map(([n,d,svg])=>`<div><svg viewBox=\"0 0 220 260\">${svg==='lua'?moonFace(110,135,70):svg==='pipoca'?pet(110,230,1.6,{who:'g-pipoca',c:'#e2a050',bow:'#ff5d8f'}):svg==='pombo'?pigeon(110,200,2.2):svg==='coruja'?owl(110,140,1.7):svg==='polvo'?octopus(110,150,1.35):hero(110,250,.97,{who:'g-'+svg,cast:svg})}</svg><b>${n}</b><span>${d}</span></div>`).join('');\n",
+ "roteiro": [
+  {
+   "t": "Boa noite, Lua",
+   "h": "E se a Lua desaparecesse?",
+   "n": "Era uma noite bem bonita na praia. O Léo e a Bia estavam olhando pro céu. E lá em cima tava ela: a Lua, redondona e brilhante!",
+   "L": [
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Olha, Bia! A Lua tá sorrindo pra gente!"
+    },
+    {
+     "w": "Bia",
+     "who": "bia",
+     "t": "Boa noite, Lua!"
+    }
+   ]
+  },
+  {
+   "t": "Cadê a Lua?",
+   "h": "Cadê a Lua?",
+   "n": "Mas aí… plim! Num piscar de olhos, a Lua sumiu! O céu ficou escurinho, só com as estrelas. Todo mundo olhou pra cima ao mesmo tempo.",
+   "L": [
+    {
+     "w": "Bia",
+     "who": "bia",
+     "t": "Ué! Cadê a Lua?"
+    },
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Será que ela foi brincar de esconde-esconde?"
+    },
+    {
+     "w": "Davi",
+     "who": "davi",
+     "t": "Então vamos procurar!"
+    },
+    {
+     "w": "Dona Cida",
+     "who": "cida",
+     "t": "E quem achar a Lua ganha um picolé!"
+    }
+   ]
+  },
+  {
+   "t": "Que escuridão!",
+   "h": "Que escuridão!",
+   "n": "Lá no meio das árvores, tava tão escuro que a Dona Coruja nem achava a casa dela. Uh, uh!",
+   "L": [
+    {
+     "w": "Coruja",
+     "who": "coruja",
+     "t": "Uh, uh! Tá tão escuro que eu não acho a minha árvore!"
+    },
+    {
+     "w": "Morcego",
+     "who": "morcego",
+     "t": "Não se preocupa, eu te ajudo! Eu enxergo com as orelhas!"
+    }
+   ]
+  },
+  {
+   "t": "O mar sonolento",
+   "h": "O mar ficou preguiçoso",
+   "n": "Na praia, o mar também ficou diferente. As ondinhas ficaram pequenininhas e lentas, como se o mar estivesse com sono.",
+   "L": [
+    {
+     "w": "Seu Raimundo",
+     "who": "raimundo",
+     "t": "Olha só, o mar tá preguiçoso hoje! Acho que ele sente falta da Lua."
+    },
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Até o mar tá com saudade!"
+    }
+   ]
+  },
+  {
+   "t": "Lá no fundo do mar",
+   "h": "Lá no fundo do mar",
+   "n": "E lá embaixo, no fundo do mar, os peixinhos também estavam procurando. Glub, glub!",
+   "L": [
+    {
+     "w": "Peixe",
+     "who": "peixe",
+     "t": "Alguém viu a Lua? Ela é redonda e brilhante!"
+    },
+    {
+     "w": "Polvo",
+     "who": "polvo",
+     "t": "Eu procurei com os meus oito braços e não achei!"
+    }
+   ]
+  },
+  {
+   "t": "Procura-se!",
+   "h": "Procura-se: Lua!",
+   "n": "Então a turma teve uma ideia: fazer um cartaz bem grande! O Tico pegou os lápis de cor e desenhou a Lua.",
+   "L": [
+    {
+     "w": "Tico",
+     "who": "tico",
+     "t": "Eu desenhei a Lua com um sorrisão!"
+    },
+    {
+     "w": "Bia",
+     "who": "bia",
+     "t": "Ficou lindo, Tico! Assim todo mundo vai ajudar."
+    }
+   ]
+  },
+  {
+   "t": "Alô, Terra!",
+   "h": "Alô, Terra!",
+   "n": "Lá no espaço, bem longe, a astronauta Lúcia também tava procurando. E sabe o que ela viu, escondidinha atrás de uma nuvem?",
+   "L": [
+    {
+     "w": "Lúcia",
+     "who": "lucia",
+     "t": "Alô, Terra! Daqui de cima dá pra ver tudo… e ali atrás da nuvem… achei! Ela tá dormindo!"
+    }
+   ]
+  },
+  {
+   "t": "A Lua voltou!",
+   "h": "A Lua voltou!",
+   "n": "E então a Lua acordou, espreguiçou e voltou pro céu, brilhando mais do que nunca! Todo mundo bateu palma. E você, já deu boa noite pra Lua hoje? Tchau, tchau!",
+   "L": [
+    {
+     "w": "Lua",
+     "who": "lua",
+     "t": "Desculpa, pessoal! Eu dormi demais. Boa noite pra todo mundo!"
+    },
+    {
+     "w": "Léo",
+     "who": "leo",
+     "t": "Que bom que você voltou, Lua!"
+    },
+    {
+     "w": "Bia",
+     "who": "bia",
+     "t": "Boa noite, Lua! Até amanhã!"
+    }
+   ]
+  }
+ ]
+}

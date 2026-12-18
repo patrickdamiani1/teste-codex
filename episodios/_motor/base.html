@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{SEARCH}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1d22;--deep:#071418;--ink:#f3ead8;--mute:#b9c4bf;--sand:#f2e3c6;--acc:#ff6b4a;--teal:#1f4e56;--line:rgba(243,234,216,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+header.top b{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:.02em}
+header.top span{color:var(--mute);font-size:14px}
+
+/* palco */
+.stage{position:relative;container-type:inline-size;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--deep);box-shadow:0 30px 60px -30px #000}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.segs{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:5px;z-index:3}
+.segs i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.segs i b{display:block;height:100%;width:0;background:#fff}
+.segs i.done b{width:100%}
+.over{position:absolute;left:0;right:0;top:0;padding:clamp(14px,3vw,36px);padding-top:clamp(30px,4vw,44px);padding-bottom:70px;background:linear-gradient(rgba(4,12,14,.25),transparent 85%);z-index:2;pointer-events:none}
+.chip{display:inline-block;background:var(--acc);color:#1a0d08;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.over h2{text-shadow:0 2px 0 rgba(0,0,0,.35),0 4px 18px rgba(0,0,0,.35);font-size:clamp(24px,4.6vw,52px);color:#fff;max-width:16ch;text-wrap:balance}
+.bigplay{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;background:var(--acc);color:#1a0d08;z-index:4;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.bigplay svg{position:static;width:38px;height:38px;margin-left:6px}
+.bigplay[hidden]{display:none}
+
+/* legenda + controles */
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:start;padding:20px 0 8px}
+.cap p{margin:0;font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:62ch;min-height:6em}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--teal);border:0;border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{background:#2a626b}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button svg{width:20px;height:20px}
+button.on{background:var(--sand);color:#1a1208}
+@media(max-width:700px){.cap{grid-template-columns:1fr}.ctl{justify-content:flex-start}}
+
+/* capítulos */
+section{padding:clamp(28px,5vw,64px) 0}
+section h3{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}
+section h4{font:700 18px Inter,sans-serif;margin:26px 0 12px}
+section .lead{color:var(--mute);margin:0 0 22px;max-width:64ch}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.chaps button{width:100%;min-height:84px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:12px 14px}
+.chaps button small{color:var(--acc);font-size:13px;font-weight:700}
+.chaps button.cur{background:var(--sand);color:#1a1208;border-color:var(--sand)}
+.chaps button.cur small{color:#a8321b}
+
+/* barras */
+.dur{background:var(--sand);color:#1a1208}
+.dur .lead{color:#5a4d3a}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;align-items:center}
+.bar span{font-weight:600}
+.bar div{height:34px;background:rgba(26,18,8,.08);border-radius:8px;position:relative}
+.bar div b{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#fff;font-size:14px;white-space:nowrap;min-width:max-content}
+.bar.hot div b{background:var(--acc);color:#1a0d08}
+.scale{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;font-size:13px;color:#5a4d3a;margin-top:6px}
+.scale p{margin:0;display:flex;justify-content:space-between}
+@media(max-width:600px){.bar,.scale{grid-template-columns:1fr;gap:4px}.scale>span{display:none}}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+footer p{max-width:70ch;margin:0 0 8px}
+
+/* personagens */
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 62%,rgba(0,0,0,.22));pointer-events:none;z-index:1}
+.ch .lg,.ch .am{transform-box:fill-box;transform-origin:50% 4%}
+.bodyb{animation:breath 3.4s ease-in-out infinite}@keyframes breath{50%{transform:translateY(-1.3px)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.walkx{animation:walkx var(--wt) linear var(--wd) both}@keyframes walkx{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+@keyframes legA{0%,100%{transform:rotate(0)}25%{transform:rotate(24deg)}75%{transform:rotate(-24deg)}}
+@keyframes legB{0%,100%{transform:rotate(0)}25%{transform:rotate(-24deg)}75%{transform:rotate(24deg)}}
+@keyframes step{50%{transform:translateY(-3.5px)}}
+.walking .lgF,.walking .amB{animation:legA .55s linear var(--n) var(--wd)}
+.walking .lgB,.walking .amF{animation:legB .55s linear var(--n) var(--wd)}
+.walking .bodyb{animation:step .275s ease-in-out calc(var(--n)*2) var(--wd)}
+.trot .lgF,.trot .lgB{animation-duration:.35s}
+.mouth{opacity:0;transform-box:fill-box;transform-origin:center}
+.talk .mouth{opacity:1;animation:talk .14s ease-in-out infinite alternate}
+.talk .smile{opacity:0}
+.talk .hd{transform-box:fill-box;transform-origin:50% 100%;animation:nod 1.4s ease-in-out infinite}@keyframes nod{25%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}}
+.talk .amF{animation:gest 1.6s ease-in-out infinite}@keyframes gest{0%,100%{transform:rotate(0)}30%{transform:rotate(-58deg)}60%{transform:rotate(-38deg)}}
+.wag{transform-box:fill-box;transform-origin:100% 100%;animation:wag .35s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:swayk 2s ease-in-out infinite alternate}@keyframes swayk{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+/* animações */
+@keyframes tw{50%{opacity:.25}}.tw{animation:tw 3s ease-in-out infinite}
+@keyframes off{0%,35%{opacity:1}100%{opacity:0}}.off{animation:off 7s ease-in forwards}
+@keyframes on{from{opacity:0}}.on{animation:on 4s 3.5s both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.08)}}.cam{transform-origin:50% 65%;animation:cam 16s ease-out forwards}
+@keyframes grow{from{transform:scaleY(0)}}.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 3.5s ease-out both}
+@keyframes rise{from{transform:translateY(70px)}}.rise{animation:rise 8s ease-out both}
+@keyframes fly{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}.fly{animation:fly 22s linear infinite}
+@keyframes flick{50%{transform:scale(1.06,.82)}}.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite}
+@keyframes ring{from{transform:scale(.05);opacity:.9}to{transform:scale(1);opacity:0}}.ring{transform-box:fill-box;transform-origin:center;animation:ring 3.6s ease-out infinite}
+@keyframes walk{to{transform:translateX(260px)}}.walk{animation:walk 14s linear forwards}
+@keyframes bob{50%{transform:translateY(-14px)}}.bob{animation:bob 4s ease-in-out infinite}
+@keyframes drift{to{transform:translate(-120px,40px)}}.drift{animation:drift 18s linear forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes wob{from{transform:rotate(-8deg)}to{transform:rotate(38deg)}}@keyframes ebb{to{transform:translateY(100px)}}.ebb{animation:ebb 7s 1s ease-in-out both}
+.bub{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 14px));background:#fffaf0;color:#1a1208;border-radius:16px;padding:8px 12px;font:600 clamp(12px,1.6vw,16px)/1.3 Inter,sans-serif;max-width:min(46%,320px);width:max-content;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:pop .35s ease-out both}
+.bub::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-10px;border:10px solid transparent;border-top-color:#fffaf0;border-bottom:0;transform:translateX(-50%)}
+.bub b{display:block;color:#c9432a;font-size:.85em}
+.mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.3)}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
+@keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 50s linear infinite}
+@keyframes cloud{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}.cloud{animation:cloud 80s linear infinite}
+@keyframes flap{to{transform:scaleY(-.6)}}.flap{transform-box:fill-box;transform-origin:50% 100%;animation:flap .4s ease-in-out infinite alternate}
+@keyframes flutter{to{transform:scaleX(.25)}}.flutter{transform-box:fill-box;transform-origin:center;animation:flutter .22s ease-in-out infinite alternate}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}}.pop{animation:pop .9s ease-out both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><b>{{EPLABEL}}</b><span>cerca de 2 minutos · com narração</span></header>
+
+  <div class="stage" id="stage">
+    <div class="segs" id="segs"></div>
+    <svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div id="bubs"></div>
+    <div class="over"><span class="chip" id="chip">Prólogo</span><h2 id="head">{{H0}}</h2></div>
+    <button class="bigplay" id="big" aria-label="Assistir ao episódio"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+  </div>
+
+  <audio id="au" preload="auto"></audio>
+  <div class="cap">
+    <p id="txt" aria-live="polite">{{T0}}</p>
+    <div class="ctl">
+      <button id="prev" aria-label="Cena anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>
+      <button id="play" aria-label="Reproduzir"><svg viewBox="0 0 24 24" id="pico"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+      <button id="next" aria-label="Próxima cena"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button>
+      <button id="voice" class="on" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="vlab">Som ligado</span></button>
+      <button id="who">Narrador: Alex</button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h3>Capítulos</h3>
+    <p class="lead">Toque em um capítulo para pular direto para ele.</p>
+    <ol class="chaps" id="chaps"></ol>
+  </div>
+</section>
+
+{{SECTION}}
+
+{{FOOTER}}
+

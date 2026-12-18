@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>E se você fosse a última pessoa do planeta?</title>
-<meta name="claude:search" content="Episódio animado em português no formato 'e se…': o que aconteceria se você fosse a última pessoa da Terra, da primeira hora até milhões de anos depois. Cenas ilustradas com legendas, narração em voz opcional, capítulos clicáveis e um gráfico de quanto tempo cada coisa dura. Parece um vídeo explicativo de curiosidades científicas.">
+<meta name="claude:search" content="Desenho animado infantil em português: o Léo acorda e a cidade está vazia. Ele faz amizade com um pombo e com a cachorrinha Pipoca, brinca no jardim, olha as estrelas, sente saudade e descobre que tudo era um sonho. Episódio curto e alegre para crianças pequenas, com narração, falas dos personagens e musiquinha.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -46,6 +46,7 @@ button.on{background:var(--sand);color:#1a1208}
 /* capítulos */
 section{padding:clamp(28px,5vw,64px) 0}
 section h3{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}
+section h4{font:700 18px Inter,sans-serif;margin:26px 0 12px}
 section .lead{color:var(--mute);margin:0 0 22px;max-width:64ch}
 .chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;list-style:none;margin:0;padding:0}
 .chaps button{width:100%;min-height:84px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:12px 14px}
@@ -68,6 +69,26 @@ section .lead{color:var(--mute);margin:0 0 22px;max-width:64ch}
 footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
 footer p{max-width:70ch;margin:0 0 8px}
 
+/* personagens */
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 62%,rgba(0,0,0,.22));pointer-events:none;z-index:1}
+.ch .lg,.ch .am{transform-box:fill-box;transform-origin:50% 4%}
+.bodyb{animation:breath 3.4s ease-in-out infinite}@keyframes breath{50%{transform:translateY(-1.3px)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.walkx{animation:walkx var(--wt) linear var(--wd) both}@keyframes walkx{from{transform:translateX(0)}to{transform:translateX(var(--dx))}}
+@keyframes legA{0%,100%{transform:rotate(0)}25%{transform:rotate(24deg)}75%{transform:rotate(-24deg)}}
+@keyframes legB{0%,100%{transform:rotate(0)}25%{transform:rotate(-24deg)}75%{transform:rotate(24deg)}}
+@keyframes step{50%{transform:translateY(-3.5px)}}
+.walking .lgF,.walking .amB{animation:legA .55s linear var(--n) var(--wd)}
+.walking .lgB,.walking .amF{animation:legB .55s linear var(--n) var(--wd)}
+.walking .bodyb{animation:step .275s ease-in-out calc(var(--n)*2) var(--wd)}
+.trot .lgF,.trot .lgB{animation-duration:.35s}
+.mouth{opacity:0;transform-box:fill-box;transform-origin:center}
+.talk .mouth{opacity:1;animation:talk .14s ease-in-out infinite alternate}
+.talk .smile{opacity:0}
+.talk .hd{transform-box:fill-box;transform-origin:50% 100%;animation:nod 1.4s ease-in-out infinite}@keyframes nod{25%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}}
+.talk .amF{animation:gest 1.6s ease-in-out infinite}@keyframes gest{0%,100%{transform:rotate(0)}30%{transform:rotate(-58deg)}60%{transform:rotate(-38deg)}}
+.wag{transform-box:fill-box;transform-origin:100% 100%;animation:wag .35s ease-in-out infinite alternate}@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:swayk 2s ease-in-out infinite alternate}@keyframes swayk{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 /* animações */
 @keyframes tw{50%{opacity:.25}}.tw{animation:tw 3s ease-in-out infinite}
 @keyframes off{0%,35%{opacity:1}100%{opacity:0}}.off{animation:off 7s ease-in forwards}
@@ -81,6 +102,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 @keyframes walk{to{transform:translateX(260px)}}.walk{animation:walk 14s linear forwards}
 @keyframes bob{50%{transform:translateY(-14px)}}.bob{animation:bob 4s ease-in-out infinite}
 @keyframes drift{to{transform:translate(-120px,40px)}}.drift{animation:drift 18s linear forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes wob{from{transform:rotate(-8deg)}to{transform:rotate(38deg)}}@keyframes ebb{to{transform:translateY(100px)}}.ebb{animation:ebb 7s 1s ease-in-out both}
 .bub{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 14px));background:#fffaf0;color:#1a1208;border-radius:16px;padding:8px 12px;font:600 clamp(12px,1.6vw,16px)/1.3 Inter,sans-serif;max-width:min(46%,320px);width:max-content;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:pop .35s ease-out both}
 .bub::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-10px;border:10px solid transparent;border-top-color:#fffaf0;border-bottom:0;transform:translateX(-50%)}
 .bub b{display:block;color:#c9432a;font-size:.85em}
@@ -102,13 +124,13 @@ footer p{max-width:70ch;margin:0 0 8px}
     <div class="segs" id="segs"></div>
     <svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
     <div id="bubs"></div>
-    <div class="over"><span class="chip" id="chip">Prólogo</span><h2 id="head">E se você fosse a última pessoa do planeta?</h2></div>
+    <div class="over"><span class="chip" id="chip">Prólogo</span><h2 id="head">E se você fosse a última pessoa do mundo?</h2></div>
     <button class="bigplay" id="big" aria-label="Assistir ao episódio"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
   </div>
 
   <audio id="au" preload="auto"></audio>
   <div class="cap">
-    <p id="txt" aria-live="polite">Imagine acordar amanhã e descobrir que os outros 8 bilhões de pessoas simplesmente sumiram.</p>
+    <p id="txt" aria-live="polite">Era uma vez um menino chamado Léo. Um dia, ele acordou, abriu a janela, e… ué! A rua tava vazia. Sem carro, sem buzina, sem ninguém. Só um silêncio enooorme.</p>
     <div class="ctl">
       <button id="prev" aria-label="Cena anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>
       <button id="play" aria-label="Reproduzir"><svg viewBox="0 0 24 24" id="pico"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
@@ -129,16 +151,16 @@ footer p{max-width:70ch;margin:0 0 8px}
 
 <section class="dur">
   <div class="wrap">
-    <h3>Quanto tempo dura o mundo sem nós</h3>
-    <p class="lead">Cada marca da régua é 10 vezes mais tempo que a anterior. Por isso a luz some num piscar e as pegadas na Lua quase não acabam. Valores aproximados, a partir de estimativas públicas.</p>
-    <div class="bars" id="bars"></div>
-    <div class="scale"><span></span><p><span>1 dia</span><span>1 ano</span><span>1.000 anos</span><span>1 milhão</span></p></div>
+    <h3>Conheça a turma</h3>
+    <p class="lead">Os amigos que aparecem neste episódio.</p>
+    <div class="turma" id="turma"></div>
   </div>
 </section>
+<style>.turma{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.turma>div{background:#fffaf0;border-radius:18px;padding:10px 12px 14px;text-align:center;box-shadow:0 2px 0 rgba(26,18,8,.08)}.turma svg{width:100%;height:auto;display:block}.turma b{display:block;font-size:17px;margin-top:4px}.turma span{font-size:14px;color:#5a4d3a}</style>
 
 <footer class="wrap">
-  <p>Roteiro e ilustrações originais, no formato de perguntas “e se…”. Os tempos são estimativas aproximadas, como as popularizadas pelo livro <i>O Mundo Sem Nós</i> (Alan Weisman, 2007) e por dados públicos da NASA sobre as sondas Voyager.</p>
-  <p>Narração gerada com a voz neural Kokoro, de código aberto. Escolha a voz do narrador (Alex ou Dora) no botão ao lado do som. Os personagens têm vozes próprias, e a trilha de fundo é gerada na própria página.</p>
+  <p>Desenho original da série “E se…”, feito para crianças pequenas assistirem junto com a família.</p>
+  <p>Vozes geradas com a voz neural Kokoro, de código aberto. Troque o narrador (Alex ou Dora) no botão ao lado do som. Cada personagem tem uma voz própria, e a musiquinha de fundo é feita na própria página.</p>
 </footer>
 
 <script>
@@ -187,172 +209,206 @@ const flowers=(seed,y,n,h=30)=>{const r=rnd(seed),C=['#ff5d8f','#ffd23f','#ff8a3
 const butterflies=(seed,n,x0,x1,y0,y1)=>{const r=rnd(seed),C=['#ff5d8f','#ffd23f','#4fc3f7','#b07cff','#ff8a3d'];let o='';for(let k=0;k<n;k++){const x=x0+r()*(x1-x0),y=y0+r()*(y1-y0),c=C[r()*C.length|0];o+=`<g transform="translate(${x|0},${y|0})"><g class="bob" style="animation-delay:-${(r()*4).toFixed(1)}s"><g class="flutter"><path d="M0,0 C-20,-24 -30,4 0,3 M0,0 C20,-24 30,4 0,3" fill="${c}"/><path d="M0,0 C-14,10 -16,22 0,6 M0,0 C14,10 16,22 0,6" fill="${c}" opacity=".8"/></g><rect x="-1.5" y="-8" width="3" height="16" rx="1.5" fill="#2a2a2a"/></g></g>`}return o};
 const fireflies=(seed,n,y0,y1)=>{const r=rnd(seed);let o='';for(let k=0;k<n;k++){o+=`<g transform="translate(${r()*1600|0},${(y0+r()*(y1-y0))|0})"><g class="bob" style="animation-delay:-${(r()*4).toFixed(1)}s"><circle r="10" fill="#e4ff7a" opacity=".25" class="tw" style="animation-delay:-${(r()*3).toFixed(1)}s"/><circle r="3.5" fill="#f4ffb0"/></g></g>`}return o};
 const fish=(seed,n)=>{const r=rnd(seed),C=['#ffd23f','#ff8a3d','#ff5d8f','#4fc3f7','#b07cff'];let o='';for(let k=0;k<n;k++){const y=380+r()*320,s=.5+r()*.6,c=C[r()*C.length|0],d=(14+r()*12)|0;o+=`<g class="fly" style="animation-duration:${d}s;animation-delay:-${(r()*d).toFixed(1)}s"><g transform="translate(0,${y|0}) scale(${s.toFixed(2)})"><path d="M0,0 q40,-30 90,0 q-50,30 -90,0z M0,0 l-26,-18 v36z" fill="${c}"/><circle cx="70" cy="-4" r="4" fill="#06202c"/><path d="M40,-14 q6,14 0,28" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></g></g>`}return o};
-/* ---------- protagonista ilustrado ---------- */
-const shade=(h,f,t=[20,34,60])=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255];return'#'+c.map((v,k)=>Math.round(v*f+t[k]*(1-f)).toString(16).padStart(2,'0')).join('')};
-const LOOKS=[
- {skin:'#c98a62',hair:'#2a1a14',top:'#e8673c',pants:'#2f4a6b',shoe:'#f2efe8',bag:'#5a4632'},
- {skin:'#f0c7a4',hair:'#8a5a2b',top:'#2f9c8f',pants:'#3a3a44',shoe:'#e8c26a',bag:'#3a2a1d'},
- {skin:'#7a4a32',hair:'#141010',top:'#e8c26a',pants:'#5a3a2a',shoe:'#f2efe8',bag:'#2a3a44'},
- {skin:'#bf8460',hair:'#d9d5cc',top:'#b85a3c',pants:'#3a4a5b',shoe:'#d8d2c4',bag:'#5a4632'}
-];
-function hero(x,y,s,o={}){
-  const L=LOOKS[o.look||0],f=o.light??1,c={};for(const k in L)c[k]=f<1?shade(L[k],f):L[k];
-  const dk=shade(c.top,.72,[0,0,0]),sk2=shade(c.skin,.8,[60,20,10]),pose=o.pose||'stand',back=pose==='back',sit=pose==='sit';
-  const rim=o.rim?`stroke="${o.rim}" stroke-width="1.6" stroke-opacity=".75"`:'';
-  let g=`<ellipse cx="0" cy="0" rx="${sit?62:44}" ry="7" fill="#000" opacity=".28"/>`;
-  const oy=sit?40:0;
-  if(sit){
-    g+=`<path d="M-58,-4 Q-62,-38 -30,-46 L30,-46 Q62,-38 58,-4 Q0,10 -58,-4Z" fill="${c.pants}" ${rim}/><path d="M-6,-44 Q0,-20 6,-44" stroke="${shade(c.pants,.7,[0,0,0])}" stroke-width="3" fill="none"/>`+
-       `<ellipse cx="-50" cy="-6" rx="13" ry="7" fill="${c.shoe}"/><ellipse cx="50" cy="-6" rx="13" ry="7" fill="${c.shoe}"/>`;
-  }else{
-    g+=`<path d="M-29,-84 L29,-84 L26,-7 L7,-7 L2,-58 L-2,-58 L-7,-7 L-26,-7Z" fill="${c.pants}" ${rim}/><path d="M6,-80 L10,-10" stroke="${shade(c.pants,.75,[0,0,0])}" stroke-width="5"/>`+
-       `<path d="M-30,-1 Q-30,-11 -17,-11 L-6,-11 Q-3,-1 -6,1 L-28,1Z" fill="${c.shoe}"/><path d="M30,-1 Q30,-11 17,-11 L6,-11 Q3,-1 6,1 L28,1Z" fill="${c.shoe}"/><path d="M-30,0 H-5 M5,0 H30" stroke="#2a2a2a" stroke-width="3"/>`;
-  }
-  g+=`<g transform="translate(0,${oy})">`;
-  if(back)g+=`<rect x="-25" y="-140" width="50" height="58" rx="13" fill="${c.bag}"/><rect x="-16" y="-110" width="32" height="20" rx="6" fill="${shade(c.bag,.75,[0,0,0])}"/>`;
-  else g+=`<rect x="-34" y="-134" width="10" height="44" rx="5" fill="${c.bag}"/><rect x="24" y="-134" width="10" height="44" rx="5" fill="${c.bag}"/>`;
-  const armL=sit?`M-30,-140 Q-46,-118 -48,-92 L-38,-90 Q-36,-114 -22,-130Z`:`M-30,-141 Q-44,-112 -40,-80 L-29,-80 Q-30,-110 -21,-130Z`;
-  const armR=sit?`M30,-140 Q46,-118 48,-92 L38,-90 Q36,-114 22,-130Z`:`M30,-141 Q44,-112 40,-80 L29,-80 Q30,-110 21,-130Z`;
-  g+=`<path d="${armL}" fill="${c.top}" ${rim}/><path d="${armR}" fill="${dk}"/>`;
-  g+=`<circle cx="${sit?-43:-35}" cy="${sit?-88:-76}" r="6.5" fill="${c.skin}"/><circle cx="${sit?43:35}" cy="${sit?-88:-76}" r="6.5" fill="${sk2}"/>`;
-  g+=`<path d="M-30,-142 Q0,-153 30,-142 L33,-82 Q0,-74 -33,-82Z" fill="${c.top}" ${rim}/><path d="M9,-147 Q22,-146 30,-142 L33,-82 Q22,-78 13,-77Z" fill="#000" opacity=".16"/>`;
-  if(back){
-    g+=`<path d="M-21,-150 Q0,-160 21,-150 Q17,-128 0,-125 Q-17,-128 -21,-150Z" fill="${dk}"/>`;
-  }else{
-    g+=`<path d="M-17,-92 L17,-92 L21,-80 L-21,-80Z" fill="${dk}"/><path d="M-6,-146 L-7,-122 M6,-146 L7,-122" stroke="#f2efe8" stroke-width="2.2" stroke-linecap="round"/>`;
-  }
-  g+=`<rect x="-6" y="-158" width="12" height="14" fill="${sk2}"/>`;
-  g+=`<ellipse cx="0" cy="-174" rx="19.5" ry="22" fill="${c.skin}"/><circle cx="-19" cy="-172" r="4.5" fill="${c.skin}"/><circle cx="19" cy="-172" r="4.5" fill="${c.skin}"/>`;
-  g+=`<path d="M3,-196 A19.5,22 0 0 1 3,-152 A16,22 0 0 0 3,-196Z" fill="#000" opacity=".1"/>`;
-  if(back){
-    g+=`<path d="M-21,-172 Q-24,-202 0,-203 Q24,-202 21,-172 Q18,-160 0,-158 Q-18,-160 -21,-172Z" fill="${c.hair}"/>`+
-       [[-14,-196],[0,-201],[14,-196],[-19,-184],[19,-184]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="${c.hair}"/>`).join('');
-  }else{
-    g+=`<path d="M-21,-170 Q-25,-202 0,-204 Q25,-202 21,-170 Q19,-184 9,-188 Q-2,-182 -14,-186 Q-19,-182 -21,-170Z" fill="${c.hair}"/>`+
-       [[-14,-197],[0,-202],[14,-197],[-20,-186],[20,-186]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="${c.hair}"/>`).join('')+
-       `<path d="M-12,-180 q5,-3 9,-1 M3,-181 q5,-2 9,1" stroke="${c.hair}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+
-       `<ellipse cx="-7" cy="-173" rx="2.6" ry="3.2" fill="#1a1210"/><ellipse cx="8" cy="-173" rx="2.6" ry="3.2" fill="#1a1210"/><circle cx="-6.2" cy="-174.2" r=".9" fill="#fff"/><circle cx="8.8" cy="-174.2" r=".9" fill="#fff"/>`+
-       `<path d="M1,-170 q3,5 -1,6" stroke="${sk2}" stroke-width="2" fill="none" stroke-linecap="round"/>`+
-       (o.who?`<ellipse class="mouth m-${o.who}" cx="0" cy="-160" rx="6" ry="4.5" fill="#6a1e18"/>`:`<path d="M${o.sad?'-5,-158 q5,-3 10,0':'-6,-161 q6,5 12,0'}" stroke="#7a2e22" stroke-width="2.4" fill="none" stroke-linecap="round"/>`)+
-       `<ellipse cx="-12" cy="-164" rx="4" ry="2.5" fill="#e86a5a" opacity=".3"/><ellipse cx="13" cy="-164" rx="4" ry="2.5" fill="#e86a5a" opacity=".3"/>`;
-  }
-  g+=`</g>`;
-  return`<g class="${o.cls||''}"><g transform="translate(${x},${y}) scale(${s*(o.flip?-1:1)},${s})">${g}</g></g>`;
-}
-const dog=(x,y,s,c,flip=1)=>`<g transform="translate(${x},${y}) scale(${s*flip},${s})" fill="${c}"><ellipse cx="0" cy="-34" rx="36" ry="14"/><circle cx="36" cy="-50" r="12"/><path d="M42,-54 l18,6 l-16,8z"/><path d="M28,-60 l4,-14 l8,12z"/><rect x="-28" y="-26" width="6" height="26" rx="3"/><rect x="-16" y="-26" width="6" height="26" rx="3"/><rect x="14" y="-26" width="6" height="26" rx="3"/><rect x="24" y="-26" width="6" height="26" rx="3"/><path d="M-34,-38 q-18,-6 -22,-26" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
 const deer=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})" fill="${c}" stroke="${c}"><ellipse cx="0" cy="-70" rx="44" ry="18" stroke="none"/><path d="M34,-80 L52,-120 L66,-118 L50,-76Z" stroke="none"/><ellipse cx="64" cy="-122" rx="14" ry="9" stroke="none"/><path d="M58,-130 l-6,-26 m3,12 l-12,-8 M66,-130 l8,-24 m-3,10 l12,-8" stroke-width="3" fill="none"/><path d="M-34,-60 v60 M-22,-60 v60 M24,-60 v60 M34,-60 v60" stroke-width="6" fill="none"/></g>`;
 function tree(x,y,h,dark,light){return`<g class="grow"><rect x="${x-h*.04}" y="${y-h*.55}" width="${h*.08}" height="${h*.55}" fill="#3b2a1d"/><circle cx="${x}" cy="${y-h*.72}" r="${h*.26}" fill="${dark}"/><circle cx="${x-h*.18}" cy="${y-h*.55}" r="${h*.2}" fill="${dark}"/><circle cx="${x+h*.18}" cy="${y-h*.58}" r="${h*.2}" fill="${dark}"/><circle cx="${x-h*.06}" cy="${y-h*.8}" r="${h*.14}" fill="${light}"/></g>`}
 const tufts=(seed,y,col,n=40)=>{const r=rnd(seed);let o='';for(let i=0;i<n;i++){const x=r()*1600,h=20+r()*50;o+=`<path class="grow" style="animation-delay:${(r()*2.5).toFixed(1)}s" d="M${x},${y} q-6,-${h*.6} -14,-${h} M${x},${y} q2,-${h*.7} 6,-${h*1.1} M${x},${y} q8,-${h*.5} 18,-${h*.8}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/>`}return o};
 
 /* ---------- cenas ---------- */
-const scenes=[
-{t:'Prólogo',h:'E se você fosse a última pessoa do planeta?',L:[{"w": "Léo", "x": 1010, "y": 470, "t": "Gente? Alguém? … Bom, pelo menos agora ninguém liga se eu sair de chinelo."}],
- 
- n:'Imagina acordar amanhã e perceber que os outros oito bilhões de pessoas… simplesmente sumiram. Sem explicação, sem bilhete, sem nada. Só você. Pois é: foi exatamente isso que aconteceu com o Léo.',
- art:()=>sky('#5fc0f2','#ffd9a8')+sun(800,600,110,'#ffd76a')+clouds(1,6,90,380)+flock(7,6,120,320)+
+const sea=(y,a,b,seed=1)=>{const g=grad(a,b);let w='';for(let k=0;k<6;k++){const yy=y+20+k*k*9;w+=`<path d="M0,${yy} q40,-8 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" stroke="#fff" stroke-opacity="${.18-k*.02}" stroke-width="3" fill="none" class="bob" style="animation-delay:${k*.4}s"/>`}return`<defs>${g.def}</defs><rect y="${y}" width="1600" height="${900-y}" fill="url(#${g.id})"/>${w}`};
+const moon=(x,y,r,c='#f1ecd8')=>`<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="${c}" opacity=".08"/><circle cx="${x}" cy="${y}" r="${r*1.35}" fill="${c}" opacity=".1"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.3}" cy="${y-r*.2}" r="${r*.18}" fill="#d6cfb8"/><circle cx="${x+r*.25}" cy="${y+r*.3}" r="${r*.13}" fill="#d6cfb8"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.09}" fill="#d6cfb8"/>`;
+const beach=(y,c,c2)=>`<path d="M0,${y} Q500,${y-30} 900,${y+10} T1600,${y-10} V900 H0Z" fill="${c}"/><path d="M0,${y+60} Q600,${y+30} 1600,${y+70} V900 H0Z" fill="${c2}"/>`;
+const earth=(x,y,r,id)=>{const e=grad('#5fb6d9','#123a6a');return`<defs>${e.def}</defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${e.id})"/><path d="M${x-r*.5},${y-r*.55} q${r*.25},-${r*.18} ${r*.5},0 q${r*.15},${r*.2} -${r*.05},${r*.38} q-${r*.25},${r*.05} -${r*.38},-${r*.12}z M${x+r*.05},${y+r*.15} q${r*.28},-${r*.12} ${r*.48},${r*.08} q${r*.04},${r*.24} -${r*.24},${r*.32} q-${r*.2},-${r*.08} -${r*.24},-${r*.4}z" fill="#4f9a5a"/><path d="M${x},${y-r} a${r},${r} 0 0 1 0,${2*r} a${r*.8},${r} 0 0 0 0,-${2*r}z" fill="#000" opacity=".35"/>`};
+
+/* ---------- elenco ---------- */
+const shade=(h,f,t=[20,34,60])=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255];return'#'+c.map((v,k)=>Math.round(v*f+t[k]*(1-f)).toString(16).padStart(2,'0')).join('')};
+const CAST={
+ leo:{skin:'#c98a62',hair:'curly',hc:'#2a1a14',top:'hoodie',tc:'#e8673c',bottom:'pants',bc:'#2f4a6b',shoe:'#f2efe8',bag:'#5a4632',iris:'#5a3a1a'},
+ velho:{skin:'#c08260',hair:'curly',hc:'#e9e5dd',beard:'#e9e5dd',glasses:1,top:'hoodie',tc:'#c45a3a',bottom:'pants',bc:'#3a4a5b',shoe:'#d8d2c4',iris:'#5a3a1a'},
+ bia:{skin:'#f1c9a5',hair:'long',hc:'#8a4f22',top:'tee',tc:'#2fa596',bottom:'shorts',bc:'#3a4a8a',shoe:'#ffd23f',iris:'#3a7a5a',lips:'#c8505a'},
+ davi:{skin:'#6e4430',hair:'short',hc:'#141010',glasses:1,top:'shirt',tc:'#f4b43a',bottom:'pants',bc:'#4a3a2a',shoe:'#f2efe8',iris:'#2a1a10'},
+ cida:{skin:'#e0a982',hair:'bun',hc:'#bdb8b0',top:'dress',tc:'#e0527f',apron:'#fff8ec',shoe:'#7a4a3a',iris:'#4a2a1a',lips:'#b8404a'},
+ tico:{skin:'#b5784f',hair:'spiky',hc:'#2a1a10',cap:'#e8473c',top:'tee',tc:'#4fc3f7',stripes:'#ffffff',bottom:'shorts',bc:'#5a4a3a',shoe:'#ff5d8f',iris:'#3a2a1a',kid:1},
+ raimundo:{skin:'#a8683f',hair:'bald',hc:'#9a948a',hat:'#e8c26a',mustache:'#6a6058',top:'shirt',tc:'#3f8fd8',bottom:'pants',bc:'#e3d6b8',shoe:'#5a3a2a',iris:'#3a2a1a'},
+ mae:{skin:'#b87a52',hair:'long',hc:'#1a1210',top:'tee',tc:'#ff8a3d',bottom:'pants',bc:'#5a4a8a',shoe:'#f2efe8',iris:'#3a2a1a',lips:'#b8404a'},
+ lucia:{skin:'#8a5a3c',hair:'afro',hc:'#1a1210',glasses:1,top:'blazer',tc:'#6f63d6',bottom:'pants',bc:'#2a2a3a',shoe:'#1a1a1a',iris:'#2a1a10',lips:'#a8404a'}
+};
+let chN=0;
+/* hero(x,y,escala,{who,cast,pose:'stand'|'back'|'sit',mood:'happy'|'sad'|'wow',light,rim,flip,walk:{dx,dur,delay},astro}) */
+function hero(x,y,s,o={}){
+  const id=o.who||'leo',C0=CAST[o.cast||id]||CAST.leo,f=o.light??1,c={};
+  for(const k in C0)c[k]=typeof C0[k]==='string'&&C0[k][0]==='#'&&f<1?shade(C0[k],f):C0[k];
+  const kid=!!C0.kid,pose=o.pose||'stand',back=pose==='back',sit=pose==='sit',mood=o.mood||'happy';
+  const dk=h=>shade(h,.78,[0,0,0]),skD=shade(c.skin,.82,[70,25,10]);
+  const rim=o.rim?` stroke="${o.rim}" stroke-width="1.5" stroke-opacity=".8"`:'';
+  const W=o.walk,flip=o.flip??(W&&W.dx<0),n=++chN,blink=(n*1.37%4).toFixed(2);
+  const sleeveLong=['hoodie','shirt','blazer'].includes(c.top)||o.astro;
+  const topC=o.astro?'#f2f2f2':c.tc,botC=o.astro?'#e6e6e6':c.bc;
+  /* perna: grupo com pivô no quadril */
+  const leg=(hx,cls,shadeIt)=>{const col=b=>shadeIt?dk(b):b;
+    let g=`<path d="M${hx-8},-112 L${hx+8},-112 L${hx+6},-56 L${hx+5},-10 L${hx-5},-10 L${hx-6},-56Z" fill="${col(c.bottom==='pants'||o.astro?botC:c.skin)}"${rim}/>`;
+    if(!o.astro&&c.bottom==='shorts')g+=`<path d="M${hx-9},-114 L${hx+9},-114 L${hx+8},-74 L${hx-8},-74Z" fill="${col(c.bc)}"/>`;
+    g+=`<path d="M${hx-7},-11 L${hx+6},-11 Q${hx+17},-10 ${hx+18},-2 L${hx+18},1 L${hx-8},1Z" fill="${col(o.astro?'#d0d0d0':c.shoe)}"/><path d="M${hx-8},0 H${hx+18}" stroke="#2a2a2a" stroke-width="2.5"/>`;
+    return`<g class="lg ${cls}">${g}</g>`};
+  /* braço: grupo com pivô no ombro */
+  const arm=(sx,cls,shadeIt)=>{const col=b=>shadeIt?dk(b):b;
+    let g=`<path d="M${sx-6},-179 L${sx+6},-179 L${sx+6},-142 L${sx+5},-108 L${sx-4},-108 L${sx-6},-142Z" fill="${col(c.skin)}"/>`;
+    const sl=sleeveLong?-110:(c.top==='dress'?-160:-150);
+    g+=`<path d="M${sx-7},-181 L${sx+7},-181 L${sx+7},${sl} L${sx-6},${sl}Z" fill="${col(topC)}"${rim}/>`;
+    if(sleeveLong)g+=`<rect x="${sx-6}" y="-114" width="12" height="6" rx="2" fill="${col(dk(topC))}"/>`;
+    g+=`<ellipse cx="${sx+1}" cy="-101" rx="5.5" ry="7" fill="${col(o.astro?'#d8d8d8':c.skin)}"/>`;
+    return`<g class="am ${cls}">${g}</g>`};
+  let b='';
+  /* cabelo de trás */
+  const hairBack=()=>c.hair==='long'?`<path d="M-17,-212 Q-21,-233 0,-230 Q19,-229 17,-212 L20,-166 Q0,-156 -21,-166Z" fill="${c.hc}"/>`
+    :c.hair==='afro'?`<circle cx="-2" cy="-214" r="27" fill="${c.hc}"/>`:'';
+  if(!sit){b+=leg(-7,'lgB',1)+arm(-21,'amB',1)}
+  b+=hairBack();
+  if(c.bag&&!o.astro)b+=back?`<rect x="-24" y="-176" width="48" height="58" rx="13" fill="${c.bag}"/>`:`<rect x="-30" y="-172" width="9" height="46" rx="4" fill="${c.bag}"/>`;
+  if(o.astro)b+=`<rect x="-30" y="-178" width="60" height="70" rx="12" fill="#bdbdbd"/>`;
+  if(sit){
+    b+=`<path d="M-58,-4 Q-62,-36 -30,-44 L30,-44 Q62,-36 58,-4 Q0,10 -58,-4Z" fill="${c.bottom==='pants'?c.bc:c.skin}"${rim}/>`+
+       (c.bottom==='shorts'?`<path d="M-30,-44 L30,-44 Q40,-40 40,-26 L-40,-26 Q-40,-40 -30,-44Z" fill="${c.bc}"/>`:'')+
+       `<ellipse cx="-50" cy="-6" rx="13" ry="7" fill="${c.shoe}"/><ellipse cx="50" cy="-6" rx="13" ry="7" fill="${c.shoe}"/>`;
+  }else b+=leg(7,'lgF',0);
+  /* tronco */
+  const oy=sit?66:0;
+  b+=`<g transform="translate(0,${oy})">`;
+  if(c.top==='dress'&&!o.astro)b+=`<path d="M-21,-112 L21,-112 L33,-52 Q0,-46 -33,-52Z" fill="${c.tc}"${rim}/>`;
+  b+=`<path d="M-23,-181 Q0,-187 23,-181 Q26,-150 21,-108 Q0,-102 -21,-108 Q-26,-150 -23,-181Z" fill="${topC}"${rim}/>`;
+  b+=`<path d="M8,-184 Q20,-183 23,-181 Q26,-150 21,-108 Q14,-105 10,-105Z" fill="#000" opacity=".12"/>`;
+  if(o.astro)b+=`<rect x="-12" y="-160" width="24" height="18" rx="3" fill="#4fc3f7"/><circle cx="-5" cy="-151" r="2.5" fill="#ff5d5d"/><circle cx="4" cy="-151" r="2.5" fill="#ffd23f"/>`;
+  else if(c.top==='hoodie')b+=back?`<path d="M-17,-186 Q0,-198 17,-186 Q12,-164 0,-162 Q-12,-164 -17,-186Z" fill="${dk(c.tc)}"/>`
+      :`<path d="M-15,-185 Q0,-196 15,-185 Q0,-177 -15,-185Z" fill="${dk(c.tc)}"/><path d="M-14,-128 L14,-128 L17,-112 L-17,-112Z" fill="${dk(c.tc)}"/><path d="M-5,-180 L-6,-158 M5,-180 L6,-158" stroke="#f2efe8" stroke-width="2" stroke-linecap="round"/>`;
+  else if(c.top==='tee'){b+=back?'':`<path d="M-8,-184 Q0,-174 8,-184Z" fill="${c.skin}"/>`;if(c.stripes)b+=[-164,-148,-132,-116].map(y=>`<rect x="-23" y="${y}" width="46" height="5" fill="${c.stripes}" opacity=".8"/>`).join('')}
+  else if(c.top==='shirt'&&!back)b+=`<path d="M-9,-185 L0,-174 L9,-185 L4,-170 L0,-174 L-4,-170Z" fill="#fffaf0"/><path d="M0,-172 V-110" stroke="${dk(c.tc)}" stroke-width="1.5"/>`+[-160,-145,-130].map(y=>`<circle cx="0" cy="${y}" r="1.8" fill="#fffaf0"/>`).join('');
+  else if(c.top==='blazer'&&!back)b+=`<path d="M-8,-185 L0,-150 L8,-185Z" fill="#fffaf0"/><path d="M-10,-184 L-2,-148 L-16,-170Z M10,-184 L2,-148 L16,-170Z" fill="${dk(c.tc)}"/>`;
+  else if(c.top==='dress'&&!back)b+=`<path d="M-8,-184 Q0,-176 8,-184Z" fill="${c.skin}"/>`;
+  if(c.apron&&!back)b+=`<path d="M-16,-150 L16,-150 L20,-62 Q0,-58 -20,-62Z" fill="${c.apron}"/><rect x="-8" y="-112" width="16" height="12" rx="3" fill="${shade(c.apron,.9,[0,0,0])}"/>`;
+  b+=`<rect x="-5" y="-193" width="10" height="14" fill="${skD}"/>`;
+  /* cabeça */
+  let h=`<ellipse cx="0" cy="-208" rx="15.5" ry="18.5" fill="${c.skin}"${rim}/><path d="M2,-226 A15.5,18.5 0 0 1 2,-190 A12,18 0 0 0 2,-226Z" fill="#000" opacity=".07"/>`;
+  h+=`<ellipse cx="-10" cy="-206" rx="3.6" ry="5" fill="${skD}"/>`;
+  const hf={
+    curly:`<path d="M-16,-208 Q-18,-229 0,-229 Q17,-229 16,-214 Q8,-221 -2,-219 Q-10,-215 -16,-208Z" fill="${c.hc}"/>`+[[-13,-220,7],[-4,-227,8],[7,-226,7.5],[14,-218,6],[-16,-211,6],[-9,-229,6]].map(([a,bb,r])=>`<circle cx="${a}" cy="${bb}" r="${r}" fill="${c.hc}"/>`).join(''),
+    short:`<path d="M-16,-205 Q-17,-229 1,-229 Q16,-228 16,-214 Q10,-221 0,-221 Q-9,-218 -13,-207Z" fill="${c.hc}"/>`,
+    long:`<path d="M-16,-204 Q-15,-231 4,-229 Q18,-227 16,-210 Q10,-222 -2,-220 Q-10,-215 -16,-204Z" fill="${c.hc}"/>`,
+    bun:`<circle cx="-6" cy="-231" r="9" fill="${c.hc}"/><path d="M-16,-205 Q-17,-229 1,-229 Q16,-228 16,-214 Q10,-221 0,-221 Q-9,-218 -13,-207Z" fill="${c.hc}"/>`,
+    spiky:`<path d="M-16,-208 L-15,-224 L-9,-220 L-5,-232 L1,-223 L7,-231 L10,-221 L17,-224 L16,-211 Q8,-220 -4,-218Z" fill="${c.hc}"/>`,
+    bald:`<path d="M-16,-212 Q-18,-198 -12,-194 L-9,-208Z" fill="${c.hc}"/>`,
+    afro:`<path d="M-16,-206 Q-14,-226 2,-226 Q15,-225 16,-212 Q8,-220 -2,-219Z" fill="${c.hc}"/>`
+  };
+  if(back){h+=c.hair==='bald'?`<ellipse cx="0" cy="-212" rx="15" ry="14" fill="${c.skin}"/>`:`<path d="M-17,-210 Q-20,-232 0,-232 Q20,-232 17,-210 Q14,-194 0,-192 Q-14,-194 -17,-210Z" fill="${c.hc}"/>`+(c.hair==='curly'?[[-12,-226],[0,-232],[12,-226],[-16,-214],[16,-214]].map(([a,bb])=>`<circle cx="${a}" cy="${bb}" r="7.5" fill="${c.hc}"/>`).join(''):'')}
+  else{
+    h+=hf[c.hair]||'';
+    const sad=mood==='sad',wow=mood==='wow';
+    h+=`<path d="M-7,${wow?-219:-216} q3,-2.5 6,0 M4,${wow?-220:-217} q4,${sad?1:-2.5} 8,${sad?2:0}" stroke="${c.hair==='bald'?c.hc:shade(c.hc,.8,[0,0,0])}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+    h+=`<g class="eyes" style="animation-delay:-${blink}s"><ellipse cx="-2.5" cy="-209" rx="2.8" ry="2.6" fill="#fff"/><ellipse cx="8" cy="-209" rx="3.4" ry="2.9" fill="#fff"/><circle cx="-1.8" cy="-209" r="1.8" fill="${c.iris}"/><circle cx="8.8" cy="-209" r="2.1" fill="${c.iris}"/><circle cx="-1.6" cy="-209" r=".9" fill="#111"/><circle cx="9" cy="-209" r="1.05" fill="#111"/><circle cx="9.6" cy="-209.8" r=".6" fill="#fff"/></g>`;
+    h+=`<path d="M13.5,-207 Q18,-201 13.5,-199.5" stroke="${skD}" stroke-width="1.8" fill="${c.skin}" stroke-linecap="round"/>`;
+    h+=`<ellipse cx="11" cy="-200" rx="3.4" ry="1.8" fill="#e86a5a" opacity=".28"/>`;
+    h+=`<path class="smile" d="${sad?'M3,-193 Q7,-196.5 11,-193':wow?'M5,-195 a2.4,2.8 0 1 0 4.8,0 a2.4,2.8 0 1 0 -4.8,0':'M2.5,-196 Q7,-191 11.5,-196'}" stroke="#7a2a1e" stroke-width="2" fill="${wow?'#5a1a14':'none'}" stroke-linecap="round"/>`;
+    if(c.lips&&!wow)h+=`<path d="M4,-194.5 Q7,-192.5 10,-194.5" stroke="${c.lips}" stroke-width="1.6" fill="none" stroke-linecap="round" class="smile"/>`;
+    h+=`<ellipse class="mouth" cx="7" cy="-195" rx="3.8" ry="3" fill="#5a1a14"/>`;
+    if(c.mustache)h+=`<path d="M1,-199 Q7,-203 14,-199 Q7,-196 1,-199Z" fill="${c.mustache}"/>`;
+    if(c.beard)h+=`<path d="M-12,-204 Q-12,-186 2,-186 Q14,-186 15,-200 Q11,-190 5,-191 Q-2,-188 -9,-200Z" fill="${c.beard}"/>`;
+    if(c.glasses)h+=`<g fill="none" stroke="#2a2a2a" stroke-width="1.6"><circle cx="-2.5" cy="-209" r="4.6"/><circle cx="8.5" cy="-209" r="5.2"/><path d="M2,-209.5 H3.4 M-7,-210 L-11,-212"/></g>`;
+  }
+  if(c.cap)h+=`<path d="M-16,-214 Q-15,-232 2,-232 Q17,-231 16,-214Z" fill="${c.cap}"/>${back?'':`<path d="M14,-216 Q26,-216 28,-212 L15,-211Z" fill="${dk(c.cap)}"/>`}`;
+  if(c.hat)h+=`<ellipse cx="0" cy="-222" rx="30" ry="6" fill="${c.hat}"/><path d="M-15,-222 Q-14,-242 0,-242 Q14,-242 15,-222Z" fill="${c.hat}"/><rect x="-15" y="-227" width="30" height="5" fill="#c9563c"/>`;
+  if(o.astro)h+=`<circle cx="2" cy="-210" r="27" fill="#bfe8ff" opacity=".28" stroke="#ffffff" stroke-width="3"/><path d="M-12,-228 a22,22 0 0 1 20,-6" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`;
+  b+=`<g class="hd">${h}</g>`;
+  b+=arm(21,'amF',0);
+  b+=`</g>`;
+  const k=kid?.72:1,sx=s*k*(flip?-1:1),sy=s*k;
+  let g=`<g transform="translate(${x},${y}) scale(${sx.toFixed(3)},${sy.toFixed(3)})"><ellipse cx="0" cy="0" rx="${sit?62:40}" ry="7" fill="#000" opacity=".22"/><g class="bodyb" style="animation-delay:-${blink}s">${b}</g></g>`;
+  const walkCls=W?' walking':'';
+  if(W){const st=.55,nn=Math.max(2,Math.round(W.dur/st));g=`<g class="walkx" style="--dx:${W.dx}px;--wd:${W.delay||0}s;--wt:${W.dur}s;--n:${nn}">${g}</g>`}
+  return`<g class="ch ch-${id}${walkCls}${o.cls?' '+o.cls:''}">${g}</g>`;
+}
+
+/* ---------- bichos falantes ---------- */
+function pet(x,y,s,o={}){ /* cachorro caramelo */
+  const c=o.c||'#d9a050',w='#fff4e2',dk=shade(c,.75,[0,0,0]),W=o.walk,flip=o.flip??(W&&W.dx<0);
+  const legs=[[-26,1],[-14,0],[16,1],[28,0]].map(([lx,bk],i)=>`<g class="lg ${i%2?'lgF':'lgB'}"><rect x="${lx-4}" y="-32" width="9" height="32" rx="4" fill="${bk?dk:c}"/><ellipse cx="${lx+2}" cy="-1" rx="7" ry="4" fill="${bk?dk:w}"/></g>`).join('');
+  let b=legs+`<path class="wag" d="M-34,-40 Q-52,-52 -50,-72" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/>`+
+    `<ellipse cx="0" cy="-40" rx="40" ry="19" fill="${c}"/><ellipse cx="10" cy="-32" rx="22" ry="10" fill="${w}"/>`+
+    `<g class="hd"><ellipse cx="38" cy="-62" rx="20" ry="18" fill="${c}"/><ellipse cx="54" cy="-56" rx="11" ry="8" fill="${w}"/><ellipse cx="62" cy="-59" rx="4.5" ry="3.5" fill="#2a1a10"/>`+
+    `<path d="M24,-74 Q16,-60 24,-48 Q32,-60 30,-74Z" fill="${dk}"/><circle cx="44" cy="-67" r="3.2" fill="#1a1210"/><circle cx="45" cy="-68" r="1" fill="#fff"/>`+
+    `<path class="smile" d="M50,-50 Q56,-46 60,-50" stroke="#5a2a1a" stroke-width="2" fill="none"/><ellipse class="mouth" cx="56" cy="-49" rx="4" ry="3" fill="#c84a5a"/>`+
+    (o.bow?`<path d="M22,-50 l-8,-6 v12z M22,-50 l8,-6 v12z" fill="${o.bow}"/>`:'')+`</g>`;
+  if(o.sleep)b=`<ellipse cx="0" cy="-16" rx="44" ry="16" fill="${c}"/><ellipse cx="34" cy="-20" rx="18" ry="14" fill="${c}"/><path d="M28,-22 q6,3 12,0" stroke="#1a1210" stroke-width="2" fill="none"/><path d="M20,-30 Q14,-20 22,-12" fill="${dk}"/><g class="hd"><text x="50" y="-50" font-family="Inter" font-weight="700" font-size="22" fill="#fff" class="bob">z z</text></g>`;
+  let g=`<g transform="translate(${x},${y}) scale(${s*(flip?-1:1)},${s})"><ellipse cx="0" cy="1" rx="46" ry="6" fill="#000" opacity=".2"/><g class="bodyb">${b}</g></g>`;
+  if(W){const nn=Math.max(2,Math.round(W.dur/.35));g=`<g class="walkx" style="--dx:${W.dx}px;--wd:${W.delay||0}s;--wt:${W.dur}s;--n:${nn}">${g}</g>`}
+  return`<g class="ch ch-${o.who||'pipoca'}${W?' walking trot':''}">${g}</g>`;
+}
+const pigeon=(x,y,s)=>`<g class="ch ch-pombo"><g transform="translate(${x},${y}) scale(${s})"><g class="bodyb"><path d="M-30,-10 Q-50,-14 -58,-4 Q-40,-2 -30,-4Z" fill="#7a8090"/><ellipse cx="0" cy="-16" rx="30" ry="18" fill="#9aa0b0"/><path d="M-20,-20 Q0,-34 20,-18 Q0,-12 -20,-20Z" fill="#7a8090"/><rect x="-6" y="-2" width="3" height="10" fill="#e86a5a"/><rect x="4" y="-2" width="3" height="10" fill="#e86a5a"/>`+
+  `<g class="hd"><circle cx="26" cy="-34" r="12" fill="#8a90a0"/><path d="M20,-26 Q28,-18 36,-26" fill="#5fae8a"/><circle cx="30" cy="-37" r="2.6" fill="#ff8a3d"/><circle cx="30" cy="-37" r="1.2" fill="#111"/><path class="smile" d="M37,-34 L46,-31 L37,-29Z" fill="#e8c26a"/><path class="mouth" d="M37,-34 L47,-36 L37,-29 L46,-26Z" fill="#e8c26a"/></g></g></g></g>`;
+const owl=(x,y,s)=>`<g class="ch ch-coruja"><g transform="translate(${x},${y}) scale(${s})"><g class="bodyb"><ellipse cx="0" cy="0" rx="36" ry="46" fill="#8a6240"/><ellipse cx="0" cy="10" rx="24" ry="30" fill="#d9b48a"/>${[0,1,2].map(k=>`<path d="M-12,${2+k*12} q4,5 8,0 M4,${2+k*12} q4,5 8,0" stroke="#8a6240" stroke-width="2" fill="none"/>`).join('')}`+
+  `<g class="hd"><path d="M-30,-36 l8,-18 l10,14Z M30,-36 l-8,-18 l-10,14Z" fill="#8a6240"/><circle cx="-13" cy="-22" r="12" fill="#fff6d8"/><circle cx="13" cy="-22" r="12" fill="#fff6d8"/><g class="eyes"><circle cx="-13" cy="-22" r="7" fill="#ffb21f"/><circle cx="13" cy="-22" r="7" fill="#ffb21f"/><circle cx="-12" cy="-22" r="3.5" fill="#111"/><circle cx="14" cy="-22" r="3.5" fill="#111"/></g><path class="smile" d="M-4,-12 L0,-4 L4,-12Z" fill="#e8a23a"/><path class="mouth" d="M-5,-12 L0,-2 L5,-12 L0,-8Z" fill="#e8a23a"/></g></g></g></g>`;
+const bat=(x,y,s)=>`<g class="ch ch-morcego"><g transform="translate(${x},${y}) scale(${s})"><g class="bodyb"><path d="M0,-6 V-30" stroke="#2a1a3a" stroke-width="3"/><g transform="rotate(180)"><path d="M0,0 Q-20,-14 -46,-4 Q-36,4 -30,14 Q-22,6 -14,14 Q-8,6 0,10 Q8,6 14,14 Q22,6 30,14 Q36,4 46,-4 Q20,-14 0,0Z" fill="#4a2f6a"/><ellipse cx="0" cy="4" rx="12" ry="16" fill="#5a3a7a"/></g>`+
+  `<g class="hd"><circle cx="0" cy="22" r="11" fill="#5a3a7a"/><path d="M-9,28 l-4,10 l8,-6Z M9,28 l4,10 l-8,-6Z" fill="#5a3a7a"/><circle cx="-4" cy="20" r="2.4" fill="#ffe07a"/><circle cx="4" cy="20" r="2.4" fill="#ffe07a"/><path class="smile" d="M-4,14 Q0,11 4,14" stroke="#fff" stroke-width="1.6" fill="none"/><ellipse class="mouth" cx="0" cy="14" rx="3" ry="2" fill="#2a0a1a"/></g></g></g></g>`;
+const octopus=(x,y,s)=>`<g class="ch ch-polvo"><g transform="translate(${x},${y}) scale(${s})"><g class="bodyb">${[-42,-26,-10,6,22,38].map((a,k)=>`<path class="sway" style="animation-delay:-${k*.3}s" d="M${a*.6},-20 Q${a},20 ${a*1.3},40 Q${a*1.4},52 ${a*1.1},50" stroke="#ff7a6a" stroke-width="12" fill="none" stroke-linecap="round"/>`).join('')}`+
+  `<g class="hd"><ellipse cx="0" cy="-46" rx="40" ry="38" fill="#ff7a6a"/><ellipse cx="-12" cy="-62" rx="10" ry="6" fill="#ffb0a0" opacity=".7"/><g class="eyes"><ellipse cx="-12" cy="-40" rx="7" ry="8" fill="#fff"/><ellipse cx="12" cy="-40" rx="7" ry="8" fill="#fff"/><circle cx="-10" cy="-39" r="3.5" fill="#111"/><circle cx="14" cy="-39" r="3.5" fill="#111"/></g><path class="smile" d="M-8,-24 Q0,-18 8,-24" stroke="#8a2a2a" stroke-width="2.5" fill="none"/><ellipse class="mouth" cx="0" cy="-23" rx="5" ry="3.5" fill="#6a1a1a"/></g></g></g></g>`;
+const fishChar=(x,y,s)=>`<g class="ch ch-peixe"><g class="walkx" style="--dx:260px;--wd:0s;--wt:14s;--n:2"><g transform="translate(${x},${y}) scale(${s})"><g class="bodyb"><path d="M0,0 q40,-34 90,0 q-50,34 -90,0z" fill="#2fa596"/><path d="M0,0 l-26,-20 v40z" fill="#2fa596" class="wag"/><path d="M40,-16 q6,16 0,32" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/>`+
+  `<g class="hd"><circle cx="66" cy="-6" r="6" fill="#fff"/><circle cx="68" cy="-6" r="3" fill="#06202c"/><path class="smile" d="M78,6 q5,3 9,-1" stroke="#06202c" stroke-width="2" fill="none"/><ellipse class="mouth" cx="83" cy="5" rx="3.5" ry="3" fill="#06202c"/></g></g></g></g></g>`;
+const radio=(x,y,s)=>`<g class="ch ch-radio"><g transform="translate(${x},${y}) scale(${s})"><g class="bodyb"><rect x="0" y="-70" width="130" height="70" rx="10" fill="#2f9c8f"/><circle cx="34" cy="-35" r="20" fill="#1c4a52"/>${[0,1,2].map(k=>`<circle cx="34" cy="-35" r="${6+k*5}" fill="none" stroke="#2f9c8f" stroke-width="1.5"/>`).join('')}<rect x="66" y="-52" width="50" height="10" rx="4" fill="#bfefe6"/><circle cx="80" cy="-20" r="7" fill="#ffd23f"/><circle cx="104" cy="-20" r="7" fill="#ff6b4a"/><path d="M110,-70 L150,-170" stroke="#9adbd0" stroke-width="5"/><g class="hd"><circle cx="150" cy="-170" r="6" fill="#ffd23f"/><rect class="mouth" x="66" y="-52" width="50" height="10" rx="4" fill="#ffd23f"/></g></g></g></g>`;
+const cart=(x,y,s,W)=>{let g=`<g transform="translate(${x},${y}) scale(${s})"><path d="M0,-90 L20,-90 L34,-30 L120,-30 L132,-80 L26,-80" stroke="#9aa4b0" stroke-width="6" fill="#dfe6ee" fill-opacity=".5" stroke-linejoin="round"/><path d="M40,-80 V-30 M60,-80 V-30 M80,-80 V-30 M100,-80 V-30" stroke="#9aa4b0" stroke-width="3"/><rect x="44" y="-100" width="24" height="28" rx="4" fill="#ff5d8f"/><rect x="72" y="-108" width="18" height="36" rx="4" fill="#ffd23f"/><circle cx="96" cy="-90" r="13" fill="#ff8a3d"/><circle cx="44" cy="-10" r="9" fill="#3a3a3a"/><circle cx="112" cy="-10" r="9" fill="#3a3a3a"/></g>`;if(W)g=`<g class="walkx" style="--dx:${W.dx}px;--wd:${W.delay||0}s;--wt:${W.dur}s;--n:2">${g}</g>`;return g};
+const icecart=(x,y,s)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="-110" width="150" height="80" rx="12" fill="#fff8ec"/><rect x="0" y="-110" width="150" height="22" rx="10" fill="#4fc3f7"/><text x="75" y="-60" text-anchor="middle" font-family="Archivo Black" font-size="22" fill="#e0527f">PICOLÉ</text><path d="M75,-110 V-190" stroke="#888" stroke-width="5"/><path d="M5,-190 Q75,-240 145,-190Z" fill="#ff5d8f"/><path d="M50,-190 Q75,-236 100,-190Z" fill="#ffd23f"/><circle cx="30" cy="-20" r="16" fill="#3a3a3a"/><circle cx="120" cy="-20" r="16" fill="#3a3a3a"/></g>`;
+
+/* Lua com rosto: moonFace(x,y,r,{sleepy}) */
+const moonFace=(x,y,r,o={})=>`<g class="ch ch-lua"><g transform="translate(${x},${y})"><g class="bodyb"><circle r="${r*1.8}" fill="#fff6c8" opacity=".10"/><circle r="${r*1.35}" fill="#fff6c8" opacity=".14"/><g class="hd"><circle r="${r}" fill="#fff3c4"/><circle cx="${-r*.45}" cy="${-r*.5}" r="${r*.13}" fill="#efe0a8"/><circle cx="${r*.55}" cy="${r*.45}" r="${r*.1}" fill="#efe0a8"/>`+
+ (o.sleepy?`<path d="M${-r*.5},${-r*.08} q${r*.18},${r*.14} ${r*.36},0 M${r*.14},${-r*.08} q${r*.18},${r*.14} ${r*.36},0" stroke="#5a4a2a" stroke-width="${r*.06}" fill="none" stroke-linecap="round"/>`:
+ `<g class="eyes"><circle cx="${-r*.32}" cy="${-r*.1}" r="${r*.1}" fill="#3a2a1a"/><circle cx="${r*.32}" cy="${-r*.1}" r="${r*.1}" fill="#3a2a1a"/><circle cx="${-r*.29}" cy="${-r*.14}" r="${r*.035}" fill="#fff"/><circle cx="${r*.35}" cy="${-r*.14}" r="${r*.035}" fill="#fff"/></g>`)+
+ `<circle cx="${-r*.55}" cy="${r*.22}" r="${r*.13}" fill="#ffb3a1" opacity=".7"/><circle cx="${r*.55}" cy="${r*.22}" r="${r*.13}" fill="#ffb3a1" opacity=".7"/>`+
+ `<path class="smile" d="M${-r*.28},${r*.22} q${r*.28},${r*.26} ${r*.56},0" stroke="#5a3a1a" stroke-width="${r*.06}" fill="none" stroke-linecap="round"/><ellipse class="mouth" cx="0" cy="${r*.32}" rx="${r*.14}" ry="${r*.12}" fill="#8a3a2a"/></g></g></g></g>`;
+
+const ROTEIRO=[{"t": "Era uma vez", "h": "E se você fosse a última pessoa do mundo?", "n": "Era uma vez um menino chamado Léo. Um dia, ele acordou, abriu a janela, e… ué! A rua tava vazia. Sem carro, sem buzina, sem ninguém. Só um silêncio enooorme.", "L": [{"w": "Léo", "who": "leo", "t": "Ôôô de casa! Tem alguééém aí?"}]}, {"t": "Cadê todo mundo?", "h": "Cadê todo mundo?", "n": "O Léo procurou pra lá… procurou pra cá… e quem apareceu? Um pombo gordinho, balançando a cabeça. Pru-pru!", "L": [{"w": "Pombo", "who": "pombo", "t": "Bom dia, menino! Eu também tô procurando todo mundo. Pru-pru!"}, {"w": "Léo", "who": "leo", "t": "Então vamos procurar juntos!"}]}, {"t": "O mercado só pra mim", "h": "O mercado só pra mim", "n": "Aí o Léo entrou no mercado. Uau! Era tudo dele! Biscoito, suco, fruta… ele encheu o carrinho até lá em cima. Mas comer sozinho… não tem graça nenhuma.", "L": [{"w": "Léo", "who": "leo", "t": "Hum… biscoito de chocolate! Mas quem vai dividir comigo?"}]}, {"t": "Uma amiga de quatro patas", "h": "Uma amiga de quatro patas", "n": "De repente… tec, tec, tec! Que barulhinho é esse? Era uma cachorrinha caramelo, com um lacinho cor-de-rosa, abanando o rabo bem rapidinho.", "L": [{"w": "Pipoca", "who": "pipoca", "t": "Au au! Oi! Eu sou a Pipoca! Você tem biscoito?"}, {"w": "Léo", "who": "leo", "t": "Tenho, sim! Quer ser minha amiga?"}, {"w": "Pipoca", "who": "pipoca", "t": "Quero! Au!"}]}, {"t": "A cidade virou jardim", "h": "A cidade virou jardim", "n": "Sem ninguém pra cortar a grama, a cidade foi ficando verdinha, cheia de flor e borboleta. Os passarinhos cantavam: piu, piu, piu!", "L": [{"w": "Pipoca", "who": "pipoca", "t": "Olha, Léo! Uma borboleta! Vou pegar!"}, {"w": "Léo", "who": "leo", "t": "Ela é rápida demais, Pipoca! Ha ha ha!"}]}, {"t": "Noite de estrelas", "h": "Noite de estrelas", "n": "Quando chegou a noite, as luzes da rua estavam apagadas. E sabe o que aconteceu? O céu ficou cheinho de estrelas! Brilha, brilha, estrelinha…", "L": [{"w": "Léo", "who": "leo", "t": "Pipoca, qual estrela você acha mais bonita?"}, {"w": "Pipoca", "who": "pipoca", "t": "Aquela ali! Parece um biscoito!"}]}, {"t": "Saudade", "h": "Saudade", "n": "Perto da fogueirinha, o Léo ficou quietinho. Ele tava com saudade da mamãe, do papai e dos amigos da escola.", "L": [{"w": "Léo", "who": "leo", "t": "Sabe, Pipoca? Brincar é mais legal quando tem gente pra brincar junto."}, {"w": "Pipoca", "who": "pipoca", "t": "Mas eu tô aqui! E eu sou ótima de pega-pega!"}]}, {"t": "Que sonho!", "h": "Foi tudo um sonho!", "n": "Aí… o Léo abriu os olhos. Era tudo um sonho! Lá fora, a rua tava cheia de gente, de cachorro e de barulho bom. E sabe o que o Léo aprendeu? Que brincar junto é muito mais gostoso! Tchau, tchau!", "L": [{"w": "Léo", "who": "leo", "t": "Mamãe! Que bom que você tá aqui!"}, {"w": "Mamãe", "who": "mae", "t": "Bom dia, filho! Vamos tomar café?"}, {"w": "Pipoca", "who": "pipoca", "t": "E eu também quero! Au au!"}]}];
+const ART=[
+()=>sky('#5fc0f2','#ffd9a8')+sun(800,600,110,'#ffd76a')+clouds(1,6,90,380)+flock(7,6,120,320)+
   `<g class="cam">`+skyline(11,700,'',{pal:PF,hmin:200,hmax:380,lit:.3,win:'#ffffffa0'})+skyline(5,745,'',{pal:PN,hmin:120,hmax:300,lit:.4,win:'#fff3cf'})+
   `<rect y="740" width="1600" height="160" fill="#5d5f75"/><rect y="740" width="1600" height="14" fill="#d8d0c2"/><path d="M798,790v20m0,30v28m0,40v30" stroke="#ffe08a" stroke-width="8"/>`+tree(110,760,230,'#3fae55','#86d870')+tree(1490,760,250,'#3fae55','#86d870')+flowers(4,756,12,22)+``+
-  hero(1010,752,1.3,{who:'leo'})+`</g>`},
+  hero(520,752,1.2,{who:'leo',mood:'wow',walk:{dx:480,dur:5}})+`</g>`,
 
-{t:'Hora 1',h:'O silêncio',L:[{"w": "Léo", "x": 560, "y": 545, "t": "Visualizou e não respondeu… Mãe, até você?"}],
- 
- n:'A primeira coisa que chama atenção é o silêncio. Nenhum carro, nenhuma buzina, nem o vizinho com a furadeira. Aí você pega o celular… e as mensagens não chegam. A internet até funciona por um tempo, mas não tem mais ninguém do outro lado. Pela primeira vez na história, o grupo da família ficou quieto.',
- art:()=>sky('#45b0ee','#c8eeff')+sun(1460,140,70)+clouds(2,7,50,330)+flock(3,5,110,300)+`<g class="cam">`+skyline(21,640,'',{pal:PF,hmin:200,hmax:420,lit:.3,win:'#ffffffa0'})+skyline(8,700,'',{pal:PN,lit:.35,win:'#fff3cf'})+
+()=>sky('#45b0ee','#c8eeff')+sun(1460,140,70)+clouds(2,7,50,330)+flock(3,5,110,300)+`<g class="cam">`+skyline(21,640,'',{pal:PF,hmin:200,hmax:420,lit:.3,win:'#ffffffa0'})+skyline(8,700,'',{pal:PN,lit:.35,win:'#fff3cf'})+
   `<rect y="700" width="1600" height="200" fill="#5d5f75"/><rect y="700" width="1600" height="14" fill="#d8d0c2"/>`+flowers(9,712,8,22)+[150,420,1180].map((x,i)=>`<g transform="translate(${x},760)"><rect x="0" y="-46" width="190" height="46" rx="14" fill="${['#c9563c','#e8c26a','#2f6f78'][i]}"/><path d="M30,-46 L60,-80 L130,-80 L160,-46Z" fill="${['#a8432e','#c9a24f','#245860'][i]}"/><path d="M68,-74 L124,-74 L146,-48 L52,-48Z" fill="#cfe6e4"/><circle cx="44" cy="0" r="18" fill="#1a1f20"/><circle cx="148" cy="0" r="18" fill="#1a1f20"/></g>`).join('')+`</g>`+
-  hero(560,880,1.55,{who:'leo',sad:1})+`<g class="pop" style="animation-delay:.6s"><g class="bob"><rect x="980" y="150" width="330" height="640" rx="44" fill="#151b1c"/><rect x="996" y="166" width="298" height="608" rx="32" fill="#f4f7f6"/><rect x="1085" y="182" width="120" height="22" rx="11" fill="#151b1c"/>`+
-  `<text x="1022" y="250" font-family="Inter" font-weight="700" font-size="28" fill="#152022">Mensagens</text>`+
-  ['Mãe','Trabalho','Grupo da família','Melhor amigo'].map((n,i)=>`<g transform="translate(1022,${290+i*92})"><circle cx="26" cy="26" r="26" fill="${['#ff6b4a','#2f6f78','#e8c26a','#7a5ea8'][i]}"/><text x="66" y="22" font-family="Inter" font-weight="700" font-size="22" fill="#152022">${n}</text><text x="66" y="50" font-family="Inter" font-size="19" fill="#c0392b">não entregue</text></g>`).join('')+
-  `<rect x="1022" y="680" width="246" height="56" rx="28" fill="#ff6b4a"/><text x="1145" y="716" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="#1a0d08">Sem resposta</text></g></g>`},
+  pigeon(240,684,1.25)+hero(620,880,1.45,{who:'leo',mood:'wow'}),
 
-{t:'Dia 2',h:'O apagão',L:[{"w": "Léo", "x": 330, "y": 565, "t": "A Via Láctea é linda… mas eu trocava ela agora por um carregador de celular."}],
- 
- n:'Sem ninguém cuidando das usinas, a energia começa a cair em poucas horas, ou em poucos dias. E aí, uma por uma, as luzes da cidade vão se apagando. O lado bom? Pela primeira vez na vida, dá pra ver a Via Láctea do meio da cidade.',
- art:()=>{const g=grad('#ffffff00','#cdd9ff');return sky('#120c3e','#5a2f86')+`<defs>${g.def}</defs><g class="on"><path d="M-100,620 Q600,80 1700,40 L1700,180 Q700,220 -100,760Z" fill="#c9d4ff" opacity=".12"/>`+stars(220,7,'tw',700)+`</g>`+stars(30,99,'tw',300)+
-  `<circle cx="1300" cy="160" r="46" fill="#f1ecd8"/><circle cx="1318" cy="148" r="46" fill="#0b1626"/>`+
-  `<g class="cam">`+skyline(31,720,'',{pal:PNn,hmin:220,hmax:470,lit:.55,win:'#ffd27a',off:1})+skyline(9,780,'',{pal:['#1c1748','#261a52','#18245a'],hmin:120,hmax:300,lit:.5,win:'#ffc35c',off:1})+`<rect y="780" width="1600" height="120" fill="#151036"/>`+hero(330,792,1.05,{who:'leo',light:.6,rim:'#ffd27a',sad:1})+`</g>`}},
-
-{t:'Semana 1',h:'A grande despensa',L:[{"w": "Léo", "x": 600, "y": 540, "t": "Um supermercado inteiro de graça, e eu aqui escolhendo entre feijão em lata… e feijão em lata."}],
- 
- n:'Agora todos os supermercados do mundo são seus. Só que, sem geladeira, carne, leite e fruta estragam em poucos dias. Já enlatado, arroz e mel duram anos. E quando as bombas param, a torneira para junto. Achar água limpa vira prioridade número um. Pelo menos… não tem fila no caixa.',
- art:()=>{const r=rnd(42);const cols=['#ff6b4a','#e8c26a','#2f9c8f','#d9d2c2','#7a5ea8','#c9563c'];let shelves='';
+()=>{const r=rnd(42);const cols=['#ff6b4a','#e8c26a','#2f9c8f','#d9d2c2','#7a5ea8','#c9563c'];let shelves='';
   [260,470,680].forEach((y,row)=>{shelves+=`<rect x="80" y="${y}" width="1440" height="18" fill="#d99a5b"/><rect x="80" y="${y+18}" width="1440" height="8" fill="#a86a35"/>`;
    for(let x=110;x<1490;x+=58){if(row===1&&x>820)continue;if(r()<.18)continue;const c=cols[r()*cols.length|0],h=row===2?80:100;shelves+=`<rect x="${x}" y="${y-h}" width="46" height="${h}" rx="5" fill="${c}"/><rect x="${x}" y="${y-h}" width="46" height="10" rx="4" fill="#ece6da" opacity=".7"/><rect x="${x+4}" y="${y-h+10}" width="8" height="${h-14}" fill="#fff" opacity=".18"/>`}});
   return sky('#fdf3e3','#f6e2c4')+`<g class="cam"><rect x="60" y="80" width="1480" height="720" fill="#fff8ec"/>`+Array.from({length:26},(_,k)=>`<path d="M${k*64},40 l64,0 l-32,46z" fill="${['#ff5d8f','#ffd23f','#2fa596','#4fc3f7','#ff8a3d'][k%5]}"/>`).join('')+`<path d="M0,40 H1664" stroke="#a86a35" stroke-width="4"/>`+shelves+
   `<g transform="translate(900,400)">`+[0,1,2,3,4].map(i=>`<ellipse cx="${60+i*110}" cy="56" rx="44" ry="20" fill="#c98a4a"/><circle cx="${60+i*110}" cy="40" r="34" fill="${['#ff4d4d','#ff9f1c','#ffd23f','#7bd389','#ff6b9a'][i]}"/><circle cx="${48+i*110}" cy="28" r="8" fill="#fff" opacity=".5"/>`).join('')+`</g>`+
-  `<rect y="800" width="1600" height="100" fill="#e9d5b5"/>`+hero(600,830,1.35,{who:'leo'})+`</g>`+
-  ''+
-  `<g font-family="Inter" font-weight="700" font-size="30"><rect x="140" y="716" width="330" height="56" rx="28" fill="#2f9c8f"/><text x="305" y="753" text-anchor="middle" fill="#04201c">enlatados: anos</text>`+
-  `<rect x="980" y="300" width="350" height="56" rx="28" fill="#ff6b4a"/><text x="1155" y="337" text-anchor="middle" fill="#1a0d08">frutas: poucos dias</text></g>`}},
+  `<rect y="800" width="1600" height="100" fill="#e9d5b5"/>`+cart(560,830,1.3,{dx:380,dur:6})+hero(530,830,1.25,{who:'leo',walk:{dx:380,dur:6}})+`</g>`},
 
-{t:'Mês 1',h:'Os animais assumem',L:[{"w": "Léo", "x": 860, "y": 610, "t": "Calma, pessoal! Eu sou o último humano, não o último petisco!"}],
- 
- n:'Cachorros e gatos começam a se virar sozinhos, e muitos cachorros formam matilhas. Passarinhos, raposas e até cervos vão ocupando praças e avenidas. E isso não é exagero, não: em 2020, durante as quarentenas, várias cidades viram exatamente isso.',
- art:()=>sky('#62c2f2','#ffe6b8')+sun(300,230,90)+clouds(12,6,60,330)+flock(12,7,100,320)+
+()=>sky('#62c2f2','#ffe6b8')+sun(300,230,90)+clouds(12,6,60,330)+flock(12,7,100,320)+
   `<g class="cam">`+skyline(41,660,'',{pal:PF,hmin:180,hmax:380,lit:.3,win:'#ffffffa0'})+skyline(14,720,'',{pal:PN,hmin:120,hmax:280,lit:.35,win:'#fff3cf'})+
   `<rect y="720" width="1600" height="180" fill="#7fc86a"/>`+tufts(3,722,'#4f9a3f',30)+flowers(13,740,26,26)+
-  `<g class="walk">`+dog(380,830,1.3,'#a8682f')+dog(560,850,1.1,'#e2b062')+dog(250,860,1,'#3a3a3a')+`</g>`+deer(1180,830,1.5,'#b8743a')+hero(860,860,1.15,{who:'leo',light:.85})+`</g>`},
+  butterflies(31,5,200,1400,480,700)+pet(260,884,1.15,{who:'pipoca',c:'#e2a050',bow:'#ff5d8f',walk:{dx:420,dur:5}})+deer(1180,830,1.5,'#b8743a')+hero(900,860,1.1,{who:'leo',mood:'wow',flip:1})+`</g>`,
 
-{t:'Mês 6',h:'A natureza volta',L:[{"w": "Léo", "x": 720, "y": 610, "t": "O metrô virou piscina. Pelo menos acabou o empurra-empurra."}],
- 
- n:'Sem as bombas que tiram água dos túneis, metrôs como o de Nova York começariam a alagar em questão de dias, segundo estimativas. O mato brota nas rachaduras do asfalto, as trepadeiras sobem pelos prédios… e a cidade vai ficando verde.',
- art:()=>sky('#4fb8ee','#d8f6e6')+sun(1420,150,70)+clouds(5,7,50,330)+flock(5,6,100,300)+`<g class="cam">`+skyline(51,660,'',{pal:PF,hmin:200,hmax:430,vines:'#3fae55',lit:.25,win:'#ffffffa0'})+skyline(17,720,'',{pal:PN,hmin:140,hmax:320,vines:'#2f9a45',lit:.3,win:'#fff3cf'})+
+()=>sky('#4fb8ee','#d8f6e6')+sun(1420,150,70)+clouds(5,7,50,330)+flock(5,6,100,300)+`<g class="cam">`+skyline(51,660,'',{pal:PF,hmin:200,hmax:430,vines:'#3fae55',lit:.25,win:'#ffffffa0'})+skyline(17,720,'',{pal:PN,hmin:140,hmax:320,vines:'#2f9a45',lit:.3,win:'#fff3cf'})+
   `<rect y="720" width="1600" height="180" fill="#6a6c80"/>`+
-  `<g transform="translate(980,720)"><rect x="0" y="0" width="420" height="180" fill="#2c3633"/>`+[0,1,2,3,4].map(i=>`<rect x="${20+i*30}" y="${20+i*32}" width="${380-i*60}" height="12" fill="#3e4a46"/>`).join('')+
-  `<rect class="rise" x="0" y="70" width="420" height="110" fill="#3f8fa6" opacity=".85"/><rect class="rise" x="0" y="70" width="420" height="6" fill="#bfe8f0"/>`+
-  `<rect x="150" y="-120" width="120" height="60" rx="8" fill="#ff6b4a"/><text x="210" y="-80" text-anchor="middle" font-family="Archivo Black" font-size="28" fill="#1a0d08">METRÔ</text><rect x="204" y="-60" width="12" height="60" fill="#2c3633"/></g>`+
-  tufts(8,722,'#4fae3f',55)+flowers(8,735,30,28)+butterflies(6,5,200,1500,520,700)+hero(720,880,1.25,{who:'leo',look:0})+tree(220,900,320,'#3fae55','#86d870')+`</g>`},
+  tree(1250,900,380,'#3fae55','#86d870')+flowers(18,760,30,30)+tufts(8,722,'#4fae3f',55)+flowers(8,735,30,28)+butterflies(6,9,200,1500,480,720)+hero(300,880,1.15,{who:'leo',walk:{dx:380,dur:6}})+pet(170,890,1,{who:'pipoca',c:'#e2a050',bow:'#ff5d8f',walk:{dx:380,dur:6}})+tree(220,900,320,'#3fae55','#86d870')+`</g>`,
 
-{t:'Ano 1',h:'Os motores param',L:[{"w": "Léo", "x": 830, "y": 555, "t": "Primeira vez que eu atravesso a cidade sem pegar trânsito. Pena que é a pé."}],
- 
- n:'A gasolina estraga em mais ou menos um ano. Depois disso, adeus carro: é a pé ou de bicicleta. As usinas nucleares se desligam sozinhas, mas sem manutenção algumas podem ficar perigosas. Então, melhor manter distância. Por outro lado: trânsito zero. Pra sempre.',
- art:()=>sky('#6a4ac8','#ffa26a')+sun(1250,520,110,'#ffd36a')+clouds(6,5,60,300,'#ffd0e0','#f2a8c4')+flock(6,5,120,300,'#4a2a5a')+
-  `<g class="cam"><path d="M0,620 Q400,560 800,600 T1600,580 V900 H0Z" fill="#e0709a"/>`+
-  `<g transform="translate(1180,610)"><path d="M0,0 L30,-160 L90,-160 L120,0Z" fill="#4a2c38"/><path d="M30,-160 Q60,-210 90,-160" fill="#4a2c38"/><path d="M40,-200 q10,-40 -6,-70 q30,20 26,70" fill="#d8cfc4" opacity=".5" class="bob"/></g>`+
-  `<rect y="700" width="1600" height="200" fill="#6a4a7a"/>`+
-  `<g transform="translate(360,800)"><path d="M0,0 L0,-60 Q20,-70 80,-74 L150,-130 L330,-130 L420,-76 Q500,-70 520,-50 L520,0Z" fill="#8a4b2e"/><path d="M90,-74 L160,-122 L240,-122 L240,-74Z M256,-74 L256,-122 L320,-122 L390,-74Z" fill="#2a1a20"/><path d="M380,-40 q40,-8 70,6 M60,-30 q30,-14 80,-4" stroke="#5e2f1c" stroke-width="8" fill="none"/>`+
-  `<circle cx="110" cy="0" r="44" fill="#1d1216"/><circle cx="410" cy="0" r="44" fill="#1d1216"/><circle cx="110" cy="0" r="18" fill="#5a4a4e"/><circle cx="410" cy="0" r="18" fill="#5a4a4e"/></g>`+
-  tufts(4,800,'#6fbf4a',36)+flowers(14,812,16,24)+tree(300,820,180,'#3fae55','#86d870')+
-  `<g transform="translate(1000,800)"><rect x="0" y="-210" width="110" height="210" rx="8" fill="#c9563c"/><rect x="16" y="-190" width="78" height="50" rx="4" fill="#2a1a20"/><text x="55" y="-158" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="#ff6b4a">VAZIO</text><path d="M110,-120 q40,10 30,80" stroke="#2a1a20" stroke-width="8" fill="none"/></g>`+
-  hero(830,814,1.2,{who:'leo',light:.95,rim:'#ffcf8a'})+`</g>`},
+()=>{const g=grad('#ffffff00','#cdd9ff');return sky('#120c3e','#5a2f86')+`<defs>${g.def}</defs><g class="on"><path d="M-100,620 Q600,80 1700,40 L1700,180 Q700,220 -100,760Z" fill="#c9d4ff" opacity=".12"/>`+stars(220,7,'tw',700)+`</g>`+stars(30,99,'tw',300)+
+  `<circle cx="1300" cy="160" r="46" fill="#f1ecd8"/><circle cx="1318" cy="148" r="46" fill="#0b1626"/>`+
+  `<g class="cam">`+skyline(31,720,'',{pal:PNn,hmin:220,hmax:470,lit:.55,win:'#ffd27a',off:1})+skyline(9,780,'',{pal:['#1c1748','#261a52','#18245a'],hmin:120,hmax:300,lit:.5,win:'#ffc35c',off:1})+`<rect y="780" width="1600" height="120" fill="#151036"/>`+hero(200,792,1,{who:'leo',light:.65,rim:'#ffd27a',mood:'wow',walk:{dx:260,dur:6}})+pet(90,800,.75,{who:'pipoca',c:'#e2a050',bow:'#ff5d8f',light:.65,walk:{dx:260,dur:6}})+`</g>`},
 
-{t:'Ano 3',h:'A solidão',L:[{"w": "Léo", "x": 590, "y": 600, "t": "Alô, alguém na escuta? Câmbio! … Seu Valdir, você é um ótimo ouvinte, sabia?"}],
- 
- n:'Só que o maior inimigo do Léo não é a fome. É a solidão. A gente é bicho social, e ficar sozinho bagunça o sono, a memória e o humor. Então ele cria rotina, escreve diário, conversa sozinho… e até deu um nome pro rádio: Seu Valdir. Enquanto isso, as transmissões de rádio antigas seguem viajando pelo espaço, levando vozes humanas pras estrelas.',
- art:()=>sky('#120f44','#3e2a7e')+`<path d="M-100,500 Q700,60 1700,120 L1700,260 Q700,200 -100,640Z" fill="#cfe0ff" opacity=".1"/>`+stars(200,21,'tw',600)+
+()=>sky('#120f44','#3e2a7e')+`<path d="M-100,500 Q700,60 1700,120 L1700,260 Q700,200 -100,640Z" fill="#cfe0ff" opacity=".1"/>`+stars(200,21,'tw',600)+
   `<g transform="translate(1180,520)"><circle r="300" fill="none" stroke="#7fd3c4" stroke-width="4" class="ring"/><circle r="300" fill="none" stroke="#7fd3c4" stroke-width="4" class="ring" style="animation-delay:1.2s"/><circle r="300" fill="none" stroke="#7fd3c4" stroke-width="4" class="ring" style="animation-delay:2.4s"/></g>`+
   `<g class="cam">`+skyline(61,760,'',{pal:['#221a58','#2a2066','#1c2460'],hmin:200,hmax:460,lit:.08,win:'#ffd27a'})+
   `<rect x="0" y="700" width="1600" height="200" fill="#2a2266"/><rect x="0" y="700" width="1600" height="10" fill="#3d3388"/>`+fireflies(7,14,520,860)+
   `<circle cx="760" cy="780" r="200" fill="#ff9a4a" opacity=".12"/>`+
   `<g transform="translate(760,800)"><path d="M-70,10 L70,-10 M-70,-10 L70,10" stroke="#4a2c1d" stroke-width="16" stroke-linecap="round"/><path class="flick" d="M-46,0 Q-50,-70 0,-130 Q50,-70 46,0Z" fill="#ff6b4a"/><path class="flick" style="animation-delay:.2s" d="M-26,0 Q-28,-50 0,-90 Q28,-50 26,0Z" fill="#ffd27a"/></g>`+
-  hero(590,802,1.15,{who:'leo',pose:'sit',light:.75,rim:'#ff9a4a',sad:1})+
-  `<g transform="translate(1120,800)"><rect x="0" y="-70" width="130" height="70" rx="10" fill="#2f6f78"/><circle cx="34" cy="-35" r="20" fill="#0f262d"/><rect x="66" y="-52" width="50" height="10" rx="4" fill="#7fd3c4"/><path d="M110,-70 L150,-170" stroke="#2f6f78" stroke-width="5"/></g>`+
-  `<g transform="translate(900,790) rotate(-6)"><rect width="120" height="84" rx="4" fill="#e9dcc0"/><path d="M14,20h90M14,36h80M14,52h90M14,68h60" stroke="#8a7a5a" stroke-width="3"/></g></g>`},
+  hero(590,802,1.05,{who:'leo',pose:'sit',light:1,rim:'#ff9a4a'})+pet(420,806,.85,{who:'pipoca',c:'#e2a050',bow:'#ff5d8f'})+
+  `</g>`,
 
-{t:'Ano 50',h:'A cidade floresta',L:[{"w": "Léo", "x": 1260, "y": 640, "t": "Cinquenta anos sozinho… e eu ainda não aprendi a cortar o meu próprio cabelo."}],
- 
- n:'Sem manutenção, casas de madeira desabam em poucas décadas. O aço dos prédios enferruja e as estruturas começam a ceder. As árvores ficam mais altas que muitas casas. Pra natureza, cinquenta anos não é nada.',
- art:()=>sky('#50bcee','#e4f8d8')+sun(250,150,70)+clouds(8,7,50,320)+flock(40,7,100,300)+`<g class="cam">`+skyline(71,700,'',{pal:PF,hmin:260,hmax:520,broken:1})+skyline(24,760,'',{pal:['#d98a6a','#c9a05a','#6aa89a','#b87a9a'],hmin:160,hmax:380,broken:1,vines:'#3fae55'})+
-  `<rect y="740" width="1600" height="160" fill="#6cc25a"/>`+tree(160,900,520,'#2f9a45','#7ad06a')+tree(520,900,400,'#3fae55','#9be07a')+tree(1080,900,460,'#2f9a45','#7ad06a')+tree(1440,900,560,'#3fae55','#9be07a')+tufts(31,900,'#3f8a3a',40)+flowers(31,880,30,26)+butterflies(9,6,300,1400,500,760)+deer(800,880,1.2,'#b8743a')+hero(1260,890,1.15,{who:'leo',look:3})+`</g>`},
-
-{t:'Para sempre',h:'O que fica de nós',
- n:'Mas mesmo depois de tudo isso, algumas marcas nossas continuariam por aqui. Plástico e vidro podem durar mais de mil anos. As pegadas na Lua, sem vento pra apagar, podem durar milhões de anos. E a sonda Voyager 1, a mais de vinte e quatro bilhões de quilômetros, segue viajando com um disco de ouro cheio de sons e imagens da Terra.',
- art:()=>{const e=grad('#5fb6d9','#123a6a');return sky('#02060c','#071526')+`<defs>${e.def}</defs>`+stars(260,77,'tw',900)+
-  `<g class="cam"><circle cx="460" cy="560" r="250" fill="url(#${e.id})"/><path d="M330,420 q60,-40 120,0 q40,50 -10,90 q-60,10 -90,-30z M470,600 q70,-30 120,20 q10,60 -60,80 q-50,-20 -60,-100z M300,620 q30,10 40,50 q-30,30 -60,0z" fill="#4f9a5a"/><path d="M460,310 a250,250 0 0 1 0,500 a200,250 0 0 0 0,-500z" fill="#000" opacity=".35"/><path d="M290,380 a250,250 0 0 1 120,-66" stroke="#bfe8ff" stroke-width="6" fill="none" opacity=".6"/>`+
-  `<circle cx="900" cy="290" r="80" fill="#cfcac0"/><circle cx="880" cy="270" r="14" fill="#b2ada2"/><circle cx="930" cy="320" r="10" fill="#b2ada2"/><path d="M900,290 a80,80 0 0 1 0,0" /><path d="M900,210 a80,80 0 0 1 0,160 a60,80 0 0 0 0,-160z" fill="#000" opacity=".3"/>`+
-  `<path d="M880,370 L820,470" stroke="#ff6b4a" stroke-width="3" stroke-dasharray="6 8"/>`+
-  `<path d="M560,420 Q1000,640 1360,360" stroke="#f2e3c6" stroke-width="3" stroke-dasharray="4 14" fill="none" opacity=".6"/>`+
-  `<g class="drift"><g transform="translate(1380,350) rotate(-18)"><path d="M-46,0 a46,46 0 0 1 92,0z" fill="#e7e2d4"/><rect x="-6" y="0" width="12" height="40" fill="#b8b2a2"/><rect x="-24" y="36" width="48" height="28" fill="#c9a24f"/><path d="M24,48 L120,60 M-24,48 L-110,70" stroke="#e7e2d4" stroke-width="4"/><circle cx="0" cy="50" r="9" fill="#ffd27a"/></g></g></g>`+
-  `<g font-family="Inter" font-weight="700" font-size="28"><rect x="680" y="470" width="320" height="52" rx="26" fill="#ff6b4a"/><text x="840" y="505" text-anchor="middle" fill="#1a0d08">pegadas na Lua</text>`+
-  `<rect x="1110" y="460" width="400" height="52" rx="26" fill="#f2e3c6"/><text x="1310" y="495" text-anchor="middle" fill="#1a1208">Voyager 1 · +24 bi km</text></g>`}},
-
-{t:'Fim',h:'E você, o que faria?',L:[{"w": "Léo", "x": 960, "y": 470, "t": "E aí, o que você faria? Só não vale dizer dormir até tarde, porque essa eu já fiz."}],
- 
- n:'Ser a última pessoa do planeta seria ter o mundo inteiro… e ninguém pra dividir. Talvez seja por isso que a gente dá tanto valor às outras pessoas. Agora me conta: qual seria a primeira coisa que você faria?',
- art:()=>sky('#4fa8ec','#ffcf98')+sun(1200,560,110,'#ffd76a')+clouds(10,6,60,320,'#ffffff','#ffd9e4')+flock(10,6,100,300)+
-  `<g class="cam"><path d="M0,700 Q600,620 1600,690 V900 H0Z" fill="#8fd0a0"/>`+skyline(81,720,'',{pal:PF,hmin:120,hmax:300,broken:1,vines:'#3fae55'})+
-  `<path d="M0,900 Q300,640 700,700 Q1000,750 1600,900Z" fill="#4fae5a"/>`+tree(1460,900,300,'#2f9a45','#7ad06a')+tufts(52,900,'#2f8a3a',24)+flowers(52,870,24,26)+butterflies(2,4,700,1300,560,760)+hero(960,736,1.25,{who:'leo',pose:'back'})+`</g>`}
+()=>sky('#5fc0f2','#fff0c8')+sun(1350,170,80,'#ffd76a')+clouds(77,7,50,330)+flock(77,7,100,300)+
+  `<g class="cam">`+skyline(91,700,'',{pal:PF,hmin:200,hmax:380,lit:.3,win:'#ffffffa0'})+skyline(33,745,'',{pal:PN,hmin:120,hmax:300,lit:.4,win:'#fff3cf'})+
+  `<rect y="740" width="1600" height="160" fill="#8a8ca0"/><rect y="740" width="1600" height="14" fill="#e8dfcf"/>`+Array.from({length:12},(_,k)=>`<path d="M${k*140},40 l70,0 l-35,40z" fill="${['#ff5d8f','#ffd23f','#2fa596','#4fc3f7','#ff8a3d'][k%5]}"/>`).join('')+`<path d="M0,40 H1680" stroke="#a86a35" stroke-width="4"/>`+
+  tree(80,770,220,'#3fae55','#86d870')+flowers(91,756,14,22)+icecart(1330,850,.85)+pigeon(1250,770,1)+
+  hero(1500,860,.95,{who:'cida',flip:1})+hero(1120,846,.95,{who:'raimundo',flip:1})+hero(960,880,.9,{who:'tico',walk:{dx:120,dur:4}})+hero(170,858,.95,{who:'davi',walk:{dx:120,dur:5}})+hero(300,880,1,{who:'bia'})+
+  hero(560,880,1.2,{who:'leo',mood:'wow'})+hero(760,880,1.25,{who:'mae',flip:1})+pet(660,896,.9,{who:'pipoca',c:'#e2a050',bow:'#ff5d8f'})+`</g>`
 ];
-
+const scenes=ROTEIRO.map((s,k)=>({...s,art:ART[k]}));
 /* ---------- trilha suave (gerada na página) ---------- */
 let ac=null,mg=null,mt=0,nextT=0,beat=0;
 const CH=[[60,64,67,71],[57,60,64,67],[53,57,60,64],[55,59,62,67]],PENT=[72,74,76,79,81,84];
@@ -380,29 +436,37 @@ function music(on){
 /* ---------- player ---------- */
 const N=scenes.length;let i=0,step=0,playing=false,timer=0,start=0,dur=0,raf=0,sound=true,voice='m';
 const art=$('art'),segs=$('segs'),au=$('au'),bubs=$('bubs'),stage=$('stage');
-const WHO={'Léo':'leo','Bia':'bia','Davi':'davi'};
 segs.innerHTML=scenes.map(()=>'<i><b></b></i>').join('');
 $('chaps').innerHTML=scenes.map((s,k)=>`<li><button data-k="${k}"><small>${s.t}</small>${s.h}</button></li>`).join('');
 const steps=s=>1+(s.L?s.L.length:0);
 const lenOf=(s,st)=>st===0?Math.max(9000,s.n.length*68):Math.max(2600,s.L[st-1].t.length*75);
 
+function place(d){
+  const sr=stage.getBoundingClientRect();let ax,ay;
+  const el=d.dataset.who&&art.querySelector('.ch-'+d.dataset.who+' .hd');
+  if(el){const r=el.getBoundingClientRect();ax=(r.left+r.width/2-sr.left)/sr.width;ay=(r.top-sr.top)/sr.height}
+  else{ax=(+d.dataset.x||800)/1600;ay=(+d.dataset.y||400)/900}
+  const hw=(d.offsetWidth/2+6)/sr.width,bx=Math.min(1-hw,Math.max(hw,ax));
+  d.style.left=(bx*100)+'%';d.style.top=(Math.max(.2,ay)*100)+'%';
+  d.style.setProperty('--tx',Math.max(-120,Math.min(120,(ax-bx)*sr.width))+'px');
+}
 function bubble(l,quiet){
   const d=document.createElement('div');d.className='bub';
-  const px=Math.min(82,Math.max(18,l.x/16)),tx=(l.x/16-px);
-  d.style.left=px+'%';d.style.top=(l.y/9)+'%';d.style.setProperty('--tx',`calc(${tx}cqw)`);
+  if(l.who)d.dataset.who=l.who;if(l.x){d.dataset.x=l.x;d.dataset.y=l.y}
   const b=document.createElement('b');b.textContent=l.w;d.append(b,document.createTextNode(l.t));
   if(quiet)d.style.animation='none';
-  bubs.append(d);
+  bubs.append(d);place(d);
 }
+(function follow(){for(const d of bubs.children)place(d);requestAnimationFrame(follow)})();
 function talking(l){
-  document.querySelectorAll('.mouth').forEach(m=>m.style.animation='');
-  if(l&&WHO[l.w])document.querySelectorAll('.m-'+WHO[l.w]).forEach(m=>m.style.animation='talk .16s ease-in-out infinite alternate');
+  art.querySelectorAll('.ch.talk').forEach(e=>e.classList.remove('talk'));
+  if(l&&l.who)art.querySelectorAll('.ch-'+l.who).forEach(e=>e.classList.add('talk'));
 }
 function show(k){
-  i=(k+N)%N;step=0;gid=0;const s=scenes[i];
+  i=(k+N)%N;step=0;gid=0;chN=0;const s=scenes[i];
   art.innerHTML=s.art();bubs.textContent='';
   $('chip').textContent=s.t;$('head').textContent=s.h;$('txt').textContent=s.n;
-  if(!playing&&s.L)s.L.forEach(l=>bubble(l,true));
+  if(!playing&&s.L)bubble(s.L[0],true);
   [...segs.children].forEach((el,j)=>{el.classList.toggle('done',j<i);el.firstChild.style.width=j<i?'100%':'0'});
   document.querySelectorAll('.chaps button').forEach(b=>b.classList.toggle('cur',+b.dataset.k===i));
   window.claude?.hot?.snapshot?.(()=>({i,voice,sound}));
@@ -422,10 +486,10 @@ function next(){
 function run(){
   clearTimeout(timer);cancelAnimationFrame(raf);au.pause();
   const s=scenes[i];dur=lenOf(s,step);start=performance.now();
-  if(step>0){const l=s.L[step-1];bubble(l);talking(l);$('txt').textContent=l.w+': “'+l.t+'”'}
+  if(step>0){const l=s.L[step-1];bubs.textContent='';bubble(l);talking(l);$('txt').textContent=l.w+': “'+l.t+'”'}
   else $('txt').textContent=s.n;
   if(sound){
-    au.onended=()=>{timer=setTimeout(next,step>0?500:350)};
+    au.onended=()=>{timer=setTimeout(next,step>0?450:350)};
     au.onerror=()=>{clearTimeout(timer);timer=setTimeout(next,dur)};
     au.src=step>0?`audio/l-${i}-${step-1}.mp3`:`audio/${voice}-${i}.mp3`;
     const p=au.play();if(p)p.catch(()=>{timer=setTimeout(next,dur)});
@@ -438,8 +502,8 @@ function setPlay(v){
   if(v){$('big').hidden=true;bubs.textContent='';step=0;music(sound);run()}else{clearTimeout(timer);cancelAnimationFrame(raf);au.pause();talking(null);music(false)}
 }
 const jump=k=>{$('big').hidden=true;show(k)};
-$('big').addEventListener('click',()=>{if(i===N-1)show(0);setPlay(true)});
-$('play').addEventListener('click',()=>{if(!playing&&i===N-1)show(0);setPlay(!playing)});
+$('big').addEventListener('click',()=>{if(i===N-1)show(0);else show(i);setPlay(true)});
+$('play').addEventListener('click',()=>{if(!playing){show(i===N-1?0:i)}setPlay(!playing)});
 $('next').addEventListener('click',()=>jump(i+1));
 $('prev').addEventListener('click',()=>jump(i-1));
 function labels(){
@@ -451,12 +515,9 @@ $('who').addEventListener('click',()=>{voice=voice==='m'?'f':'m';labels();window
 $('chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jump(+b.dataset.k);stage.scrollIntoView({behavior:'smooth',block:'start'})});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')jump(i+1);else if(e.key==='ArrowLeft')jump(i-1);else if(e.key===' '&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
 
-/* ---------- barras de duração (escala logarítmica em horas) ---------- */
-const H=24*365;
-const items=[['Luz elétrica','horas a dias',24],['Comida fresca','cerca de 1 semana',168],['Gasolina','cerca de 1 ano',H],['Casas de madeira','algumas décadas',40*H],['Arranha-céus','séculos',300*H],['Plástico e vidro','mais de 1.000 anos',2000*H],['Pegadas na Lua','milhões de anos',3e6*H,1]];
-const lo=Math.log10(24),hi=Math.log10(3e6*H);
-$('bars').innerHTML=items.map(([n,l,h,hot])=>`<div class="bar${hot?' hot':''}"><span>${n}</span><div><b style="width:${Math.max(16,8+92*(Math.log10(h)-lo)/(hi-lo)).toFixed(1)}%">${l}</b></div></div>`).join('');
-
+/* ---------- turma ---------- */
+const TURMA=[["Léo", "Um menino curioso", "leo"], ["Pipoca", "Uma cachorrinha que ama biscoito", "pipoca"], ["Seu Pombo", "Mora na praça", "pombo"], ["Mamãe", "A mãe do Léo", "mae"]];
+$('turma').innerHTML=TURMA.map(([n,d,svg])=>`<div><svg viewBox="0 0 220 260">${svg==='lua'?moonFace(110,135,70):svg==='pipoca'?pet(110,230,1.6,{who:'g-pipoca',c:'#e2a050',bow:'#ff5d8f'}):svg==='pombo'?pigeon(110,200,2.2):svg==='coruja'?owl(110,140,1.7):svg==='polvo'?octopus(110,150,1.35):hero(110,250,.97,{who:'g-'+svg,cast:svg})}</svg><b>${n}</b><span>${d}</span></div>`).join('');
 const boot=d=>{if(d?.voice)voice=d.voice;if(d?.sound===false)sound=false;labels();show(d?.i|0)};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
