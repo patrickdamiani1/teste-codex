@@ -19,7 +19,7 @@ header.top b{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spaci
 header.top span{color:var(--mute);font-size:14px}
 
 /* palco */
-.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--deep);box-shadow:0 30px 60px -30px #000}
+.stage{position:relative;container-type:inline-size;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--deep);box-shadow:0 30px 60px -30px #000}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .segs{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:5px;z-index:3}
 .segs i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
@@ -83,6 +83,11 @@ footer p{max-width:70ch;margin:0 0 8px}
 @keyframes bob{50%{transform:translateY(-14px)}}.bob{animation:bob 4s ease-in-out infinite}
 @keyframes drift{to{transform:translate(-120px,40px)}}.drift{animation:drift 18s linear forwards}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes wob{from{transform:rotate(-8deg)}to{transform:rotate(38deg)}}@keyframes ebb{to{transform:translateY(100px)}}.ebb{animation:ebb 7s 1s ease-in-out both}
+.bub{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 14px));background:#fffaf0;color:#1a1208;border-radius:16px;padding:8px 12px;font:600 clamp(12px,1.6vw,16px)/1.3 Inter,sans-serif;max-width:min(46%,320px);width:max-content;box-shadow:0 6px 18px rgba(0,0,0,.35);animation:pop .35s ease-out both}
+.bub::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-10px;border:10px solid transparent;border-top-color:#fffaf0;border-bottom:0;transform:translateX(-50%)}
+.bub b{display:block;color:#c9432a;font-size:.85em}
+.mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.3)}
+@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
 @keyframes pop{from{opacity:0;transform:translateY(16px)}}.pop{animation:pop .9s ease-out both}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -94,6 +99,7 @@ footer p{max-width:70ch;margin:0 0 8px}
   <div class="stage" id="stage">
     <div class="segs" id="segs"></div>
     <svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div id="bubs"></div>
     <div class="over"><span class="chip" id="chip">Prólogo</span><h2 id="head">E se a Lua desaparecesse?</h2></div>
     <button class="bigplay" id="big" aria-label="Assistir ao episódio"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
   </div>
@@ -106,7 +112,7 @@ footer p{max-width:70ch;margin:0 0 8px}
       <button id="play" aria-label="Reproduzir"><svg viewBox="0 0 24 24" id="pico"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
       <button id="next" aria-label="Próxima cena"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button>
       <button id="voice" class="on" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="vlab">Som ligado</span></button>
-      <button id="who">Voz: Alex</button>
+      <button id="who">Narrador: Alex</button>
     </div>
   </div>
 </div>
@@ -132,7 +138,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 
 <footer class="wrap">
   <p>Roteiro e ilustrações originais, no formato de perguntas “e se…”. Números aproximados, a partir de dados públicos de astronomia (NASA e estudos sobre marés, rotação da Terra e desova de corais). A parte sobre o eixo da Terra vem de simulações e ainda é debatida entre cientistas.</p>
-  <p>Narração gerada com a voz neural Kokoro, de código aberto. Escolha entre a voz do Alex e a da Dora no botão “Voz”.</p>
+  <p>Narração gerada com a voz neural Kokoro, de código aberto. Escolha a voz do narrador (Alex ou Dora) no botão ao lado do som. Os personagens têm vozes próprias.</p>
 </footer>
 
 <script>
@@ -177,7 +183,8 @@ const shade=(h,f,t=[20,34,60])=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&2
 const LOOKS=[
  {skin:'#c98a62',hair:'#2a1a14',top:'#e8673c',pants:'#2f4a6b',shoe:'#f2efe8',bag:'#5a4632'},
  {skin:'#f0c7a4',hair:'#8a5a2b',top:'#2f9c8f',pants:'#3a3a44',shoe:'#e8c26a',bag:'#3a2a1d'},
- {skin:'#7a4a32',hair:'#141010',top:'#e8c26a',pants:'#5a3a2a',shoe:'#f2efe8',bag:'#2a3a44'}
+ {skin:'#7a4a32',hair:'#141010',top:'#e8c26a',pants:'#5a3a2a',shoe:'#f2efe8',bag:'#2a3a44'},
+ {skin:'#bf8460',hair:'#d9d5cc',top:'#b85a3c',pants:'#3a4a5b',shoe:'#d8d2c4',bag:'#5a4632'}
 ];
 function hero(x,y,s,o={}){
   const L=LOOKS[o.look||0],f=o.light??1,c={};for(const k in L)c[k]=f<1?shade(L[k],f):L[k];
@@ -217,7 +224,7 @@ function hero(x,y,s,o={}){
        `<path d="M-12,-180 q5,-3 9,-1 M3,-181 q5,-2 9,1" stroke="${c.hair}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+
        `<ellipse cx="-7" cy="-173" rx="2.6" ry="3.2" fill="#1a1210"/><ellipse cx="8" cy="-173" rx="2.6" ry="3.2" fill="#1a1210"/><circle cx="-6.2" cy="-174.2" r=".9" fill="#fff"/><circle cx="8.8" cy="-174.2" r=".9" fill="#fff"/>`+
        `<path d="M1,-170 q3,5 -1,6" stroke="${sk2}" stroke-width="2" fill="none" stroke-linecap="round"/>`+
-       `<path d="M${o.sad?'-5,-158 q5,-3 10,0':'-6,-161 q6,5 12,0'}" stroke="#7a2e22" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+
+       (o.who?`<ellipse class="mouth m-${o.who}" cx="0" cy="-160" rx="6" ry="4.5" fill="#6a1e18"/>`:`<path d="M${o.sad?'-5,-158 q5,-3 10,0':'-6,-161 q6,5 12,0'}" stroke="#7a2e22" stroke-width="2.4" fill="none" stroke-linecap="round"/>`)+
        `<ellipse cx="-12" cy="-164" rx="4" ry="2.5" fill="#e86a5a" opacity=".3"/><ellipse cx="13" cy="-164" rx="4" ry="2.5" fill="#e86a5a" opacity=".3"/>`;
   }
   g+=`</g>`;
@@ -235,24 +242,28 @@ const beach=(y,c,c2)=>`<path d="M0,${y} Q500,${y-30} 900,${y+10} T1600,${y-10} V
 const earth=(x,y,r,id)=>{const e=grad('#5fb6d9','#123a6a');return`<defs>${e.def}</defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${e.id})"/><path d="M${x-r*.5},${y-r*.55} q${r*.25},-${r*.18} ${r*.5},0 q${r*.15},${r*.2} -${r*.05},${r*.38} q-${r*.25},${r*.05} -${r*.38},-${r*.12}z M${x+r*.05},${y+r*.15} q${r*.28},-${r*.12} ${r*.48},${r*.08} q${r*.04},${r*.24} -${r*.24},${r*.32} q-${r*.2},-${r*.08} -${r*.24},-${r*.4}z" fill="#4f9a5a"/><path d="M${x},${y-r} a${r},${r} 0 0 1 0,${2*r} a${r*.8},${r} 0 0 0 0,-${2*r}z" fill="#000" opacity=".35"/>`};
 
 const scenes=[
-{t:'Prólogo',h:'E se a Lua desaparecesse?',
- n:'Ela está lá em toda noite da história humana. Inspirou calendários, músicas e viagens espaciais. Mas e se, numa noite qualquer, a Lua simplesmente sumisse do céu? Parece só uma questão de paisagem… mas não é.',
+{t:'Prólogo',h:'E se a Lua desaparecesse?',L:[{"w": "Léo", "x": 520, "y": 520, "t": "Que Lua linda… Deixa eu tirar uma foto. Vai que ela some, né?"}],
+ 
+ n:'Ela está lá em toda noite da história humana. Inspirou calendários, músicas e viagens espaciais. Mas e se, numa noite qualquer, a Lua simplesmente sumisse do céu? Parece só uma questão de paisagem… mas não é. E o Léo, claro, estava justamente na praia tirando foto dela.',
  art:()=>sky('#0a1c2e','#2b4a66')+stars(120,3,'tw',520)+moon(1100,260,110)+
-  `<g class="cam">`+sea(560,'#1f4a66','#0a1a26')+`<path d="M1040,560 L1160,560 L1260,900 L940,900Z" fill="#f1ecd8" opacity=".14"/>`+beach(780,'#3a4a52','#2a363c')+hero(520,802,1.3,{pose:'back',light:.5,rim:'#f1ecd8'})+`</g>`},
+  `<g class="cam">`+sea(560,'#1f4a66','#0a1a26')+`<path d="M1040,560 L1160,560 L1260,900 L940,900Z" fill="#f1ecd8" opacity=".14"/>`+beach(780,'#3a4a52','#2a363c')+hero(520,802,1.3,{who:'leo',pose:'back',light:.5,rim:'#f1ecd8'})+`</g>`},
 
-{t:'O instante',h:'Num piscar de olhos',
+{t:'O instante',h:'Num piscar de olhos',L:[{"w": "Bia", "x": 820, "y": 585, "t": "Léo… o que foi que você fez?!"}, {"w": "Léo", "x": 420, "y": 440, "t": "Eu só tirei uma foto!"}, {"w": "Davi", "x": 1300, "y": 585, "t": "Alguém tenta desligar e ligar o céu de novo?"}],
+ 
  n:'Num instante, ela não está mais lá. No lugar, só estrelas. Se você estivesse olhando para o céu, veria a noite ficar de repente muito mais escura. E todo mundo que estivesse na rua ia parar e olhar para cima ao mesmo tempo.',
  art:()=>sky('#0a1c2e','#2b4a66')+stars(160,3,'tw',520)+`<g class="off">${moon(1100,260,110)}</g><circle cx="1100" cy="260" r="110" fill="none" stroke="#f1ecd8" stroke-width="3" stroke-dasharray="10 14" opacity=".5" class="on"/>`+
-  `<g class="cam">`+sea(560,'#1f4a66','#0a1a26')+beach(780,'#3a4a52','#2a363c')+hero(520,802,1.3,{light:.5,rim:'#f1ecd8',sad:1})+hero(760,826,1.1,{look:1,light:.5,rim:'#f1ecd8',sad:1})+hero(1300,836,1.15,{look:2,light:.5,rim:'#f1ecd8',sad:1,flip:1})+`</g>`},
+  `<g class="cam">`+sea(560,'#1f4a66','#0a1a26')+beach(780,'#3a4a52','#2a363c')+hero(420,802,1.3,{who:'leo',light:.5,rim:'#f1ecd8',sad:1})+hero(820,826,1.1,{who:'bia',look:1,light:.5,rim:'#f1ecd8',sad:1})+hero(1300,836,1.15,{who:'davi',look:2,light:.5,rim:'#f1ecd8',sad:1,flip:1})+`</g>`},
 
-{t:'Noite 1',h:'A noite mais escura',
+{t:'Noite 1',h:'A noite mais escura',L:[{"w": "Coruja", "x": 1250, "y": 420, "t": "Ei! Quem apagou a luz? Eu sou coruja, não morcego!"}],
+ 
  n:'Uma Lua cheia ilumina a noite centenas de vezes mais que um céu só com estrelas. Sem ela, longe das cidades, as noites ficariam muito escuras o mês inteiro. Animais que caçam ou se escondem pela luz da Lua, como corujas, morcegos e pequenos roedores, teriam que mudar de hábitos.',
  art:()=>sky('#02060c','#0a1422')+`<path d="M-100,600 Q600,60 1700,60 L1700,200 Q700,200 -100,740Z" fill="#c9d4ff" opacity=".1"/>`+stars(320,8,'tw',700)+
   `<g class="cam"><path d="M0,700 Q400,640 800,690 T1600,670 V900 H0Z" fill="#050b12"/>`+tree(260,900,420,'#03080d','#071019')+tree(1380,900,480,'#03080d','#071019')+
   `<g transform="translate(1250,480)"><ellipse cx="0" cy="0" rx="34" ry="44" fill="#0b1520"/><circle cx="-12" cy="-16" r="9" fill="#ffd27a" class="tw"/><circle cx="12" cy="-16" r="9" fill="#ffd27a" class="tw"/><path d="M-26,-40 l10,14 M26,-40 l-10,14" stroke="#0b1520" stroke-width="8"/></g>`+
   `<g class="fly"><path d="M0,300 q30,-30 60,0 q30,-30 60,0" stroke="#0e1a26" stroke-width="8" fill="none"/></g></g>`},
 
-{t:'Dia 1',h:'O mar encolhe',
+{t:'Dia 1',h:'O mar encolhe',L:[{"w": "Léo", "x": 1460, "y": 460, "t": "Ué, cadê o mar? Eu só fui ali comprar um sorvete!"}],
+ 
  n:'A Lua é a principal responsável pelas marés: a força de maré dela é cerca de duas vezes a do Sol. Sem a Lua, só o Sol puxaria os oceanos, e as marés ficariam bem menores. Praias, mangues e portos que dependem do sobe e desce da água mudariam por completo.',
  art:()=>sky('#8fd0e6','#f3e8cf')+`<circle cx="1300" cy="170" r="80" fill="#fff2c4"/>`+birds(5,9,180,'#2a4a5a')+
   `<g class="cam">`+beach(560,'#e8d3a6','#d9bf8a')+
@@ -260,24 +271,26 @@ const scenes=[
   `<path d="M0,600 H1600" stroke="#ff6b4a" stroke-width="4" stroke-dasharray="14 10"/><path d="M0,700 H1600" stroke="#1a1208" stroke-width="4" stroke-dasharray="14 10"/>`+
   `<g font-family="Inter" font-weight="700" font-size="28"><rect x="80" y="540" width="330" height="48" rx="24" fill="#ff6b4a"/><text x="245" y="573" text-anchor="middle" fill="#1a0d08">maré alta com a Lua</text>`+
   `<rect x="80" y="640" width="330" height="48" rx="24" fill="#1a1208"/><text x="245" y="673" text-anchor="middle" fill="#f3e8cf">maré só com o Sol</text></g>`+
-  hero(1460,700,1.1,{})+`<g transform="translate(1100,760)"><path d="M0,0 L220,0 L190,40 L30,40Z" fill="#c9563c"/><rect x="100" y="-120" width="8" height="120" fill="#3a2a1d"/><path d="M108,-118 L190,-30 L108,-30Z" fill="#f3e8cf"/></g></g>`},
+  hero(1460,700,1.1,{who:'leo',})+`<g transform="translate(1100,760)"><path d="M0,0 L220,0 L190,40 L30,40Z" fill="#c9563c"/><rect x="100" y="-120" width="8" height="120" fill="#3a2a1d"/><path d="M108,-118 L190,-30 L108,-30Z" fill="#f3e8cf"/></g></g>`},
 
-{t:'Semana 1',h:'O relógio dos corais',
+{t:'Semana 1',h:'O relógio dos corais',L:[{"w": "Peixe", "x": 400, "y": 490, "t": "Ô coral! A festa da desova é hoje ou não é? Eu já tô arrumado!"}],
+ 
  n:'Muitos animais marinhos usam a Lua como relógio. Na Grande Barreira de Corais, vários corais soltam seus ovos todos juntos, poucas noites depois da Lua cheia. Sem esse sinal, a desova poderia sair de sincronia, e menos ovos se encontrariam no mar.',
  art:()=>{const r=rnd(5);let eggs='';for(let k=0;k<70;k++){eggs+=`<circle cx="${r()*1600|0}" cy="${400+r()*420|0}" r="${(3+r()*6).toFixed(1)}" fill="#ffb3a1" opacity=".85" class="rise" style="animation-duration:${(6+r()*6).toFixed(1)}s;animation-delay:${(r()*2).toFixed(1)}s"/>`}
   const cor=(x,c,s)=>`<g transform="translate(${x},860) scale(${s})" fill="${c}"><path d="M0,0 C-10,-60 -60,-80 -70,-140 M0,0 C10,-70 60,-90 50,-170 M0,0 C0,-60 0,-120 -10,-200" stroke="${c}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="-70" cy="-140" r="20"/><circle cx="50" cy="-170" r="22"/><circle cx="-10" cy="-200" r="22"/></g>`;
   return sky('#0d4a5e','#06202c')+`<path d="M300,0 L520,0 L760,900 L380,900Z M1000,0 L1120,0 L1300,900 L1060,900Z" fill="#bfefff" opacity=".07"/>`+
   `<g class="cam"><path d="M0,820 Q400,780 800,830 T1600,810 V900 H0Z" fill="#c8b58a"/>`+cor(220,'#ff6b4a',1.2)+cor(520,'#e8c26a',.9)+cor(900,'#ff8a7a',1.3)+cor(1300,'#7a5ea8',1)+cor(1500,'#ff6b4a',.8)+eggs+
-  `<g class="walk"><g transform="translate(200,300)"><path d="M0,0 q40,-30 90,0 q-50,30 -90,0z M90,0 l26,-18 v36z" fill="#2f9c8f"/><circle cx="20" cy="-4" r="4" fill="#06202c"/></g></g></g>`}},
+  `<g class="walk"><g transform="translate(200,540)"><path d="M0,0 q40,-30 90,0 q-50,30 -90,0z M90,0 l26,-18 v36z" fill="#2f9c8f"/><circle cx="20" cy="-4" r="4" fill="#06202c"/></g></g></g>`}},
 
-{t:'Mês 1',h:'Adeus, eclipses',
+{t:'Mês 1',h:'Adeus, eclipses',L:[{"w": "Bia", "x": 1450, "y": 600, "t": "Sem eclipse? E os óculos especiais que eu comprei?!"}],
+ 
  n:'Sem Lua, não existe eclipse solar nem eclipse lunar, nunca mais. As fases da Lua, que deram origem à ideia de “mês” em vários calendários, desaparecem. Até nomes mudam de sentido: em espanhol, segunda-feira se chama “lunes”, o dia da Lua.',
- art:()=>{const ph=[0,.25,.5,.75,1,.75,.5,.25];return sky('#f3e8cf','#e8d3a6')+`<g class="cam"><g transform="translate(260,130)"><rect width="1080" height="640" rx="24" fill="#fffaf0"/><rect width="1080" height="110" rx="24" fill="#c9563c"/><rect y="80" width="1080" height="30" fill="#c9563c"/>`+
+ art:()=>{const ph=[0,.25,.5,.75,1,.75,.5,.25];return sky('#f3e8cf','#e8d3a6')+`<g class="cam"><g transform="translate(300,235) scale(.82)"><rect width="1080" height="640" rx="24" fill="#fffaf0"/><rect width="1080" height="110" rx="24" fill="#c9563c"/><rect y="80" width="1080" height="30" fill="#c9563c"/>`+
   `<text x="540" y="72" text-anchor="middle" font-family="Archivo Black" font-size="48" fill="#fffaf0">FASES DA LUA</text>`+
-  ph.map((f,k)=>{const x=110+(k%4)*290,y=230+(k>>2)*230;return`<g transform="translate(${x},${y})"><circle r="70" fill="#1a1208"/><circle r="70" fill="#d9d2c2" opacity="${(.15+f*.85).toFixed(2)}"/><path d="M-80,80 L80,-80" stroke="#ff6b4a" stroke-width="12" stroke-linecap="round" class="pop" style="animation-delay:${(1+k*.35).toFixed(2)}s"/></g>`}).join('')+`</g></g>`}},
+  ph.map((f,k)=>{const x=110+(k%4)*290,y=230+(k>>2)*230;return`<g transform="translate(${x},${y})"><circle r="70" fill="#1a1208"/><circle r="70" fill="#d9d2c2" opacity="${(.15+f*.85).toFixed(2)}"/><path d="M-80,80 L80,-80" stroke="#ff6b4a" stroke-width="12" stroke-linecap="round" class="pop" style="animation-delay:${(1+k*.35).toFixed(2)}s"/></g>`}).join('')+`</g>`+hero(1450,880,1.3,{who:'bia',look:1})+`</g>`}},
 
 {t:'Milhares de anos',h:'O dia para de esticar',
- n:'A Lua freia a rotação da Terra aos poucos. Por causa dela, o dia fica cerca de 2 milésimos de segundo mais longo a cada século. Há centenas de milhões de anos, um dia durava só umas 22 horas. Sem a Lua, esse freio quase some.',
+ n:'A Lua freia a rotação da Terra aos poucos. Por causa dela, o dia fica cerca de 2 milésimos de segundo mais longo a cada século. Há centenas de milhões de anos, um dia durava só umas 22 horas. Sem a Lua, esse freio quase some. Ou seja: a desculpa “o dia passou voando” continua valendo.',
  art:()=>sky('#071526','#123048')+stars(160,31,'tw',900)+`<g class="cam">`+earth(560,470,260)+
   `<path d="M220,470 a340,110 0 0 0 680,0" stroke="#ff6b4a" stroke-width="8" fill="none"/><path d="M880,470 l30,-30 l6,44z" fill="#ff6b4a"/>`+
   `<g transform="translate(1180,450)"><circle r="190" fill="#fffaf0"/><circle r="190" fill="none" stroke="#1a1208" stroke-width="12"/>`+Array.from({length:12},(_,k)=>`<rect x="-5" y="-176" width="10" height="${k%3?18:32}" fill="#1a1208" transform="rotate(${k*30})"/>`).join('')+
@@ -285,55 +298,78 @@ const scenes=[
   `<g font-family="Inter" font-weight="700" font-size="28"><rect x="980" y="690" width="400" height="52" rx="26" fill="#f2e3c6"/><text x="1180" y="725" text-anchor="middle" fill="#1a1208">+2 ms por século</text></g></g>`},
 
 {t:'Milhões de anos',h:'A Terra balança',
- n:'A Lua também ajuda a manter estável a inclinação do eixo da Terra, que hoje é de uns 23 graus e dá origem às estações. Simulações indicam que, sem ela, essa inclinação poderia variar muito mais ao longo de milhões de anos, com épocas de estações bem mais extremas.',
+ n:'A Lua também ajuda a manter estável a inclinação do eixo da Terra, que hoje é de uns 23 graus e dá origem às estações. Simulações indicam que, sem ela, essa inclinação poderia variar muito mais ao longo de milhões de anos, com épocas de estações bem mais extremas. Imagina um verão que não acaba nunca… o sorveteiro ia adorar.',
  art:()=>sky('#02060c','#0a1a2e')+stars(240,44,'tw',900)+`<g class="cam"><circle cx="1350" cy="160" r="70" fill="#ffd27a"/><circle cx="1350" cy="160" r="120" fill="#ffd27a" opacity=".12"/>`+
   `<g transform="translate(760,470)"><g style="animation:wob 5s ease-in-out infinite alternate">`+earth(0,0,250)+`<path d="M0,-340 V340" stroke="#f2e3c6" stroke-width="6" stroke-dasharray="16 12"/></g></g>`+
   `<path d="M760,130 V810" stroke="#ff6b4a" stroke-width="3" opacity=".5"/>`+
   `<g font-family="Inter" font-weight="700" font-size="28"><rect x="1030" y="700" width="420" height="52" rx="26" fill="#ff6b4a"/><text x="1240" y="735" text-anchor="middle" fill="#1a0d08">eixo mais instável</text></g></g>`},
 
-{t:'Fim',h:'E você, sentiria falta?',
+{t:'Fim',h:'E você, sentiria falta?',L:[{"w": "Léo", "x": 640, "y": 605, "t": "Sabe do que eu mais sinto falta? De poder culpar a Lua pelo meu mau humor."}],
+ 
  n:'A Lua parece só um enfeite no céu, mas ela mexe com o mar, com os animais, com o tamanho do dia e até com as estações. Às vezes, o que a gente mais toma como garantido é justamente o que segura tudo no lugar. E você: qual seria a primeira coisa de que sentiria falta?',
  art:()=>sky('#0a1c2e','#ff9a62')+stars(90,12,'tw',300)+`<circle cx="1100" cy="250" r="110" fill="none" stroke="#f1ecd8" stroke-width="3" stroke-dasharray="10 14" opacity=".55"/>`+
-  `<g class="cam">`+sea(600,'#3a5a7a','#152a3a')+beach(790,'#4a3a3a','#2e2424')+hero(640,824,1.25,{pose:'sit',light:.65,rim:'#ff9a62'})+`</g>`}
+  `<g class="cam">`+sea(600,'#3a5a7a','#152a3a')+beach(790,'#4a3a3a','#2e2424')+hero(640,824,1.25,{who:'leo',pose:'sit',light:.65,rim:'#ff9a62'})+`</g>`}
 ];
 
 /* ---------- player ---------- */
-const N=scenes.length;let i=0,playing=false,timer=0,start=0,dur=0,raf=0,sound=true,voice='m';
-const art=$('art'),segs=$('segs'),au=$('au');
+const N=scenes.length;let i=0,step=0,playing=false,timer=0,start=0,dur=0,raf=0,sound=true,voice='m';
+const art=$('art'),segs=$('segs'),au=$('au'),bubs=$('bubs'),stage=$('stage');
+const WHO={'Léo':'leo','Bia':'bia','Davi':'davi'};
 segs.innerHTML=scenes.map(()=>'<i><b></b></i>').join('');
 $('chaps').innerHTML=scenes.map((s,k)=>`<li><button data-k="${k}"><small>${s.t}</small>${s.h}</button></li>`).join('');
-const lenOf=s=>Math.max(9000,s.n.length*68);
+const steps=s=>1+(s.L?s.L.length:0);
+const lenOf=(s,st)=>st===0?Math.max(9000,s.n.length*68):Math.max(2600,s.L[st-1].t.length*75);
 
+function bubble(l,quiet){
+  const d=document.createElement('div');d.className='bub';
+  const px=Math.min(82,Math.max(18,l.x/16)),tx=(l.x/16-px);
+  d.style.left=px+'%';d.style.top=(l.y/9)+'%';d.style.setProperty('--tx',`calc(${tx}cqw)`);
+  const b=document.createElement('b');b.textContent=l.w;d.append(b,document.createTextNode(l.t));
+  if(quiet)d.style.animation='none';
+  bubs.append(d);
+}
+function talking(l){
+  document.querySelectorAll('.mouth').forEach(m=>m.style.animation='');
+  if(l&&WHO[l.w])document.querySelectorAll('.m-'+WHO[l.w]).forEach(m=>m.style.animation='talk .16s ease-in-out infinite alternate');
+}
 function show(k){
-  i=(k+N)%N;gid=0;const s=scenes[i];
-  art.innerHTML=s.art();
+  i=(k+N)%N;step=0;gid=0;const s=scenes[i];
+  art.innerHTML=s.art();bubs.textContent='';
   $('chip').textContent=s.t;$('head').textContent=s.h;$('txt').textContent=s.n;
+  if(!playing&&s.L)s.L.forEach(l=>bubble(l,true));
   [...segs.children].forEach((el,j)=>{el.classList.toggle('done',j<i);el.firstChild.style.width=j<i?'100%':'0'});
   document.querySelectorAll('.chaps button').forEach(b=>b.classList.toggle('cur',+b.dataset.k===i));
   window.claude?.hot?.snapshot?.(()=>({i,voice,sound}));
-  if(playing)run();
+  if(playing){bubs.textContent='';run()}
 }
 function tick(){
-  const p=sound&&au.duration&&!au.paused?au.currentTime/au.duration:(performance.now()-start)/dur;
-  segs.children[i].firstChild.style.width=Math.min(100,p*100)+'%';
+  const s=scenes[i],p=sound&&au.duration&&!au.paused?au.currentTime/au.duration:(performance.now()-start)/dur;
+  segs.children[i].firstChild.style.width=Math.min(100,(step+Math.min(1,p))/steps(s)*100)+'%';
   if(playing)raf=requestAnimationFrame(tick);
 }
-function advance(){if(!playing)return;if(i<N-1)show(i+1);else{setPlay(false);segs.children[i].firstChild.style.width='100%'}}
+function next(){
+  if(!playing)return;talking(null);
+  if(step+1<steps(scenes[i])){step++;run()}
+  else if(i<N-1)show(i+1);
+  else{setPlay(false);segs.children[i].firstChild.style.width='100%'}
+}
 function run(){
   clearTimeout(timer);cancelAnimationFrame(raf);au.pause();
-  dur=lenOf(scenes[i]);start=performance.now();
+  const s=scenes[i];dur=lenOf(s,step);start=performance.now();
+  if(step>0){const l=s.L[step-1];bubble(l);talking(l);$('txt').textContent=l.w+': “'+l.t+'”'}
+  else $('txt').textContent=s.n;
   if(sound){
-    au.onended=()=>{timer=setTimeout(advance,700)};
-    au.onerror=()=>{clearTimeout(timer);timer=setTimeout(advance,dur)};
-    au.src=`audio/${voice}-${i}.mp3`;
-    const p=au.play();if(p)p.catch(()=>{timer=setTimeout(advance,dur)});
-  }else timer=setTimeout(advance,dur);
+    au.onended=()=>{timer=setTimeout(next,step>0?500:350)};
+    au.onerror=()=>{clearTimeout(timer);timer=setTimeout(next,dur)};
+    au.src=step>0?`audio/l-${i}-${step-1}.mp3`:`audio/${voice}-${i}.mp3`;
+    const p=au.play();if(p)p.catch(()=>{timer=setTimeout(next,dur)});
+  }else timer=setTimeout(next,dur);
   tick();
 }
 const ICON_PLAY='<path d="M6 4l14 8-14 8z" fill="currentColor"/>',ICON_PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>';
 function setPlay(v){
   playing=v;$('pico').innerHTML=v?ICON_PAUSE:ICON_PLAY;$('play').setAttribute('aria-label',v?'Pausar':'Reproduzir');
-  if(v){$('big').hidden=true;run()}else{clearTimeout(timer);cancelAnimationFrame(raf);au.pause()}
+  if(v){$('big').hidden=true;bubs.textContent='';step=0;run()}else{clearTimeout(timer);cancelAnimationFrame(raf);au.pause();talking(null)}
 }
 const jump=k=>{$('big').hidden=true;show(k)};
 $('big').addEventListener('click',()=>{if(i===N-1)show(0);setPlay(true)});
@@ -342,11 +378,11 @@ $('next').addEventListener('click',()=>jump(i+1));
 $('prev').addEventListener('click',()=>jump(i-1));
 function labels(){
   const b=$('voice');b.classList.toggle('on',sound);b.setAttribute('aria-pressed',sound);$('vlab').textContent=sound?'Som ligado':'Som desligado';
-  $('who').textContent=voice==='m'?'Voz: Alex':'Voz: Dora';
+  $('who').textContent=voice==='m'?'Narrador: Alex':'Narradora: Dora';
 }
 $('voice').addEventListener('click',()=>{sound=!sound;labels();window.claude?.hot?.snapshot?.(()=>({i,voice,sound}));if(playing)run()});
-$('who').addEventListener('click',()=>{voice=voice==='m'?'f':'m';labels();window.claude?.hot?.snapshot?.(()=>({i,voice,sound}));if(playing)run()});
-$('chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jump(+b.dataset.k);$('stage').scrollIntoView({behavior:'smooth',block:'start'})});
+$('who').addEventListener('click',()=>{voice=voice==='m'?'f':'m';labels();window.claude?.hot?.snapshot?.(()=>({i,voice,sound}));if(playing&&step===0)run()});
+$('chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jump(+b.dataset.k);stage.scrollIntoView({behavior:'smooth',block:'start'})});
 addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')jump(i+1);else if(e.key==='ArrowLeft')jump(i-1);else if(e.key===' '&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
 
 /* ---------- barras ---------- */
