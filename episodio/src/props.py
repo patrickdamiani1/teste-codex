@@ -1,0 +1,488 @@
+"""Objetos de cena vetoriais. Cada função desenha centrada em (0,0), com
+tamanho de referência `u` em pixels (normalmente 1 metro = u)."""
+import math, random
+import skia
+from rig import P_fill, P_line, filled, capsule, rrect_path, ellipse_path, shade, light, C
+
+LW = 0.012  # espessura do contorno em metros
+
+
+def lw(u, k=1.0):
+    return max(1.5, u * LW * k)
+
+
+def _f(canvas, path, col, u, band=True, k=1.0):
+    filled(canvas, path, col, 1, outline=lw(u, k), band=band)
+
+
+def clock(c, u, st):
+    r = u * 0.08
+    for sx in (-1, 1):
+        _f(c, ellipse_path(sx * r * 0.7, -r * 0.95, r * 0.38, r * 0.3), "#FFC94A" if False else "#F4D9C8", u, band=False)
+    for sx in (-1, 1):
+        c.drawLine(sx * r * 0.55, r * 0.8, sx * r * 0.8, r * 1.15, P_line(lw(u)))
+    _f(c, ellipse_path(0, 0, r, r), "#F08A78", u)
+    c.drawCircle(0, 0, r * 0.72, P_fill("#FBF8F3"))
+    c.drawCircle(0, 0, r * 0.72, P_line(lw(u, 0.6)))
+    c.drawLine(0, 0, 0, -r * 0.5, P_line(lw(u, 0.7)))
+    c.drawLine(0, 0, r * 0.35, r * 0.1, P_line(lw(u, 0.7)))
+    if st.get("ring"):
+        ph = st.get("t", 0) * 40
+        for sx in (-1, 1):
+            for k in range(2):
+                a = -60 + k * 25
+                rr = r * (1.4 + 0.25 * k + 0.08 * math.sin(ph))
+                c.drawArc(skia.Rect.MakeXYWH(-rr, -rr, rr * 2, rr * 2), (a if sx > 0 else 180 - a) - 12, 24, False,
+                          P_line(lw(u, 0.8), "#321A38"))
+
+
+def pillow(c, u, st):
+    w, h = u * 0.55, u * 0.24
+    p = skia.Path()
+    p.moveTo(-w / 2, -h / 2)
+    p.quadTo(0, -h * 0.75, w / 2, -h / 2)
+    p.quadTo(w * 0.58, 0, w / 2, h / 2)
+    p.quadTo(0, h * 0.75, -w / 2, h / 2)
+    p.quadTo(-w * 0.58, 0, -w / 2, -h / 2)
+    _f(c, p, "#FBF8F3", u)
+
+
+def sock(c, u, st):
+    col = st.get("col", "#F6EEE2")
+    p = skia.Path()
+    s = u * 0.1
+    p.moveTo(-s * 0.4, -s * 1.1)
+    p.lineTo(s * 0.4, -s * 1.1)
+    p.lineTo(s * 0.4, s * 0.2)
+    p.quadTo(s * 1.3, s * 0.25, s * 1.2, s * 0.75)
+    p.quadTo(s * 0.4, s * 1.0, -s * 0.4, s * 0.6)
+    p.close()
+    _f(c, p, col, u)
+    c.drawLine(-s * 0.4, -s * 0.8, s * 0.4, -s * 0.8, P_line(lw(u, 0.5), "#F08A78"))
+
+
+def shirt(c, u, st):
+    col = st.get("col", "#EDE3F2")
+    s = u * 0.2
+    p = skia.Path()
+    p.moveTo(-s * 0.5, -s * 0.8); p.lineTo(-s * 1.1, -s * 0.4); p.lineTo(-s * 0.85, 0)
+    p.lineTo(-s * 0.55, -s * 0.15); p.lineTo(-s * 0.55, s * 0.8); p.lineTo(s * 0.55, s * 0.8)
+    p.lineTo(s * 0.55, -s * 0.15); p.lineTo(s * 0.85, 0); p.lineTo(s * 1.1, -s * 0.4); p.lineTo(s * 0.5, -s * 0.8)
+    p.quadTo(0, -s * 0.5, -s * 0.5, -s * 0.8); p.close()
+    _f(c, p, col, u)
+    c.save(); c.clipPath(p, doAntiAlias=True)
+    for i in range(-3, 4):
+        for j in range(-2, 4):
+            c.drawCircle(i * s * 0.32 + (j % 2) * s * 0.16, j * s * 0.3, s * 0.05, P_fill("#F08A78", 200))
+    c.restore()
+    c.drawPath(p, P_line(lw(u)))
+
+
+def fan(c, u, st):
+    """Pás do ventilador de teto vistas de baixo, em perspectiva achatada."""
+    ang = st.get("ang", 0.0)
+    R = u * 0.55
+    items = []
+    for k in range(4):
+        a = math.radians(ang + k * 90)
+        x, y = math.cos(a) * R, math.sin(a) * R * 0.18
+        items.append((y, x, a))
+    for y, x, a in sorted(items):
+        c.save()
+        c.translate(x * 0.5, y * 0.5)
+        sc = abs(math.cos(a)) * 0.85 + 0.15
+        bl = rrect_path(-R * 0.5 * sc, -u * 0.035, R * 0.5 * sc, u * 0.035, u * 0.03)
+        _f(c, bl, "#FBF8F3", u, band=False, k=0.8)
+        c.restore()
+    _f(c, ellipse_path(0, 0, u * 0.13, u * 0.05), "#F2ECE4", u, band=False)
+
+
+def phone(c, u, st):
+    _f(c, rrect_path(-u * 0.04, -u * 0.075, u * 0.04, u * 0.075, u * 0.012), "#5B4A78", u, band=False)
+    c.drawRect(skia.Rect.MakeLTRB(-u * 0.03, -u * 0.06, u * 0.03, u * 0.055), P_fill("#B5E0DA"))
+
+
+def cereal_box(c, u, st):
+    w, h = u * 0.2, u * 0.3
+    _f(c, rrect_path(-w / 2, -h / 2, w / 2, h / 2, u * 0.01), "#FFC94A" if False else "#F5B04C", u)
+    c.drawCircle(0, -h * 0.05, w * 0.28, P_fill("#FBF8F3"))
+    for k in range(5):
+        a = k * 1.3
+        c.drawCircle(math.cos(a) * w * 0.13, -h * 0.05 + math.sin(a) * w * 0.1, w * 0.06, P_fill("#E08A3C"))
+    c.drawRect(skia.Rect.MakeLTRB(-w / 2, -h / 2, w / 2, -h * 0.32), P_fill("#F08A78"))
+    c.drawPath(rrect_path(-w / 2, -h / 2, w / 2, h / 2, u * 0.01), P_line(lw(u)))
+
+
+def flake(c, u, st):
+    r = u * 0.018
+    c.drawCircle(0, 0, r, P_fill("#E9A54B"))
+    c.drawCircle(0, 0, r, P_line(lw(u, 0.45)))
+
+
+def milk(c, u, st):
+    w, h = u * 0.13, u * 0.26
+    p = skia.Path()
+    p.moveTo(-w / 2, -h * 0.3); p.lineTo(0, -h / 2); p.lineTo(w / 2, -h * 0.3)
+    p.lineTo(w / 2, h / 2); p.lineTo(-w / 2, h / 2); p.close()
+    _f(c, p, "#FBF8F3", u)
+    c.drawRect(skia.Rect.MakeLTRB(-w / 2, 0, w / 2, h * 0.25), P_fill("#3FB8AC"))
+    c.drawPath(p, P_line(lw(u)))
+
+
+def bowl(c, u, st):
+    w = u * 0.24
+    p = skia.Path()
+    p.moveTo(-w / 2, -u * 0.02)
+    p.cubicTo(-w * 0.45, u * 0.08, w * 0.45, u * 0.08, w / 2, -u * 0.02)
+    p.close()
+    _f(c, p, "#3FB8AC", u)
+    c.drawOval(skia.Rect.MakeLTRB(-w / 2, -u * 0.035, w / 2, -u * 0.005), P_fill("#E2F3F0"))
+    c.drawOval(skia.Rect.MakeLTRB(-w / 2, -u * 0.035, w / 2, -u * 0.005), P_line(lw(u, 0.8)))
+
+
+def plate(c, u, st):
+    w = u * 0.26
+    c.drawOval(skia.Rect.MakeLTRB(-w / 2, -u * 0.02, w / 2, u * 0.02), P_fill("#FBF8F3"))
+    c.drawOval(skia.Rect.MakeLTRB(-w / 2, -u * 0.02, w / 2, u * 0.02), P_line(lw(u, 0.8)))
+
+
+def toast(c, u, st):
+    s = u * 0.1
+    p = skia.Path()
+    p.moveTo(-s, s); p.lineTo(-s, -s * 0.4)
+    p.cubicTo(-s * 1.3, -s * 1.3, s * 1.3, -s * 1.3, s, -s * 0.4)
+    p.lineTo(s, s); p.close()
+    _f(c, p, "#E0A15E", u)
+    inner = skia.Path(p)
+    m = skia.Matrix.Scale(0.78, 0.78)
+    inner.transform(m)
+    c.drawPath(inner, P_fill("#F4D3A0"))
+    if st.get("butter"):
+        c.drawRoundRect(skia.Rect.MakeLTRB(-s * 0.45, -s * 0.2, s * 0.4, s * 0.25), s * 0.1, s * 0.1, P_fill("#FFE48A"))
+
+
+def spoon(c, u, st):
+    c.drawLine(0, 0, 0, u * 0.16, P_line(lw(u, 2.2)))
+    c.drawLine(0, 0, 0, u * 0.16, P_line(lw(u, 1.0), "#D9D3DC"))
+    _f(c, ellipse_path(0, -u * 0.01, u * 0.025, u * 0.035), "#D9D3DC", u, band=False, k=0.7)
+
+
+def remote(c, u, st):
+    _f(c, rrect_path(-u * 0.025, -u * 0.09, u * 0.025, u * 0.09, u * 0.015), "#5B5367", u, band=False)
+    for k in range(3):
+        c.drawCircle(0, -u * 0.05 + k * u * 0.035, u * 0.009, P_fill("#F08A78" if k == 0 else "#C9C3C8"))
+
+
+def cushion(c, u, st):
+    col = st.get("col", "#3FB8AC")
+    s = u * 0.2
+    p = skia.Path()
+    p.moveTo(-s, -s); p.quadTo(0, -s * 0.7, s, -s); p.quadTo(s * 0.7, 0, s, s)
+    p.quadTo(0, s * 0.7, -s, s); p.quadTo(-s * 0.7, 0, -s, -s); p.close()
+    _f(c, p, col, u)
+
+
+def sneaker(c, u, st):
+    s = u * 0.14
+    p = skia.Path()
+    p.moveTo(-s, s * 0.35); p.lineTo(-s, -s * 0.3); p.quadTo(-s * 0.5, -s * 0.55, -s * 0.1, -s * 0.2)
+    p.quadTo(s * 0.7, -s * 0.1, s, s * 0.15); p.lineTo(s, s * 0.35); p.close()
+    _f(c, p, "#F08A78", u)
+    c.drawLine(-s, s * 0.22, s, s * 0.22, P_line(lw(u, 0.6)))
+
+
+def trash_bag(c, u, st):
+    s = u * 0.22
+    p = skia.Path()
+    p.moveTo(-s * 0.15, -s * 0.85)
+    p.cubicTo(-s * 1.1, -s * 0.5, -s * 1.1, s * 0.9, 0, s * 0.9)
+    p.cubicTo(s * 1.1, s * 0.9, s * 1.1, -s * 0.5, s * 0.15, -s * 0.85)
+    p.close()
+    _f(c, p, "#5B5367", u)
+    c.drawLine(-s * 0.2, -s * 0.9, -s * 0.35, -s * 1.15, P_line(lw(u, 1.4), "#5B5367"))
+    c.drawLine(s * 0.2, -s * 0.9, s * 0.35, -s * 1.15, P_line(lw(u, 1.4), "#5B5367"))
+
+
+def purse(c, u, st):
+    s = u * 0.07
+    _f(c, rrect_path(-s, -s * 0.7, s, s * 0.7, s * 0.4), "#2E8F87", u, band=False)
+    c.drawLine(-s * 0.6, -s * 0.7, s * 0.6, -s * 0.7, P_line(lw(u, 0.7), "#FFC94A"))
+
+
+def ball(c, u, st):
+    r = u * 0.11
+    _f(c, ellipse_path(0, 0, r, r), "#FBF8F3", u)
+    c.save(); c.rotate(st.get("rot", 0))
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        c.drawCircle(math.cos(a) * r * 0.7, math.sin(a) * r * 0.7, r * 0.2, P_fill("#F08A78"))
+    c.drawCircle(0, 0, r * 0.25, P_fill("#F08A78"))
+    c.restore()
+    c.drawCircle(0, 0, r, P_line(lw(u)))
+
+
+def wrapper(c, u, st):
+    s = u * 0.05
+    p = skia.Path()
+    p.moveTo(-s, -s * 0.5); p.lineTo(-s * 1.5, -s * 0.8); p.lineTo(-s * 1.5, s * 0.8); p.lineTo(-s, s * 0.5)
+    p.lineTo(s, s * 0.5); p.lineTo(s * 1.5, s * 0.8); p.lineTo(s * 1.5, -s * 0.8); p.lineTo(s, -s * 0.5); p.close()
+    _f(c, p, "#B5E0DA", u, band=False, k=0.7)
+
+
+def pigeon(c, u, st):
+    s = u * 0.16
+    flap = math.sin(st.get("t", 0) * 18)
+    _f(c, ellipse_path(0, 0, s, s * 0.55), "#B9B2C2", u, band=False)
+    _f(c, ellipse_path(s * 0.85, -s * 0.35, s * 0.38, s * 0.36), "#B9B2C2", u, band=False)
+    c.drawCircle(s * 0.95, -s * 0.42, s * 0.07, P_fill("#321A38"))
+    bk = skia.Path(); bk.moveTo(s * 1.2, -s * 0.38); bk.lineTo(s * 1.45, -s * 0.3); bk.lineTo(s * 1.2, -s * 0.24); bk.close()
+    c.drawPath(bk, P_fill("#F5B04C"))
+    w = skia.Path(); w.moveTo(-s * 0.3, -s * 0.2); w.lineTo(s * 0.4, -s * 0.2); w.lineTo(-s * 0.1, -s * 0.2 - s * 1.1 * flap)
+    w.close()
+    _f(c, w, "#9D95A9", u, band=False, k=0.8)
+
+
+def cap(c, u, st):
+    s = u * 0.12
+    p = skia.Path()
+    p.addArc(skia.Rect.MakeLTRB(-s, -s * 0.9, s, s * 0.9), 180, 180)
+    p.close()
+    _f(c, p, "#3FB8AC", u)
+    _f(c, rrect_path(s * 0.2, -s * 0.12, s * 1.6, s * 0.08, s * 0.08), "#2E8F87", u, band=False)
+
+
+def coin(c, u, st):
+    r = u * 0.025
+    _f(c, ellipse_path(0, 0, r, r), "#E8C25A", u, band=False, k=0.7)
+    c.drawCircle(0, 0, r * 0.55, P_line(lw(u, 0.4), "#B8912E"))
+
+
+def orange(c, u, st):
+    r = u * 0.05
+    _f(c, ellipse_path(0, 0, r, r), "#F59A3E", u, band=False, k=0.8)
+    c.drawCircle(-r * 0.1, -r * 0.85, r * 0.15, P_fill("#7CC2A0"))
+
+
+def orange_bag(c, u, st):
+    s = u * 0.14
+    for i, (x, y) in enumerate([(-0.5, 0.3), (0.5, 0.3), (0, -0.2), (-0.4, -0.5), (0.45, -0.45), (0, 0.65)]):
+        orange(c, u * 1.05, st) if False else None
+        c.save(); c.translate(x * s, y * s); orange(c, u, st); c.restore()
+    # rede
+    p = skia.Path()
+    p.addOval(skia.Rect.MakeLTRB(-s * 1.05, -s * 1.0, s * 1.05, s * 1.05))
+    c.drawPath(p, P_line(lw(u, 0.5), "#D9705F"))
+    for k in range(-3, 4):
+        c.drawLine(k * s * 0.3, -s * 0.95, k * s * 0.3, s, P_line(lw(u, 0.35), "#D9705F", a=160))
+    c.drawLine(0, -s * 1.0, 0, -s * 1.35, P_line(lw(u, 0.8), "#D9705F"))
+
+
+def watermelon(c, u, st):
+    rx, ry = u * 0.3, u * 0.22
+    _f(c, ellipse_path(0, 0, rx, ry), "#5FAE6E", u)
+    e = ellipse_path(0, 0, rx, ry)
+    c.save(); c.clipPath(e, doAntiAlias=True)
+    for k in range(-4, 5):
+        p = skia.Path(); p.moveTo(k * rx * 0.25, -ry); p.quadTo(k * rx * 0.25 + rx * 0.12, 0, k * rx * 0.25, ry)
+        c.drawPath(p, P_line(u * 0.03, "#3F8A55"))
+    c.restore()
+    c.drawPath(e, P_line(lw(u)))
+
+
+def star(c, u, st):
+    R = u * st.get("R", 0.32)
+    p = skia.Path()
+    for k in range(10):
+        a = -math.pi / 2 + k * math.pi / 5
+        r = R if k % 2 == 0 else R * 0.45
+        (p.moveTo if k == 0 else p.lineTo)(math.cos(a) * r, math.sin(a) * r)
+    p.close()
+    glow = st.get("glow", 0.0)
+    if glow > 0:
+        pg = skia.Paint(AntiAlias=True, Color=C("#FFE48A", int(120 * glow)))
+        pg.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, R * 0.6))
+        c.drawCircle(0, 0, R * 1.3, pg)
+    filled(c, p, "#FFC94A", 1, outline=lw(u, 1.2), band=True)
+
+
+def elastic(c, u, st):
+    """Elástico amarelo solto (anel franzido)."""
+    r = u * 0.045
+    p = skia.Path()
+    for k in range(25):
+        a = 2 * math.pi * k / 24
+        rr = r * (1 + 0.12 * math.sin(a * 8))
+        (p.moveTo if k == 0 else p.lineTo)(math.cos(a) * rr, math.sin(a) * rr * 0.8)
+    p.close()
+    c.drawPath(p, P_line(u * 0.03, "#321A38"))
+    c.drawPath(p, P_line(u * 0.02, "#FFC94A"))
+
+
+def pencil(c, u, st):
+    L = u * 0.17
+    _f(c, rrect_path(-L / 2, -u * 0.012, L / 2, u * 0.012, u * 0.008), "#FFC94A", u, band=False, k=0.7)
+    tip = skia.Path(); tip.moveTo(L / 2, -u * 0.012); tip.lineTo(L / 2 + u * 0.03, 0); tip.lineTo(L / 2, u * 0.012); tip.close()
+    _f(c, tip, "#F3D9B8", u, band=False, k=0.6)
+    c.drawRect(skia.Rect.MakeLTRB(-L / 2 - u * 0.012, -u * 0.012, -L / 2, u * 0.012), P_fill("#F08A78"))
+
+
+def cashbox(c, u, st):
+    _f(c, rrect_path(-u * 0.15, -u * 0.07, u * 0.15, u * 0.07, u * 0.02), "#3FB8AC", u)
+
+
+def cart(c, u, st):
+    """Carrinho de feira (puxado pela alça)."""
+    s = u * 0.5
+    _f(c, rrect_path(-s * 0.45, -s * 1.1, s * 0.45, s * 0.2, s * 0.08), "#3FB8AC", u)
+    for k in range(4):
+        c.drawLine(-s * 0.45, -s * 0.85 + k * s * 0.28, s * 0.45, -s * 0.85 + k * s * 0.28, P_line(lw(u, 0.5), "#2E8F87"))
+    c.drawLine(s * 0.45, -s * 1.1, s * 0.75, -s * 1.6, P_line(lw(u, 1.8)))
+    for x in (-s * 0.3, s * 0.3):
+        _f(c, ellipse_path(x, s * 0.35, s * 0.17, s * 0.17), "#5B5367", u, band=False)
+    for k, col in enumerate(("#F59A3E", "#9BC53D", "#F4D35E")):
+        c.drawCircle(-s * 0.25 + k * s * 0.25, -s * 1.15, s * 0.13, P_fill(col))
+        c.drawCircle(-s * 0.25 + k * s * 0.25, -s * 1.15, s * 0.13, P_line(lw(u, 0.6)))
+
+
+def mic(c, u, st):
+    c.drawLine(0, 0, 0, u * 0.3, P_line(lw(u, 1.5)))
+    _f(c, ellipse_path(0, -u * 0.03, u * 0.035, u * 0.045), "#5B5367", u, band=False)
+
+
+def switch(c, u, st):
+    _f(c, rrect_path(-u * 0.08, -u * 0.06, u * 0.08, u * 0.06, u * 0.02), "#F6EEE2", u, band=False)
+    on = st.get("on", 0)
+    _f(c, rrect_path(-u * 0.025, -u * 0.045 + (0 if on else u * 0.04), u * 0.025, u * 0.005 + (0 if on else u * 0.04),
+                     u * 0.01), "#F08A78", u, band=False, k=0.6)
+
+
+def puddle(c, u, st):
+    """Poça de leite grudada no teto (pendendo pra baixo, de cabeça pra baixo)."""
+    w = u * st.get("w", 0.4)
+    p = skia.Path()
+    p.moveTo(-w / 2, 0)
+    p.cubicTo(-w * 0.45, w * 0.08, -w * 0.2, w * 0.12, 0, w * 0.1)
+    p.cubicTo(w * 0.2, w * 0.13, w * 0.45, w * 0.07, w / 2, 0)
+    p.close()
+    _f(c, p, "#FBF8F3", u, band=False, k=0.8)
+
+
+def drop(c, u, st):
+    r = u * 0.018
+    p = skia.Path()
+    p.moveTo(0, r * 2.0)
+    p.cubicTo(r * 1.2, r * 0.6, r * 1.0, -r, 0, -r)
+    p.cubicTo(-r * 1.0, -r, -r * 1.2, r * 0.6, 0, r * 2.0)
+    col = st.get("col", "#FBF8F3")
+    _f(c, p, col, u, band=False, k=0.6)
+
+
+def blanket(c, u, st):
+    """Cobertor da cama do quarto (sobreposto ao personagem deitado)."""
+    w, h = u * st.get("w", 1.5), u * st.get("h", 0.22)
+    p = skia.Path()
+    p.moveTo(-w / 2, -h * 0.35)
+    p.cubicTo(-w * 0.2, -h * 0.7 - st.get("bump", 0) * u * 0.12, w * 0.2, -h * 0.55, w / 2, -h * 0.4)
+    p.lineTo(w / 2 + u * 0.04, h / 2)
+    p.lineTo(-w / 2 - u * 0.02, h / 2)
+    p.close()
+    _f(c, p, "#F2B7A8", u)
+    c.drawLine(-w * 0.45, h * 0.05, w * 0.45, h * 0.05, P_line(lw(u, 0.5), "#D9705F", a=150))
+
+
+def poster(c, u, st):
+    """Cartaz do concurso, com desenho do Tião (árvore e estrela)."""
+    w, h = u * 0.95, u * 0.7
+    _f(c, rrect_path(-w / 2, -h / 2, w / 2, h / 2, u * 0.015), "#FBF8F3", u, band=False)
+    # árvore desenhada a lápis de cor
+    tri = skia.Path(); tri.moveTo(-w * 0.32, h * 0.32); tri.lineTo(-w * 0.12, -h * 0.25); tri.lineTo(w * 0.08, h * 0.32); tri.close()
+    c.drawPath(tri, P_fill("#5FAE6E"))
+    c.drawPath(tri, P_line(lw(u, 0.6), "#3F8A55"))
+    c.save(); c.translate(-w * 0.12, -h * 0.3); star(c, u, {"R": 0.07}); c.restore()
+    for k, (x, y) in enumerate([(-0.2, 0.15), (-0.08, 0.05), (-0.15, -0.05), (0.0, 0.2)]):
+        c.drawCircle(x * w, y * h, u * 0.012, P_fill(("#F08A78", "#3FB8AC", "#FFC94A", "#F08A78")[k]))
+    font = st["font"]
+    f1 = skia.Font(font, u * 0.085)
+    f2 = skia.Font(font, u * 0.06)
+    pt = P_fill("#321A38")
+    c.drawString("HOJE 20h", w * 0.02, -h * 0.12, f1, pt)
+    c.drawString("ESTRELA:", w * 0.02, h * 0.08, f2, pt)
+    c.drawString("TIÃO", w * 0.02, h * 0.25, f1, P_fill("#D9705F"))
+
+
+def door(c, u, st):
+    """Porta (2D) sobre a porta do cenário; open 0..1 gira na dobradiça da direita."""
+    w, h = u * st.get("w", 0.9), u * st.get("h", 2.06)
+    op = st.get("open", 0.0)
+    col = st.get("col", "#F4BFB2")
+    if op > 0.01:
+        c.drawRect(skia.Rect.MakeLTRB(-w / 2, -h, w / 2, 0), P_fill("#6A4E5E"))
+    ww = w * max(0.08, 1 - op * 0.92)
+    _f(c, rrect_path(w / 2 - ww, -h, w / 2, 0, u * 0.01), col, u, band=False)
+    kx = w / 2 - ww + ww * 0.12
+    c.drawCircle(kx, -h * 0.48, u * 0.04, P_fill("#FFC94A"))
+    c.drawCircle(kx, -h * 0.48, u * 0.04, P_line(lw(u, 0.7)))
+
+
+def awning(c, u, st):
+    """Toldo listrado da barraca. bulge 0..1 estufa pra cima; rip 0..1 rasga."""
+    w, h = u * 2.7, u * 0.35
+    b = st.get("bulge", 0.0)
+    rip = st.get("rip", 0.0)
+    path = skia.Path()
+    top = -h / 2 - b * u * 0.9
+    path.moveTo(-w / 2, h / 2)
+    path.cubicTo(-w / 2, top, w / 2, top, w / 2, h / 2)
+    # bainha com recortes
+    n = 9
+    for k in range(n, -1, -1):
+        x = -w / 2 + w * k / n
+        path.lineTo(x, h / 2 + (u * 0.08 if k % 2 else 0))
+    path.close()
+    c.save(); c.clipPath(path, doAntiAlias=True)
+    c.drawPath(path, P_fill("#F08A78"))
+    for k in range(-6, 7, 2):
+        sp = skia.Path()
+        sp.moveTo(k * w / 12, h)
+        sp.cubicTo(k * w / 12 * 0.7, top, (k + 1) * w / 12 * 0.7, top, (k + 1) * w / 12, h)
+        sp.close()
+        c.drawPath(sp, P_fill("#FBF8F3"))
+    sh = skia.Path(path); sh.offset(-u * 0.1, -u * 0.05)
+    c.drawColor(C("#321A38", 40))
+    c.restore()
+    if rip > 0:
+        rp = skia.Path()
+        rx = st.get("rip_x", 0.0) * u
+        rp.moveTo(rx, top * 0.6)
+        for k in range(6):
+            rp.lineTo(rx + (k % 2 - 0.5) * u * 0.12 * rip, top * 0.6 + k * u * 0.06 * rip)
+        c.drawPath(rp, P_line(u * 0.08 * rip, "#321A38"))
+    c.drawPath(path, P_line(lw(u, 1.3)))
+
+
+def ladder(c, u, st):
+    h = u * st.get("h", 2.5)
+    for x in (-u * 0.2, u * 0.2):
+        c.drawLine(x, 0, x * 0.8, -h, P_line(lw(u, 2.5)))
+        c.drawLine(x, 0, x * 0.8, -h, P_line(lw(u, 1.2), "#C9C3C8"))
+    for k in range(1, int(st.get("h", 2.5) / 0.3)):
+        y = -k * u * 0.3
+        c.drawLine(-u * 0.19, y, u * 0.19, y, P_line(lw(u, 1.0), "#8C8592"))
+
+
+def speedlines(c, u, st):
+    n = st.get("n", 3)
+    L = u * st.get("L", 0.4)
+    for k in range(n):
+        x = (k - (n - 1) / 2) * u * 0.06
+        c.drawLine(x, 0, x, L, P_line(lw(u, 0.7), "#321A38", a=150))
+
+
+DRAW = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in (
+    "lw", "C", "P_fill", "P_line", "filled", "capsule", "rrect_path", "ellipse_path", "shade", "light")}
+# tamanho aproximado (metros, meia-altura) para encostar no teto
+HALF_H = {"clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
+          "flake": 0.02, "milk": 0.13, "toast": 0.1, "spoon": 0.05, "remote": 0.09, "cushion": 0.2, "sneaker": 0.06,
+          "trash_bag": 0.2, "purse": 0.05, "ball": 0.11, "wrapper": 0.03, "cap": 0.06, "coin": 0.025,
+          "orange": 0.05, "orange_bag": 0.15, "watermelon": 0.22, "star": 0.3, "elastic": 0.04, "pencil": 0.02,
+          "drop": 0.02, "plate": 0.02, "bowl": 0.03}

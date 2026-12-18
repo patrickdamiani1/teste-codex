@@ -1,0 +1,639 @@
+"""Personagens vetoriais 2D articulados, desenhados com Skia.
+
+Cada personagem é um esqueleto simples (quadril, tronco, cabeça, 2 braços com
+cotovelo e mão, 2 pernas com joelho) com partes desenhadas separadamente.
+Coordenadas do modelo: unidades onde a altura total ≈ 100; y negativo é para
+cima; +x é "para a frente" (o lado para onde o personagem olha).
+"""
+import math
+import skia
+
+PLUM = 0xFF321A38
+
+
+def C(h, a=255):
+    h = h.lstrip("#")
+    return skia.Color(int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), a)
+
+
+def mix(c1, c2, t):
+    a = [int(c1[i:i + 2], 16) for i in (1, 3, 5)]
+    b = [int(c2[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{int(x + (y - x) * t):02X}" for x, y in zip(a, b))
+
+
+def shade(h, k=0.22):
+    return mix(h, "#4A2A55", k)
+
+
+def light(h, k=0.35):
+    return mix(h, "#FFF8EC", k)
+
+
+def P_fill(h, a=255):
+    p = skia.Paint(AntiAlias=True, Color=C(h, a) if isinstance(h, str) else h)
+    p.setStyle(skia.Paint.kFill_Style)
+    return p
+
+
+def P_line(w, h="#321A38", cap=skia.Paint.kRound_Cap, a=255):
+    p = skia.Paint(AntiAlias=True, Color=C(h, a), StrokeWidth=w)
+    p.setStyle(skia.Paint.kStroke_Style)
+    p.setStrokeCap(cap)
+    p.setStrokeJoin(skia.Paint.kRound_Join)
+    return p
+
+
+OUT = 2.6   # contorno externo (unidades do modelo)
+INN = 1.3   # linhas internas
+
+
+def filled(canvas, path, base, ls=1, outline=OUT, band=True, hl=True):
+    """Preenche com cor base + faixa de sombra do lado oposto à luz + brilho suave."""
+    canvas.drawPath(path, P_fill(base))
+    if band:
+        b = path.getBounds()
+        d = max(b.width(), b.height()) * 0.16
+        canvas.save()
+        canvas.clipPath(path, doAntiAlias=True)
+        sh = skia.Path(path)
+        # a região que NÃO é coberta pelo caminho deslocado para a luz vira sombra
+        sh.offset(-ls * d, -d * 0.35)
+        canvas.drawColor(C(shade(base)))
+        canvas.drawPath(sh, P_fill(base))
+        if hl:
+            cx = b.centerX() - ls * b.width() * 0.22
+            cy = b.top() + b.height() * 0.28
+            canvas.drawOval(skia.Rect.MakeXYWH(cx - b.width() * 0.16, cy - b.height() * 0.12,
+                                               b.width() * 0.32, b.height() * 0.24), P_fill(light(base), 120))
+        canvas.restore()
+    if outline:
+        canvas.drawPath(path, P_line(outline))
+
+
+def capsule(canvas, pts, w, base, ls=1, outline=OUT):
+    """Membro como traço grosso com contorno (sombra em traço mais fino deslocado)."""
+    path = skia.Path()
+    path.moveTo(*pts[0])
+    for p in pts[1:]:
+        path.lineTo(*p)
+    if outline:
+        canvas.drawPath(path, P_line(w + outline * 2))
+    canvas.drawPath(path, P_line(w, shade(base)))
+    sp = skia.Path(path)
+    sp.offset(-ls * w * 0.16, -w * 0.06)
+    canvas.save()
+    canvas.drawPath(sp, P_line(w * 0.72, base))
+    canvas.restore()
+
+
+def ellipse_path(cx, cy, rx, ry):
+    p = skia.Path()
+    p.addOval(skia.Rect.MakeLTRB(cx - rx, cy - ry, cx + rx, cy + ry))
+    return p
+
+
+def rrect_path(l, t, r, b, rad):
+    p = skia.Path()
+    p.addRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB(l, t, r, b), rad, rad))
+    return p
+
+
+# ------------------------------------------------------------------ fichas
+SPECS = {
+    "tiao": dict(
+        name="Tião", height_m=1.35,
+        skin="#F6CDB3", hair="#6B3F27", top="#F07D6A", bottom="#2FAFA3", shoe="#FBF8F3",
+        pajama="#EDE3F2", cheek="#F09A8C",
+        hip_y=-28, sh_y=-54, neck_y=-58, head_cy=-81, head_r=22,
+        torso_w=(27, 25), hip_x=6, sh_x=10, arm=(13, 12), arm_w=7.2, leg=(14, 13), leg_w=8.5,
+        sleeve="long", hair_style="curly", pencil=True,
+    ),
+    "bia": dict(
+        name="Bia", height_m=1.62,
+        skin="#F6CDB3", hair="#6B3F27", top="#3FB8AC", bottom="#6B5B95", shoe="#FBF8F3",
+        cheek="#F09A8C",
+        hip_y=-41, sh_y=-69, neck_y=-73, head_cy=-91, head_r=15.5,
+        torso_w=(21, 22), hip_x=5, sh_x=9, arm=(16, 15), arm_w=5.6, leg=(20, 19), leg_w=7.0,
+        sleeve="short", hair_style="pony", pencil=False,
+    ),
+    "cida": dict(
+        name="Dona Cida", height_m=1.52,
+        skin="#8E5636", hair="#D3CBD6", top="#2E8F87", bottom="#2E8F87", shoe="#8C6A5A",
+        apron="#F08A78", cheek="#B8604E",
+        hip_y=-34, sh_y=-63, neck_y=-67, head_cy=-85.5, head_r=17,
+        torso_w=(34, 29), hip_x=6, sh_x=12, arm=(15, 14), arm_w=7.0, leg=(17, 16), leg_w=8.0,
+        sleeve="short", hair_style="bun", pencil=False,
+    ),
+}
+
+DEFAULT_POSE = dict(
+    x=0.0, y=0.0, scale=1.0, facing=1.0, tilt=0.0, lean=0.0, squash=1.0, lift=0.0,
+    head_rot=0.0, head_turn=0.0, gaze_x=0.0, gaze_y=0.0,
+    brow=0.0, brow_ang=0.0, lid=0.0, eyes="open",
+    mouth="smile", talk=0.0, vowel="a",
+    ls=-6.0, le=12.0, rs=14.0, re=14.0, hand_l="open", hand_r="open",
+    legs="stand", walk=0.0, lt=0.0, lk=0.0, rt=0.0, rk=0.0,
+    reach=1.0, outfit="casual", feet="shoe", cap=0.0, pencil=1.0, hair="normal", visible=1.0,
+)
+
+
+def _dir(a):
+    r = math.radians(a)
+    return math.sin(r), math.cos(r)
+
+
+class Rig:
+    def __init__(self, key, px_per_m):
+        self.key = key
+        self.s = SPECS[key]
+        self.px_per_m = px_per_m
+
+    # ---------------------------------------------------------- matrizes
+    def matrices(self, p):
+        s = self.s
+        unit = self.px_per_m * s["height_m"] / 100.0 * p["scale"]
+        f = p["facing"]
+        fx = math.copysign(max(abs(f), 0.12), f if f != 0 else 1)
+        sq = p["squash"]
+        M0 = skia.Matrix()
+        M0.preTranslate(p["x"], p["y"] - p["lift"])
+        M0.preRotate(p["tilt"])
+        M0.preScale(fx * unit / math.sqrt(sq), unit * sq)
+        # balanço do andar
+        bob = 0.0
+        if p["legs"] == "stand" and p["walk"]:
+            bob = -abs(math.cos(p["walk"])) * 1.6 + 0.8
+        Mb = skia.Matrix(); Mb.setConcat(M0, skia.Matrix())
+        Mb.preTranslate(0, s["hip_y"] + bob)
+        Mb.preRotate(p["lean"])
+        Mb.preTranslate(0, -s["hip_y"])
+        Mh = skia.Matrix(); Mh.setConcat(Mb, skia.Matrix())
+        Mh.preTranslate(0, s["neck_y"])
+        Mh.preRotate(p["head_rot"])
+        Mh.preTranslate(0, -s["neck_y"])
+        return M0, Mb, Mh, unit, (1 if fx > 0 else -1)
+
+    def arm_points(self, p, side):
+        s = self.s
+        sx = s["sh_x"] * (1 if side == "r" else -1) * 0.55
+        a1 = p[side + "s"]
+        a2 = a1 + p[side + "e"]
+        L1, L2 = s["arm"]
+        L1 *= p["reach"]; L2 *= p["reach"]
+        S = (sx, s["sh_y"] + 2)
+        d1 = _dir(a1)
+        E = (S[0] + L1 * d1[0], S[1] + L1 * d1[1])
+        d2 = _dir(a2)
+        W = (E[0] + L2 * d2[0], E[1] + L2 * d2[1])
+        H = (W[0] + 3.2 * d2[0], W[1] + 3.2 * d2[1])
+        return S, E, W, H, a2
+
+    def leg_points(self, p, side):
+        s = self.s
+        hx = s["hip_x"] * (1 if side == "r" else -1) * 0.6
+        t1, k = p[side + "t"], p[side + "k"]
+        if p["legs"] == "sit":
+            t1 += 90; k += 90
+        elif p["legs"] == "stand" and p["walk"]:
+            ph = p["walk"] + (0 if side == "r" else math.pi)
+            t1 += 26 * math.sin(ph)
+            k += 34 * max(0.0, math.cos(ph))
+        L1, L2 = s["leg"]
+        Hp = (hx, s["hip_y"])
+        d1 = _dir(t1)
+        K = (Hp[0] + L1 * d1[0], Hp[1] + L1 * d1[1])
+        d2 = _dir(t1 - k)
+        A = (K[0] + L2 * d2[0], K[1] + L2 * d2[1])
+        return Hp, K, A
+
+    def hand_world(self, p, side="r"):
+        M0, Mb, Mh, unit, ls = self.matrices(p)
+        S, E, W, H, a2 = self.arm_points(p, side)
+        pt = Mb.mapXY(*H)
+        return (pt.x(), pt.y())
+
+    def head_world(self, p):
+        M0, Mb, Mh, unit, ls = self.matrices(p)
+        pt = Mh.mapXY(0, self.s["head_cy"])
+        return (pt.x(), pt.y())
+
+    def head_radius_px(self, p):
+        return self.s["head_r"] * self.px_per_m * self.s["height_m"] / 100.0 * p["scale"]
+
+    # ---------------------------------------------------------- desenho
+    def draw(self, canvas, p, shadow_y=None, held=None):
+        """held: lista de (lado, função(canvas)) desenhada na mão, em coordenadas da mão."""
+        if p["visible"] < 0.5:
+            return
+        s = self.s
+        M0, Mb, Mh, unit, ls = self.matrices(p)
+        # sombra de contato no chão
+        if shadow_y is not None and p["legs"] != "hidden":
+            h = max(0.0, shadow_y - p["y"] + p["lift"])
+            k = max(0.25, 1 - h / (unit * 120))
+            w = unit * 30 * k
+            canvas.drawOval(skia.Rect.MakeXYWH(p["x"] - w / 2, shadow_y - w * 0.09, w, w * 0.18),
+                            P_fill("#321A38", int(60 * k)))
+        held = held or []
+        canvas.save()
+        canvas.concat(M0)
+        if p["legs"] != "hidden":
+            self._leg(canvas, p, "l", ls, back=True)
+        canvas.restore()
+
+        canvas.save()
+        canvas.concat(Mb)
+        self._arm(canvas, p, "l", ls, held, back=True)
+        canvas.restore()
+
+        if p["hair"] == "poof" or s["hair_style"] == "pony":
+            canvas.save(); canvas.concat(Mh); self._hair_back(canvas, p, ls); canvas.restore()
+
+        canvas.save()
+        canvas.concat(M0)
+        if p["legs"] != "hidden":
+            self._leg(canvas, p, "r", ls)
+        canvas.restore()
+
+        canvas.save()
+        canvas.concat(Mb)
+        self._torso(canvas, p, ls)
+        canvas.restore()
+
+        raised = p["rs"] > 125 and p["rs"] + p["re"] > 125
+        if raised:
+            canvas.save()
+            canvas.concat(Mb)
+            self._arm(canvas, p, "r", ls, held)
+            canvas.restore()
+        canvas.save()
+        canvas.concat(Mb)
+        nw = s["head_r"] * 0.42
+        neck = rrect_path(-nw / 2, s["head_cy"] + s["head_r"] * 0.6, nw / 2, s["sh_y"] + 3, nw * 0.3)
+        filled(canvas, neck, shade(s["skin"], 0.18), ls, band=False)
+        canvas.restore()
+        canvas.save()
+        canvas.concat(Mh)
+        self._head(canvas, p, ls)
+        canvas.restore()
+
+        if not raised:
+            canvas.save()
+            canvas.concat(Mb)
+            self._arm(canvas, p, "r", ls, held)
+            canvas.restore()
+
+    # pernas
+    def _leg(self, canvas, p, side, ls, back=False):
+        s = self.s
+        Hp, K, A = self.leg_points(p, side)
+        w = s["leg_w"]
+        legc = s["skin"]
+        if self.key == "bia":
+            capsule(canvas, [Hp, K, A], w, shade(s["bottom"], 0.12 if back else 0), ls)
+        elif self.key == "cida":
+            capsule(canvas, [Hp, K, A], w * 0.85, shade(legc, 0.12 if back else 0), ls)
+        else:
+            if p["outfit"] == "pajama":
+                capsule(canvas, [Hp, K, A], w, shade(s["pajama"], 0.12 if back else 0), ls)
+            else:
+                capsule(canvas, [Hp, K, A], w * 0.86, shade(legc, 0.12 if back else 0), ls)
+                # bermuda
+                mid = (Hp[0] + (K[0] - Hp[0]) * 0.75, Hp[1] + (K[1] - Hp[1]) * 0.75)
+                capsule(canvas, [Hp, mid], w * 1.25, shade(s["bottom"], 0.12 if back else 0), ls)
+        # pé
+        feet = p["feet"]
+        col = s["shoe"] if feet == "shoe" else ("#F6EEE2" if feet == "sock" else s["skin"])
+        col = shade(col, 0.12) if back else col
+        fl = 9.5 if self.key != "bia" else 9.0
+        path = rrect_path(A[0] - 2.5, A[1] - 3.2, A[0] + fl, A[1] + 2.4, 3.0)
+        filled(canvas, path, col, ls, band=False)
+        if feet == "shoe":
+            canvas.drawLine(A[0] - 2.2, A[1] + 1.3, A[0] + fl - 0.5, A[1] + 1.3, P_line(INN))
+
+    # tronco
+    def _torso(self, canvas, p, ls):
+        s = self.s
+        wh, ws = s["torso_w"]
+        hy, sy = s["hip_y"], s["sh_y"]
+        path = skia.Path()
+        if self.key == "cida":
+            # vestido em forma de sino
+            path.moveTo(-ws / 2, sy + 2)
+            path.cubicTo(-ws / 2 - 4, sy + 14, -wh / 2 - 3, hy - 4, -wh / 2 - 4, hy + 9)
+            path.lineTo(wh / 2 + 4, hy + 9)
+            path.cubicTo(wh / 2 + 3, hy - 4, ws / 2 + 4, sy + 14, ws / 2, sy + 2)
+            path.cubicTo(ws / 4, sy - 3, -ws / 4, sy - 3, -ws / 2, sy + 2)
+            path.close()
+            filled(canvas, path, s["top"], ls)
+            # avental
+            ap = rrect_path(-wh / 2 + 6, sy + 10, wh / 2 - 2, hy + 7, 5)
+            filled(canvas, ap, s["apron"], ls, outline=INN + 0.6)
+            canvas.drawLine(-wh / 2 + 6, sy + 11, -ws / 2 + 2, sy + 2, P_line(INN, "#D9705F"))
+            canvas.drawLine(wh / 2 - 2, sy + 11, ws / 2 - 2, sy + 2, P_line(INN, "#D9705F"))
+            pk = rrect_path(-2, hy - 8, 9, hy + 1, 2)
+            canvas.drawPath(pk, P_line(INN))
+            # apito
+            canvas.drawLine(-3, sy, 2, sy + 9, P_line(0.8, "#8C7F90"))
+            canvas.drawLine(5, sy, 2, sy + 9, P_line(0.8, "#8C7F90"))
+            wp = rrect_path(0, sy + 8, 6, sy + 11.5, 1.5)
+            filled(canvas, wp, "#C9C3C8", ls, outline=0.9, band=False)
+            return
+        bot = hy + (4 if self.key == "tiao" else 3)
+        path.moveTo(-ws / 2, sy + 1)
+        path.cubicTo(-ws / 2 - 2, sy + 10, -wh / 2 - 1.5, hy - 6, -wh / 2, bot)
+        path.lineTo(wh / 2, bot)
+        path.cubicTo(wh / 2 + 1.5, hy - 6, ws / 2 + 2, sy + 10, ws / 2, sy + 1)
+        path.cubicTo(ws / 4, sy - 3.5, -ws / 4, sy - 3.5, -ws / 2, sy + 1)
+        path.close()
+        col = s["top"]
+        if self.key == "tiao" and p["outfit"] == "pajama":
+            col = s["pajama"]
+        filled(canvas, path, col, ls)
+        if self.key == "tiao":
+            if p["outfit"] == "pajama":
+                canvas.save(); canvas.clipPath(path, doAntiAlias=True)
+                for i in range(-3, 4):
+                    for j in range(0, 5):
+                        canvas.drawCircle(i * 6 + (j % 2) * 3, sy + 4 + j * 6, 1.1, P_fill("#F08A78", 200))
+                canvas.restore()
+            else:
+                # capuz e bolso do moletom
+                canvas.drawArc(skia.Rect.MakeLTRB(-ws / 2 + 2, sy - 4, ws / 2 - 2, sy + 7), 10, 160, False, P_line(INN))
+                canvas.drawLine(-7, hy - 3, 8, hy - 3, P_line(INN))
+                canvas.drawLine(-2, sy + 6, -2.5, sy + 12, P_line(0.9, "#FBF8F3"))
+                canvas.drawLine(3, sy + 6, 3.5, sy + 12, P_line(0.9, "#FBF8F3"))
+        elif self.key == "bia":
+            # calça começa no quadril
+            band = rrect_path(-wh / 2, hy - 2, wh / 2, bot + 1, 3)
+            filled(canvas, band, s["bottom"], ls, outline=INN + 0.8, band=False)
+            canvas.drawArc(skia.Rect.MakeLTRB(-5, sy - 2, 5, sy + 4), 10, 160, False, P_line(INN))
+
+    # braços
+    def _arm(self, canvas, p, side, ls, held, back=False):
+        s = self.s
+        S, E, W, H, a2 = self.arm_points(p, side)
+        w = s["arm_w"]
+        top = s["top"]
+        if self.key == "tiao" and p["outfit"] == "pajama":
+            top = s["pajama"]
+        dk = 0.12 if back else 0.0
+        if s["sleeve"] == "long":
+            capsule(canvas, [S, E, W], w, shade(top, dk), ls)
+        else:
+            capsule(canvas, [S, E, W], w * 0.82, shade(s["skin"], dk), ls)
+            mid = (S[0] + (E[0] - S[0]) * 0.6, S[1] + (E[1] - S[1]) * 0.6)
+            capsule(canvas, [S, mid], w * 1.15, shade(top, dk), ls)
+        canvas.save()
+        canvas.translate(*W)
+        canvas.rotate(-a2)
+        for hs, fn in held:
+            if hs == side:
+                fn(canvas)
+        self._hand(canvas, p["hand_" + side], shade(s["skin"], dk), ls)
+        canvas.restore()
+
+    def _hand(self, canvas, shape, col, ls):
+        # coordenadas da mão: +y ao longo do antebraço, +x para a frente
+        if shape == "fist":
+            filled(canvas, ellipse_path(0, 3.6, 4.0, 4.0), col, ls, outline=OUT - 0.6, band=False)
+            canvas.drawLine(1.0, 2.2, 3.0, 4.2, P_line(INN * 0.8))
+            return
+        if shape == "point":
+            capsule(canvas, [(1.5, 4), (2.0, 10.5)], 2.3, col, ls, outline=OUT - 1.0)
+            filled(canvas, ellipse_path(0, 3.6, 3.8, 3.8), col, ls, outline=OUT - 0.6, band=False)
+            return
+        if shape == "grip":
+            filled(canvas, ellipse_path(0, 3.8, 4.2, 4.0), col, ls, outline=OUT - 0.6, band=False)
+            capsule(canvas, [(2.2, 1.6), (4.4, 3.4)], 2.2, col, ls, outline=OUT - 1.0)
+            return
+        # mão aberta: palma + 3 dedos + polegar (sempre 4 dedos)
+        for ang in (-22, 0, 22):
+            d = _dir(ang)
+            capsule(canvas, [(d[0] * 2.5, 3.5 + d[1] * 2.5), (d[0] * 7.4, 3.5 + d[1] * 6.6)], 2.3, col, ls, outline=OUT - 1.0)
+        capsule(canvas, [(2.4, 2.4), (5.6, 1.4)], 2.3, col, ls, outline=OUT - 1.0)
+        filled(canvas, ellipse_path(0, 3.6, 3.9, 3.6), col, ls, outline=OUT - 0.6, band=False)
+
+    # cabelo de trás
+    def _hair_back(self, canvas, p, ls):
+        s = self.s
+        r, cy = s["head_r"], s["head_cy"]
+        if p["hair"] == "poof":
+            path = skia.Path()
+            for i in range(14):
+                a = 2 * math.pi * i / 14
+                path.addCircle(math.cos(a) * r * 1.05, cy - r * 0.35 + math.sin(a) * r * 0.95, r * 0.62)
+            path.addCircle(0, cy - r * 0.35, r * 1.3)
+            path = skia.Op(path, skia.Path(), skia.PathOp.kUnion_PathOp) or path
+            filled(canvas, path, s["hair"], ls)
+            return
+        # rabo de cavalo
+        off = -r * 0.25
+        pony = skia.Path()
+        pony.moveTo(-r * 0.7 + off, cy - r * 0.75)
+        pony.cubicTo(-r * 1.9 + off, cy - r * 0.9, -r * 2.0 + off, cy + r * 0.6, -r * 1.25 + off, cy + r * 1.2)
+        pony.cubicTo(-r * 1.15 + off, cy + r * 0.4, -r * 1.0 + off, cy - r * 0.1, -r * 0.5 + off, cy - r * 0.35)
+        pony.close()
+        filled(canvas, pony, s["hair"], ls)
+        if p["hair"] == "normal":
+            # elástico amarelo (detalhe plantado)
+            canvas.save()
+            canvas.translate(-r * 0.82 + off, cy - r * 0.62)
+            canvas.rotate(-20)
+            filled(canvas, rrect_path(-2.6, -3.6, 2.6, 3.6, 2.2), "#FFC94A", ls, outline=INN + 0.4, band=False)
+            canvas.restore()
+
+    # cabeça
+    def _head(self, canvas, p, ls):
+        s = self.s
+        r, cy = s["head_r"], s["head_cy"]
+        turn = max(-1.0, min(1.0, 0.28 + p["head_turn"] * 0.5))
+        fx = turn * r * 0.42
+        # orelhas
+        ex = -r * 0.92 + fx * 0.6
+        filled(canvas, ellipse_path(ex, cy + r * 0.05, r * 0.2, r * 0.26), s["skin"], ls, band=False)
+        if turn < 0.55:
+            filled(canvas, ellipse_path(r * 0.92 + fx * 0.6, cy + r * 0.05, r * 0.18, r * 0.25), s["skin"], ls, band=False)
+        # lápis atrás da orelha
+        if s["pencil"] and p["pencil"] > 0.5 and p["cap"] < 0.5:
+            canvas.save(); canvas.translate(ex + 1, cy - r * 0.18); canvas.rotate(-58)
+            filled(canvas, rrect_path(-r * 0.62, -1.7, r * 0.5, 1.7, 1.2), "#FFC94A", ls, outline=INN + 0.4, band=False)
+            tip = skia.Path(); tip.moveTo(r * 0.5, -1.7); tip.lineTo(r * 0.78, 0); tip.lineTo(r * 0.5, 1.7); tip.close()
+            filled(canvas, tip, "#F3D9B8", ls, outline=INN, band=False)
+            canvas.drawCircle(r * 0.74, 0, 0.6, P_fill("#321A38"))
+            canvas.restore()
+        head = ellipse_path(0, cy, r * 1.0, r * 0.96)
+        filled(canvas, head, s["skin"], ls)
+        # bochechas
+        for sx in (-1, 1):
+            canvas.drawOval(skia.Rect.MakeXYWH(fx + sx * r * 0.48 - r * 0.16, cy + r * 0.22, r * 0.32, r * 0.18),
+                            P_fill(s["cheek"], 90))
+        self._face(canvas, p, ls, fx, r, cy)
+        self._hair_front(canvas, p, ls, fx, r, cy)
+
+    def _face(self, canvas, p, ls, fx, r, cy):
+        s = self.s
+        sep = r * 0.36
+        ey = cy - r * 0.08
+        rx, ry = r * 0.25, r * 0.31
+        if self.key == "cida":
+            rx, ry = r * 0.2, r * 0.24
+        gx, gy = p["gaze_x"], p["gaze_y"]
+        lid = max(0.0, min(1.0, p["lid"]))
+        for i, sx in enumerate((-1, 1)):
+            cx = fx + sx * sep - fx * 0.15 * sx
+            persp = 1 - 0.18 * sx * -1 * (fx / (r * 0.42) if r else 0) * -1
+            erx = rx * (0.86 if (sx < 0 and fx > 0) else 1.0)
+            eye = ellipse_path(cx, ey, erx, ry)
+            if p["eyes"] == "happy":
+                pth = skia.Path(); pth.moveTo(cx - erx, ey + ry * 0.2)
+                pth.quadTo(cx, ey - ry * 0.9, cx + erx, ey + ry * 0.2)
+                canvas.drawPath(pth, P_line(INN + 0.9))
+                continue
+            if lid > 0.97:
+                pth = skia.Path(); pth.moveTo(cx - erx, ey)
+                pth.quadTo(cx, ey + ry * 0.55, cx + erx, ey)
+                canvas.drawPath(pth, P_line(INN + 0.9))
+                by = ey - ry - r * 0.12 - p["brow"] * r * 0.14
+                canvas.save(); canvas.translate(cx, by); canvas.rotate(p["brow_ang"] * sx)
+                canvas.drawLine(-erx * 0.85, 0, erx * 0.85, 0, P_line(r * 0.1, "#321A38" if self.key != "cida" else "#8C7F90"))
+                canvas.restore()
+                if self.key == "cida":
+                    canvas.drawCircle(cx, ey, erx * 1.55, P_line(INN + 0.2))
+                continue
+            canvas.drawPath(eye, P_fill("#FFFDF8"))
+            canvas.save(); canvas.clipPath(eye, doAntiAlias=True)
+            px = cx + gx * erx * 0.45 + fx * 0.12
+            py = ey + gy * ry * 0.45
+            pr = rx * (0.55 if p["eyes"] != "small" else 0.32)
+            canvas.drawCircle(px, py, pr, P_fill("#321A38"))
+            canvas.drawCircle(px - pr * 0.35, py - pr * 0.4, pr * 0.32, P_fill("#FFFFFF"))
+            if lid > 0.02:
+                canvas.drawRect(skia.Rect.MakeLTRB(cx - erx - 1, ey - ry - 1, cx + erx + 1, ey - ry + lid * 2 * ry),
+                                P_fill(shade(s["skin"], 0.08)))
+            canvas.restore()
+            canvas.drawPath(eye, P_line(INN + 0.3))
+            if lid > 0.02:
+                yy = ey - ry + lid * 2 * ry
+                if lid < 0.98:
+                    w = erx * math.sqrt(max(0.0, 1 - ((yy - ey) / ry) ** 2))
+                    canvas.drawLine(cx - w, yy, cx + w, yy, P_line(INN + 0.3))
+                else:
+                    canvas.drawLine(cx - erx * 0.9, ey + ry * 0.2, cx + erx * 0.9, ey + ry * 0.2, P_line(INN + 0.4))
+            # sobrancelha
+            by = ey - ry - r * 0.12 - p["brow"] * r * 0.14
+            ang = p["brow_ang"] * sx
+            canvas.save(); canvas.translate(cx, by); canvas.rotate(ang)
+            col = "#321A38" if self.key != "cida" else "#8C7F90"
+            canvas.drawLine(-erx * 0.85, 0, erx * 0.85, 0, P_line(r * 0.1, col))
+            canvas.restore()
+            if self.key == "cida":
+                # óculos redondos
+                canvas.drawCircle(cx, ey, erx * 1.55, P_line(INN + 0.2))
+        if self.key == "cida":
+            canvas.drawLine(fx - sep * 0.4, ey, fx + sep * 0.4, ey, P_line(INN))
+        # nariz
+        nx = fx * 1.25
+        npth = skia.Path(); npth.moveTo(nx - r * 0.05, cy + r * 0.12)
+        npth.quadTo(nx + r * 0.13, cy + r * 0.2, nx - r * 0.02, cy + r * 0.28)
+        canvas.drawPath(npth, P_line(INN, mix(s["skin"], "#321A38", 0.55)))
+        self._mouth(canvas, p, fx * 1.1, cy + r * 0.5, r)
+
+    def _mouth(self, canvas, p, mx, my, r):
+        talk = max(0.0, min(1.0, p["talk"]))
+        m = p["mouth"]
+        lc = P_line(INN + 0.5)
+        if talk > 0.06 or m in ("o", "shout"):
+            if m == "o":
+                talk = max(talk, 0.55)
+            if m == "shout":
+                talk = max(talk, 0.9)
+            v = p["vowel"]
+            w = {"a": 0.3, "e": 0.36, "o": 0.2}.get(v, 0.3) * r
+            h = (0.06 + talk * 0.28) * r
+            if m == "o":
+                w = r * 0.17
+            path = skia.Path()
+            if m in ("smile", "grin") and v != "o":
+                path.moveTo(mx - w, my - h * 0.25)
+                path.cubicTo(mx - w * 0.6, my + h * 1.3, mx + w * 0.6, my + h * 1.3, mx + w, my - h * 0.25)
+                path.cubicTo(mx + w * 0.4, my - h * 0.45, mx - w * 0.4, my - h * 0.45, mx - w, my - h * 0.25)
+            else:
+                path.addOval(skia.Rect.MakeLTRB(mx - w, my - h * 0.55, mx + w, my + h * 0.85))
+            canvas.drawPath(path, P_fill("#5A2436"))
+            canvas.save(); canvas.clipPath(path, doAntiAlias=True)
+            canvas.drawOval(skia.Rect.MakeLTRB(mx - w * 0.6, my + h * 0.25, mx + w * 0.6, my + h * 1.2), P_fill("#E0707A"))
+            if talk > 0.35:
+                canvas.drawRect(skia.Rect.MakeLTRB(mx - w, my - h, mx + w, my - h * 0.3), P_fill("#FFFDF8"))
+            canvas.restore()
+            canvas.drawPath(path, lc)
+            return
+        path = skia.Path()
+        if m == "smile":
+            path.moveTo(mx - r * 0.24, my - r * 0.04)
+            path.quadTo(mx, my + r * 0.2, mx + r * 0.24, my - r * 0.04)
+            canvas.drawPath(path, lc)
+        elif m == "grin":
+            path.moveTo(mx - r * 0.3, my - r * 0.06)
+            path.cubicTo(mx - r * 0.2, my + r * 0.3, mx + r * 0.2, my + r * 0.3, mx + r * 0.3, my - r * 0.06)
+            path.close()
+            canvas.drawPath(path, P_fill("#5A2436"))
+            canvas.save(); canvas.clipPath(path, doAntiAlias=True)
+            canvas.drawRect(skia.Rect.MakeLTRB(mx - r, my - r, mx + r, my + r * 0.05), P_fill("#FFFDF8"))
+            canvas.restore()
+            canvas.drawPath(path, lc)
+        elif m == "frown":
+            path.moveTo(mx - r * 0.2, my + r * 0.08)
+            path.quadTo(mx, my - r * 0.1, mx + r * 0.2, my + r * 0.08)
+            canvas.drawPath(path, lc)
+        elif m == "grit":
+            rr = rrect_path(mx - r * 0.26, my - r * 0.08, mx + r * 0.26, my + r * 0.1, r * 0.05)
+            canvas.drawPath(rr, P_fill("#FFFDF8"))
+            canvas.drawLine(mx - r * 0.26, my + 0.01, mx + r * 0.26, my + 0.01, P_line(INN * 0.7))
+            canvas.drawPath(rr, lc)
+        elif m == "wavy":
+            path.moveTo(mx - r * 0.22, my)
+            path.cubicTo(mx - r * 0.1, my - r * 0.1, mx - r * 0.02, my + r * 0.1, mx + r * 0.06, my)
+            path.cubicTo(mx + r * 0.12, my - r * 0.08, mx + r * 0.18, my + r * 0.06, mx + r * 0.24, my)
+            canvas.drawPath(path, lc)
+        else:  # neutral
+            canvas.drawLine(mx - r * 0.14, my + r * 0.02, mx + r * 0.14, my + r * 0.02, lc)
+
+    def _hair_front(self, canvas, p, ls, fx, r, cy):
+        s = self.s
+        st = s["hair_style"]
+        if p["cap"] > 0.5:
+            cap = skia.Path()
+            cap.addArc(skia.Rect.MakeLTRB(-r * 1.04, cy - r * 1.12, r * 1.04, cy + r * 0.5), 180, 180)
+            cap.close()
+            filled(canvas, cap, "#3FB8AC", ls)
+            brim = rrect_path(fx * 0.5, cy - r * 0.48, fx * 0.5 + r * 1.35, cy - r * 0.3, r * 0.08)
+            filled(canvas, brim, "#2E8F87", ls, band=False)
+            canvas.drawCircle(0, cy - r * 1.1, r * 0.09, P_fill("#2E8F87"))
+            return
+        if st == "curly":
+            path = skia.Path()
+            pts = [(-0.85, -0.45, 0.32), (-0.6, -0.8, 0.36), (-0.2, -1.0, 0.38), (0.25, -0.98, 0.36),
+                   (0.62, -0.78, 0.32), (0.85, -0.45, 0.26), (-0.95, -0.1, 0.24), (0.05, -1.18, 0.3),
+                   (-0.45, -1.1, 0.28)]
+            for x, y, rr in pts:
+                path.addCircle(x * r + fx * 0.2, cy + y * r, rr * r)
+            path = skia.Op(path, skia.Path(), skia.PathOp.kUnion_PathOp) or path
+            filled(canvas, path, s["hair"], ls, outline=OUT - 0.4)
+        elif st == "pony" or p["hair"] == "poof":
+            path = skia.Path()
+            path.moveTo(-r * 1.0, cy + r * 0.05)
+            path.cubicTo(-r * 1.15, cy - r * 1.25, r * 1.15, cy - r * 1.3, r * 1.02, cy - r * 0.05)
+            path.cubicTo(r * 0.7, cy - r * 0.55, fx - r * 0.1, cy - r * 0.75, fx - r * 0.25, cy - r * 0.62)
+            path.cubicTo(-r * 0.3, cy - r * 0.6, -r * 0.8, cy - r * 0.4, -r * 1.0, cy + r * 0.05)
+            path.close()
+            filled(canvas, path, s["hair"], ls, outline=OUT - 0.4)
+        elif st == "bun":
+            filled(canvas, ellipse_path(-r * 0.1, cy - r * 1.1, r * 0.42, r * 0.36), s["hair"], ls, outline=OUT - 0.4)
+            path = skia.Path()
+            path.moveTo(-r * 1.02, cy + r * 0.1)
+            path.cubicTo(-r * 1.1, cy - r * 1.2, r * 1.1, cy - r * 1.2, r * 1.02, cy + r * 0.0)
+            path.cubicTo(r * 0.6, cy - r * 0.55, -r * 0.5, cy - r * 0.65, -r * 1.02, cy + r * 0.1)
+            path.close()
+            filled(canvas, path, s["hair"], ls, outline=OUT - 0.4)

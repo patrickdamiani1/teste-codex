@@ -1,0 +1,10 @@
+# modelos de voz do Piper (baixados do Hugging Face, ~250 MB)
+assets/voices/
+# arquivos gerados (áudio por fala, cenas renderizadas)
+build/
+out/
+assets/sets/*.log
+assets/sets/*.png
+assets/sets/.done_*
+__pycache__/
+*.blend1
