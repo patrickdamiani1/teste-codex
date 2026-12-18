@@ -87,7 +87,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><b>Série “E se…” · Episódio 1</b><span>cerca de 2 minutos · com narração opcional</span></header>
+  <header class="top"><b>Série “E se…” · Episódio 1</b><span>cerca de 2 minutos · com narração</span></header>
 
   <div class="stage" id="stage">
     <div class="segs" id="segs"></div>
@@ -96,13 +96,15 @@ footer p{max-width:70ch;margin:0 0 8px}
     <button class="bigplay" id="big" aria-label="Assistir ao episódio"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
   </div>
 
+  <audio id="au" preload="auto"></audio>
   <div class="cap">
     <p id="txt" aria-live="polite">Imagine acordar amanhã e descobrir que os outros 8 bilhões de pessoas simplesmente sumiram.</p>
     <div class="ctl">
       <button id="prev" aria-label="Cena anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>
       <button id="play" aria-label="Reproduzir"><svg viewBox="0 0 24 24" id="pico"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
       <button id="next" aria-label="Próxima cena"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button>
-      <button id="voice" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="vlab">Narração</span></button>
+      <button id="voice" class="on" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="vlab">Som ligado</span></button>
+      <button id="who">Voz: Alex</button>
     </div>
   </div>
 </div>
@@ -126,7 +128,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 
 <footer class="wrap">
   <p>Roteiro e ilustrações originais, no formato de perguntas “e se…”. Os tempos são estimativas aproximadas, como as popularizadas pelo livro <i>O Mundo Sem Nós</i> (Alan Weisman, 2007) e por dados públicos da NASA sobre as sondas Voyager.</p>
-  <p>A narração usa a voz do seu próprio aparelho e só funciona se ele tiver uma voz em português instalada.</p>
+  <p>Narração gerada com a voz neural Kokoro, de código aberto. Escolha entre a voz do Alex e a da Dora no botão “Voz”.</p>
 </footer>
 
 <script>
@@ -166,8 +168,57 @@ function skyline(seed,y0,col,o={}){
   }
   return out;
 }
-const person=(x,y,s=1,c='#0d1416',cls='')=>`<g class="${cls}"><g transform="translate(${x},${y}) scale(${s})"><ellipse cx="40" cy="2" rx="70" ry="8" fill="#000" opacity=".25"/><circle cx="0" cy="-150" r="19" fill="${c}"/><path d="M-22,-127 Q0,-136 22,-127 L29,-62 L17,-62 L14,0 L4,0 L0,-52 L-4,0 L-14,0 L-17,-62 L-29,-62 Z" fill="${c}"/></g></g>`;
-const sitter=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-118" r="19" fill="${c}"/><path d="M-20,-96 Q0,-104 20,-96 L26,-40 L70,-36 L72,0 L58,0 L56,-20 L-24,-16 Z" fill="${c}"/></g>`;
+/* ---------- protagonista ilustrado ---------- */
+const shade=(h,f,t=[20,34,60])=>{const n=parseInt(h.slice(1),16),c=[n>>16,n>>8&255,n&255];return'#'+c.map((v,k)=>Math.round(v*f+t[k]*(1-f)).toString(16).padStart(2,'0')).join('')};
+const LOOKS=[
+ {skin:'#c98a62',hair:'#2a1a14',top:'#e8673c',pants:'#2f4a6b',shoe:'#f2efe8',bag:'#5a4632'},
+ {skin:'#f0c7a4',hair:'#8a5a2b',top:'#2f9c8f',pants:'#3a3a44',shoe:'#e8c26a',bag:'#3a2a1d'},
+ {skin:'#7a4a32',hair:'#141010',top:'#e8c26a',pants:'#5a3a2a',shoe:'#f2efe8',bag:'#2a3a44'}
+];
+function hero(x,y,s,o={}){
+  const L=LOOKS[o.look||0],f=o.light??1,c={};for(const k in L)c[k]=f<1?shade(L[k],f):L[k];
+  const dk=shade(c.top,.72,[0,0,0]),sk2=shade(c.skin,.8,[60,20,10]),pose=o.pose||'stand',back=pose==='back',sit=pose==='sit';
+  const rim=o.rim?`stroke="${o.rim}" stroke-width="1.6" stroke-opacity=".75"`:'';
+  let g=`<ellipse cx="0" cy="0" rx="${sit?62:44}" ry="7" fill="#000" opacity=".28"/>`;
+  const oy=sit?40:0;
+  if(sit){
+    g+=`<path d="M-58,-4 Q-62,-38 -30,-46 L30,-46 Q62,-38 58,-4 Q0,10 -58,-4Z" fill="${c.pants}" ${rim}/><path d="M-6,-44 Q0,-20 6,-44" stroke="${shade(c.pants,.7,[0,0,0])}" stroke-width="3" fill="none"/>`+
+       `<ellipse cx="-50" cy="-6" rx="13" ry="7" fill="${c.shoe}"/><ellipse cx="50" cy="-6" rx="13" ry="7" fill="${c.shoe}"/>`;
+  }else{
+    g+=`<path d="M-29,-84 L29,-84 L26,-7 L7,-7 L2,-58 L-2,-58 L-7,-7 L-26,-7Z" fill="${c.pants}" ${rim}/><path d="M6,-80 L10,-10" stroke="${shade(c.pants,.75,[0,0,0])}" stroke-width="5"/>`+
+       `<path d="M-30,-1 Q-30,-11 -17,-11 L-6,-11 Q-3,-1 -6,1 L-28,1Z" fill="${c.shoe}"/><path d="M30,-1 Q30,-11 17,-11 L6,-11 Q3,-1 6,1 L28,1Z" fill="${c.shoe}"/><path d="M-30,0 H-5 M5,0 H30" stroke="#2a2a2a" stroke-width="3"/>`;
+  }
+  g+=`<g transform="translate(0,${oy})">`;
+  if(back)g+=`<rect x="-25" y="-140" width="50" height="58" rx="13" fill="${c.bag}"/><rect x="-16" y="-110" width="32" height="20" rx="6" fill="${shade(c.bag,.75,[0,0,0])}"/>`;
+  else g+=`<rect x="-34" y="-134" width="10" height="44" rx="5" fill="${c.bag}"/><rect x="24" y="-134" width="10" height="44" rx="5" fill="${c.bag}"/>`;
+  const armL=sit?`M-30,-140 Q-46,-118 -48,-92 L-38,-90 Q-36,-114 -22,-130Z`:`M-30,-141 Q-44,-112 -40,-80 L-29,-80 Q-30,-110 -21,-130Z`;
+  const armR=sit?`M30,-140 Q46,-118 48,-92 L38,-90 Q36,-114 22,-130Z`:`M30,-141 Q44,-112 40,-80 L29,-80 Q30,-110 21,-130Z`;
+  g+=`<path d="${armL}" fill="${c.top}" ${rim}/><path d="${armR}" fill="${dk}"/>`;
+  g+=`<circle cx="${sit?-43:-35}" cy="${sit?-88:-76}" r="6.5" fill="${c.skin}"/><circle cx="${sit?43:35}" cy="${sit?-88:-76}" r="6.5" fill="${sk2}"/>`;
+  g+=`<path d="M-30,-142 Q0,-153 30,-142 L33,-82 Q0,-74 -33,-82Z" fill="${c.top}" ${rim}/><path d="M9,-147 Q22,-146 30,-142 L33,-82 Q22,-78 13,-77Z" fill="#000" opacity=".16"/>`;
+  if(back){
+    g+=`<path d="M-21,-150 Q0,-160 21,-150 Q17,-128 0,-125 Q-17,-128 -21,-150Z" fill="${dk}"/>`;
+  }else{
+    g+=`<path d="M-17,-92 L17,-92 L21,-80 L-21,-80Z" fill="${dk}"/><path d="M-6,-146 L-7,-122 M6,-146 L7,-122" stroke="#f2efe8" stroke-width="2.2" stroke-linecap="round"/>`;
+  }
+  g+=`<rect x="-6" y="-158" width="12" height="14" fill="${sk2}"/>`;
+  g+=`<ellipse cx="0" cy="-174" rx="19.5" ry="22" fill="${c.skin}"/><circle cx="-19" cy="-172" r="4.5" fill="${c.skin}"/><circle cx="19" cy="-172" r="4.5" fill="${c.skin}"/>`;
+  g+=`<path d="M3,-196 A19.5,22 0 0 1 3,-152 A16,22 0 0 0 3,-196Z" fill="#000" opacity=".1"/>`;
+  if(back){
+    g+=`<path d="M-21,-172 Q-24,-202 0,-203 Q24,-202 21,-172 Q18,-160 0,-158 Q-18,-160 -21,-172Z" fill="${c.hair}"/>`+
+       [[-14,-196],[0,-201],[14,-196],[-19,-184],[19,-184]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="${c.hair}"/>`).join('');
+  }else{
+    g+=`<path d="M-21,-170 Q-25,-202 0,-204 Q25,-202 21,-170 Q19,-184 9,-188 Q-2,-182 -14,-186 Q-19,-182 -21,-170Z" fill="${c.hair}"/>`+
+       [[-14,-197],[0,-202],[14,-197],[-20,-186],[20,-186]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="8" fill="${c.hair}"/>`).join('')+
+       `<path d="M-12,-180 q5,-3 9,-1 M3,-181 q5,-2 9,1" stroke="${c.hair}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+
+       `<ellipse cx="-7" cy="-173" rx="2.6" ry="3.2" fill="#1a1210"/><ellipse cx="8" cy="-173" rx="2.6" ry="3.2" fill="#1a1210"/><circle cx="-6.2" cy="-174.2" r=".9" fill="#fff"/><circle cx="8.8" cy="-174.2" r=".9" fill="#fff"/>`+
+       `<path d="M1,-170 q3,5 -1,6" stroke="${sk2}" stroke-width="2" fill="none" stroke-linecap="round"/>`+
+       `<path d="M${o.sad?'-5,-158 q5,-3 10,0':'-6,-161 q6,5 12,0'}" stroke="#7a2e22" stroke-width="2.4" fill="none" stroke-linecap="round"/>`+
+       `<ellipse cx="-12" cy="-164" rx="4" ry="2.5" fill="#e86a5a" opacity=".3"/><ellipse cx="13" cy="-164" rx="4" ry="2.5" fill="#e86a5a" opacity=".3"/>`;
+  }
+  g+=`</g>`;
+  return`<g class="${o.cls||''}"><g transform="translate(${x},${y}) scale(${s*(o.flip?-1:1)},${s})">${g}</g></g>`;
+}
 const dog=(x,y,s,c,flip=1)=>`<g transform="translate(${x},${y}) scale(${s*flip},${s})" fill="${c}"><ellipse cx="0" cy="-34" rx="36" ry="14"/><circle cx="36" cy="-50" r="12"/><path d="M42,-54 l18,6 l-16,8z"/><path d="M28,-60 l4,-14 l8,12z"/><rect x="-28" y="-26" width="6" height="26" rx="3"/><rect x="-16" y="-26" width="6" height="26" rx="3"/><rect x="14" y="-26" width="6" height="26" rx="3"/><rect x="24" y="-26" width="6" height="26" rx="3"/><path d="M-34,-38 q-18,-6 -22,-26" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
 const deer=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})" fill="${c}" stroke="${c}"><ellipse cx="0" cy="-70" rx="44" ry="18" stroke="none"/><path d="M34,-80 L52,-120 L66,-118 L50,-76Z" stroke="none"/><ellipse cx="64" cy="-122" rx="14" ry="9" stroke="none"/><path d="M58,-130 l-6,-26 m3,12 l-12,-8 M66,-130 l8,-24 m-3,10 l12,-8" stroke-width="3" fill="none"/><path d="M-34,-60 v60 M-22,-60 v60 M24,-60 v60 M34,-60 v60" stroke-width="6" fill="none"/></g>`;
 function tree(x,y,h,dark,light){return`<g class="grow"><rect x="${x-h*.04}" y="${y-h*.55}" width="${h*.08}" height="${h*.55}" fill="#3b2a1d"/><circle cx="${x}" cy="${y-h*.72}" r="${h*.26}" fill="${dark}"/><circle cx="${x-h*.18}" cy="${y-h*.55}" r="${h*.2}" fill="${dark}"/><circle cx="${x+h*.18}" cy="${y-h*.58}" r="${h*.2}" fill="${dark}"/><circle cx="${x-h*.06}" cy="${y-h*.8}" r="${h*.14}" fill="${light}"/></g>`}
@@ -180,13 +231,13 @@ const scenes=[
  art:()=>sky('#123238','#ff9a62')+`<circle cx="800" cy="700" r="150" fill="#ffd9a0"/><circle cx="800" cy="700" r="220" fill="#ffd9a0" opacity=".18"/>`+birds(6,3,260,'#2a2622')+
   `<g class="cam">`+skyline(11,700,'#c46a4f',{hmin:180,hmax:360})+skyline(5,740,'#5a2f2c',{hmin:120,hmax:300,light:'#8a4a3a'})+
   `<rect y="740" width="1600" height="160" fill="#2a1a1c"/><path d="M640,900 L780,740 L820,740 L960,900Z" fill="#3a2628"/><path d="M798,760v20m0,30v28m0,40v30" stroke="#ffd9a0" stroke-width="6" opacity=".6"/>`+
-  `<path d="M800,748 L1320,900 L1180,900Z" fill="#000" opacity=".25"/>`+person(800,750,.9,'#140c0d')+`</g>`},
+  `<path d="M800,748 L1320,900 L1180,900Z" fill="#000" opacity=".25"/>`+hero(800,752,1.3,{light:.6,rim:'#ffb37a'})+`</g>`},
 
 {t:'Hora 1',h:'O silêncio',
  n:'A primeira coisa que você nota é o silêncio. Nenhum carro, nenhuma buzina, nenhum vizinho. Você pega o celular: as mensagens não são entregues, ninguém atende. A internet ainda funciona por um tempo, mas não há mais ninguém do outro lado.',
  art:()=>sky('#bfe0dc','#f6e7cf')+`<g class="cam">`+skyline(21,640,'#9fbcb8',{hmin:200,hmax:420})+skyline(8,700,'#5f8580',{lit:.25,win:'#d8ece8',light:'#7ea39e'})+
   `<rect y="700" width="1600" height="200" fill="#3c4f4e"/>`+[150,420,1180].map((x,i)=>`<g transform="translate(${x},760)"><rect x="0" y="-46" width="190" height="46" rx="14" fill="${['#c9563c','#e8c26a','#2f6f78'][i]}"/><path d="M30,-46 L60,-80 L130,-80 L160,-46Z" fill="${['#a8432e','#c9a24f','#245860'][i]}"/><path d="M68,-74 L124,-74 L146,-48 L52,-48Z" fill="#cfe6e4"/><circle cx="44" cy="0" r="18" fill="#1a1f20"/><circle cx="148" cy="0" r="18" fill="#1a1f20"/></g>`).join('')+`</g>`+
-  `<g class="pop" style="animation-delay:.6s"><g class="bob"><rect x="980" y="150" width="330" height="640" rx="44" fill="#151b1c"/><rect x="996" y="166" width="298" height="608" rx="32" fill="#f4f7f6"/><rect x="1085" y="182" width="120" height="22" rx="11" fill="#151b1c"/>`+
+  hero(560,880,1.55,{sad:1})+`<g class="pop" style="animation-delay:.6s"><g class="bob"><rect x="980" y="150" width="330" height="640" rx="44" fill="#151b1c"/><rect x="996" y="166" width="298" height="608" rx="32" fill="#f4f7f6"/><rect x="1085" y="182" width="120" height="22" rx="11" fill="#151b1c"/>`+
   `<text x="1022" y="250" font-family="Inter" font-weight="700" font-size="28" fill="#152022">Mensagens</text>`+
   ['Mãe','Trabalho','Grupo da família','Melhor amigo'].map((n,i)=>`<g transform="translate(1022,${290+i*92})"><circle cx="26" cy="26" r="26" fill="${['#ff6b4a','#2f6f78','#e8c26a','#7a5ea8'][i]}"/><text x="66" y="22" font-family="Inter" font-weight="700" font-size="22" fill="#152022">${n}</text><text x="66" y="50" font-family="Inter" font-size="19" fill="#c0392b">não entregue</text></g>`).join('')+
   `<rect x="1022" y="680" width="246" height="56" rx="28" fill="#ff6b4a"/><text x="1145" y="716" text-anchor="middle" font-family="Inter" font-weight="700" font-size="22" fill="#1a0d08">Sem resposta</text></g></g>`},
@@ -195,7 +246,7 @@ const scenes=[
  n:'Sem ninguém operando as usinas, a rede elétrica começa a falhar em poucas horas ou dias. Uma a uma, as luzes da cidade se apagam. Em compensação, pela primeira vez na vida, você vê a Via Láctea do meio da cidade.',
  art:()=>{const g=grad('#ffffff00','#cdd9ff');return sky('#050c1a','#16253a')+`<defs>${g.def}</defs><g class="on"><path d="M-100,620 Q600,80 1700,40 L1700,180 Q700,220 -100,760Z" fill="#c9d4ff" opacity=".12"/>`+stars(220,7,'tw',700)+`</g>`+stars(30,99,'tw',300)+
   `<circle cx="1300" cy="160" r="46" fill="#f1ecd8"/><circle cx="1318" cy="148" r="46" fill="#0b1626"/>`+
-  `<g class="cam">`+skyline(31,720,'#101b2c',{hmin:220,hmax:470,lit:.55,win:'#ffd27a',off:1})+skyline(9,780,'#09111d',{hmin:120,hmax:300,lit:.5,win:'#ffc35c',off:1})+`<rect y="780" width="1600" height="120" fill="#060c15"/>`+person(330,790,.7,'#020509')+`</g>`}},
+  `<g class="cam">`+skyline(31,720,'#101b2c',{hmin:220,hmax:470,lit:.55,win:'#ffd27a',off:1})+skyline(9,780,'#09111d',{hmin:120,hmax:300,lit:.5,win:'#ffc35c',off:1})+`<rect y="780" width="1600" height="120" fill="#060c15"/>`+hero(330,792,1.05,{light:.4,rim:'#ffd27a',sad:1})+`</g>`}},
 
 {t:'Semana 1',h:'A grande despensa',
  n:'Você tem todos os supermercados do mundo só para você. Mas sem geladeira, carne, leite e frutas estragam em poucos dias. Enlatados, arroz e mel podem durar anos. E quando as bombas param, a água da torneira para também: achar água limpa vira prioridade.',
@@ -204,9 +255,9 @@ const scenes=[
    for(let x=110;x<1490;x+=58){if(row===1&&x>820)continue;if(r()<.18)continue;const c=cols[r()*cols.length|0],h=row===2?80:100;shelves+=`<rect x="${x}" y="${y-h}" width="46" height="${h}" rx="5" fill="${c}"/><rect x="${x}" y="${y-h}" width="46" height="10" rx="4" fill="#ece6da" opacity=".7"/><rect x="${x+4}" y="${y-h+10}" width="8" height="${h-14}" fill="#fff" opacity=".18"/>`}});
   return sky('#1c1712','#2b221a')+`<g class="cam"><rect x="60" y="80" width="1480" height="720" fill="#241d16"/>`+shelves+
   `<g transform="translate(900,400)">`+[0,1,2,3,4].map(i=>`<ellipse cx="${60+i*110}" cy="56" rx="44" ry="20" fill="#5b4a2a"/><circle cx="${60+i*110}" cy="40" r="34" fill="#4a3d26"/>`).join('')+`</g>`+
-  `<rect y="800" width="1600" height="100" fill="#14100c"/></g>`+
+  `<rect y="800" width="1600" height="100" fill="#14100c"/>`+hero(600,830,1.35,{light:.7,rim:'#fff3c8'})+`</g>`+
   `<path d="M260,900 L700,300 L1100,300 L1300,900Z" fill="#fff3c8" opacity=".10"/>`+
-  `<g font-family="Inter" font-weight="700" font-size="30"><rect x="140" y="96" width="330" height="56" rx="28" fill="#2f9c8f"/><text x="305" y="133" text-anchor="middle" fill="#04201c">enlatados: anos</text>`+
+  `<g font-family="Inter" font-weight="700" font-size="30"><rect x="140" y="716" width="330" height="56" rx="28" fill="#2f9c8f"/><text x="305" y="753" text-anchor="middle" fill="#04201c">enlatados: anos</text>`+
   `<rect x="980" y="300" width="350" height="56" rx="28" fill="#ff6b4a"/><text x="1155" y="337" text-anchor="middle" fill="#1a0d08">frutas: poucos dias</text></g>`}},
 
 {t:'Mês 1',h:'Os animais assumem',
@@ -214,7 +265,7 @@ const scenes=[
  art:()=>sky('#f0a35e','#f6d7a6')+`<circle cx="300" cy="300" r="110" fill="#fff0c9"/>`+birds(9,12,160,'#5a3a24')+
   `<g class="cam">`+skyline(41,660,'#d98b5c',{hmin:180,hmax:380})+skyline(14,720,'#8c4f35',{hmin:120,hmax:280,light:'#a8664a'})+
   `<rect y="720" width="1600" height="180" fill="#5a3527"/>`+tufts(3,722,'#7a8a3a',18)+
-  `<g class="walk">`+dog(380,830,1.3,'#2a1712')+dog(560,850,1.1,'#3a2218')+dog(250,860,1,'#2a1712')+`</g>`+deer(1180,830,1.5,'#3a2218')+`</g>`},
+  `<g class="walk">`+dog(380,830,1.3,'#2a1712')+dog(560,850,1.1,'#3a2218')+dog(250,860,1,'#2a1712')+`</g>`+deer(1180,830,1.5,'#3a2218')+hero(860,860,1.15,{light:.85})+`</g>`},
 
 {t:'Mês 6',h:'A natureza volta',
  n:'Sem as bombas que tiram água dos túneis, metrôs como o de Nova York começariam a alagar em questão de dias, segundo estimativas. Mato brota nas rachaduras do asfalto e trepadeiras sobem pelos prédios. A cidade começa a ficar verde.',
@@ -223,7 +274,7 @@ const scenes=[
   `<g transform="translate(980,720)"><rect x="0" y="0" width="420" height="180" fill="#2c3633"/>`+[0,1,2,3,4].map(i=>`<rect x="${20+i*30}" y="${20+i*32}" width="${380-i*60}" height="12" fill="#3e4a46"/>`).join('')+
   `<rect class="rise" x="0" y="70" width="420" height="110" fill="#3f8fa6" opacity=".85"/><rect class="rise" x="0" y="70" width="420" height="6" fill="#bfe8f0"/>`+
   `<rect x="150" y="-120" width="120" height="60" rx="8" fill="#ff6b4a"/><text x="210" y="-80" text-anchor="middle" font-family="Archivo Black" font-size="28" fill="#1a0d08">METRÔ</text><rect x="204" y="-60" width="12" height="60" fill="#2c3633"/></g>`+
-  tufts(8,722,'#5d9a3e',55)+tree(220,900,320,'#3f7d3a','#6fae52')+`</g>`},
+  tufts(8,722,'#5d9a3e',55)+hero(720,880,1.25,{look:0})+tree(220,900,320,'#3f7d3a','#6fae52')+`</g>`},
 
 {t:'Ano 1',h:'Os motores param',
  n:'A gasolina se degrada em cerca de um ano. Depois disso, os carros param de vez, e você volta a andar a pé ou de bicicleta. Usinas nucleares desligam sozinhas, mas sem manutenção algumas podem se tornar perigosas. Melhor manter distância.',
@@ -235,7 +286,7 @@ const scenes=[
   `<circle cx="110" cy="0" r="44" fill="#1d1216"/><circle cx="410" cy="0" r="44" fill="#1d1216"/><circle cx="110" cy="0" r="18" fill="#5a4a4e"/><circle cx="410" cy="0" r="18" fill="#5a4a4e"/></g>`+
   tufts(4,800,'#6f8a3a',30)+tree(300,820,180,'#40562e','#64803e')+
   `<g transform="translate(1000,800)"><rect x="0" y="-210" width="110" height="210" rx="8" fill="#c9563c"/><rect x="16" y="-190" width="78" height="50" rx="4" fill="#2a1a20"/><text x="55" y="-158" text-anchor="middle" font-family="Inter" font-weight="700" font-size="20" fill="#ff6b4a">VAZIO</text><path d="M110,-120 q40,10 30,80" stroke="#2a1a20" stroke-width="8" fill="none"/></g>`+
-  person(830,812,.8,'#1a0f15')+`</g>`},
+  hero(830,814,1.2,{light:.75,rim:'#ffcf8a'})+`</g>`},
 
 {t:'Ano 3',h:'A solidão',
  n:'Seu maior inimigo não é a fome, é a solidão. Somos animais sociais, e o isolamento afeta o sono, a memória e o humor. Você cria rotinas, escreve diários, conversa sozinho. Enquanto isso, as transmissões de rádio antigas seguem viajando pelo espaço, levando vozes humanas para as estrelas.',
@@ -245,7 +296,7 @@ const scenes=[
   `<rect x="0" y="700" width="1600" height="200" fill="#0f262d"/><rect x="0" y="700" width="1600" height="10" fill="#1d3a42"/>`+
   `<circle cx="760" cy="780" r="200" fill="#ff9a4a" opacity=".12"/>`+
   `<g transform="translate(760,800)"><path d="M-70,10 L70,-10 M-70,-10 L70,10" stroke="#4a2c1d" stroke-width="16" stroke-linecap="round"/><path class="flick" d="M-46,0 Q-50,-70 0,-130 Q50,-70 46,0Z" fill="#ff6b4a"/><path class="flick" style="animation-delay:.2s" d="M-26,0 Q-28,-50 0,-90 Q28,-50 26,0Z" fill="#ffd27a"/></g>`+
-  sitter(560,800,1,'#04090b')+
+  hero(590,802,1.15,{pose:'sit',light:.55,rim:'#ff9a4a',sad:1})+
   `<g transform="translate(1120,800)"><rect x="0" y="-70" width="130" height="70" rx="10" fill="#2f6f78"/><circle cx="34" cy="-35" r="20" fill="#0f262d"/><rect x="66" y="-52" width="50" height="10" rx="4" fill="#7fd3c4"/><path d="M110,-70 L150,-170" stroke="#2f6f78" stroke-width="5"/></g>`+
   `<g transform="translate(900,790) rotate(-6)"><rect width="120" height="84" rx="4" fill="#e9dcc0"/><path d="M14,20h90M14,36h80M14,52h90M14,68h60" stroke="#8a7a5a" stroke-width="3"/></g></g>`},
 
@@ -269,18 +320,15 @@ const scenes=[
  n:'Ser a última pessoa do planeta seria ter o mundo inteiro e ninguém para dividir. Talvez seja por isso que a gente valoriza tanto as outras pessoas. Agora me conta: qual seria a primeira coisa que você faria?',
  art:()=>sky('#0e2a3a','#ffb37a')+stars(80,5,'tw',320)+`<circle cx="1200" cy="660" r="130" fill="#ffe0a8"/>`+
   `<g class="cam"><path d="M0,700 Q600,620 1600,690 V900 H0Z" fill="#6a8f7a" opacity=".55"/>`+skyline(81,720,'#3a5b55',{hmin:120,hmax:300,broken:1,vines:'#2f5a3a'})+
-  `<path d="M0,900 Q300,640 700,700 Q1000,750 1600,900Z" fill="#1d3a34"/>`+tree(1460,900,300,'#173029','#2c5244')+tufts(52,900,'#2c5244',20)+person(560,690,1,'#081412')+`</g>`}
+  `<path d="M0,900 Q300,640 700,700 Q1000,750 1600,900Z" fill="#1d3a34"/>`+tree(1460,900,300,'#173029','#2c5244')+tufts(52,900,'#2c5244',20)+hero(560,692,1.25,{pose:'back',light:.7,rim:'#ffb37a'})+`</g>`}
 ];
 
 /* ---------- player ---------- */
-const N=scenes.length;let i=0,playing=false,timer=0,start=0,dur=0,raf=0,voiceOn=false,voices=[];
-const art=$('art'),segs=$('segs');
+const N=scenes.length;let i=0,playing=false,timer=0,start=0,dur=0,raf=0,sound=true,voice='m';
+const art=$('art'),segs=$('segs'),au=$('au');
 segs.innerHTML=scenes.map(()=>'<i><b></b></i>').join('');
 $('chaps').innerHTML=scenes.map((s,k)=>`<li><button data-k="${k}"><small>${s.t}</small>${s.h}</button></li>`).join('');
-
 const lenOf=s=>Math.max(9000,s.n.length*68);
-function pickVoice(){try{voices=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang));voices.sort((a,b)=>(b.lang==='pt-BR')-(a.lang==='pt-BR'))}catch(e){voices=[]}}
-try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 
 function show(k){
   i=(k+N)%N;gid=0;const s=scenes[i];
@@ -288,42 +336,44 @@ function show(k){
   $('chip').textContent=s.t;$('head').textContent=s.h;$('txt').textContent=s.n;
   [...segs.children].forEach((el,j)=>{el.classList.toggle('done',j<i);el.firstChild.style.width=j<i?'100%':'0'});
   document.querySelectorAll('.chaps button').forEach(b=>b.classList.toggle('cur',+b.dataset.k===i));
-  window.claude?.hot?.snapshot?.(()=>({i}));
+  window.claude?.hot?.snapshot?.(()=>({i,voice,sound}));
   if(playing)run();
 }
-function tick(){const p=Math.min(1,(performance.now()-start)/dur);segs.children[i].firstChild.style.width=(p*100)+'%';if(playing)raf=requestAnimationFrame(tick)}
-function run(){
-  clearTimeout(timer);cancelAnimationFrame(raf);
-  try{speechSynthesis.cancel()}catch(e){}
-  dur=lenOf(scenes[i]);start=performance.now();tick();
-  const advance=()=>{if(!playing)return;if(i<N-1)show(i+1);else{setPlay(false);segs.children[i].firstChild.style.width='100%'}};
-  if(voiceOn&&speak(scenes[i].h+'. '+scenes[i].n,()=>{timer=setTimeout(advance,700)})){dur=lenOf(scenes[i])*1.15;return}
-  timer=setTimeout(advance,dur);
+function tick(){
+  const p=sound&&au.duration&&!au.paused?au.currentTime/au.duration:(performance.now()-start)/dur;
+  segs.children[i].firstChild.style.width=Math.min(100,p*100)+'%';
+  if(playing)raf=requestAnimationFrame(tick);
 }
-function speak(text,done){
-  try{
-    if(!voices.length)pickVoice();
-    const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=1.02;if(voices[0])u.voice=voices[0];
-    u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true;
-  }catch(e){return false}
+function advance(){if(!playing)return;if(i<N-1)show(i+1);else{setPlay(false);segs.children[i].firstChild.style.width='100%'}}
+function run(){
+  clearTimeout(timer);cancelAnimationFrame(raf);au.pause();
+  dur=lenOf(scenes[i]);start=performance.now();
+  if(sound){
+    au.onended=()=>{timer=setTimeout(advance,700)};
+    au.onerror=()=>{clearTimeout(timer);timer=setTimeout(advance,dur)};
+    au.src=`audio/${voice}-${i}.mp3`;
+    const p=au.play();if(p)p.catch(()=>{timer=setTimeout(advance,dur)});
+  }else timer=setTimeout(advance,dur);
+  tick();
 }
 const ICON_PLAY='<path d="M6 4l14 8-14 8z" fill="currentColor"/>',ICON_PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>';
 function setPlay(v){
-  playing=v;$('pico').innerHTML=v?ICON_PAUSE:ICON_PLAY;$('play').setAttribute('aria-label',v?'Pausar':'Reproduzir');$('big').hidden=v||i>0;
-  if(v)run();else{clearTimeout(timer);cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(e){}}
+  playing=v;$('pico').innerHTML=v?ICON_PAUSE:ICON_PLAY;$('play').setAttribute('aria-label',v?'Pausar':'Reproduzir');
+  if(v){$('big').hidden=true;run()}else{clearTimeout(timer);cancelAnimationFrame(raf);au.pause()}
 }
+const jump=k=>{$('big').hidden=true;show(k)};
 $('big').addEventListener('click',()=>{if(i===N-1)show(0);setPlay(true)});
 $('play').addEventListener('click',()=>{if(!playing&&i===N-1)show(0);setPlay(!playing)});
-$('next').addEventListener('click',()=>{$('big').hidden=true;show(i+1)});
-$('prev').addEventListener('click',()=>{$('big').hidden=true;show(i-1)});
-$('voice').addEventListener('click',()=>{
-  voiceOn=!voiceOn;const b=$('voice');b.classList.toggle('on',voiceOn);b.setAttribute('aria-pressed',voiceOn);
-  if(!('speechSynthesis' in window)){$('vlab').textContent='Sem voz neste aparelho';voiceOn=false;b.classList.remove('on');return}
-  $('vlab').textContent=voiceOn?'Narração ligada':'Narração';
-  if(playing)run();
-});
-$('chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('big').hidden=true;show(+b.dataset.k);$('stage').scrollIntoView({behavior:'smooth',block:'start'})});
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){$('big').hidden=true;show(i+1)}else if(e.key==='ArrowLeft'){$('big').hidden=true;show(i-1)}else if(e.key===' '&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
+$('next').addEventListener('click',()=>jump(i+1));
+$('prev').addEventListener('click',()=>jump(i-1));
+function labels(){
+  const b=$('voice');b.classList.toggle('on',sound);b.setAttribute('aria-pressed',sound);$('vlab').textContent=sound?'Som ligado':'Som desligado';
+  $('who').textContent=voice==='m'?'Voz: Alex':'Voz: Dora';
+}
+$('voice').addEventListener('click',()=>{sound=!sound;labels();window.claude?.hot?.snapshot?.(()=>({i,voice,sound}));if(playing)run()});
+$('who').addEventListener('click',()=>{voice=voice==='m'?'f':'m';labels();window.claude?.hot?.snapshot?.(()=>({i,voice,sound}));if(playing)run()});
+$('chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;jump(+b.dataset.k);$('stage').scrollIntoView({behavior:'smooth',block:'start'})});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')jump(i+1);else if(e.key==='ArrowLeft')jump(i-1);else if(e.key===' '&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
 
 /* ---------- barras de duração (escala logarítmica em horas) ---------- */
 const H=24*365;
@@ -331,7 +381,7 @@ const items=[['Luz elétrica','horas a dias',24],['Comida fresca','cerca de 1 se
 const lo=Math.log10(24),hi=Math.log10(3e6*H);
 $('bars').innerHTML=items.map(([n,l,h,hot])=>`<div class="bar${hot?' hot':''}"><span>${n}</span><div><b style="width:${Math.max(16,8+92*(Math.log10(h)-lo)/(hi-lo)).toFixed(1)}%">${l}</b></div></div>`).join('');
 
-const boot=d=>show(d?.i|0);
+const boot=d=>{if(d?.voice)voice=d.voice;if(d?.sound===false)sound=false;labels();show(d?.i|0)};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
