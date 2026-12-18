@@ -2,7 +2,7 @@ import json,html,sys,os
 M=os.path.dirname(os.path.abspath(__file__));E=os.path.dirname(M)
 base=open(M+'/base.html').read()
 js=lambda f:open(M+'/'+f).read()
-for ep in sys.argv[1:] or ['ultima-pessoa','lua']:
+for ep in sys.argv[1:] or ['ultima-pessoa','lua','sorvete']:
     d=json.load(open(f'{E}/{ep}/roteiro.json'))
     r=d['roteiro']
     page=(base.replace('{{TITLE}}',html.escape(d['title'])).replace('{{SEARCH}}',d['search']).replace('{{EPLABEL}}',d['eplabel'])

@@ -25,7 +25,8 @@ header.top span{color:var(--mute);font-size:14px}
 .segs i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
 .segs i b{display:block;height:100%;width:0;background:#fff}
 .segs i.done b{width:100%}
-.over{position:absolute;left:0;right:0;top:0;padding:clamp(14px,3vw,36px);padding-top:clamp(30px,4vw,44px);padding-bottom:70px;background:linear-gradient(rgba(4,12,14,.25),transparent 85%);z-index:2;pointer-events:none}
+.over{display:none!important}
+.over0{position:absolute;left:0;right:0;top:0;padding:clamp(14px,3vw,36px);padding-top:clamp(30px,4vw,44px);padding-bottom:70px;background:linear-gradient(rgba(4,12,14,.25),transparent 85%);z-index:2;pointer-events:none}
 .chip{display:inline-block;background:var(--acc);color:#1a0d08;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
 .over h2{text-shadow:0 2px 0 rgba(0,0,0,.35),0 4px 18px rgba(0,0,0,.35);font-size:clamp(24px,4.6vw,52px);color:#fff;max-width:16ch;text-wrap:balance}
 .bigplay{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;background:var(--acc);color:#1a0d08;z-index:4;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -107,6 +108,7 @@ footer p{max-width:70ch;margin:0 0 8px}
 .bub::after{content:"";position:absolute;left:calc(50% + var(--tx,0px));bottom:-10px;border:10px solid transparent;border-top-color:#fffaf0;border-bottom:0;transform:translateX(-50%)}
 .bub b{display:block;color:#c9432a;font-size:.85em}
 .mouth{transform-box:fill-box;transform-origin:center;transform:scaleY(.3)}
+.fall{animation:fall var(--t,4s) linear var(--d,0s) infinite}@keyframes fall{from{transform:translateY(-260px) rotate(0)}to{transform:translateY(1150px) rotate(40deg)}}
 @keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
 @keyframes spin{to{transform:rotate(360deg)}}.spin{animation:spin 50s linear infinite}
 @keyframes cloud{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}.cloud{animation:cloud 80s linear infinite}
