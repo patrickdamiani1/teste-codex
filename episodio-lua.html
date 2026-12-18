@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E se a Lua desaparecesse?</title>
+<meta name="claude:search" content="Episódio animado em português no formato 'e se…': o que aconteceria com a Terra, o mar e os animais se a Lua sumisse do céu, do primeiro instante até milhões de anos depois. Cenas ilustradas com legendas, narração em voz opcional, capítulos clicáveis e um gráfico de quanto tempo cada coisa dura. Parece um vídeo explicativo de curiosidades científicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1d22;--deep:#071418;--ink:#f3ead8;--mute:#b9c4bf;--sand:#f2e3c6;--acc:#ff6b4a;--teal:#1f4e56;--line:rgba(243,234,216,.14)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+header.top b{font-family:"Archivo Black",sans-serif;font-weight:400;letter-spacing:.02em}
+header.top span{color:var(--mute);font-size:14px}
+
+/* palco */
+.stage{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--deep);box-shadow:0 30px 60px -30px #000}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.segs{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:5px;z-index:3}
+.segs i{flex:1;height:4px;border-radius:3px;background:rgba(255,255,255,.28);overflow:hidden}
+.segs i b{display:block;height:100%;width:0;background:#fff}
+.segs i.done b{width:100%}
+.over{position:absolute;left:0;right:0;top:0;padding:clamp(14px,3vw,36px);padding-top:clamp(30px,4vw,44px);padding-bottom:70px;background:linear-gradient(rgba(4,12,14,.78),transparent);z-index:2;pointer-events:none}
+.chip{display:inline-block;background:var(--acc);color:#1a0d08;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.over h2{font-size:clamp(24px,4.6vw,52px);color:#fff;max-width:16ch;text-wrap:balance}
+.bigplay{position:absolute;inset:0;margin:auto;width:92px;height:92px;border-radius:50%;border:0;background:var(--acc);color:#1a0d08;z-index:4;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.bigplay svg{position:static;width:38px;height:38px;margin-left:6px}
+.bigplay[hidden]{display:none}
+
+/* legenda + controles */
+.cap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:start;padding:20px 0 8px}
+.cap p{margin:0;font-size:clamp(17px,2vw,20px);line-height:1.5;max-width:62ch;min-height:6em}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+button{font:600 15px Inter,sans-serif;color:var(--ink);background:var(--teal);border:0;border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{background:#2a626b}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button svg{width:20px;height:20px}
+button.on{background:var(--sand);color:#1a1208}
+@media(max-width:700px){.cap{grid-template-columns:1fr}.ctl{justify-content:flex-start}}
+
+/* capítulos */
+section{padding:clamp(28px,5vw,64px) 0}
+section h3{font-size:clamp(26px,3.4vw,38px);margin-bottom:8px}
+section h4{font:700 18px Inter,sans-serif;margin:26px 0 12px}
+section .lead{color:var(--mute);margin:0 0 22px;max-width:64ch}
+.chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.chaps button{width:100%;min-height:84px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;text-align:left;background:rgba(255,255,255,.05);border:1px solid var(--line);padding:12px 14px}
+.chaps button small{color:var(--acc);font-size:13px;font-weight:700}
+.chaps button.cur{background:var(--sand);color:#1a1208;border-color:var(--sand)}
+.chaps button.cur small{color:#a8321b}
+
+/* barras */
+.dur{background:var(--sand);color:#1a1208}
+.dur .lead{color:#5a4d3a}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;align-items:center}
+.bar span{font-weight:600}
+.bar div{height:34px;background:rgba(26,18,8,.08);border-radius:8px;position:relative}
+.bar div b{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:8px;display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#fff;font-size:14px;white-space:nowrap;min-width:max-content}
+.bar.hot div b{background:var(--acc);color:#1a0d08}
+.scale{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:14px;font-size:13px;color:#5a4d3a;margin-top:6px}
+.scale p{margin:0;display:flex;justify-content:space-between}
+@media(max-width:600px){.bar,.scale{grid-template-columns:1fr;gap:4px}.scale>span{display:none}}
+footer{padding:28px 0 48px;color:var(--mute);font-size:14px}
+footer p{max-width:70ch;margin:0 0 8px}
+
+/* animações */
+@keyframes tw{50%{opacity:.25}}.tw{animation:tw 3s ease-in-out infinite}
+@keyframes off{0%,35%{opacity:1}100%{opacity:0}}.off{animation:off 7s ease-in forwards}
+@keyframes on{from{opacity:0}}.on{animation:on 4s 3.5s both}
+@keyframes cam{from{transform:scale(1)}to{transform:scale(1.08)}}.cam{transform-origin:50% 65%;animation:cam 16s ease-out forwards}
+@keyframes grow{from{transform:scaleY(0)}}.grow{transform-box:fill-box;transform-origin:50% 100%;animation:grow 3.5s ease-out both}
+@keyframes rise{from{transform:translateY(70px)}}.rise{animation:rise 8s ease-out both}
+@keyframes fly{from{transform:translateX(-300px)}to{transform:translateX(1900px)}}.fly{animation:fly 22s linear infinite}
+@keyframes flick{50%{transform:scale(1.06,.82)}}.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flick .45s ease-in-out infinite}
+@keyframes ring{from{transform:scale(.05);opacity:.9}to{transform:scale(1);opacity:0}}.ring{transform-box:fill-box;transform-origin:center;animation:ring 3.6s ease-out infinite}
+@keyframes walk{to{transform:translateX(260px)}}.walk{animation:walk 14s linear forwards}
+@keyframes bob{50%{transform:translateY(-14px)}}.bob{animation:bob 4s ease-in-out infinite}
+@keyframes drift{to{transform:translate(-120px,40px)}}.drift{animation:drift 18s linear forwards}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes wob{from{transform:rotate(-8deg)}to{transform:rotate(38deg)}}@keyframes ebb{to{transform:translateY(100px)}}.ebb{animation:ebb 7s 1s ease-in-out both}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}}.pop{animation:pop .9s ease-out both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><b>Série “E se…” · Episódio 2</b><span>cerca de 2 minutos · com narração opcional</span></header>
+
+  <div class="stage" id="stage">
+    <div class="segs" id="segs"></div>
+    <svg id="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="over"><span class="chip" id="chip">Prólogo</span><h2 id="head">E se a Lua desaparecesse?</h2></div>
+    <button class="bigplay" id="big" aria-label="Assistir ao episódio"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+  </div>
+
+  <div class="cap">
+    <p id="txt" aria-live="polite">Ela está lá em toda noite da história humana. E se, numa noite qualquer, sumisse?</p>
+    <div class="ctl">
+      <button id="prev" aria-label="Cena anterior"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/></svg></button>
+      <button id="play" aria-label="Reproduzir"><svg viewBox="0 0 24 24" id="pico"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></button>
+      <button id="next" aria-label="Próxima cena"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/></svg></button>
+      <button id="voice" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="vlab">Narração</span></button>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h3>Capítulos</h3>
+    <p class="lead">Toque em um capítulo para pular direto para ele.</p>
+    <ol class="chaps" id="chaps"></ol>
+  </div>
+</section>
+
+<section class="dur">
+  <div class="wrap">
+    <h3>O que a Lua faz que a gente nem percebe</h3>
+    <p class="lead">Duas comparações rápidas. Valores aproximados, a partir de dados públicos de astronomia.</p>
+    <h4>Quem puxa o mar com mais força</h4>
+    <div class="bars" id="bars"></div>
+    <h4>Luz numa noite sem nuvens</h4>
+    <div class="bars" id="bars2"></div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>Roteiro e ilustrações originais, no formato de perguntas “e se…”. Números aproximados, a partir de dados públicos de astronomia (NASA e estudos sobre marés, rotação da Terra e desova de corais). A parte sobre o eixo da Terra vem de simulações e ainda é debatida entre cientistas.</p>
+  <p>A narração usa a voz do seu próprio aparelho e só funciona se ele tiver uma voz em português instalada.</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+
+/* ---------- utilitários de desenho ---------- */
+const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+let gid=0;
+const grad=(a,b,vert=true)=>{const id='g'+(++gid);return{id,def:`<linearGradient id="${id}" x1="0" y1="0" x2="${vert?0:1}" y2="${vert?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`}};
+const sky=(a,b)=>{const g=grad(a,b);return`<defs>${g.def}</defs><rect width="1600" height="900" fill="url(#${g.id})"/>`};
+const stars=(n,seed,cls='tw',maxY=560)=>{const r=rnd(seed);let o='';for(let i=0;i<n;i++){o+=`<circle cx="${r()*1600|0}" cy="${r()*maxY|0}" r="${(r()*2+.6).toFixed(1)}" fill="#fff" class="${cls}" style="animation-delay:${(r()*3).toFixed(2)}s"/>`}return o};
+const birds=(n,seed,y,col='#1b2a2c')=>{const r=rnd(seed);let o='';for(let i=0;i<n;i++){const x=r()*400,yy=y+r()*120,s=.6+r()*.8;o+=`<path d="M${x},${yy} q${10*s},${-10*s} ${20*s},0 q${10*s},${-10*s} ${20*s},0" stroke="${col}" stroke-width="3" fill="none" stroke-linecap="round"/>`}return`<g class="fly">${o}</g>`};
+
+function skyline(seed,y0,col,o={}){
+  const r=rnd(seed);let out='',x=-30,i=0;
+  const hmin=o.hmin??160,hmax=o.hmax??420;
+  while(x<1630){
+    const w=70+r()*120,h=hmin+r()*(hmax-hmin),t=y0-h;
+    if(o.broken&&r()<.7){
+      out+=`<path d="M${x},${y0}V${t+r()*50}L${x+w*.3},${t}L${x+w*.5},${t+40+r()*80}L${x+w*.75},${t+15}L${x+w},${t+50+r()*90}V${y0}Z" fill="${col}"/>`;
+    }else{
+      out+=`<rect x="${x}" y="${t}" width="${w}" height="${h}" fill="${col}"/>`;
+      if(r()<.35)out+=`<rect x="${x+w*.4}" y="${t-30}" width="${w*.2}" height="30" fill="${col}"/><rect x="${x+w*.5-1.5}" y="${t-70}" width="3" height="40" fill="${col}"/>`;
+    }
+    if(o.light)out+=`<rect x="${x}" y="${t}" width="5" height="${h}" fill="${o.light}"/>`;
+    if(o.lit){
+      for(let yy=t+22;yy<y0-30;yy+=34)for(let xx=x+12;xx<x+w-16;xx+=26){
+        if(r()<o.lit)out+=`<rect x="${xx|0}" y="${yy|0}" width="12" height="18" fill="${o.win}" ${o.off?`class="off" style="animation-delay:${(r()*6).toFixed(2)}s"`:''}/>`;
+      }
+    }
+    if(o.vines){
+      const vx=x+10+r()*(w-20);
+      out+=`<path class="grow" style="animation-delay:${(r()*2).toFixed(1)}s" d="M${vx},${y0} q-14,-${h*.2} 0,-${h*.4} t0,-${h*.35}" stroke="${o.vines}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    }
+    x+=w+r()*14;i++;
+  }
+  return out;
+}
+const person=(x,y,s=1,c='#0d1416',cls='')=>`<g class="${cls}"><g transform="translate(${x},${y}) scale(${s})"><ellipse cx="40" cy="2" rx="70" ry="8" fill="#000" opacity=".25"/><circle cx="0" cy="-150" r="19" fill="${c}"/><path d="M-22,-127 Q0,-136 22,-127 L29,-62 L17,-62 L14,0 L4,0 L0,-52 L-4,0 L-14,0 L-17,-62 L-29,-62 Z" fill="${c}"/></g></g>`;
+const sitter=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="0" cy="-118" r="19" fill="${c}"/><path d="M-20,-96 Q0,-104 20,-96 L26,-40 L70,-36 L72,0 L58,0 L56,-20 L-24,-16 Z" fill="${c}"/></g>`;
+const dog=(x,y,s,c,flip=1)=>`<g transform="translate(${x},${y}) scale(${s*flip},${s})" fill="${c}"><ellipse cx="0" cy="-34" rx="36" ry="14"/><circle cx="36" cy="-50" r="12"/><path d="M42,-54 l18,6 l-16,8z"/><path d="M28,-60 l4,-14 l8,12z"/><rect x="-28" y="-26" width="6" height="26" rx="3"/><rect x="-16" y="-26" width="6" height="26" rx="3"/><rect x="14" y="-26" width="6" height="26" rx="3"/><rect x="24" y="-26" width="6" height="26" rx="3"/><path d="M-34,-38 q-18,-6 -22,-26" stroke="${c}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
+const deer=(x,y,s,c)=>`<g transform="translate(${x},${y}) scale(${s})" fill="${c}" stroke="${c}"><ellipse cx="0" cy="-70" rx="44" ry="18" stroke="none"/><path d="M34,-80 L52,-120 L66,-118 L50,-76Z" stroke="none"/><ellipse cx="64" cy="-122" rx="14" ry="9" stroke="none"/><path d="M58,-130 l-6,-26 m3,12 l-12,-8 M66,-130 l8,-24 m-3,10 l12,-8" stroke-width="3" fill="none"/><path d="M-34,-60 v60 M-22,-60 v60 M24,-60 v60 M34,-60 v60" stroke-width="6" fill="none"/></g>`;
+function tree(x,y,h,dark,light){return`<g class="grow"><rect x="${x-h*.04}" y="${y-h*.55}" width="${h*.08}" height="${h*.55}" fill="#3b2a1d"/><circle cx="${x}" cy="${y-h*.72}" r="${h*.26}" fill="${dark}"/><circle cx="${x-h*.18}" cy="${y-h*.55}" r="${h*.2}" fill="${dark}"/><circle cx="${x+h*.18}" cy="${y-h*.58}" r="${h*.2}" fill="${dark}"/><circle cx="${x-h*.06}" cy="${y-h*.8}" r="${h*.14}" fill="${light}"/></g>`}
+const tufts=(seed,y,col,n=40)=>{const r=rnd(seed);let o='';for(let i=0;i<n;i++){const x=r()*1600,h=20+r()*50;o+=`<path class="grow" style="animation-delay:${(r()*2.5).toFixed(1)}s" d="M${x},${y} q-6,-${h*.6} -14,-${h} M${x},${y} q2,-${h*.7} 6,-${h*1.1} M${x},${y} q8,-${h*.5} 18,-${h*.8}" stroke="${col}" stroke-width="4" fill="none" stroke-linecap="round"/>`}return o};
+
+/* ---------- cenas ---------- */
+const sea=(y,a,b,seed=1)=>{const g=grad(a,b);let w='';for(let k=0;k<6;k++){const yy=y+20+k*k*9;w+=`<path d="M0,${yy} q40,-8 80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0 t80,0" stroke="#fff" stroke-opacity="${.18-k*.02}" stroke-width="3" fill="none" class="bob" style="animation-delay:${k*.4}s"/>`}return`<defs>${g.def}</defs><rect y="${y}" width="1600" height="${900-y}" fill="url(#${g.id})"/>${w}`};
+const moon=(x,y,r,c='#f1ecd8')=>`<circle cx="${x}" cy="${y}" r="${r*1.9}" fill="${c}" opacity=".08"/><circle cx="${x}" cy="${y}" r="${r*1.35}" fill="${c}" opacity=".1"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.3}" cy="${y-r*.2}" r="${r*.18}" fill="#d6cfb8"/><circle cx="${x+r*.25}" cy="${y+r*.3}" r="${r*.13}" fill="#d6cfb8"/><circle cx="${x+r*.35}" cy="${y-r*.35}" r="${r*.09}" fill="#d6cfb8"/>`;
+const beach=(y,c,c2)=>`<path d="M0,${y} Q500,${y-30} 900,${y+10} T1600,${y-10} V900 H0Z" fill="${c}"/><path d="M0,${y+60} Q600,${y+30} 1600,${y+70} V900 H0Z" fill="${c2}"/>`;
+const earth=(x,y,r,id)=>{const e=grad('#5fb6d9','#123a6a');return`<defs>${e.def}</defs><circle cx="${x}" cy="${y}" r="${r}" fill="url(#${e.id})"/><path d="M${x-r*.5},${y-r*.55} q${r*.25},-${r*.18} ${r*.5},0 q${r*.15},${r*.2} -${r*.05},${r*.38} q-${r*.25},${r*.05} -${r*.38},-${r*.12}z M${x+r*.05},${y+r*.15} q${r*.28},-${r*.12} ${r*.48},${r*.08} q${r*.04},${r*.24} -${r*.24},${r*.32} q-${r*.2},-${r*.08} -${r*.24},-${r*.4}z" fill="#4f9a5a"/><path d="M${x},${y-r} a${r},${r} 0 0 1 0,${2*r} a${r*.8},${r} 0 0 0 0,-${2*r}z" fill="#000" opacity=".35"/>`};
+
+const scenes=[
+{t:'Prólogo',h:'E se a Lua desaparecesse?',
+ n:'Ela está lá em toda noite da história humana. Inspirou calendários, músicas e viagens espaciais. Mas e se, numa noite qualquer, a Lua simplesmente sumisse do céu? Parece só uma questão de paisagem… mas não é.',
+ art:()=>sky('#0a1c2e','#2b4a66')+stars(120,3,'tw',520)+moon(1100,260,110)+
+  `<g class="cam">`+sea(560,'#1f4a66','#0a1a26')+`<path d="M1040,560 L1160,560 L1260,900 L940,900Z" fill="#f1ecd8" opacity=".14"/>`+beach(780,'#3a4a52','#2a363c')+person(520,800,.9,'#0a1218')+`</g>`},
+
+{t:'O instante',h:'Num piscar de olhos',
+ n:'Num instante, ela não está mais lá. No lugar, só estrelas. Se você estivesse olhando para o céu, veria a noite ficar de repente muito mais escura. E todo mundo que estivesse na rua ia parar e olhar para cima ao mesmo tempo.',
+ art:()=>sky('#0a1c2e','#2b4a66')+stars(160,3,'tw',520)+`<g class="off">${moon(1100,260,110)}</g><circle cx="1100" cy="260" r="110" fill="none" stroke="#f1ecd8" stroke-width="3" stroke-dasharray="10 14" opacity=".5" class="on"/>`+
+  `<g class="cam">`+sea(560,'#1f4a66','#0a1a26')+beach(780,'#3a4a52','#2a363c')+person(520,800,.9,'#0a1218')+person(700,820,.75,'#0a1218')+person(1300,830,.8,'#0a1218')+`</g>`},
+
+{t:'Noite 1',h:'A noite mais escura',
+ n:'Uma Lua cheia ilumina a noite centenas de vezes mais que um céu só com estrelas. Sem ela, longe das cidades, as noites ficariam muito escuras o mês inteiro. Animais que caçam ou se escondem pela luz da Lua, como corujas, morcegos e pequenos roedores, teriam que mudar de hábitos.',
+ art:()=>sky('#02060c','#0a1422')+`<path d="M-100,600 Q600,60 1700,60 L1700,200 Q700,200 -100,740Z" fill="#c9d4ff" opacity=".1"/>`+stars(320,8,'tw',700)+
+  `<g class="cam"><path d="M0,700 Q400,640 800,690 T1600,670 V900 H0Z" fill="#050b12"/>`+tree(260,900,420,'#03080d','#071019')+tree(1380,900,480,'#03080d','#071019')+
+  `<g transform="translate(1250,480)"><ellipse cx="0" cy="0" rx="34" ry="44" fill="#0b1520"/><circle cx="-12" cy="-16" r="9" fill="#ffd27a" class="tw"/><circle cx="12" cy="-16" r="9" fill="#ffd27a" class="tw"/><path d="M-26,-40 l10,14 M26,-40 l-10,14" stroke="#0b1520" stroke-width="8"/></g>`+
+  `<g class="fly"><path d="M0,300 q30,-30 60,0 q30,-30 60,0" stroke="#0e1a26" stroke-width="8" fill="none"/></g></g>`},
+
+{t:'Dia 1',h:'O mar encolhe',
+ n:'A Lua é a principal responsável pelas marés: a força de maré dela é cerca de duas vezes a do Sol. Sem a Lua, só o Sol puxaria os oceanos, e as marés ficariam bem menores. Praias, mangues e portos que dependem do sobe e desce da água mudariam por completo.',
+ art:()=>sky('#8fd0e6','#f3e8cf')+`<circle cx="1300" cy="170" r="80" fill="#fff2c4"/>`+birds(5,9,180,'#2a4a5a')+
+  `<g class="cam">`+beach(560,'#e8d3a6','#d9bf8a')+
+  `<rect class="ebb" x="0" y="600" width="1600" height="400" fill="#2f86a6" opacity=".85"/><rect class="ebb" x="0" y="600" width="1600" height="6" fill="#d8f2fa"/>`+
+  `<path d="M0,600 H1600" stroke="#ff6b4a" stroke-width="4" stroke-dasharray="14 10"/><path d="M0,700 H1600" stroke="#1a1208" stroke-width="4" stroke-dasharray="14 10"/>`+
+  `<g font-family="Inter" font-weight="700" font-size="28"><rect x="80" y="540" width="330" height="48" rx="24" fill="#ff6b4a"/><text x="245" y="573" text-anchor="middle" fill="#1a0d08">maré alta com a Lua</text>`+
+  `<rect x="80" y="640" width="330" height="48" rx="24" fill="#1a1208"/><text x="245" y="673" text-anchor="middle" fill="#f3e8cf">maré só com o Sol</text></g>`+
+  `<g transform="translate(1100,760)"><path d="M0,0 L220,0 L190,40 L30,40Z" fill="#c9563c"/><rect x="100" y="-120" width="8" height="120" fill="#3a2a1d"/><path d="M108,-118 L190,-30 L108,-30Z" fill="#f3e8cf"/></g></g>`},
+
+{t:'Semana 1',h:'O relógio dos corais',
+ n:'Muitos animais marinhos usam a Lua como relógio. Na Grande Barreira de Corais, vários corais soltam seus ovos todos juntos, poucas noites depois da Lua cheia. Sem esse sinal, a desova poderia sair de sincronia, e menos ovos se encontrariam no mar.',
+ art:()=>{const r=rnd(5);let eggs='';for(let k=0;k<70;k++){eggs+=`<circle cx="${r()*1600|0}" cy="${400+r()*420|0}" r="${(3+r()*6).toFixed(1)}" fill="#ffb3a1" opacity=".85" class="rise" style="animation-duration:${(6+r()*6).toFixed(1)}s;animation-delay:${(r()*2).toFixed(1)}s"/>`}
+  const cor=(x,c,s)=>`<g transform="translate(${x},860) scale(${s})" fill="${c}"><path d="M0,0 C-10,-60 -60,-80 -70,-140 M0,0 C10,-70 60,-90 50,-170 M0,0 C0,-60 0,-120 -10,-200" stroke="${c}" stroke-width="22" fill="none" stroke-linecap="round"/><circle cx="-70" cy="-140" r="20"/><circle cx="50" cy="-170" r="22"/><circle cx="-10" cy="-200" r="22"/></g>`;
+  return sky('#0d4a5e','#06202c')+`<path d="M300,0 L520,0 L760,900 L380,900Z M1000,0 L1120,0 L1300,900 L1060,900Z" fill="#bfefff" opacity=".07"/>`+
+  `<g class="cam"><path d="M0,820 Q400,780 800,830 T1600,810 V900 H0Z" fill="#c8b58a"/>`+cor(220,'#ff6b4a',1.2)+cor(520,'#e8c26a',.9)+cor(900,'#ff8a7a',1.3)+cor(1300,'#7a5ea8',1)+cor(1500,'#ff6b4a',.8)+eggs+
+  `<g class="walk"><g transform="translate(200,300)"><path d="M0,0 q40,-30 90,0 q-50,30 -90,0z M90,0 l26,-18 v36z" fill="#2f9c8f"/><circle cx="20" cy="-4" r="4" fill="#06202c"/></g></g></g>`}},
+
+{t:'Mês 1',h:'Adeus, eclipses',
+ n:'Sem Lua, não existe eclipse solar nem eclipse lunar, nunca mais. As fases da Lua, que deram origem à ideia de “mês” em vários calendários, desaparecem. Até nomes mudam de sentido: em espanhol, segunda-feira se chama “lunes”, o dia da Lua.',
+ art:()=>{const ph=[0,.25,.5,.75,1,.75,.5,.25];return sky('#f3e8cf','#e8d3a6')+`<g class="cam"><g transform="translate(260,130)"><rect width="1080" height="640" rx="24" fill="#fffaf0"/><rect width="1080" height="110" rx="24" fill="#c9563c"/><rect y="80" width="1080" height="30" fill="#c9563c"/>`+
+  `<text x="540" y="72" text-anchor="middle" font-family="Archivo Black" font-size="48" fill="#fffaf0">FASES DA LUA</text>`+
+  ph.map((f,k)=>{const x=110+(k%4)*290,y=230+(k>>2)*230;return`<g transform="translate(${x},${y})"><circle r="70" fill="#1a1208"/><circle r="70" fill="#d9d2c2" opacity="${(.15+f*.85).toFixed(2)}"/><path d="M-80,80 L80,-80" stroke="#ff6b4a" stroke-width="12" stroke-linecap="round" class="pop" style="animation-delay:${(1+k*.35).toFixed(2)}s"/></g>`}).join('')+`</g></g>`}},
+
+{t:'Milhares de anos',h:'O dia para de esticar',
+ n:'A Lua freia a rotação da Terra aos poucos. Por causa dela, o dia fica cerca de 2 milésimos de segundo mais longo a cada século. Há centenas de milhões de anos, um dia durava só umas 22 horas. Sem a Lua, esse freio quase some.',
+ art:()=>sky('#071526','#123048')+stars(160,31,'tw',900)+`<g class="cam">`+earth(560,470,260)+
+  `<path d="M220,470 a340,110 0 0 0 680,0" stroke="#ff6b4a" stroke-width="8" fill="none"/><path d="M880,470 l30,-30 l6,44z" fill="#ff6b4a"/>`+
+  `<g transform="translate(1180,450)"><circle r="190" fill="#fffaf0"/><circle r="190" fill="none" stroke="#1a1208" stroke-width="12"/>`+Array.from({length:12},(_,k)=>`<rect x="-5" y="-176" width="10" height="${k%3?18:32}" fill="#1a1208" transform="rotate(${k*30})"/>`).join('')+
+  `<rect x="-6" y="-120" width="12" height="130" rx="6" fill="#1a1208" transform="rotate(40)"/><rect x="-4" y="-160" width="8" height="170" rx="4" fill="#ff6b4a" style="transform-origin:0 0;animation:spin 6s linear infinite"/><circle r="14" fill="#1a1208"/></g>`+
+  `<g font-family="Inter" font-weight="700" font-size="28"><rect x="980" y="690" width="400" height="52" rx="26" fill="#f2e3c6"/><text x="1180" y="725" text-anchor="middle" fill="#1a1208">+2 ms por século</text></g></g>`},
+
+{t:'Milhões de anos',h:'A Terra balança',
+ n:'A Lua também ajuda a manter estável a inclinação do eixo da Terra, que hoje é de uns 23 graus e dá origem às estações. Simulações indicam que, sem ela, essa inclinação poderia variar muito mais ao longo de milhões de anos, com épocas de estações bem mais extremas.',
+ art:()=>sky('#02060c','#0a1a2e')+stars(240,44,'tw',900)+`<g class="cam"><circle cx="1350" cy="160" r="70" fill="#ffd27a"/><circle cx="1350" cy="160" r="120" fill="#ffd27a" opacity=".12"/>`+
+  `<g transform="translate(760,470)"><g style="animation:wob 5s ease-in-out infinite alternate">`+earth(0,0,250)+`<path d="M0,-340 V340" stroke="#f2e3c6" stroke-width="6" stroke-dasharray="16 12"/></g></g>`+
+  `<path d="M760,130 V810" stroke="#ff6b4a" stroke-width="3" opacity=".5"/>`+
+  `<g font-family="Inter" font-weight="700" font-size="28"><rect x="1030" y="700" width="420" height="52" rx="26" fill="#ff6b4a"/><text x="1240" y="735" text-anchor="middle" fill="#1a0d08">eixo mais instável</text></g></g>`},
+
+{t:'Fim',h:'E você, sentiria falta?',
+ n:'A Lua parece só um enfeite no céu, mas ela mexe com o mar, com os animais, com o tamanho do dia e até com as estações. Às vezes, o que a gente mais toma como garantido é justamente o que segura tudo no lugar. E você: qual seria a primeira coisa de que sentiria falta?',
+ art:()=>sky('#0a1c2e','#ff9a62')+stars(90,12,'tw',300)+`<circle cx="1100" cy="250" r="110" fill="none" stroke="#f1ecd8" stroke-width="3" stroke-dasharray="10 14" opacity=".55"/>`+
+  `<g class="cam">`+sea(600,'#3a5a7a','#152a3a')+beach(790,'#4a3a3a','#2e2424')+sitter(640,820,1,'#0d0a0c')+`</g>`}
+];
+
+/* ---------- player ---------- */
+const N=scenes.length;let i=0,playing=false,timer=0,start=0,dur=0,raf=0,voiceOn=false,voices=[];
+const art=$('art'),segs=$('segs');
+segs.innerHTML=scenes.map(()=>'<i><b></b></i>').join('');
+$('chaps').innerHTML=scenes.map((s,k)=>`<li><button data-k="${k}"><small>${s.t}</small>${s.h}</button></li>`).join('');
+
+const lenOf=s=>Math.max(9000,s.n.length*68);
+function pickVoice(){try{voices=speechSynthesis.getVoices().filter(v=>/^pt/i.test(v.lang));voices.sort((a,b)=>(b.lang==='pt-BR')-(a.lang==='pt-BR'))}catch(e){voices=[]}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+
+function show(k){
+  i=(k+N)%N;gid=0;const s=scenes[i];
+  art.innerHTML=s.art();
+  $('chip').textContent=s.t;$('head').textContent=s.h;$('txt').textContent=s.n;
+  [...segs.children].forEach((el,j)=>{el.classList.toggle('done',j<i);el.firstChild.style.width=j<i?'100%':'0'});
+  document.querySelectorAll('.chaps button').forEach(b=>b.classList.toggle('cur',+b.dataset.k===i));
+  window.claude?.hot?.snapshot?.(()=>({i}));
+  if(playing)run();
+}
+function tick(){const p=Math.min(1,(performance.now()-start)/dur);segs.children[i].firstChild.style.width=(p*100)+'%';if(playing)raf=requestAnimationFrame(tick)}
+function run(){
+  clearTimeout(timer);cancelAnimationFrame(raf);
+  try{speechSynthesis.cancel()}catch(e){}
+  dur=lenOf(scenes[i]);start=performance.now();tick();
+  const advance=()=>{if(!playing)return;if(i<N-1)show(i+1);else{setPlay(false);segs.children[i].firstChild.style.width='100%'}};
+  if(voiceOn&&speak(scenes[i].h+'. '+scenes[i].n,()=>{timer=setTimeout(advance,700)})){dur=lenOf(scenes[i])*1.15;return}
+  timer=setTimeout(advance,dur);
+}
+function speak(text,done){
+  try{
+    if(!voices.length)pickVoice();
+    const u=new SpeechSynthesisUtterance(text);u.lang='pt-BR';u.rate=1.02;if(voices[0])u.voice=voices[0];
+    u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true;
+  }catch(e){return false}
+}
+const ICON_PLAY='<path d="M6 4l14 8-14 8z" fill="currentColor"/>',ICON_PAUSE='<path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/>';
+function setPlay(v){
+  playing=v;$('pico').innerHTML=v?ICON_PAUSE:ICON_PLAY;$('play').setAttribute('aria-label',v?'Pausar':'Reproduzir');$('big').hidden=v||i>0;
+  if(v)run();else{clearTimeout(timer);cancelAnimationFrame(raf);try{speechSynthesis.cancel()}catch(e){}}
+}
+$('big').addEventListener('click',()=>{if(i===N-1)show(0);setPlay(true)});
+$('play').addEventListener('click',()=>{if(!playing&&i===N-1)show(0);setPlay(!playing)});
+$('next').addEventListener('click',()=>{$('big').hidden=true;show(i+1)});
+$('prev').addEventListener('click',()=>{$('big').hidden=true;show(i-1)});
+$('voice').addEventListener('click',()=>{
+  voiceOn=!voiceOn;const b=$('voice');b.classList.toggle('on',voiceOn);b.setAttribute('aria-pressed',voiceOn);
+  if(!('speechSynthesis' in window)){$('vlab').textContent='Sem voz neste aparelho';voiceOn=false;b.classList.remove('on');return}
+  $('vlab').textContent=voiceOn?'Narração ligada':'Narração';
+  if(playing)run();
+});
+$('chaps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('big').hidden=true;show(+b.dataset.k);$('stage').scrollIntoView({behavior:'smooth',block:'start'})});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){$('big').hidden=true;show(i+1)}else if(e.key==='ArrowLeft'){$('big').hidden=true;show(i-1)}else if(e.key===' '&&e.target===document.body){e.preventDefault();setPlay(!playing)}});
+
+/* ---------- barras ---------- */
+const row=([n,l,w,hot])=>`<div class="bar${hot?' hot':''}"><span>${n}</span><div><b style="width:${w}%">${l}</b></div></div>`;
+$('bars').innerHTML=[['Lua','cerca de 2,2×',100,1],['Sol','1×',45]].map(row).join('');
+$('bars2').innerHTML=[['Lua cheia','centenas de vezes mais',100,1],['Só estrelas','quase nada',3]].map(row).join('');
+
+const boot=d=>show(d?.i|0);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
