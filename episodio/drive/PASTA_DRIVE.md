@@ -1,18 +1,21 @@
-# Base do projeto no Google Drive
+# Base do projeto no Google Drive (mapa de IDs)
 
 Pasta: "YT | Canal Dj - E se" — https://drive.google.com/drive/folders/1x1AbB_uR6FAkkCygYjN1aA4uY2C5Fivu
+Conector que enxerga a pasta: Google Drive "GD Pstrick". Limite de envio: cerca de 7 MB por arquivo (o vídeo final vai pelo chat).
 Regra: antes de qualquer trabalho, ler os documentos da pasta; toda decisão nova é registrada lá (e no Histórico).
+Documentos do Drive não podem ser editados pelo conector: para atualizar, criar a versão nova e mandar a antiga para a lixeira.
 
-| Pasta | ID | Documentos |
+| Pasta | ID | Conteúdo (ID) |
 |---|---|---|
-| (raiz) | 1x1AbB_uR6FAkkCygYjN1aA4uY2C5Fivu | 00 · LEIA-ME · Índice do projeto (1NfcZTHqqF5TUiSQ_bm54UuoZKl-YSvpSm5QQmwJKmkM) |
-| 01 · Projeto e Regras | 1XX1z9FgbDxjY8me0VQkggNbIvsZljOeS | Bíblia do Projeto (1KhyD8kOeWgHUgDAYeS_SWxpM_Wh6ws1X7kWNt9v3Y64), Prompt de Produção Original (1ysobJDODGoXlgqOCXUqr_DYps30SEUz_5KLWmGmnH4E) |
-| 02 · Personagens | 1u0VrQhYWwuDaw_56gOdkLrdFGSDal_f5 | Fichas dos Personagens (18G57myaW6LAfwgrTA6E3adFgX1hbHz74rvTxyHQY10g) |
-| 03 · Vozes | 1Vo9g_2X4NcaN4LkZ3yxC5O4nBdvOY7K6 | Elenco de Vozes (1zYdciRmDZ_FkT-y0HKyv7dKJH3XM2GA1psqfqzPHlKs) |
-| 04 · Roteiros | 1NewMppPQBiXvCSU7fxi7Bt2nYCqwnvtU | Roteiro EP01 (18v8rAnfQUPl1oSpK4zakgFcRMV2XC439JpG-9KmIZ8s) |
-| 05 · Cenários e Arte | 1SAybEncLCREx2BZZsbpkettlKPWHcxIr | Ficha dos Cenários (1vjHFDK1hY5j10Bua0cAVOWeUqvzwhWKJv26A2N9_uTs) |
-| 06 · Episódios | 1-xRVLlbcAXhkM1s8qXB0k4RRIaukuP2s | pasta EP01 (1_HbKxcmk4ED4dIvy8QOMgPOjLV6L0eVJ): Título/Descrição (1CbXFihuG1h5rhj1Rho2IpCgYuu1ScUu621tORM1MCJs), Versões e Verificações (1k4zNOWWXm54r098lQfaYiKuPo7-K3ijLIvLzV6xHnbc) |
-| 07 · Decisões e Feedback | 1xHe-7YF6M9sqe0Mkck18vHNuLn-hBHbt | Histórico de Decisões e Feedback (1z_NQbCH6HX2UQ4BJwNHQwdQio8uaF3-fa_7_VlHYm8k) |
-| 08 · Produção Técnica | 12BxYu8W4QYje1GrnJ2YcTuZUkgJYPEqt | Produção Técnica (1nXsm4poqhRMq_HD2LirMCtNvS5cz6GlHwdUTlOWHB8Q) |
+| (raiz) | 1x1AbB_uR6FAkkCygYjN1aA4uY2C5Fivu | 00 · LEIA-ME · COMECE AQUI (1L8jIiMFhF_5ei-aYTJ3P-WwOpQOzi4GHXA_0XQKceh4); 00 · Passo a passo do episódio diário (1jPA5Dg6nz7vxlnpQ47zEO9oGMBaIFZPulnagwk84Wpw) |
+| 01 · Projeto e Regras | 1XX1z9FgbDxjY8me0VQkggNbIvsZljOeS | Bíblia do Projeto (1KhyD8kOeWgHUgDAYeS_SWxpM_Wh6ws1X7kWNt9v3Y64); Prompt de Produção Original (1ysobJDODGoXlgqOCXUqr_DYps30SEUz_5KLWmGmnH4E) |
+| 02 · Personagens | 1u0VrQhYWwuDaw_56gOdkLrdFGSDal_f5 | Fichas dos Personagens (1WPS4zON9YQZeqv0mldwTsChzWSMag8_lXzUNbs_GCP0); Ficha dos Personagens (imagem).png (1n7SFP38AGgfITzttHlE4Wv18cXN7WdvX) |
+| 03 · Vozes | 1Vo9g_2X4NcaN4LkZ3yxC5O4nBdvOY7K6 | Elenco de Vozes (19V-FapDR980WBTCRQbYJEZ9dn9aOg7tmKs1IEC2vMF8); 4 amostras mp3; subpasta Gravações do EP01 (1hU35OCTQSJDjcmYW5U7Y05MMv1pV-tG6) com 5 tomadas |
+| 04 · Roteiros | 1NewMppPQBiXvCSU7fxi7Bt2nYCqwnvtU | Roteiro EP01 (18v8rAnfQUPl1oSpK4zakgFcRMV2XC439JpG-9KmIZ8s); Lista de episódios e ideias (12h26OdmRlceYDvviZ9gbJgrkuFVT1Yl_myHI4F0zXsI) |
+| 05 · Cenários e Arte | 1SAybEncLCREx2BZZsbpkettlKPWHcxIr | Ficha dos Cenários (1SYtcdUzgYrOoLcToFPSaje11dEOEgeEGZH2lOZf971Q); Ficha dos Cenários (imagem).png (1zCa2z6qj0KgdhVMt7V0QNGXOProxlqtD); subpasta Fundos dos cenários (1g1lKHhre4Flh8_jQXR2IfK-Rxc1l7yxK) com 10 png; 3 zips Blender |
+| 06 · Episódios | 1-xRVLlbcAXhkM1s8qXB0k4RRIaukuP2s | pasta EP01 (1_HbKxcmk4ED4dIvy8QOMgPOjLV6L0eVJ): LEIA-ME (1n_4NRskb8cvx10Z_b1g0XaCXxkAJ-9d8AaJRRBA1VZo), Título/Descrição (1CbXFihuG1h5rhj1Rho2IpCgYuu1ScUu621tORM1MCJs), Versões e Verificações (1k4zNOWWXm54r098lQfaYiKuPo7-K3ijLIvLzV6xHnbc), Miniatura (1O50Tm3dY6Cm6DjaGVMCRfGHTkONKa_bc), Legendas v2 (1wANFotEzFCTWdYX5mkNypEWhYoFBZc-S), Prévia 10 s (1XruLLiILSk_L5Yvt-lI1b4IrJXbCiQ6L) |
+| 07 · Decisões e Feedback | 1xHe-7YF6M9sqe0Mkck18vHNuLn-hBHbt | Histórico de Decisões e Feedback (19sSTaB6zdvrUihHjB2oUeZxdAGlg5obDY4fqVit821Q) |
+| 08 · Produção Técnica | 12BxYu8W4QYje1GrnJ2YcTuZUkgJYPEqt | Produção Técnica (1cth3_3PlkMq0JTYtr0BbP2rpXp61arDcTqbfPbjrh6Y); Plano ElevenLabs e Créditos (1yux8Q7uSb7fqsGsmKiiSSk4lFtfBqKZk9LDGmJ2Syz4); Código-fonte (zip) (1D8RWXecWrXpIoksRtVFCaGd2wxjoazQ1) |
+| 09 · Modelos | 12ic6ZMuOrPPwf3SZePBzfGdXPDPgW1XP | Modelo de Roteiro (1OgbwE_9qfoY0O_q0RgK4IbRkwVn5oh1YPikrurbRNSQ); Checklist do Episódio (1RWsz0oiv_9d53iLGXkmu703BQkzg2hXb8RuDmqXPaA8); Modelo de Título e Descrição (1YaiTEzzV2zrG-WQTkzmRFip3Ep7MnevuJo_15niY-ZI) |
 
-Os .md desta pasta (drive/) são cópias locais do que foi enviado. Imagens, amostras de voz e vídeos não sobem pela conexão atual (só texto): ficam em fichas/, entrega/, amostras_vozes/ e out/.
+Os .md desta pasta (drive/) são cópias locais dos documentos enviados.

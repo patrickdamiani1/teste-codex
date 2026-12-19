@@ -1,6 +1,6 @@
 # Fichas dos personagens
 
-Imagem de referência: "ficha_personagens.png" nesta pasta. Seguir estas fichas em todos os episódios.
+Imagem de referência: "Ficha dos Personagens (imagem).png", nesta mesma pasta (02 · Personagens). Seguir estas fichas em todos os episódios.
 
 ## Tião (protagonista)
 

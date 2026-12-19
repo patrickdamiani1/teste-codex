@@ -1,6 +1,6 @@
 # Ficha dos cenários
 
-Imagem de referência: "ficha_cenarios.png" nesta pasta. Cenários modelados em Blender e renderizados como imagens paradas, com luz lateral suave.
+Imagem de referência: "Ficha dos Cenários (imagem).png", nesta mesma pasta. Os fundos de cada cenário, em alta resolução, estão na subpasta "Fundos dos cenários (imagens)": Quarto, Cozinha, Sala, Rua, Rua (com lixeira), Praça de dia, Praça de dia (árvore), Praça à noite, Praça à noite (árvore), Praça à noite (árvore acesa). Cenários modelados em Blender e renderizados como imagens paradas, com luz lateral suave.
 
 | Cenário | Uso no EP01 | Elementos fixos |
 |---|---|---|

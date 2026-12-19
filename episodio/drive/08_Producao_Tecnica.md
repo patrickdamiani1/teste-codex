@@ -11,7 +11,9 @@
 ## Repositório
 
 - GitHub: patrickdamiani1/teste-codex, pasta "episodio", branch claude/keen-johnson-6j79cs.
-- Vídeos (MP4) ficam fora do git; as entregas ficam nesta pasta do Drive (06 · Episódios).
+- Vídeos (MP4) ficam fora do git; as entregas ficam no Drive (06 · Episódios).
+- Cópia do código-fonte no Drive: "Código-fonte do pipeline (zip)" nesta pasta (08). Os fundos dos cenários estão em 05.
+- Limite da conexão com o Drive: cerca de 7 MB por arquivo. O vídeo final vai pelo chat e é colocado na pasta do episódio à mão.
 
 ## Comandos principais (pasta episodio)
 

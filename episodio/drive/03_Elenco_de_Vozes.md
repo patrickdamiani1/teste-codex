@@ -33,7 +33,12 @@ Conta: plano gratuito (10.000 créditos/mês). Chave de API nunca é guardada em
 - Restam 179 créditos. Renovação do plano gratuito: 28/12/2026.
 - Gerar as falas novas da Bia e da Dona Cida custa cerca de 1.550 créditos.
 
-## Amostras nesta pasta
+## Arquivos nesta pasta (03 · Vozes)
 
-- bia_Celina_amostra.mp3, tia_Ester_amostra.mp3 (vozes escolhidas)
-- bia_Nandinha_amostra.mp3, tia_Cecilia_amostra.mp3 (opções não escolhidas)
+- Amostras das vozes escolhidas: "Bia · Celina (ESCOLHIDA) · amostra.mp3" e "Dona Cida · Ester (ESCOLHIDA) · amostra.mp3".
+- Amostras não escolhidas (só para histórico): "Bia · Nandinha (não escolhida)" e "Dona Cida · Cecília (não escolhida)".
+- Subpasta "Gravações do EP01 (ElevenLabs)": as tomadas longas usadas no episódio. Narrador e Tião estão aprovados. As tomadas da Bia e da Dona Cida são da voz antiga e serão substituídas na versão 3.
+
+## Custo e plano
+
+Ver "Plano ElevenLabs e Créditos" em 08 · Produção Técnica.

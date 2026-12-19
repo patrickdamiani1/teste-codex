@@ -18,6 +18,7 @@ Registro em ordem do que foi pedido, decidido e corrigido. Toda decisão nova en
 | 19/12/2026 | Vozes da Bia e da tia "meio ruins": usar vozes de mulheres da ElevenLabs | Amostras enviadas; escolhidas Celina (Bia) e Ester (tia) |
 | 19/12/2026 | Personagens "travando na fala" | Corrigido: boca acompanha as sílabas (antes ficava aberta e parada) e cortes de áudio não invadem a fala seguinte |
 | 19/12/2026 | Organizar tudo nesta pasta do Drive e usá-la sempre como base | Pasta organizada |
+| 19/12/2026 | Nenhum arquivo fora do Drive; estrutura pronta para 1 vídeo por dia | Enviados imagens, fundos, amostras, gravações, legendas, prévia e código. Criados o Passo a passo diário, a Lista de episódios (não repetir), a pasta 09 · Modelos e o Plano ElevenLabs. O vídeo final (170 MB) passa do limite de 7 MB da conexão: vai pelo chat |
 
 ## Pendências
 
