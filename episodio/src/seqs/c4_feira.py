@@ -514,7 +514,7 @@ def build_tarde(k=1.0):
     S.cut(S.t, 1600, 1500, 1100)
     S.t += 0.4
     S.say("narrador", "O tênis do Tião passou direto. E continua subindo até hoje.", gap=0.3)
-    S.cut(S.t - 1.5, 1880, 3100, 700)
+    S.cut(S.t - 1.5, 1870, 2950, 1300)   # corpo inteiro, de meia
     T.look(S.t - 1.4, gx=0.0, gy=0.9, head=12)
     T.face(S.t - 1.3, "sad")
     S.t += 0.3

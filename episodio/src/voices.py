@@ -1,4 +1,8 @@
-"""Vozes do episódio: ElevenLabs quando houver chave; senão Piper (voz Faber no narrador).
+"""Vozes do episódio.
+
+Primeiro procura a fala em build/voz_el/manifest.json: tomadas da ElevenLabs geradas pelo
+conector da conta do usuário e cortadas fala a fala por tools/el_split.py. Sem tomada
+para a fala, usa a API da ElevenLabs se houver chave; senão Piper (voz Faber no narrador).
 
 Cada fala vira um arquivo WAV próprio em build/voz/, nomeado pelo hash do texto
 e da voz. Se o arquivo já existe, não é gerado de novo (economiza créditos).

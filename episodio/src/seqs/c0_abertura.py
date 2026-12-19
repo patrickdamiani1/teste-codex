@@ -17,7 +17,7 @@ def build(k=1.0):
     pillow = S.prop("pillow", 960, 1300, z=0.5)
     blanket = S.prop("blanket", 590, 1268, z=2, bump=0.0, w=1.75, h=0.3)
     clock = S.prop("clock", 1068, 1290, z=2.5, ring=1.0)
-    sock = S.prop("sock", 820, 1225, rot=80, z=2.2)
+    sock = S.prop("sock", 1010, st.floor_y - 12, rot=80, z=2.2)
     S.prop("fan", *st.a("fan"), z=0.2, ang=0.0).key(0, 60, "lin", ang=60 * 140)
     S.sfx(0.0, "alarm", 1.0)
 
@@ -37,14 +37,22 @@ def build(k=1.0):
     T.look(t + 0.15, gx=0.3, gy=-1.0)
     T.face(t + 0.2, "annoyed")
     t += 0.9
-    # senta: antecipação curta, ergue o tronco e vira para a direita
+    # pula da cama: antecipação curta e salta pro chão, já de pé (corpo inteiro)
     T.pose(t, 0.14, "out", lean=-100)
-    T.pose(t + 0.14, 0.55, "io", lean=0, rs=10, re=20)
+    th = t + 0.14
+    T.pose(th, 0, legs="stand", y=st.floor_y, x=760, lean=0, lift=st.ppm * 0.55, squash=1.08,
+           rs=60, re=30, ls=60, le=30)
+    T.z = 3
+    T.pose(th, 0.5, "sine", x=1120)
+    T.pose(th, 0.5, "in", lift=0.0)
+    T.pose(th + 0.5, 0.07, "out", squash=0.86)
+    T.pose(th + 0.57, 0.25, "back", squash=1.0, rs=10, re=20, ls=10, le=20)
+    S.sfx(th + 0.5, "thud", 0.5)
     T.auto_blink = True
-    blanket.key(t + 0.14, 0.4, bump=1.0)
-    T.turn(t + 0.72, 1.0)
-    T.look(t + 0.9, gx=0.2, gy=-1, head=-16)
-    t += 1.2
+    blanket.key(th, 0.3, bump=0.0)
+    T.turn(th + 0.62, -1.0)
+    T.look(th + 0.8, gx=0.2, gy=-1, head=-16)
+    t += 1.3
     # plano médio: olha o relógio tocando no teto
     S.frame(t, T, 1500, dy=-150)
     T.face(t, "annoyed")
@@ -72,7 +80,9 @@ def build(k=1.0):
     pillow.z = 0.7
     # ---------------------------------------------------------------- 2: narração
     S.t = p_hit + 0.5
-    S.cut(S.t - 0.2, st.W / 2, st.H / 2 - 40, st.W * 0.95)
+    # no corte, ele já saiu da cama: de pé no chão, corpo inteiro (nada de "sem perna")
+    tc = S.t - 0.2
+    S.cut(tc, st.W / 2, st.H / 2 - 40, st.W * 0.95)
     T.arms(S.t, "relax", 0.5)
     T.face(S.t + 0.5, "neutral")
     t0, t1 = S.say("narrador", "Esse é o Tião.", gap=0.15)
@@ -113,8 +123,9 @@ def build(k=1.0):
     S.frame(t1 + 0.1, (st.W / 2, st.H / 2 + 50), st.W * 0.9)
     t0, t1 = S.say("narrador", "Ninguém sabe. Mas a pergunta mais importante é outra.", gap=0.3)
     T.look(t0 + 1.2, gx=0.2, gy=-1, head=-15)
+    T.walk(t0 + 0.4, 2150, speed=1.0)
     # câmera sobe devagar até o teto
-    S.move(t1 - 0.4, 3.2, cx - 250, ceil + 260, 1500, ease="sine")
+    S.move(t1 - 0.4, 3.2, cx - 200, ceil + 250, 1400, ease="sine")
     S.t += 0.3
     t0, t1 = S.say("narrador", "E se tudo que você soltasse... caísse pra cima?", gap=0.6)
     S.hush(t1 - 0.1, 0.5)

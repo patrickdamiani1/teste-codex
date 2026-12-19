@@ -1,16 +1,26 @@
 # Vozes
 
-**A ElevenLabs não foi usada.** A variável `ELEVENLABS_API_KEY` não existe neste ambiente, e o acesso à api.elevenlabs.io é bloqueado pela rede. Como o prompt manda nesse caso, as vozes foram geradas com **Piper**, com a voz **Faber** no narrador.
+As vozes desta versão são da **ElevenLabs**, geradas pelo conector da ElevenLabs ligado à conta do usuário (plano gratuito). A chave da API não passou por este projeto: nada de chave no código, nos logs ou nos arquivos entregues. O Piper continua no código só como reserva para falas novas sem tomada da ElevenLabs.
 
-| Papel | Voz Piper | Ajuste |
-|---|---|---|
-| Narrador | pt_BR-faber-medium | tom original, fala um pouco mais lenta |
-| Tião | pt_BR-cadu-medium | +4 semitons |
-| Bia | pt_BR-jeff-medium | +5,5 semitons |
-| Dona Cida | pt_BR-edresson-low | +4,5 semitons |
-| Crianças | pt_BR-cadu-medium | +7 semitons |
+| Papel | Voz ElevenLabs | Modelo | Observação |
+|---|---|---|---|
+| Narrador | Pedro (Expressive Brazilian Portuguese) | Eleven v3 | aprovada na prévia 2: mais aguda e mais natural que a primeira (Yuri) |
+| Tião | Zel | Multilingual v2 | aprovada na prévia 1 |
+| Bia | Bianca (Quirky and Animated) | Flash v2.5 | |
+| Dona Cida | Lucinda (Earthy and Wise) | Flash v2.5 | |
+| Crianças | Bianca, tom subido em 30% | Flash v2.5 | 3 falas curtas |
 
-- 144 falas · 4.239 caracteres · 805 palavras (narrador 2.170, Bia 723, Dona Cida 744, Tião 562, crianças 40 caracteres).
-- Cada fala é gerada uma vez e guardada em cache (`build/voz/`); só falas novas ou alteradas são geradas de novo.
-- O ritmo médio fica em cerca de 77 palavras por minuto, abaixo das 130 de referência: o episódio é de comédia visual e as pausas para as ações ocupam esse espaço.
-- Para trocar pela ElevenLabs depois: defina `ELEVENLABS_API_KEY`, libere api.elevenlabs.io e troque o gerador em `src/voices.py`. Todos os tempos da animação são recalculados a partir da duração real de cada áudio.
+## Como foi feito
+
+- Uma tomada longa por personagem, com todas as falas dele em ordem. Isso mantém a voz igual do começo ao fim e gasta menos créditos do que gerar fala por fala.
+- `tools/el_split.py` corta cada tomada em um arquivo por fala:
+  - Tião, Bia e Dona Cida: marcas de tempo por palavra que a própria ElevenLabs devolve.
+  - Narrador (modelo v3, sem marcas de tempo): reconhecimento de fala local, palavra a palavra.
+- Cada corte foi conferido com reconhecimento de fala: as 142 falas estão no lugar certo.
+- A animação e a sincronia labial são recalculadas a partir da duração real de cada fala.
+
+## Números
+
+- 142 falas, 4.222 caracteres.
+- Créditos gastos: cerca de 3.500 (o v3 custa 1 crédito por caractere, o Flash 0,5).
+- Restam cerca de 170 créditos dos 10.000 do mês no plano gratuito. **Não dá para regenerar o episódio inteiro este mês.** Dá só para refazer algumas falas curtas.

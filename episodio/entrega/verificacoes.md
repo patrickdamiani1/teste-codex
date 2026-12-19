@@ -13,4 +13,6 @@
 | Falas cortadas | nenhuma | cada cena dura pelo menos o fim da última fala + respiro |
 | Enquadramento | mudar a cada 3 a 8 s | maior plano 15 s (créditos); fora eles, até 11,3 s (melancia, um plano em movimento) |
 | Regra nunca quebra | sim | tabela no fim do roteiro |
-| Vozes | ElevenLabs, ou Piper/Faber sem chave | Piper/Faber (sem chave e sem acesso à API); ver `vozes.md` |
+| Vozes | ElevenLabs, ou Piper/Faber sem chave | ElevenLabs (conector da conta, plano gratuito); ver `vozes.md` |
+| Corpo inteiro | nada de personagem sem perna | câmera mostra o corpo todo ou deixa o personagem fora do quadro; conferido em quadros de todas as cenas |
+| Cortes | sem plano picado | cortes com menos de 1,8 s entre si viram movimento suave de câmera |

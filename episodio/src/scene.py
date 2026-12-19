@@ -482,8 +482,13 @@ class Seq:
         """Pausa curta na música antes de uma surpresa."""
         self.music_events.append((t, dur))
 
+    MIN_SHOT = 1.8   # cortes mais próximos que isso viram movimento suave de câmera
+
     def cut(self, t, cx, cy, w):
         cx, cy, w = self._clamp(cx, cy, w)
+        if t > 0.05 and any(0 < abs(t - c) < self.MIN_SHOT for c in self.cuts if c > 0.05):
+            self.cam.key(t - 0.15, 0.7, "io", cx=cx, cy=cy, w=w)
+            return
         self.cam.key(t, 0, cx=cx, cy=cy, w=w)
         self.cuts.append(t)
 
@@ -565,7 +570,56 @@ class Seq:
     # ---------------------------------------------- render
     def camera_at(self, t):
         cx, cy, w = self.cam.get("cx", t), self.cam.get("cy", t), self.cam.get("w", t)
-        return self._clamp(cx, cy, w)
+        cx, cy, w = self._clamp(cx, cy, w)
+        if getattr(self, "keep_feet", True):
+            cx, cy, w = self._keep_feet(t, cx, cy, w)
+        return cx, cy, w
+
+    def _keep_feet(self, t, cx, cy, w):
+        """Personagem em quadro aparece de corpo inteiro ou fica fora do quadro: nada de
+        cabeça boiando na borda de baixo nem corpo sem perna. Se a maior parte do corpo está
+        no quadro, a câmera desce (ou abre) até os pés; se só a cabeça aparece, ela sobe
+        até tirá-lo do quadro."""
+        ncy, nw = cy, w
+        for _ in range(2):
+            for a in self.items:
+                if not isinstance(a, Actor):
+                    continue
+                p = a.snapshot(t)
+                if p["visible"] < 0.5 or p["legs"] == "hidden":
+                    continue
+                h = nw * 9 / 16
+                hx, hy = a.rig.head_world(p)
+                r = a.rig.head_radius_px(p)
+                if not (cx - nw / 2 - r * 0.5 < hx < cx + nw / 2 + r * 0.5):
+                    continue
+                M0 = a.rig.matrices(p)[0]
+                feet = max(M0.mapXY(*a.rig.leg_points(p, sd)[2]).y() for sd in ("l", "r"))
+                feet += 0.035 * a.rig.px_per_m * p["scale"]
+                top_head = hy - r * 1.6          # topo do cabelo (com folga)
+                bottom, top = ncy + h / 2, ncy - h / 2
+                if top_head - r * 0.4 >= bottom or feet <= top:
+                    continue
+                if feet <= bottom - 0.01 * h:
+                    # pés no quadro: se a cabeça ficou cortada em cima, abre mantendo a base
+                    if top - (feet - top_head) * 0.6 < top_head < top:
+                        nh = bottom - top_head + 0.03 * h
+                        nw = nh * 16 / 9; ncy = bottom - nh / 2
+                    continue
+                body = feet - top_head
+                shown = (bottom - max(top, top_head)) / body
+                up_cy = top_head - r * 0.4 - h / 2 - 2
+                if shown < 0.45 and self._clamp(cx, up_cy, nw)[1] <= up_cy + 1:
+                    ncy = up_cy                       # tira do quadro (sobe)
+                    continue
+                need_h = body / 0.88
+                if need_h > h:
+                    nw = need_h * 16 / 9; h = need_h
+                ncy = max(ncy, feet + 0.04 * h - h / 2)
+                ncy = min(ncy, top_head - 0.03 * h + h / 2)
+        if (ncy, nw) != (cy, w):
+            return self._clamp(cx, ncy, nw)
+        return cx, cy, w
 
     def draw_frame(self, canvas, t):
         cx, cy, w = self.camera_at(t)

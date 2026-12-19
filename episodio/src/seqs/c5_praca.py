@@ -680,7 +680,7 @@ def build_credits(k=1.0):
              ("Uma comédia animada original", 34, "#FBF8F3"),
              ("Personagens: Tião, Bia e Dona Cida", 34, "#FBF8F3"),
              ("Cenários em Blender · Personagens em Skia · Montagem em FFmpeg", 30, "#B5E0DA"),
-             ("Vozes sintéticas (Piper) · Música e efeitos originais", 30, "#B5E0DA"),
+             ("Vozes sintéticas (ElevenLabs) · Música e efeitos originais", 30, "#B5E0DA"),
              ("", 30, None),
              ("Nenhum elástico importado foi recuperado.", 34, "#F08A78")]
     font_fim = skia.Font(FONT, 190)
