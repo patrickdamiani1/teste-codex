@@ -88,21 +88,32 @@ def _eleven(who, text, out):
 
 # Falas já geradas na ElevenLabs (pelo conector da conta), convertidas para WAV 48 kHz.
 EL_DIR = os.path.join(ROOT, "build", "voz_el")
+# VOZ_DIR (opcional): pasta com outro manifest.json (ex.: vozes locais para prévias comparativas).
+# As falas dessa pasta têm prioridade; as que faltarem vêm de build/voz_el.
+VOZ_DIRS = ([os.path.abspath(os.environ["VOZ_DIR"])] if os.environ.get("VOZ_DIR") else []) + [EL_DIR]
 
 
-def _el_manifest():
+def _manifest(d):
     try:
-        return json.load(open(os.path.join(EL_DIR, "manifest.json")))
+        return json.load(open(os.path.join(d, "manifest.json")))
     except (OSError, ValueError):
         return {}
+
+
+def _el_lookup(who, text):
+    for d in VOZ_DIRS:
+        f = _manifest(d).get(f"{who}|{text}")
+        if f:
+            return os.path.join(d, f)
+    return None
 
 
 class Line:
     def __init__(self, who, text):
         self.who, self.text = who, text
-        el = _el_manifest().get(f"{who}|{text}")
+        el = _el_lookup(who, text)
         if el:
-            self.path = os.path.join(EL_DIR, el)
+            self.path = el
             self.key = "el_" + _hash(who, text, el)
             self.data, sr = _read_wav(self.path)
             self.dur = len(self.data) / sr
