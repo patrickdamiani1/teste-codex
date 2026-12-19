@@ -127,10 +127,15 @@ class Line:
             fr = x.reshape(n, hop)
             rms = np.sqrt((fr ** 2).mean(axis=1) + 1e-12)
             db = 20 * np.log10(rms + 1e-9)
-            op = np.clip((db + 42) / 26, 0, 1)
-            # suaviza e mantém a boca "viva"
+            # abertura relativa ao volume da própria fala: a boca abre nas sílabas fortes e
+            # fecha entre elas (com áudio alto, a escala absoluta deixava a boca travada aberta)
+            ref = np.percentile(db[db > -60], 95) if (db > -60).any() else -20.0
+            op = np.clip((db - (ref - 18)) / 20, 0, 1)
             k = np.array([0.25, 0.5, 0.25])
             op = np.convolve(op, k, mode="same")
+            # mais movimento: realça a subida e descida de cada sílaba (~4-8 por segundo)
+            slow = np.convolve(op, np.ones(15) / 15, mode="same")
+            op = np.clip(op + 0.9 * (op - slow), 0, 1) * (op > 0.05)
             spec = np.abs(np.fft.rfft(fr * np.hanning(hop), axis=1))
             freqs = np.fft.rfftfreq(hop, 1 / SR)
             cen = (spec * freqs).sum(axis=1) / (spec.sum(axis=1) + 1e-9)

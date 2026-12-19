@@ -72,7 +72,11 @@ def main():
             tt = times_from_words(lines, json.load(open(os.path.join(RAW, name + ".words.json"))))
         assert len(tt) == len(lines), (name, len(tt), len(lines))
         audio = load(os.path.join(RAW, name + ".mp3")); kids = None
-        tt = [refine(audio, max(0, s - 0.05), e + 0.25) for s, e in tt]
+        # ajusta o início e o fim pela energia, sem invadir a fala vizinha
+        tt = [refine(audio,
+                     max(0.0, s - 0.05, (tt[i-1][1] + 0.02) if i else 0.0),
+                     min(e + 0.25, (tt[i+1][0] - 0.02) if i + 1 < len(tt) else e + 0.25))
+              for i, (s, e) in enumerate(tt)]
         for i, (text, (s, e)) in enumerate(zip(lines, tt)):
             prev_e = tt[i-1][1] if i else 0.0
             next_s = tt[i+1][0] if i+1 < len(tt) else len(audio)/SR
