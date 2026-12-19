@@ -27,10 +27,14 @@ ORDER = [
     ("c2_cozinha:build_porta", 2),
     ("c3_rua:build", 3),
     ("c4_feira:build", 4),
+    ("c4_feira:build_tarde", 4),
+    ("c4_feira:build_casa", 7),
+    ("c4_feira:build_saida", 7),
     ("c5_praca:build", 5),
     ("c5_praca:build_climax", 6),
     ("c5_praca:build_final", 5),
     ("c5_praca:build_credits", None),
+    ("c5_praca:build_pos", 2),
 ]
 
 TARGET = 600.0

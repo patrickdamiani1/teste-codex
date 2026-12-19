@@ -430,6 +430,7 @@ CHAPTERS = {
     4: dict(root=64, bpm=122, prog=[0, 5, 3, 4], lead="pluck", energy=0.8, minor=False),
     5: dict(root=62, bpm=96, prog=[0, 5, 3, 4], lead="bell", energy=0.7, minor=False),
     6: dict(root=60, bpm=126, prog=[0, 3, 4, 4], lead="bell", energy=1.0, minor=False),   # clímax
+    7: dict(root=57, bpm=84, prog=[5, 3, 0, 4], lead="pluck", energy=0.35, minor=False),  # entardecer
 }
 
 MAJ = [0, 2, 4, 5, 7, 9, 11]

@@ -17,9 +17,10 @@ def tied_purse(S, T, purse, t0, L=1.1, side="l", z=0.95, t1=1e9):
     from rig import P_line
     u = S.set.ppm
     purse.key(t0, 0, visible=0.0)
+    rng = {"t1": t1}
 
     def fn(c, t):
-        if t < t0 or t >= t1:
+        if t < t0 or t >= rng["t1"]:
             return
         p = S._actor_pose(T, t)
         if p["visible"] < 0.5:
@@ -41,7 +42,9 @@ def tied_purse(S, T, purse, t0, L=1.1, side="l", z=0.95, t1=1e9):
         c.rotate(sway / u * 60)
         PR.DRAW["purse"](c, u * T.get("scale", t), {"t": t})
         c.restore()
-    return S.custom(fn, z=z)
+    cu = S.custom(fn, z=z)
+    cu.rng = rng
+    return cu
 
 
 def build(k=1.0):

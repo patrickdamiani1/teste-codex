@@ -415,6 +415,9 @@ class Custom:
 
 
 # ======================================================================= sequência
+GAP_EXTRA = 0.45
+
+
 class Seq:
     def __init__(self, sid, set_name, chapter, title="", k=1.0, music=None):
         self.sid, self.chapter, self.title = sid, chapter, title
@@ -468,7 +471,8 @@ class Seq:
         t0 = self.t if at is None else at
         self.lines.append(dict(t0=t0, t1=t0 + ln.dur, who=who, text=text, line=ln))
         if at is None:
-            self.t = t0 + ln.dur + gap
+            # respiro entre falas (o ritmo ficava corrido demais)
+            self.t = t0 + ln.dur + gap + GAP_EXTRA
         return t0, t0 + ln.dur
 
     def sfx(self, t, name, gain=1.0):
