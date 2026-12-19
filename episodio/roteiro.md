@@ -1,6 +1,6 @@
 # Tudo que o Tião Solta Cai pra Cima
 
-Episódio animado de comédia em 2.5D · português brasileiro · 10min26s
+Episódio animado de comédia em 2.5D · português brasileiro · 10min48s
 
 **A regra:** tudo que o Tião solta cai pra cima e continua subindo até bater em alguma coisa: teto, marquise, toldo. Ao ar livre, sobe para sempre. Só vale para o que **o Tião** solta. Se outra pessoa solta alguma coisa, ela cai normalmente.
 
