@@ -82,9 +82,28 @@ def _eleven(who, text, out):
     os.remove(raw)
 
 
+# Falas já geradas na ElevenLabs (pelo conector da conta), convertidas para WAV 48 kHz.
+EL_DIR = os.path.join(ROOT, "build", "voz_el")
+
+
+def _el_manifest():
+    try:
+        return json.load(open(os.path.join(EL_DIR, "manifest.json")))
+    except (OSError, ValueError):
+        return {}
+
+
 class Line:
     def __init__(self, who, text):
         self.who, self.text = who, text
+        el = _el_manifest().get(f"{who}|{text}")
+        if el:
+            self.path = os.path.join(EL_DIR, el)
+            self.key = "el_" + _hash(who, text, el)
+            self.data, sr = _read_wav(self.path)
+            self.dur = len(self.data) / sr
+            self._env = None
+            return
         eng = engine()
         params = PIPER_CAST.get(who) if eng == "piper" else who
         self.key = _hash(eng, who, text, json.dumps(params, sort_keys=True))
