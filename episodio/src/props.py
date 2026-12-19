@@ -209,6 +209,21 @@ def purse(c, u, st):
     c.drawLine(-s * 0.6, -s * 0.7, s * 0.6, -s * 0.7, P_line(lw(u, 0.7), "#FFC94A"))
 
 
+def balloon(c, u, st):
+    """Balão de festa; a origem é a ponta do barbante."""
+    col = st.get("col", "#F07D6A")
+    t = st.get("t", 0.0)
+    r = u * 0.13
+    path = skia.Path()
+    path.moveTo(0, 0)
+    path.cubicTo(u * 0.05, -u * 0.15, -u * 0.05, -u * 0.3, math.sin(t * 2) * u * 0.02, -u * 0.48)
+    c.drawPath(path, P_line(lw(u, 0.5), "#321A38"))
+    _f(c, ellipse_path(0, -u * 0.48 - r * 1.15, r, r * 1.18), col, u)
+    knot = skia.Path(); knot.moveTo(-r * 0.15, -u * 0.47); knot.lineTo(r * 0.15, -u * 0.47); knot.lineTo(0, -u * 0.48 - r * 0.1); knot.close()
+    c.drawPath(knot, P_fill(col))
+    c.drawOval(skia.Rect.MakeXYWH(-r * 0.55, -u * 0.48 - r * 1.9, r * 0.35, r * 0.6), P_fill("#FFFFFF", 110))
+
+
 def ball(c, u, st):
     r = u * 0.11
     _f(c, ellipse_path(0, 0, r, r), "#FBF8F3", u)
@@ -231,7 +246,8 @@ def wrapper(c, u, st):
 
 def pigeon(c, u, st):
     s = u * 0.16
-    flap = math.sin(st.get("t", 0) * 18)
+    fly = st.get("fly", 1.0)
+    flap = math.sin(st.get("t", 0) * 18) * fly + (1 - fly) * 0.18
     _f(c, ellipse_path(0, 0, s, s * 0.55), "#B9B2C2", u, band=False)
     _f(c, ellipse_path(s * 0.85, -s * 0.35, s * 0.38, s * 0.36), "#B9B2C2", u, band=False)
     c.drawCircle(s * 0.95, -s * 0.42, s * 0.07, P_fill("#321A38"))
@@ -478,6 +494,33 @@ def speedlines(c, u, st):
         c.drawLine(x, 0, x, L, P_line(lw(u, 0.7), "#321A38", a=150))
 
 
+def stool(c, u, st):
+    h = u * st.get("h", 0.5)
+    w = u * 0.42
+    for x in (-w * 0.38, w * 0.38):
+        c.drawLine(x, -h + u * 0.05, x * 1.15, 0, P_line(lw(u, 3.2)))
+        c.drawLine(x, -h + u * 0.05, x * 1.15, 0, P_line(lw(u, 1.6), "#B98163"))
+    c.drawLine(-w * 0.4, -h * 0.45, w * 0.4, -h * 0.45, P_line(lw(u, 1.2), "#B98163"))
+    _f(c, rrect_path(-w / 2, -h - u * 0.02, w / 2, -h + u * 0.06, u * 0.03), "#3FB8AC", u, band=False)
+
+
+def book(c, u, st):
+    col = st.get("col", "#F08A78")
+    _f(c, rrect_path(-u * 0.12, -u * 0.08, u * 0.12, u * 0.08, u * 0.01), col, u, band=False)
+    c.drawLine(-u * 0.1, u * 0.05, u * 0.1, u * 0.05, P_line(lw(u, 0.5), "#FBF8F3"))
+
+
+def teddy(c, u, st):
+    s = u * 0.1
+    for x in (-s * 0.7, s * 0.7):
+        _f(c, ellipse_path(x, -s * 1.3, s * 0.35, s * 0.35), "#C99A6E", u, band=False)
+    _f(c, ellipse_path(0, s * 0.5, s * 0.8, s * 0.9), "#C99A6E", u, band=False)
+    _f(c, ellipse_path(0, -s * 0.7, s * 0.75, s * 0.7), "#C99A6E", u, band=False)
+    c.drawCircle(-s * 0.28, -s * 0.8, s * 0.09, P_fill("#321A38"))
+    c.drawCircle(s * 0.28, -s * 0.8, s * 0.09, P_fill("#321A38"))
+    c.drawCircle(0, -s * 0.5, s * 0.14, P_fill("#5A2436"))
+
+
 DRAW = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in (
     "lw", "C", "P_fill", "P_line", "filled", "capsule", "rrect_path", "ellipse_path", "shade", "light")}
 # tamanho aproximado (metros, meia-altura) para encostar no teto
@@ -485,4 +528,4 @@ HALF_H = {"clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.
           "flake": 0.02, "milk": 0.13, "toast": 0.1, "spoon": 0.05, "remote": 0.09, "cushion": 0.2, "sneaker": 0.06,
           "trash_bag": 0.2, "purse": 0.05, "ball": 0.11, "wrapper": 0.03, "cap": 0.06, "coin": 0.025,
           "orange": 0.05, "orange_bag": 0.15, "watermelon": 0.22, "star": 0.3, "elastic": 0.04, "pencil": 0.02,
-          "drop": 0.02, "plate": 0.02, "bowl": 0.03}
+          "drop": 0.02, "plate": 0.02, "bowl": 0.03, "book": 0.08, "teddy": 0.18, "stool": 0.25, "balloon": 0.2}

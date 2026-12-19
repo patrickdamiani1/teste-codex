@@ -15,3 +15,4 @@ for S in quarto cozinha sala rua praca_dia praca_noite; do
   touch assets/sets/.done_$S
 done
 echo FIM
+python3 "$(dirname "$0")/make_masks.py"

@@ -18,6 +18,7 @@ def build(k=1.0):
     blanket = S.prop("blanket", 590, 1268, z=2, bump=0.0, w=1.75, h=0.3)
     clock = S.prop("clock", 1068, 1290, z=2.5, ring=1.0)
     sock = S.prop("sock", 820, 1225, rot=80, z=2.2)
+    S.prop("fan", *st.a("fan"), z=0.2, ang=0.0).key(0, 60, "lin", ang=60 * 140)
     S.sfx(0.0, "alarm", 1.0)
 
     # ---------------------------------------------------------------- 0: close no despertador

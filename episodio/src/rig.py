@@ -436,7 +436,7 @@ class Rig:
         pony.cubicTo(-r * 1.15 + off, cy + r * 0.4, -r * 1.0 + off, cy - r * 0.1, -r * 0.5 + off, cy - r * 0.35)
         pony.close()
         filled(canvas, pony, s["hair"], ls)
-        if p["hair"] == "normal":
+        if p["hair"] == "normal" and self.key == "bia":
             # elástico amarelo (detalhe plantado)
             canvas.save()
             canvas.translate(-r * 0.82 + off, cy - r * 0.62)
@@ -604,13 +604,19 @@ class Rig:
         s = self.s
         st = s["hair_style"]
         if p["cap"] > 0.5:
+            if st == "curly":
+                side = skia.Path()
+                for x, y, rr in ((-0.92, -0.42, 0.3), (-0.98, -0.08, 0.24), (0.88, -0.42, 0.26), (-0.7, -0.62, 0.3)):
+                    side.addCircle(x * r + fx * 0.2, cy + y * r, rr * r)
+                side = skia.Op(side, skia.Path(), skia.PathOp.kUnion_PathOp) or side
+                filled(canvas, side, s["hair"], ls, outline=OUT - 0.4)
             cap = skia.Path()
-            cap.addArc(skia.Rect.MakeLTRB(-r * 1.04, cy - r * 1.12, r * 1.04, cy + r * 0.5), 180, 180)
+            cap.addArc(skia.Rect.MakeLTRB(-r * 1.06, cy - r * 1.28, r * 1.06, cy + r * 0.12), 180, 180)
             cap.close()
             filled(canvas, cap, "#3FB8AC", ls)
-            brim = rrect_path(fx * 0.5, cy - r * 0.48, fx * 0.5 + r * 1.35, cy - r * 0.3, r * 0.08)
+            brim = rrect_path(fx * 0.5, cy - r * 0.66, fx * 0.5 + r * 1.3, cy - r * 0.5, r * 0.08)
             filled(canvas, brim, "#2E8F87", ls, band=False)
-            canvas.drawCircle(0, cy - r * 1.1, r * 0.09, P_fill("#2E8F87"))
+            canvas.drawCircle(0, cy - r * 1.26, r * 0.09, P_fill("#2E8F87"))
             return
         if st == "curly":
             path = skia.Path()

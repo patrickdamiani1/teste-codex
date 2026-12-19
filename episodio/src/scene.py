@@ -27,14 +27,28 @@ class SetInfo:
         p0 = meta["_px_per_m_y"]["0"]
         p3 = meta["_px_per_m_y"]["3"]
         self.D = 3 * p3 / (p0 - p3)
-        self.floor_y = meta["floor_l"][1] if "floor_l" in meta else self.H * 0.85
         self.ceil_y = meta["ceil_l"][1] if "ceil_l" in meta else None
+        if "floor_l" in meta:
+            self.floor_y = meta["floor_l"][1]
+        elif self.ceil_y is not None:
+            self.floor_y = self.ceil_y + 2.7 * self.ppm
+        else:
+            self.floor_y = self.H * 0.85
+        # linha do horizonte (altura da câmera) para posicionar coisas em outras profundidades
+        self.cam_h = 1.35 if self.ceil_y is not None else 1.4
+        self.ground_z = 0.0 if self.name != "rua" else 0.12
+        self.horizon = self.floor_y - (self.cam_h - self.ground_z) * self.ppm
 
     def a(self, name):
         return tuple(self.meta[name])
 
     def ppm_at(self, depth):
         return self.ppm * self.D / (self.D + depth)
+
+    def at(self, x_m, z_m, depth=0.0):
+        """Ponto do mundo (metros) -> pixels do cenário."""
+        k = self.ppm_at(depth)
+        return self.W / 2 + x_m * k, self.horizon + (self.cam_h - z_m) * k
 
     def x(self, meters):
         """x em metros no plano do palco -> pixels."""
@@ -201,8 +215,9 @@ IMPACT_SFX = {"clock": "clank", "remote": "tok", "coin": "tink", "phone": "tok",
 
 class Prop(Animated):
     def __init__(self, seq, kind, x, y, rot=0.0, scale=1.0, z=0.5, depth=0.0, **st):
-        super().__init__(alpha=1.0, visible=1.0, sx=1.0, sy=1.0, scale=scale, **{k: v for k, v in st.items()
-                                                                                 if isinstance(v, (int, float))})
+        base = dict(alpha=1.0, visible=1.0, sx=1.0, sy=1.0, scale=scale)
+        base.update({k: v for k, v in st.items() if isinstance(v, (int, float))})
+        super().__init__(**base)
         self.seq, self.kind, self.z = seq, kind, z
         self.st = {k: v for k, v in st.items() if not isinstance(v, (int, float))}
         self.depth = depth
@@ -243,7 +258,14 @@ class Prop(Animated):
         if ty == "attach":
             a = g["actor"]
             p = a.snapshot(t)
-            hx, hy = a.rig.hand_world(p, g["side"])
+            if g["side"] == "mouth":
+                hx, hy = a.rig.head_world(p)
+                r = a.rig.head_radius_px(p)
+                f0 = 1 if p["facing"] >= 0 else -1
+                hx += f0 * r * 0.45
+                hy += r * 0.5
+            else:
+                hx, hy = a.rig.hand_world(p, g["side"])
             f = 1 if p["facing"] >= 0 else -1
             x, y, r = hx + g["dx"] * f, hy + g["dy"], g["rot"] * f
             u = clamp((t - g["t0"]) / g["blend"]) if g["blend"] > 0 else 1.0
@@ -371,7 +393,7 @@ class Layer:
         a = self.anim.get("alpha", t)
         if a <= 0.01:
             return
-        img = self.seq.set.image(self.name)
+        img = self.seq.set.image(self.name, blur=getattr(self.seq, "_blur", False))
         canvas.save()
         px, py = self.pivot
         canvas.translate(px + self.anim.get("dx", t), py + self.anim.get("dy", t))
@@ -549,6 +571,7 @@ class Seq:
         canvas.scale(s, s)
         canvas.translate(-(cx - w / 2), -(cy - w * 9 / 32))
         blur = w < self.set.W * 0.42
+        self._blur = blur
         if self.bg_layer:
             img = self.set.image(None, blur=blur)
             canvas.drawImage(img, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
@@ -556,7 +579,8 @@ class Seq:
         for it in items:
             if isinstance(it, Actor):
                 p = self._actor_pose(it, t)
-                it.rig.draw(canvas, p, shadow_y=self.set.floor_y if p["legs"] != "hidden" else None)
+                gy = getattr(it, "ground_y", None) or self.set.floor_y
+                it.rig.draw(canvas, p, shadow_y=gy if p["legs"] != "hidden" else None)
             else:
                 it.draw(canvas, t)
         canvas.restore()
@@ -581,7 +605,7 @@ class Seq:
         n = int(round(self.duration * FPS))
         surf = skia.Surface(W, H)
         canvas = surf.getCanvas()
-        cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}",
+        cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgra" if surf.makeImageSnapshot().colorType() == skia.kBGRA_8888_ColorType else "rgba", "-s", f"{W}x{H}",
                "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast" if preview else "medium",
                "-crf", "17", "-pix_fmt", "yuv420p", "-g", "60", out]
         proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
