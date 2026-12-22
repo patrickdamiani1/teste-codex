@@ -1,7 +1,8 @@
 """Escolhe a melhor tomada de cada fala, corta a sobra do fim e iguala o volume.
 
 Uso: python3 tools/escolher_tomadas.py SAIDA PASTA1 [PASTA2 ...]
-Cada pasta tem um manifest.json. A escolhida é a que a transcrição (Whisper) mais bate com o texto.
+Cada pasta tem um manifest.json. A escolhida é a mais parecida com a voz de referência (semelhanca.json, se houver)
+entre as que a transcrição (Whisper) confirma que dizem o texto certo.
 """
 import sys, os, json, re, subprocess, difflib
 import numpy as np
@@ -28,9 +29,12 @@ def fim(x, sr, palavra):
     return min(len(x), int((voz[-1] + 1) * n + 0.1 * sr))
 
 
-falas = {}
+falas, semel = {}, {}
 for d in dirs:
+    sp = os.path.join(d, "semelhanca.json")
+    sims = json.load(open(sp)) if os.path.exists(sp) else {}
     for k, f in json.load(open(os.path.join(d, "manifest.json"))).items():
+        semel[os.path.join(d, f)] = sims.get(k, 0)
         falas.setdefault(k, []).append(os.path.join(d, f))
 man, ruins = {}, []
 for k, ps in falas.items():
@@ -39,9 +43,10 @@ for k, ps in falas.items():
         ws = [w for s in W.transcribe(load(p, 16000), language="pt", word_timestamps=True)[0] for w in s.words]
         txt = norm("".join(w.word for w in ws))
         nota = difflib.SequenceMatcher(None, alvo, txt).ratio() if ws else 0
-        print(f"   {nota:.2f} {os.path.dirname(p)} «{txt}»")
-        if best is None or nota > best[0]:
-            best = (nota, p, ws[-1].end if ws else 99)
+        print(f"   {nota:.2f} sem={semel[p]:.2f} {os.path.dirname(p)} «{txt}»")
+        rank = (min(nota, 0.95), semel[p])
+        if best is None or rank > best[3]:
+            best = (nota, p, ws[-1].end if ws else 99, rank)
     x = load(best[1], 48000)
     x = x[:fim(x, 48000, best[2])].copy()
     voz = np.abs(x) > np.abs(x).max() * 0.05
