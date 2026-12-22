@@ -9,6 +9,9 @@ import numpy as np, torch, librosa, torchaudio as ta
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
 ref, out, falas, cfg, ex = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])), float(sys.argv[4]), float(sys.argv[5])
+# Como escrever para a voz clonada as falas que ela não lê bem (o texto do episódio não muda).
+DIZER = {"TIÃÃÃO!": "Tião!", "Tiãããão!": "Tião!", "Ti-ão! Ti-ão! Ti-ão!": "Tião! Tião! Tião!", "Ahhh...": "Ah...",
+         "A... a...": "Ah... ah...", "Mas por quê?!": "Mas... por quê?"}
 torch.set_num_threads(int(os.environ.get("FIOS") or os.cpu_count()))
 m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 emb = lambda x: m.ve.embeds_from_wavs([x], sample_rate=16000).mean(0)
@@ -17,10 +20,13 @@ m.prepare_conditionals(ref, exaggeration=ex)
 for sd in sys.argv[6:]:
     d = os.path.join(out, "s" + sd)
     os.makedirs(d, exist_ok=True)
-    man, sim = {}, {}
+    ler = lambda f: json.load(open(os.path.join(d, f))) if os.path.exists(os.path.join(d, f)) else {}
+    man, sim = ler("manifest.json"), ler("semelhanca.json")  # retoma de onde parou
     for who, text in falas:
+        if f"{who}|{text}" in sim:
+            continue
         torch.manual_seed(int(sd))
-        wav = m.generate(text, language_id="pt", exaggeration=ex, cfg_weight=cfg, temperature=0.7)
+        wav = m.generate(DIZER.get(text, text), language_id="pt", exaggeration=ex, cfg_weight=cfg, temperature=0.7)
         name = f"{who}_{hashlib.sha1(text.encode()).hexdigest()[:10]}.wav"
         ta.save(os.path.join(d, name), wav, m.sr)
         e = emb(librosa.effects.trim(librosa.resample(wav.squeeze().numpy(), orig_sr=m.sr, target_sr=16000), top_db=30)[0])
