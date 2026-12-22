@@ -10,6 +10,7 @@ Uso (no ambiente com chatterbox-tts instalado):
 Variáveis opcionais:
   REF_UNICA=arquivo.wav  usa uma só gravação para todos; o tom de cada personagem vem de PITCH
   SAIDA=pasta            pasta de saída (padrão build/voz_chatterbox)
+  SEMENTE=n              outra tentativa da mesma fala (padrão 7)
   FIOS=n                 fios de CPU por processo (para dividir as falas em processos paralelos)
 """
 import sys, os, json, hashlib, subprocess, fcntl
@@ -40,7 +41,7 @@ if __name__ == "__main__":
     model = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
     man_p = os.path.join(OUT, "manifest.json")
     for who, text in falas:
-        torch.manual_seed(7)
+        torch.manual_seed(int(os.environ.get("SEMENTE") or 7))
         wav = model.generate(text, language_id="pt", audio_prompt_path=REF_UNICA or os.path.join(REF, f"{who}.wav"), **CAST[who])
         name = f"{who}_{hashlib.sha1(text.encode()).hexdigest()[:10]}.wav"
         raw = os.path.join(OUT, "raw_" + name)
