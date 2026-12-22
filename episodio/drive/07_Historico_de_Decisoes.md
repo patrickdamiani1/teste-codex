@@ -20,8 +20,8 @@ Registro em ordem do que foi pedido, decidido e corrigido. Toda decisão nova en
 | 19/12/2026 | Organizar tudo nesta pasta do Drive e usá-la sempre como base | Pasta organizada |
 | 19/12/2026 | Nenhum arquivo fora do Drive; estrutura pronta para 1 vídeo por dia | Enviados imagens, fundos, amostras, gravações, legendas, prévia e código. Criados o Passo a passo diário, a Lista de episódios (não repetir), a pasta 09 · Modelos e o Plano ElevenLabs. O vídeo final (170 MB) passa do limite de 7 MB da conexão: vai pelo chat |
 | 22/12/2026 | Teste em 3D: "ficou bom, mas o outro ficou melhor" | Mantido o visual 2D; prévia 3D guardada só como teste |
-| 22/12/2026 | A narração passa a ser gravada pelo dono do canal, no lugar da voz da ElevenLabs | Criado o "EP01 · Texto para gravar" em 04 · Roteiros. Vozes dos personagens: a definir |
+| 22/12/2026 | O dono do canal grava a narração e também as falas de todos os personagens, no lugar das vozes da ElevenLabs | Criado o "EP01 · Texto para gravar" em 04 · Roteiros. O tom de cada personagem é ajustado na edição |
 
 ## Pendências
 
-- Gerar as falas da Bia (Celina) e da Dona Cida (Ester) e renderizar a versão 3. Depende de créditos (renovam em 28/12/2026) ou de plano pago.
+- Receber as gravações do narrador e dos personagens e renderizar a versão 3 do EP01 com elas.
