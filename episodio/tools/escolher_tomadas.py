@@ -4,14 +4,15 @@ Uso: python3 tools/escolher_tomadas.py SAIDA PASTA1 [PASTA2 ...]
 Cada pasta tem um manifest.json. A escolhida é a mais parecida com a voz de referência (semelhanca.json, se houver)
 entre as que a transcrição (Whisper) confirma que dizem o texto certo.
 """
-import sys, os, json, re, subprocess, difflib
+import sys, os, json, re, subprocess, difflib, unicodedata
 import numpy as np
 from faster_whisper import WhisperModel
 
 out, dirs = sys.argv[1], sys.argv[2:]
 os.makedirs(out, exist_ok=True)
 W = WhisperModel("small", device="cpu", compute_type="int8")
-norm = lambda t: re.sub(r"[^\w ]", "", t.lower().replace("-", "")).strip()
+sem_acento = lambda t: unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode()  # "quê" = "que"
+norm = lambda t: re.sub(r"[^\w ]", "", sem_acento(t.lower().replace("-", ""))).strip()
 
 
 def load(p, sr):
