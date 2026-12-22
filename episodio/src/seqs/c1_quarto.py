@@ -32,12 +32,15 @@ def build(k=1.0):
     S.frame(0, poster, 900, dy=40)
     T.look(0, gx=1, gy=-0.4, head=-6, turn=0.5)
     S.say("narrador", "E hoje era o pior dia possível pra isso.", gap=0.3)
+    S.move(0.05, S.t - 0.3, 2185, 850, 800, ease="lin")          # zoom lento no cartaz
     S.cut(S.t - 0.2, 1850, 1050, 1700)
     T.face(S.t, "happy")
     t0, t1 = S.say("narrador", "O desenho do Tião ganhou o concurso do bairro.", gap=0.2)
     T.arms(t0 + 0.6, "point", 0.35, rs=110)
     S.frame(t1, poster, 650, dx=60, dy=60)
+    t_car = t1
     S.say("narrador", "O prêmio: colocar a estrela no alto da árvore de Natal da praça.", gap=0.3)
+    S.move(t_car + 0.05, S.t - 0.3 - t_car, 2215, 850, 560, ease="lin")
     S.frame(S.t - 0.2, T, 1300, dy=-40)
     T.arms(S.t - 0.2, "rest", 0.3)
     T.look(S.t - 0.1, gx=0.3, gy=0, head=0, turn=0.2)

@@ -484,9 +484,11 @@ def build_tarde(k=1.0):
     S.say("narrador", "A escada da Dona Cida: três metros.", gap=0.3)
     S.cut(S.t, 1600, 2500, 1500)
     S.move(S.t + 0.2, 1.8, 1600, 1700, 1500, ease="io")
+    t_topo = S.t + 2.0
     S.say("narrador", "A árvore: doze.", gap=0.3)
     S.sfx(S.t - 0.6, "toim", 0.4)
     S.t += 0.6
+    S.move(t_topo, max(0.5, S.t + 2.0 - t_topo), 1600, 1660, 1300, ease="lin")   # zoom lento no toldo
 
     # ------------------------------------------------ 2. o tênis
     t = S.t

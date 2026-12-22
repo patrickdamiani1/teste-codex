@@ -88,8 +88,10 @@ def build(k=1.0):
     t0, t1 = S.say("narrador", "Esse é o Tião.", gap=0.15)
     T.look(t0 + 0.4, gx=0.5, gy=0.1, head=0)
     S.frame(t1 - 0.1, (cx + 20, ceil + 120), 1000)
+    t_teto = t1
     t0, t1 = S.say("narrador", "Aquilo no teto é o despertador dele.", gap=0.25)
     t0, t1 = S.say("narrador", "E aquilo... era o travesseiro.", gap=0.5)
+    S.move(t_teto, t1 - 0.65 - t_teto, cx - 60, ceil + 125, 860, ease="lin")   # zoom lento: plano nunca parado
     S.frame(t1 - 0.6, T, 1250, dy=-60)
     T.face(t1 - 0.4, "worried")
     T.look(t1 - 0.4, gx=-0.4, gy=-0.6, head=-6)
