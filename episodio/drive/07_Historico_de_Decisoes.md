@@ -21,7 +21,10 @@ Registro em ordem do que foi pedido, decidido e corrigido. Toda decisão nova en
 | 19/12/2026 | Nenhum arquivo fora do Drive; estrutura pronta para 1 vídeo por dia | Enviados imagens, fundos, amostras, gravações, legendas, prévia e código. Criados o Passo a passo diário, a Lista de episódios (não repetir), a pasta 09 · Modelos e o Plano ElevenLabs. O vídeo final (170 MB) passa do limite de 7 MB da conexão: vai pelo chat |
 | 22/12/2026 | Teste em 3D: "ficou bom, mas o outro ficou melhor" | Mantido o visual 2D; prévia 3D guardada só como teste |
 | 22/12/2026 | O dono do canal grava a narração e também as falas de todos os personagens, no lugar das vozes da ElevenLabs | Criado o "EP01 · Texto para gravar" em 04 · Roteiros. O tom de cada personagem é ajustado na edição |
+| 22/12/2026 | Clonar a voz do dono do canal, em vez de gravar fala por fala. Prévia 1 (tom mudado por personagem) reprovada: "robótica". Prévia 2 aprovada: a mesma voz original para todos, sem efeito | EP01 versão 3 pronto: 11min09s, 2D, voz clonada com Chatterbox (grátis). O vídeo (180 MB) passa do limite da conexão com o Drive: foi pelo chat |
 
 ## Pendências
 
-- Receber as gravações do narrador e dos personagens e renderizar a versão 3 do EP01 com elas.
+- Dono do canal assistir ao EP01 versão 3 e dizer o que ajustar.
+- Colocar o vídeo final na pasta do EP01 (arrastar do computador).
+- Escolher o nome do canal.
