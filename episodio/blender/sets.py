@@ -479,16 +479,16 @@ def casa(feliz):
     # janela com paisagem
     wx, wz = -0.75, 1.62
     box("sky", (wx, B - 0.005, wz), (1.15, 0.02, 0.85), "#A9DDF0" if feliz else "#27305F", 0, emit=0.9 if feliz else 0.35)
-    sphere("hill1", (wx - 0.3, B - 0.03, wz - 0.42), 0.4, "#7CC27A" if feliz else "#2C4A50", scale=(1, 0.03, 0.62), emit=0.25 if feliz else 0)
-    sphere("hill2", (wx + 0.32, B - 0.035, wz - 0.44), 0.36, "#5FAE72" if feliz else "#243E48", scale=(1, 0.03, 0.6), emit=0.25 if feliz else 0)
+    sphere("hill1", (wx - 0.3, B - 0.03, wz - 0.32), 0.4, "#7CC27A" if feliz else "#2C4A50", scale=(1, 0.03, 0.36), emit=0.25 if feliz else 0)
+    sphere("hill2", (wx + 0.32, B - 0.035, wz - 0.34), 0.36, "#5FAE72" if feliz else "#243E48", scale=(1, 0.03, 0.36), emit=0.25 if feliz else 0)
     if not feliz:
         for sx, sz in ((-0.35, 0.25), (0.1, 0.3), (0.38, 0.15), (-0.1, 0.08)):
             sphere("star", (wx + sx, B - 0.03, wz + sz), 0.012, "#FFF3C4", emit=6)
         sphere("moon", (wx + 0.3, B - 0.03, wz + 0.27), 0.07, "#FFF3C4", scale=(1, 0.2, 1), emit=3)
     box("under", (wx, B - 0.05, wz - 0.62 + 0.13), (1.4, 0.12, 0.08), beam, 0.015)
-    box("w_t", (wx, B - 0.05, wz + 0.46), (1.3, 0.1, 0.08), beam, 0.015)
+    box("w_t", (wx, B - 0.06, wz + 0.46), (1.3, 0.1, 0.08), beam, 0.015)
     for x in (-0.61, 0, 0.61):
-        box("w_v", (wx + x, B - 0.05, wz), (0.07 if x else 0.045, 0.1, 0.95), beam, 0.012)
+        box("w_v", (wx + x, B - 0.045, wz), (0.07 if x else 0.045, 0.1, 0.95), beam, 0.012)
     box("w_h", (wx, B - 0.05, wz), (1.2, 0.08, 0.045), beam, 0.01)
     _curtain(wx, wz + 0.02, 1.3, 1.15, B - 0.16, ("#3E6FB5", "#FBF3E0") if feliz else ("#A65A3C", "#B9A58C"), torn=not feliz)
     # porta
