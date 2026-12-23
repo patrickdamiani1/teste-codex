@@ -19,7 +19,15 @@ Ele tem um dia para mostrar que dá para falar baixo, andar devagar e pedir desc
 📞 190: emergência
 
 Capítulos:
-@CAPITULOS@
+0:00 Essa mão não é minha
+0:33 O desenho da Lara
+1:36 Todo mundo em silêncio
+2:34 Operação casa limpa
+3:34 Café da manhã
+4:57 A casa também é sua
+7:32 O pôr do sol
+8:50 O desenho novo
+10:09 De volta
 
 Personagens: Tião, Roberto, Luciana, Lara, Davi e Bia.
 Voz do criador do canal, gerada com IA. Música e efeitos originais.
