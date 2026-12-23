@@ -824,9 +824,353 @@ def set_praca_noite():
     return cam, {"tree": coll, "tree_lit": coll2}
 
 
+# ---------------------------------------------------------------- EP03: seis lugares
+def _comodo(parede, faixa, piso, rodape="#FBF6EC", listras=None, B=1.6, W1=8.4):
+    """quarto/sala claros: paredes, tábuas, rodapé e moldura; faixa = metade de baixo da parede"""
+    reset()
+    set_world("#FFF3E0", 1.0)
+    box("floor", (0, (B - 7) / 2, -0.06), (W1, B + 7, 0.08), piso[1], 0)
+    for i in range(13):
+        for j in range(4):
+            box("tab", (-W1 / 2 + (j + (0.5 if i % 2 else 0)) * 2.4 + 0.6, B - 0.2 - i * 0.4, -0.01), (2.37, 0.385, 0.03), piso[(i * 2 + j) % 3], 0.008)
+    box("wall", (0, B + 0.05, 1.4), (W1, 0.1, 2.9), parede, 0)
+    for sx in (-1, 1):
+        box("side", (sx * (W1 / 2 + 0.05), (B - 7) / 2, 1.4), (0.1, B + 7, 2.9), parede, 0)
+    box("ceil", (0, (B - 7) / 2, 2.76), (W1, B + 7, 0.1), "#FFF8EC", 0)
+    if listras:
+        for i in range(14):
+            box("lis", (-W1 / 2 + 0.3 + i * 0.6, B - 0.004, 1.8), (0.3, 0.01, 1.9), listras, 0)
+    if faixa:
+        box("faixa", (0, B - 0.01, 0.45), (W1, 0.04, 0.9), faixa, 0)
+        for i in range(11):
+            box("alm", (-W1 / 2 + 0.42 + i * 0.76, B - 0.035, 0.48), (0.6, 0.03, 0.56), faixa, 0.03)
+        box("moldura", (0, B - 0.03, 0.92), (W1, 0.07, 0.07), rodape, 0.015)
+    box("rod", (0, B - 0.03, 0.08), (W1, 0.06, 0.16), rodape, 0.015)
+    box("sanca", (0, B - 0.05, 2.58), (W1, 0.1, 0.12), rodape, 0.02)
+
+
+def _janela(cx, cz, w, h, cortina, B=1.6, ceu="#9BD8F5", emit=0.9):
+    y = B - 0.02
+    box("ceu", (cx, y, cz), (w, 0.02, h), ceu, 0, emit=emit)
+    for dx, r in ((-0.22, 0.42), (0.26, 0.36)):
+        sphere("morro", (cx + dx * w, y - 0.02, cz - h * 0.42), r * w * 0.8, "#7CC97A", scale=(1, 0.03, 0.55), emit=0.25)
+    for dx, r in ((-0.06, 0.05), (0.0, 0.075), (0.07, 0.055)):
+        sphere("nuv", (cx + 0.18 * w + dx, y - 0.02, cz + h * 0.26), r, "#FFFFFF", scale=(1, 0.1, 0.7), emit=0.9)
+    # tampa o que o morro passa para baixo do vidro
+    box("peitoril", (cx, y - 0.05, cz - h / 2 - 0.05), (w + 0.24, 0.16, 0.1), "white", 0.02)
+    box("jt", (cx, y - 0.03, cz + h / 2 + 0.03), (w + 0.14, 0.08, 0.08), "white", 0.015)
+    for x in (-w / 2 - 0.03, 0, w / 2 + 0.03):
+        box("jv", (cx + x, y - 0.03, cz), (0.08 if x else 0.045, 0.08, h), "white", 0.012)
+    box("jh", (cx, y - 0.03, cz), (w, 0.07, 0.045), "white", 0.01)
+    _curtain(cx, cz + 0.02, w + 0.2, h + 0.3, B - 0.16, cortina)
+
+
+def _fim_comodo(luz="#FFF0D0"):
+    area((0, 0, 2.5), (0, 0, 0), 2.6, 80, luz)
+    area((-0.75, -2.6, 2.3), (62, 0, 0), 2.0, 40, "#FFF6E6")
+    sun((52, 0, -50), 1.7, "#FFE9C0")
+    cam = camera()
+    anchor("floor_l", (-3.5, 0, -0.15)); anchor("floor_r", (3.5, 0, -0.15))
+    anchor("ceil_l", (-3.5, 0, 2.55)); anchor("ceil_r", (3.5, 0, 2.55))
+    return cam, {}
+
+
+def _quadro(cx, cz, w, h, moldura, fundo, B=1.6):
+    box("qm", (cx, B - 0.03, cz), (w, 0.05, h), moldura, 0.015)
+    box("qf", (cx, B - 0.06, cz), (w - 0.1, 0.02, h - 0.1), fundo, 0)
+
+
+def _livros(x0, z0, n, y, cores, seed=1):
+    import random
+    r = random.Random(seed); x = x0
+    for i in range(n):
+        w, h = r.uniform(0.04, 0.075), r.uniform(0.17, 0.26)
+        box("livro", (x + w / 2, y, z0 + h / 2), (w, 0.16, h), cores[i % len(cores)], 0.006)
+        x += w + 0.006
+    return x
+
+
+def _cama(cx, cabeceira, colcha, travesseiro, faixa):
+    y = 0.95
+    box("cama", (cx, y, 0.26), (2.1, 1.05, 0.28), cabeceira, 0.04)
+    box("cabec", (cx - 1.05, y, 0.6), (0.12, 1.15, 1.15), cabeceira, 0.06)
+    box("pes", (cx + 1.05, y, 0.42), (0.1, 1.1, 0.66), cabeceira, 0.05)
+    box("colchao", (cx, y, 0.48), (1.98, 1.0, 0.22), "white", 0.08)
+    box("colcha", (cx + 0.32, y, 0.52), (1.34, 1.06, 0.27), colcha, 0.09)
+    for k in (-0.1, 0.35, 0.8):
+        box("fx", (cx + k, y, 0.523), (0.13, 1.066, 0.275), faixa, 0.09)
+    box("trav", (cx - 0.7, y - 0.05, 0.66), (0.42, 0.75, 0.18), travesseiro, 0.09)
+
+
+def set_quarto_tiao():
+    """Quarto do Tião: azul, com foguete, planetas e escrivaninha."""
+    _comodo("#6FB7E8", "#3F7FC4", ("#D9A066", "#CC9158", "#E2AD74"))
+    B = 1.6
+    _cama(-2.75, "#C9763E", "#E2574C", "#FFD34F", "#FFD34F")
+    _janela(-0.55, 1.65, 1.15, 0.95, ("#F08A3C", "#FFF3DC"))
+    # planetas e estrelas pintados
+    for x, z, r, c0 in ((-3.3, 2.05, 0.2, "#F08A3C"), (-2.45, 1.7, 0.13, "#7CC97A"), (-1.95, 2.2, 0.1, "#FFD34F")):
+        sphere("plan", (x, B - 0.02, z), r, c0, scale=(1, 0.12, 1))
+    an = cyl("anel", (-3.3, B - 0.03, 2.05), 0.33, 0.015, "#FFE3A0", 0); an.scale = (1, 0.18, 1); an.rotation_euler = (0.35, 0.35, 0)
+    for x, z in ((-2.8, 2.3), (-2.9, 1.5), (-1.7, 1.75), (0.6, 2.25), (1.9, 2.3), (3.6, 1.95), (3.3, 2.35)):
+        sphere("est", (x, B - 0.02, z), 0.035, "#FFF3B0", scale=(1, 0.2, 1), emit=1.2)
+    # escrivaninha, luminária, globo e prateleira
+    box("mesa", (1.65, 1.15, 0.78), (1.7, 0.7, 0.07), "#E8B878", 0.02)
+    for x in (0.88, 2.42):
+        box("pe", (x, 1.15, 0.38), (0.08, 0.62, 0.74), "#C9763E", 0.015)
+    box("gav", (2.12, 1.1, 0.56), (0.52, 0.6, 0.36), "#F6D9A8", 0.02); sphere("pux", (2.12, 0.78, 0.56), 0.035, "#E2574C")
+    cyl("gl_b", (1.1, 1.1, 0.84), 0.09, 0.04, "#8A5632", 0.01); cyl("gl_h", (1.1, 1.1, 0.9), 0.02, 0.1, "#8A5632", 0)
+    sphere("globo", (1.1, 1.1, 1.07), 0.15, "#3E8FD0"); sphere("terra", (1.06, 1.06, 1.1), 0.125, "#6DB56F", scale=(0.9, 1, 0.8))
+    cyl("lu_b", (2.2, 1.2, 0.83), 0.1, 0.03, "#E2574C", 0.01); cyl("lu_h", (2.2, 1.2, 1.0), 0.016, 0.34, "#E2574C", 0)
+    cyl("lu_c", (2.2, 1.15, 1.22), 0.17, 0.17, "#E2574C", 0.01, r2=0.08); point((2.2, 1.0, 1.1), 8, "#FFD9A0")
+    _livros(1.4, 0.815, 6, 1.25, ("#E2574C", "#3FB8AC", "#FFD34F", "#A78BD0"), 3)
+    box("prat", (1.65, B - 0.16, 1.72), (1.6, 0.3, 0.05), "#C9763E", 0.01)
+    # foguete, bola e blocos
+    cyl("fog", (1.2, 1.42, 1.93), 0.075, 0.26, "#FBF8F3", 0.01); cyl("fogp", (1.2, 1.42, 2.14), 0.075, 0.16, "#E2574C", 0, r2=0.0)
+    sphere("fogj", (1.2, 1.34, 1.97), 0.035, "#3E8FD0"); box("foga", (1.2, 1.42, 1.8), (0.26, 0.03, 0.1), "#E2574C", 0.01)
+    for k, c0 in enumerate(("#FFD34F", "#7CC97A", "#F08AA0")):
+        box("blo", (1.65 + (k % 2) * 0.16, 1.4, 1.83 + (k // 2) * 0.15), (0.15, 0.15, 0.15), c0, 0.02)
+    sphere("bol", (2.2, 1.4, 1.85), 0.11, "#F08A3C")
+    _quadro(3.35, 1.55, 0.75, 0.95, "#FFD34F", "#27427A")
+    sphere("lua", (3.4, B - 0.08, 1.68), 0.16, "#FFF3C4", scale=(1, 0.1, 1), emit=0.4)
+    box("banq", (1.55, 0.6, 0.45), (0.45, 0.4, 0.07), "#3FB8AC", 0.03)
+    for dx in (-0.16, 0.16):
+        box("bp", (1.55 + dx, 0.6, 0.2), (0.06, 0.32, 0.42), "#2E8F87", 0.01)
+    cyl("tap", (0, 0, 0.012), 1.35, 0.012, "#27427A", 0); cyl("tap2", (0, 0, 0.017), 1.12, 0.012, "#FFD34F", 0); cyl("tap3", (0, 0, 0.022), 0.9, 0.012, "#5B93D6", 0)
+    plant(3.45, 1.0, 1.0, "#E2574C")
+    return _fim_comodo()
+
+
+def set_quarto_bia():
+    """Quarto da Bia: lilás e rosa, varal de luzes, penteadeira e estante."""
+    _comodo("#E9B4DC", "#B98AD6", ("#E3B58C", "#D9A67A", "#EBC29C"), listras="#F2C8E6")
+    B = 1.6
+    _cama(2.65, "#FBF6EC", "#7E63C4", "#F7A8C4", "#F7A8C4")
+    _janela(0.35, 1.65, 1.15, 0.95, ("#8E6BD0", "#FBEFFA"))
+    for k in range(17):                 # varal de luzes
+        t = k / 16
+        x, z = -3.9 + t * 7.8, 2.42 - 0.2 * abs(math.sin(t * math.pi * 3))
+        sphere("lz", (x, B - 0.12, z), 0.045, ("#FFD34F", "#FF9EC0", "#8FE0D6")[k % 3], emit=4)
+    # penteadeira com espelho redondo
+    box("pent", (-1.35, 1.2, 0.74), (1.3, 0.55, 0.07), "#FBF6EC", 0.02)
+    for x in (-1.92, -0.78):
+        box("pp", (x, 1.2, 0.36), (0.07, 0.5, 0.7), "#F0DDE8", 0.015)
+    box("pg", (-1.35, 1.0, 0.62), (0.9, 0.2, 0.16), "#F7A8C4", 0.02); sphere("pk", (-1.35, 0.87, 0.62), 0.03, "#FFD34F")
+    cyl("em", (-1.35, B - 0.06, 1.38), 0.42, 0.06, "#FFD34F", 0.015, axis="Y"); cyl("ev", (-1.35, B - 0.1, 1.38), 0.35, 0.02, "#D6ECF7", 0, axis="Y", rough=0.25)
+    for x, h, c0 in ((-1.75, 0.16, "#7E63C4"), (-1.62, 0.11, "#F08A78"), (-1.0, 0.14, "#3FB8AC")):
+        cyl("fr", (x, 1.15, 0.78 + h / 2), 0.045, h, c0, 0.01)
+    cyl("puf", (-1.35, 0.55, 0.22), 0.26, 0.4, "#F08AB0", 0.06)
+    # estante
+    box("est", (-3.15, 1.35, 1.0), (1.05, 0.42, 1.95), "#FBF6EC", 0.02)
+    for k in range(4):
+        z = 0.12 + k * 0.47
+        box("nicho", (-3.15, 1.13, z + 0.2), (0.93, 0.03, 0.4), "#C9A3DE", 0)
+        if k != 2:
+            _livros(-3.58, z + 0.01, 7 if k % 2 else 11, 1.06, ("#7E63C4", "#F08AB0", "#FFD34F", "#3FB8AC", "#F08A78"), 10 + k)
+    sphere("urso", (-3.25, 1.05, 1.2), 0.11, "#C98D57"); sphere("ursoc", (-3.25, 1.04, 1.35), 0.085, "#C98D57")
+    for sx in (-0.06, 0.06):
+        sphere("urel", (-3.25 + sx, 1.04, 1.43), 0.03, "#A66B3E")
+    plant(-2.85, 1.05, 0.0001)
+    for x, z, w, h, c0 in ((1.75, 1.85, 0.5, 0.6, "#8FE0D6"), (2.45, 1.7, 0.65, 0.5, "#FFE3A0"), (3.2, 1.9, 0.5, 0.65, "#F7A8C4")):
+        _quadro(x, z, w, h, "#FBF6EC", c0); sphere("cq", (x, B - 0.08, z), 0.11, "#E2574C", scale=(1, 0.1, 1))
+    cyl("tap", (-0.2, 0, 0.012), 1.35, 0.012, "#F08AB0", 0); cyl("tap2", (-0.2, 0, 0.017), 1.1, 0.012, "#FBEFFA", 0)
+    return _fim_comodo("#FFE9F0")
+
+
+def set_sala_cida():
+    """Sala da Dona Cida: amarela e verde, sofá florido, relógio de pêndulo e televisão antiga."""
+    _comodo("#F7CF6B", "#3F9A78", ("#B9703F", "#AC6336", "#C67C49"), listras="#FADB87")
+    B = 1.6
+    # sofá
+    sx0 = -0.75
+    box("sofa", (sx0, 0.95, 0.32), (2.1, 0.8, 0.4), "#D9574A", 0.09); box("sofe", (sx0, 1.32, 0.75), (2.1, 0.24, 0.8), "#D9574A", 0.12)
+    for s_ in (-1, 1):
+        box("sofb", (sx0 + s_ * 1.08, 0.95, 0.46), (0.24, 0.84, 0.62), "#B8443A", 0.1)
+        box("alma", (sx0 + s_ * 0.6, 1.02, 0.72), (0.4, 0.16, 0.38), ("#FFE3A0", "#8FD0B4")[s_ > 0], 0.08)
+    for k in range(9):
+        sphere("flor", (sx0 - 0.85 + k * 0.21, 1.19, 0.98 + 0.09 * (k % 2)), 0.045, ("#FFE3A0", "#FBF8F3")[k % 2], scale=(1, 0.3, 1))
+    # relógio de pêndulo
+    gx = 1.25
+    box("rel", (gx, 1.35, 1.0), (0.56, 0.4, 2.0), "#7A4526", 0.03); box("rel_b", (gx, 1.33, 0.12), (0.68, 0.46, 0.24), "#5E331B", 0.03)
+    box("rel_t", (gx, 1.33, 2.02), (0.7, 0.48, 0.12), "#5E331B", 0.03)
+    box("rel_v", (gx, 1.14, 0.88), (0.36, 0.03, 0.98), "#F4DFAE", 0.02)
+    cyl("face", (gx, 1.13, 1.66), 0.22, 0.05, "#FFD34F", 0.01, axis="Y"); cyl("face2", (gx, 1.095, 1.66), 0.18, 0.02, "#FFFDF5", 0, axis="Y")
+    r = box("pt1", (gx + 0.03, 1.075, 1.7), (0.022, 0.012, 0.13), "plum", 0); r.rotation_euler = (0, 0.5, 0)
+    r = box("pt2", (gx - 0.05, 1.075, 1.68), (0.022, 0.012, 0.1), "plum", 0); r.rotation_euler = (0, -1.0, 0)
+    box("pend", (gx, 1.1, 0.98), (0.022, 0.012, 0.66), "#B98A2E", 0); cyl("pendc", (gx, 1.09, 0.64), 0.09, 0.02, "#FFC94A", 0, axis="Y")
+    # janela, quadros, cristaleira e tv
+    _janela(-2.75, 1.65, 1.05, 0.95, ("#3F9A78", "#FFF6DC"))
+    for x, z, w, h, c0 in ((-1.35, 1.8, 0.6, 0.46, "#8FD0E8"), (-0.6, 1.95, 0.46, 0.56, "#F4B0A0"), (0.1, 1.8, 0.56, 0.46, "#B5DDB0")):
+        _quadro(x, z, w, h, "#7A4526", c0); sphere("cq", (x, B - 0.08, z - 0.03), 0.1, "#FBF8F3", scale=(1, 0.1, 1.1))
+    box("comoda", (2.85, 1.15, 0.42), (1.4, 0.6, 0.8), "#8A5230", 0.03)
+    for i in range(2):
+        for j in range(2):
+            box("cg", (2.52 + i * 0.66, 0.84, 0.25 + j * 0.36), (0.6, 0.03, 0.3), "#A86A40", 0.02); sphere("cgk", (2.52 + i * 0.66, 0.8, 0.25 + j * 0.36), 0.03, "#FFD34F")
+    box("tv", (2.7, 1.15, 1.14), (0.85, 0.5, 0.6), "#C9763E", 0.05); box("tvs", (2.6, 0.89, 1.15), (0.55, 0.03, 0.44), "#5B7C84", 0.05)
+    for k in range(2):
+        cyl("tvb", (3.02, 0.88, 1.26 - k * 0.16), 0.035, 0.03, "#FBF6EC", 0.005, axis="Y")
+    for a in (-0.4, 0.4):
+        r = cyl("ant", (2.7 + a * 0.4, 1.15, 1.6), 0.01, 0.4, "#5B5367", 0); r.rotation_euler = (0, a, 0)
+    cyl("vaso", (3.35, 1.1, 0.93), 0.09, 0.22, "#3E8FD0", 0.02, r2=0.06)
+    for k, (dx, dz) in enumerate(((-0.1, 0.24), (0.02, 0.33), (0.13, 0.22))):
+        cyl("cau", (3.35 + dx / 2, 1.1, 1.04 + dz / 2), 0.008, dz, "#4E9C5E", 0); sphere("fl", (3.35 + dx, 1.06, 1.04 + dz), 0.07, ("#E2574C", "#FFD34F", "#F08AA0")[k])
+    plant(-3.65, 0.95, 1.1, "#D9574A")
+    cyl("tap", (-0.4, 0, 0.012), 1.5, 0.012, "#B8443A", 0); cyl("tap2", (-0.4, 0, 0.017), 1.28, 0.012, "#F6E3B8", 0); cyl("tap3", (-0.4, 0, 0.022), 0.95, 0.012, "#3F9A78", 0)
+    return _fim_comodo("#FFE6B0")
+
+
+def set_escola():
+    """Sala de aula: lousa verde, carteiras ao fundo, relógio de parede e desenhos."""
+    _comodo("#BFE3D0", "#F0A85A", ("#E0B784", "#D6AA74", "#E8C294"))
+    B = 1.6
+    box("lm", (-0.1, B - 0.03, 1.72), (3.0, 0.06, 1.2), "#A66B3E", 0.02); box("lousa", (-0.1, B - 0.07, 1.72), (2.84, 0.03, 1.04), "#2F7358", 0)
+    box("cal", (-0.1, B - 0.12, 1.09), (3.0, 0.14, 0.05), "#A66B3E", 0.01)
+    for x, c0 in ((-0.6, "#FFFFFF"), (-0.45, "#FFD34F"), (0.5, "#F7A8C4")):
+        box("giz", (x, B - 0.13, 1.125), (0.1, 0.03, 0.03), c0, 0.006)
+    for z, w, x in ((2.02, 1.2, -0.7), (1.85, 0.8, -0.9)):
+        box("risc", (x, B - 0.09, z), (w, 0.01, 0.022), "#EAF5EE", 0)
+    sphere("sol", (0.85, B - 0.09, 1.85), 0.14, "#FFE08A", scale=(1, 0.05, 1))
+    for k in range(8):
+        a = k * math.pi / 4
+        r = box("rai", (0.85 + 0.23 * math.cos(a), B - 0.09, 1.85 + 0.23 * math.sin(a)), (0.09, 0.01, 0.02), "#FFE08A", 0); r.rotation_euler = (0, -a, 0)
+    # relógio de parede
+    cyl("rp", (1.85, B - 0.05, 2.12), 0.24, 0.07, "#E2574C", 0.015, axis="Y"); cyl("rp2", (1.85, B - 0.1, 2.12), 0.19, 0.02, "#FFFDF5", 0, axis="Y")
+    box("rpa", (1.85, B - 0.12, 2.18), (0.02, 0.01, 0.12), "plum", 0); box("rpb", (1.9, B - 0.12, 2.12), (0.1, 0.01, 0.02), "plum", 0)
+    _janela(-2.85, 1.7, 1.15, 0.95, ("#5B93D6", "#FBF6EC"))
+    # mural de desenhos
+    box("mur", (3.1, B - 0.03, 1.55), (1.3, 0.05, 0.95), "#C98D57", 0.015)
+    for k, c0 in enumerate(("#FFF6DC", "#BFE8F5", "#FBD3DF", "#DDF0C8", "#FFE3A0", "#FBF8F3")):
+        x, z = 2.7 + (k % 3) * 0.4, 1.76 - (k // 3) * 0.42
+        box("des", (x, B - 0.07, z), (0.32, 0.01, 0.34), c0, 0); sphere("desb", (x, B - 0.08, z), 0.07, ("#E2574C", "#FFD34F", "#3E8FD0")[k % 3], scale=(1, 0.1, 1))
+    # carteiras
+    for i, x in enumerate((-2.9, -1.45, 0.0, 1.45, 2.9)):
+        box("cm", (x, 0.85, 0.66), (0.85, 0.5, 0.05), "#F4C98A", 0.02)
+        for sx in (-0.36, 0.36):
+            box("cpe", (x + sx, 0.85, 0.32), (0.045, 0.42, 0.64), "#5B93D6", 0.01)
+        box("cad", (x, 1.28, 0.62), (0.44, 0.05, 0.36), ("#E2574C", "#3FB8AC", "#FFD34F")[i % 3], 0.04)
+        box("cade", (x - 0.12, 0.8, 0.7), (0.24, 0.18, 0.02), ("#3E8FD0", "#F08A78", "#7CC97A")[i % 3], 0.004)
+        r = cyl("lap", (x + 0.16, 0.78, 0.7), 0.012, 0.18, "#FFC94A", 0, axis="X")
+    return _fim_comodo("#FFF4DC")
+
+
+def _ceu_aberto(ceu, forca=1.25, nuvens="#FFFFFF"):
+    reset()
+    set_world(ceu, forca)
+    for x, z, s0 in ((-7, 8.2, 1), (1.4, 9.4, 1.2), (9, 8.0, 0.9)):
+        for dx, r in ((-0.9, 0.7), (0, 1.0), (0.95, 0.75)):
+            sphere("nuv", (x + dx * s0, 26, z + 0.1), r * s0, nuvens, scale=(1, 0.4, 0.75), emit=0.5)
+
+
+def _banco_praca(x, y, cor="#A66B3E"):
+    for k in range(3):
+        box("bpa", (x, y - 0.18 + k * 0.17, 0.46), (1.5, 0.14, 0.05), cor, 0.015)
+        box("bpe", (x, y + 0.27, 0.62 + k * 0.16), (1.5, 0.05, 0.13), cor, 0.015)
+    for sx in (-0.6, 0.6):
+        box("bpp", (x + sx, y, 0.22), (0.07, 0.5, 0.44), "#3A3F58", 0.015)
+
+
+def set_praca_fonte():
+    """Praça da fonte no fim da tarde: céu rosado, igreja, árvores, bancos e lampiões."""
+    _ceu_aberto("#FFB08A", 1.15, "#FFE3D0")
+    box("chao", (0, 5, -0.05), (40, 26, 0.1), "#D9A985", 0)
+    for i in range(12):                  # piso em xadrez de pedra
+        for j in range(22):
+            box("lj", (-9.4 + j * 0.88 + (0.44 if i % 2 else 0), -2.8 + i * 0.75, 0.0), (0.84, 0.71, 0.05), ("#E8C4A2", "#DDB490", "#F0D0B0")[(i + 2 * j) % 3], 0.02)
+    box("grama", (0, 10.3, 0.02), (40, 8, 0.12), "#86B96A", 0.03)
+    # igreja e casas
+    box("ig", (3.4, 10.5, 2.0), (3.6, 3, 4.0), "#FBEBD0", 0.03); box("tor", (3.4, 9.35, 3.1), (1.3, 1.2, 6.2), "#FBEBD0", 0.03)
+    cyl("tort", (3.4, 9.35, 6.9), 1.05, 1.5, "#C9574A", 0, verts=4, r2=0.0).rotation_euler = (0, 0, math.pi / 4)
+    box("igp", (3.4, 8.7, 0.95), (0.8, 0.1, 1.9), "#8A4A2E", 0.03); cyl("igj", (3.4, 8.72, 4.7), 0.36, 0.06, "#FFFDF5", 0.01, axis="Y")
+    box("igm", (3.4, 8.67, 4.8), (0.05, 0.02, 0.24), "plum", 0); box("igm2", (3.5, 8.67, 4.7), (0.2, 0.02, 0.05), "plum", 0)
+    _casinha(-4.4, 8.4, 3.6, 2.3, "#F7D9A8", "#C9574A", "#3E8F87"); _casinha(-0.6, 9.4, 3.2, 2.2, "#F3C4B0", "#8A5632", "#3E6FB5")
+    # fonte
+    fx, fy = 0.0, 3.3
+    cyl("f1", (fx, fy, 0.22), 1.45, 0.44, "#E9DCCB", 0.05); cyl("fa", (fx, fy, 0.43), 1.27, 0.05, "#4FB7DC", 0, rough=0.2)
+    cyl("f2", (fx, fy, 0.75), 0.17, 0.9, "#E9DCCB", 0.03); cyl("f3", (fx, fy, 1.2), 0.3, 0.18, "#E9DCCB", 0.03, r2=0.72)
+    cyl("fa2", (fx, fy, 1.3), 0.62, 0.03, "#4FB7DC", 0, rough=0.2); cyl("f4", (fx, fy, 1.5), 0.08, 0.45, "#E9DCCB", 0.02)
+    sphere("f5", (fx, fy, 1.8), 0.15, "#FFC94A")
+    for k in range(10):
+        a = k * math.pi / 5
+        for q in range(5):
+            u = q / 4
+            sphere("got", (fx + (0.66 + 0.3 * u) * math.cos(a), fy + (0.66 + 0.3 * u) * math.sin(a), 1.32 - 0.85 * u * u), 0.055, "#A9E2F5", scale=(0.7, 0.7, 1.5), emit=0.2)
+    for x in (-2.75, 2.75):
+        _banco_praca(x, 2.7)
+    for x in (-4.0, 4.0):
+        cyl("lp", (x, 2.9, 1.45), 0.05, 2.9, "#3A3F58", 0); sphere("lg", (x, 2.9, 3.0), 0.2, "#FFE9B0", emit=5); cyl("lt", (x, 2.9, 3.22), 0.2, 0.12, "#3A3F58", 0.01, r2=0.05)
+    for x, y, s0 in ((-6.6, 5.6, 1.15), (6.9, 5.4, 1.15), (0.9, 13, 1.7), (-8.4, 10, 1.6), (8.0, 11, 1.7)):
+        tree_round(x, y, s0, leaf="#7DB765")
+    import random
+    r = random.Random(4)
+    for x0 in (-2.3, 2.3):              # canteiros
+        box("cant", (x0 * 1.9, 4.6, 0.12), (2.2, 0.8, 0.26), "#B5714A", 0.03)
+        for k in range(16):
+            sphere("fl", (x0 * 1.9 - 1.0 + k * 0.13, 4.35 + r.uniform(0, 0.4), 0.33 + r.uniform(0, 0.1)), 0.08, ("#E2574C", "#FFD34F", "#F7A8C4", "#6DB56F")[k % 4])
+    sun((58, 0, 48), 3.0, "#FFC48A")
+    cam = camera(width_m=7.0, dist=6.0, height=1.4, shift_y=0.06)
+    anchor("floor_l", (-3.5, 0, 0.03)); anchor("floor_r", (3.5, 0, 0.03))
+    return cam, {}
+
+
+def set_parquinho():
+    """Parquinho: grama, escorregador, balanço e gangorra."""
+    _ceu_aberto("#6FC6F5", 1.25)
+    box("chao", (0, 5, -0.05), (40, 26, 0.1), "#86CC6C", 0)
+    box("areia", (0, 2.4, 0.0), (9.4, 3.4, 0.05), "#F3D79A", 0.02)
+    for k in range(20):
+        cyl("tora", (-4.75 + k * 0.5, 0.72, 0.05), 0.09, 0.48, "#B5714A", 0.02, axis="X")
+    # escorregador
+    ex = -2.5
+    for sx in (-0.36, 0.36):
+        for sy in (0, 0.8):
+            box("epo", (ex + sx - 0.5, 2.6 + sy, 1.1), (0.1, 0.1, 2.2), "#3E8FD0", 0.02)
+    box("epl", (ex - 0.5, 3.0, 1.35), (0.9, 0.95, 0.08), "#FFD34F", 0.02)
+    cyl("etel", (ex - 0.5, 3.0, 2.5), 0.9, 0.7, "#E2574C", 0, verts=4, r2=0.0).rotation_euler = (0, 0, math.pi / 4)
+    for k in range(5):
+        box("deg", (ex - 0.5, 2.55, 0.22 + k * 0.24), (0.66, 0.07, 0.06), "#FFD34F", 0.01)
+    L = math.hypot(1.75, 1.2); a = math.atan2(1.2, 1.75)
+    r = box("esc", (ex + 0.85, 3.0, 0.75), (L, 0.62, 0.06), "#E2574C", 0.02); r.rotation_euler = (0, a, 0)
+    for sy in (-0.32, 0.32):
+        r = box("escb", (ex + 0.85, 3.0 + sy, 0.84), (L, 0.06, 0.2), "#FF8A5C", 0.02); r.rotation_euler = (0, a, 0)
+    # balanço
+    bx = 2.3
+    cyl("btr", (bx, 3.0, 2.3), 0.07, 2.7, "#E2574C", 0.01, axis="X")
+    for sx in (-1.3, 1.3):
+        for q in (-1, 1):
+            r = cyl("bpe", (bx + sx, 3.0 + q * 0.42, 1.13), 0.06, 2.42, "#3E8FD0", 0); r.rotation_euler = (-q * 0.36 * -1, 0, 0)
+    for dx, c0 in ((-0.6, "#FFD34F"), (0.6, "#7E63C4")):
+        for q in (-0.2, 0.2):
+            cyl("cor", (bx + dx + q, 3.0, 1.42), 0.014, 1.75, "#5B5367", 0)
+        box("ass", (bx + dx, 3.0, 0.54), (0.5, 0.26, 0.06), c0, 0.02)
+    # gangorra
+    r = box("gan", (0.05, 2.1, 0.45), (2.1, 0.24, 0.08), "#3FB8AC", 0.03); r.rotation_euler = (0, 0.2, 0)
+    cyl("ganb", (0.05, 2.1, 0.2), 0.24, 0.44, "#FFD34F", 0.01, r2=0.07)
+    # cerca, árvores, morros e casinhas
+    for k in range(36):
+        x = -10.5 + k * 0.6
+        box("cer", (x, 6.2, 0.45), (0.2, 0.06, 0.9), "#FBF8F3", 0.03)
+    for z in (0.3, 0.65):
+        box("cerh", (0, 6.25, z), (21, 0.05, 0.09), "#FBF8F3", 0.01)
+    for x, y, s0 in ((-6.3, 5.0, 1.2), (6.5, 5.0, 1.15), (-3.0, 9.0, 1.4), (0.5, 9.8, 1.6), (4.2, 9.2, 1.4), (-8.4, 9.5, 1.6), (8.6, 9.8, 1.6)):
+        tree_round(x, y, s0, leaf=("#6DBB7E", "#8CCB6A")[int(abs(x)) % 2])
+    for x in range(-12, 13, 4):
+        sphere("morro", (x, 24, -1.5), 5.4, "#9AD489", scale=(1, 0.3, 1))
+    import random
+    r = random.Random(8)
+    for k in range(40):
+        x, y = r.uniform(-7, 7), r.choice((r.uniform(-1.6, 0.3), r.uniform(4.6, 5.8)))
+        sphere("flr", (x, y, 0.04), 0.045, r.choice(("#FFFFFF", "#FFD34F", "#F7A8C4")))
+    sun((48, 0, -35), 3.2, "#FFF0D0")
+    cam = camera(width_m=7.0, dist=6.0, height=1.4, shift_y=0.06)
+    anchor("floor_l", (-3.5, 0, 0.0)); anchor("floor_r", (3.5, 0, 0.0))
+    return cam, {}
+
+
 SETS = {
     "quarto": set_quarto, "cozinha": set_cozinha, "sala": set_sala, "casa_antes": set_casa_antes, "casa_depois": set_casa_depois, "vila": set_vila, "rua": set_rua,
     "praca_dia": set_praca_dia, "praca_noite": set_praca_noite,
+    "quarto_tiao": set_quarto_tiao, "quarto_bia": set_quarto_bia, "sala_cida": set_sala_cida, "escola": set_escola,
+    "praca_fonte": set_praca_fonte, "parquinho": set_parquinho,
 }
 
 
@@ -838,6 +1182,10 @@ def render(path):
 def main():
     cam, layers = SETS[SET]()
     sc = bpy.context.scene
+    if arg("--vivo"):                  # cores vivas (EP03)
+        sc.view_settings.view_transform = "Standard"
+        sc.view_settings.look = "None"
+        sc.view_settings.exposure = float(arg("--vivo"))
     outdir = os.path.join(ROOT, "assets", "sets")
     os.makedirs(outdir, exist_ok=True)
     os.makedirs(os.path.join(ROOT, "blender", "blend"), exist_ok=True)

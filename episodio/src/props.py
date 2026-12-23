@@ -708,10 +708,59 @@ def banco(c, u, st):
     _f(c, rrect_path(-w / 2, -h - u * 0.03, w / 2, -h + u * 0.04, u * 0.03), "#C98A5A", u, band=False)
 
 
+def relogio(c, u, st):
+    """relógio de bolso dourado; hora = volta do ponteiro (graus), glow = brilho"""
+    r = u * 0.105
+    g = st.get("glow", 0.0)
+    if g > 0:
+        pg = skia.Paint(AntiAlias=True, Color=C("#FFE48A", int(190 * min(1, g))))
+        pg.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, r * 0.9))
+        c.drawCircle(0, 0, r * (1.35 + 0.35 * g), pg)
+    c.drawCircle(0, -r * 1.62, r * 0.3, P_line(lw(u, 2.2)))
+    c.drawCircle(0, -r * 1.62, r * 0.3, P_line(lw(u, 1.0), "#FFC94A"))
+    b = 0.0 if st.get("aperta", 0) < 0.5 else r * 0.14
+    _f(c, rrect_path(-r * 0.2, -r * 1.36 + b, r * 0.2, -r * 0.9, r * 0.06), "#D9964A", u, band=False, k=0.8)
+    _f(c, ellipse_path(0, 0, r, r), "#FFC94A", u)
+    _f(c, ellipse_path(0, 0, r * 0.76, r * 0.76), "#FFFDF5", u, band=False, k=0.7)
+    for k in range(12):
+        a = k * math.pi / 6
+        q = 0.6 if k % 3 else 0.54
+        c.drawLine(math.sin(a) * r * q, -math.cos(a) * r * q, math.sin(a) * r * 0.67, -math.cos(a) * r * 0.67, P_line(lw(u, 0.55 if k % 3 else 0.9)))
+    h = math.radians(st.get("hora", 0.0))
+    c.drawLine(0, 0, math.sin(h / 12 + 1) * r * 0.34, -math.cos(h / 12 + 1) * r * 0.34, P_line(lw(u, 1.2)))
+    c.drawLine(0, 0, math.sin(h) * r * 0.55, -math.cos(h) * r * 0.55, P_line(lw(u, 0.9), "#E2574C"))
+    c.drawCircle(0, 0, r * 0.08, P_fill("#321A38"))
+
+
+def bolo(c, u, st):
+    """bolo de dois andares num prato, com cobertura e cereja"""
+    _f(c, rrect_path(-u * 0.27, u * 0.12, u * 0.27, u * 0.155, u * 0.017), "#D6ECF7", u, band=False)
+    _f(c, rrect_path(-u * 0.21, -u * 0.03, u * 0.21, u * 0.12, u * 0.025), "#C98D57", u)
+    _f(c, rrect_path(-u * 0.14, -u * 0.17, u * 0.14, -u * 0.03, u * 0.025), "#C98D57", u)
+    for w, y, n in ((0.21, -0.03, 5), (0.14, -0.17, 4)):
+        p = skia.Path(); p.moveTo(-u * w, u * y); p.lineTo(u * w, u * y)
+        q = 2 * w / n
+        for k in range(n):
+            x1 = w - k * q
+            h = 0.075 if k % 2 else 0.05
+            p.lineTo(u * x1, u * (y + h * 0.6)); p.quadTo(u * (x1 - q / 2), u * (y + h * 1.5), u * (x1 - q), u * (y + h * 0.6))
+        p.close()
+        _f(c, p, "#F7A8C4", u, band=False, k=0.8)
+    _f(c, ellipse_path(0, -u * 0.205, u * 0.036, u * 0.036), "#E2574C", u, band=False, k=0.8)
+
+
+def aviao(c, u, st):
+    """aviãozinho de papel"""
+    p = skia.Path(); p.moveTo(u * 0.2, 0); p.lineTo(-u * 0.16, -u * 0.1); p.lineTo(-u * 0.08, 0); p.close()
+    _f(c, p, "#FFFFFF", u, band=False, k=0.8)
+    p = skia.Path(); p.moveTo(u * 0.2, 0); p.lineTo(-u * 0.08, 0); p.lineTo(-u * 0.12, u * 0.075); p.close()
+    _f(c, p, "#CFE3F2", u, band=False, k=0.8)
+
+
 DRAW = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in (
     "lw", "C", "P_fill", "P_line", "filled", "capsule", "rrect_path", "ellipse_path", "shade", "light")}
 # tamanho aproximado (metros, meia-altura) para encostar no teto
-HALF_H = {"dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
+HALF_H = {"bolo": 0.16, "aviao": 0.05, "relogio": 0.12, "dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
           "flake": 0.02, "milk": 0.13, "toast": 0.1, "spoon": 0.05, "remote": 0.09, "cushion": 0.2, "sneaker": 0.06,
           "trash_bag": 0.2, "purse": 0.05, "ball": 0.11, "wrapper": 0.03, "cap": 0.06, "coin": 0.025,
           "orange": 0.05, "orange_bag": 0.15, "watermelon": 0.22, "star": 0.3, "elastic": 0.04, "pencil": 0.02,

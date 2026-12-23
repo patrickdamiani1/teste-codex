@@ -335,6 +335,33 @@ def sfx_sting_sad():
     return out
 
 
+def sfx_para_tempo():
+    """o tempo parando: clique, som caindo e um eco grave"""
+    t = _t(1.8)
+    f = 60 + 760 * np.exp(-t * 3.2)
+    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 2.0) * 0.55
+    x += np.sin(2 * np.pi * 48 * t) * np.exp(-t * 1.6) * 0.5
+    x[:len(_t(0.12))] += sfx_tik() * 1.4
+    return x * np.minimum(1, (1.8 - t) / 0.2)
+
+
+def _media(x, k):
+    """média móvel centrada: igual a np.convolve(x, ones(k)/k, "same"), mas em tempo linear"""
+    c = np.concatenate(([0.0], np.cumsum(x, dtype=np.float64)))
+    j = np.arange(len(x)) + (k - 1) // 2 + 1
+    return ((c[np.minimum(j, len(x))] - c[np.maximum(j - k, 0)]) / k)
+
+
+def sfx_vazio():
+    """silêncio do mundo parado: um ar bem baixinho e notas distantes (8 s)"""
+    d = 8.0
+    t = _t(d)
+    x = lp_fast(noise(len(t), 31), 420) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.17 * t)) * 0.35
+    for f, a, ph in ((220, 0.10, 0), (329.6, 0.08, 1.3), (493.9, 0.05, 2.1)):
+        x += np.sin(2 * np.pi * f * t) * a * (0.5 + 0.5 * np.sin(2 * np.pi * 0.21 * t + ph))
+    return x * np.clip(t / 1.2, 0, 1) * np.clip((d - t) / 1.5, 0, 1)
+
+
 def sfx_alarm_stop():
     return np.zeros(10)
 
@@ -572,10 +599,10 @@ def mix(timeline, total, voice_gain=1.0, out_full=None, out_me=None, out_voice=N
     # ducking da música sob as falas
     env = np.abs(voice)
     k = int(0.03 * SR)
-    env = np.convolve(env, np.ones(k) / k, mode="same")
+    env = _media(env, k)
     speech = (env > 0.01).astype(np.float32)
     k2 = int(0.25 * SR)
-    speech = np.convolve(speech, np.ones(k2) / k2, mode="same")
+    speech = _media(speech, k2)
     duck = 1 - 0.62 * np.clip(speech * 1.5, 0, 1)
     mus_g = (duck * duck_hush)[:, None] * 0.55
     music_bus = mus * mus_g

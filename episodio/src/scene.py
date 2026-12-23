@@ -430,6 +430,7 @@ class Seq:
         self.sfx_events = []
         self.risos = []
         self.music_events = []
+        self.paradas = []          # (início, fim, centro da onda): o tempo para para tudo que não é "livre"
         self.cam = Animated(cx=self.set.W / 2, cy=self.set.H / 2, w=float(self.set.W))
         self.cuts = [0.0]
         self.screen_items = []
@@ -536,8 +537,74 @@ class Seq:
         self.duration = self.t + pad
         return self.duration
 
+    # ---------------------------------------------- tempo parado (EP03)
+    def para_tempo(self, t0, t1=1e9, centro=None):
+        """de t0 a t1 só se mexe quem tem .livre = True; as cores do resto somem numa onda que sai do centro"""
+        self.paradas.append((t0, t1, centro))
+
+    def relogio(self, it, t):
+        """tempo próprio de um item: quem não é livre não vê passar o tempo parado"""
+        if getattr(it, "livre", False):
+            return t
+        return t - sum(max(0.0, min(t, b) - max(0.0, a)) for a, b, _ in self.paradas if t > a)
+
+    def _itens(self, canvas, t, parado):
+        """fundo e itens; com parado=True, o que não é livre sai sem cor e azulado"""
+        filtro = None
+        if parado:
+            q, (cr, cg, cb) = 0.22, getattr(self, "tom_parado", (0.92, 1.03, 1.2))
+            L = [(1 - q) * v for v in (0.213, 0.715, 0.072)]
+            m = []
+            for i, k in enumerate((cr, cg, cb)):
+                m += [k * (L[j] + (q if i == j else 0)) for j in range(3)] + [0, 0.05 + 0.02 * i]
+            filtro = skia.Paint(ColorFilter=skia.ColorFilters.Matrix(m + [0, 0, 0, 1, 0]))
+        aberto = False
+        if filtro:
+            canvas.saveLayer(None, filtro); aberto = True
+        if self.bg_layer:
+            canvas.drawImage(self.set.image(None, blur=self._blur), 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
+        for it in sorted(self.items, key=lambda it: it.z):
+            livre = getattr(it, "livre", False)
+            if filtro and livre == aberto:
+                if aberto:
+                    canvas.restore()
+                else:
+                    canvas.saveLayer(None, filtro)
+                aberto = not aberto
+            if isinstance(it, Actor):
+                p = self._actor_pose(it, t)
+                gy = getattr(it, "ground_y", None) or self.set.floor_y
+                it.rig.draw(canvas, p, shadow_y=gy if p["legs"] != "hidden" else None)
+            else:
+                it.draw(canvas, self.relogio(it, t))
+        if aberto:
+            canvas.restore()
+
+    def _onda(self, canvas, t):
+        """desenha a cena; na virada do tempo, a versão nova entra num círculo que cresce"""
+        D = 0.55
+        agora = any(a <= t < b for a, b, _ in self.paradas)
+        for a, b, c in self.paradas:
+            for borda, depois in ((a, True), (b, False)):
+                if c and borda <= t < borda + D:
+                    u = (t - borda) / D
+                    r = (0.05 + 1.15 * u ** 1.4) * self.set.W
+                    self._itens(canvas, t, not depois)
+                    canvas.save()
+                    circ = skia.Path(); circ.addCircle(c[0], c[1], r)
+                    canvas.clipPath(circ, doAntiAlias=True)
+                    self._itens(canvas, t, depois)
+                    canvas.restore()
+                    for k, (w, al) in enumerate(((60, 60), (26, 130), (8, 255))):
+                        canvas.drawCircle(c[0], c[1], r, skia.Paint(AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=w,
+                                          Color=C("#FFF6D8", int(al * (1 - u) ** 0.5))))
+                    return
+        self._itens(canvas, t, agora)
+
     # ---------------------------------------------- avaliação de atores
     def _actor_pose(self, a, t):
+        tg = t                     # tempo do vídeo (falas e risadas)
+        t = self.relogio(a, t)     # tempo do ator (parado, se o tempo parou para ele)
         p = a.snapshot(t)
         # andar: fase pela distância (pés não escorregam)
         dt = 1 / 60
@@ -563,6 +630,7 @@ class Seq:
             ph = (t + a.seed * 0.37) % period
             if ph < 0.16:
                 p["lid"] = max(p["lid"], math.sin(ph / 0.16 * math.pi))
+        t = tg
         # risadas
         for q, t0, _, e, _, corpo in self.risos:
             i = int((t - t0) * 100)
@@ -601,7 +669,7 @@ class Seq:
             for a in self.items:
                 if not isinstance(a, Actor):
                     continue
-                p = a.snapshot(t)
+                p = a.snapshot(self.relogio(a, t))
                 if p["visible"] < 0.5 or p["legs"] == "hidden":
                     continue
                 h = nw * 9 / 16
@@ -646,17 +714,10 @@ class Seq:
         canvas.translate(-(cx - w / 2), -(cy - w * 9 / 32))
         blur = w < self.set.W * 0.42 and not getattr(self, "nitido", False)
         self._blur = blur
-        if self.bg_layer:
-            img = self.set.image(None, blur=blur)
-            canvas.drawImage(img, 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
-        items = sorted(self.items, key=lambda it: it.z if not isinstance(it, Actor) else it.z)
-        for it in items:
-            if isinstance(it, Actor):
-                p = self._actor_pose(it, t)
-                gy = getattr(it, "ground_y", None) or self.set.floor_y
-                it.rig.draw(canvas, p, shadow_y=gy if p["legs"] != "hidden" else None)
-            else:
-                it.draw(canvas, t)
+        if self.paradas:
+            self._onda(canvas, t)
+        else:
+            self._itens(canvas, t, False)
         canvas.restore()
         for it in self.screen_items:
             it.draw(canvas, t)
