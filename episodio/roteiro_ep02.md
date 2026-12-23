@@ -6,6 +6,8 @@ Episódio animado em 2D · português brasileiro · 10 a 12 minutos · mesma est
 
 **Como o público sabe que é o Tião:** o narrador conta, o jeito de criança no corpo grande e o espelho, onde aparece o Roberto.
 
+**A curva da história:** medo (cap. 2) → calma: fala baixo, anda devagar, senta longe (cap. 3 e 4) → o Davi chega perto e ganha um cafuné (cap. 4) → a Lara abraça (cap. 5) → a Luciana fala o que sente (cap. 5) → o próprio Roberto muda (cap. 6).
+
 **Cuidados com o tema**
 - Nenhuma agressão aparece na tela. O passado é mostrado pelas garrafas, pela casa quebrada, pela sombra na parede e pelo medo da família.
 - O carinho é de família: abraço, café da manhã, brincadeira. O Tião é uma criança; com a Luciana é respeito, ajuda e um abraço de todos juntos.
@@ -30,7 +32,7 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 
 ---
 
-## CAPÍTULO 0 · ABERTURA: "Essa mão não é minha" · CASA DO ROBERTO · manhã
+## CAPÍTULO 0 · ABERTURA: "Essa mão não é minha" · CASA DO ROBERTO · antes de o sol nascer
 
 [A câmera passa devagar pelo chão: garrafas, latas, um quadro torto, uma cadeira caída.]
 **NARRADOR:** Essa é a casa do Roberto.
@@ -39,7 +41,7 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 **NARRADOR:** Mas hoje, quem acordou no corpo do Roberto... foi o Tião.
 [Ele olha a própria mão. Vira a mão. Olha a outra.]
 **TIÃO:** Por que a minha mão é desse tamanho?!
-[Levanta, tropeça numa garrafa e bate a testa na luminária.] *(toc)*
+[Levanta, tropeça numa garrafa e bate a testa na viga do teto.] *(toc)*
 **TIÃO:** Ai! E por que o teto é tão perto?
 **NARRADOR:** Onze anos de idade. Um metro e oitenta e cinco de altura.
 **NARRADOR:** E se você entrasse no corpo de um pai violento?
@@ -50,7 +52,7 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 
 ## CAPÍTULO 1 · "O desenho da Lara" · SALA
 
-[Volta para o dia anterior: RUA, saída da escola. Tião e Lara.]
+[Volta para o dia anterior: VILA, saída da escola. Tião e Lara.]
 **NARRADOR:** Tudo começou ontem, na saída da escola.
 **TIÃO:** Lara, seu desenho ficou muito bom! Por que seu pai tá de costas?
 **LARA:** Porque de costas ele não tá bravo.
@@ -88,7 +90,8 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 **LUCIANA:** Roberto, por favor. Hoje não.
 [O Tião dá um passo. Os três dão um passo para trás. Ele para.]
 **NARRADOR:** O Tião deu um passo pra frente. E a família inteira deu um passo pra trás.
-**NARRADOR:** Foi aí que ele entendeu o tamanho daquele corpo.
+**NARRADOR:** O Davi tremia. A Lara segurava a respiração. Ninguém olhava nos olhos dele.
+**NARRADOR:** Foi aí que o Tião entendeu o tamanho daquele corpo.
 [Ele olha as próprias mãos grandes e coloca as duas atrás das costas.]
 **TIÃO:** Desculpa. Eu vou ficar aqui, tá? Bem longe.
 [Os três saem sem dar as costas. O Tião vai até o espelho.]
@@ -128,6 +131,9 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 ---
 
 ## CAPÍTULO 4 · "Café da manhã" · SALA
+
+**NARRADOR:** Então o Tião fez três coisas que aquela casa não conhecia.
+**NARRADOR:** Falou baixo. Andou devagar. E esperou.
 
 [O Tião chega com uma bandeja: pão torto, um copo de leite, uma flor numa caneca. Põe na mesinha e volta para longe.]
 **TIÃO:** Fiz café da manhã! Quer dizer... fiz pão com pão.
@@ -169,7 +175,11 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 
 ## CAPÍTULO 5 · "O que a Luciana disse" · SALA · tarde
 
-[A Lara fica na porta, de braços cruzados.]
+[A Lara está sentada no chão, abraçada nos joelhos. O Tião para longe.]
+**TIÃO:** Posso sentar aqui? Se você não quiser, tudo bem.
+**LARA:** ...Pode. Mas longe.
+[Ele se senta longe, com as mãos no colo.]
+**NARRADOR:** Confiança não volta correndo. Ela volta de pouquinho em pouquinho.
 **LARA:** Amanhã você vai ser assim também?
 [O Tião olha para o espelho. O Roberto olha para o chão.]
 **TIÃO:** Eu não posso prometer por amanhã.
@@ -181,13 +191,36 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 [A Lara se vira. Está com os olhos cheios de lágrima.]
 **LARA:** Eu achava que era porque eu fazia barulho.
 **NARRADOR:** Nove anos de idade. E ela andava na ponta do pé dentro da própria casa.
+**TIÃO:** Pode fazer barulho, Lara. Pode rir, pode cantar. A casa também é sua.
 [Ela dá um passo e abraça o pai pela barriga, bem forte. O Tião abraça de volta, com cuidado.]
+
+**5.2 · Esconde-esconde**
+
+**DAVI:** Vamos brincar de esconde-esconde?
+**TIÃO:** Vamos! Eu conto até dez.
+**NARRADOR:** O Tião contou. Procurou atrás da poltrona. Atrás da porta. Embaixo da mesa.
+**NARRADOR:** Nada. Nenhum barulho. Nem uma risadinha.
+**TIÃO:** Nossa, vocês são muito bons nisso!
+**LARA:** A gente treina muito.
+[Silêncio. No espelho, o Roberto entende.]
+**ROBERTO:** Eles se escondiam de mim.
+**NARRADOR:** Aquilo nunca tinha sido brincadeira.
+**TIÃO:** Então mudou a regra! Agora quem se esconde sou eu!
+**NARRADOR:** Esconder um homem de um metro e oitenta e cinco não é fácil.
+[Ele se esconde atrás de um banquinho.]
+**DAVI:** Achei! Você tá inteiro de fora!
+**TIÃO:** Droga! Ser grande não ajuda.
+[Todo mundo ri. A Luciana, na porta, também.]
+**LUCIANA:** Faz tempo que eu não escuto eles rindo assim.
+**TIÃO:** Eles riem bonito, né?
+
+**5.3 · A conversa**
 
 [A Luciana espera as crianças irem brincar. Senta na outra ponta do sofá.]
 **LUCIANA:** Foi um dia bonito, Roberto.
 **LUCIANA:** Mas você já me deu um dia bonito antes. E depois voltou tudo.
 **TIÃO:** Eu sei. Quer dizer... eu imagino.
-**LUCIANA:** Eu não quero flor. Eu quero paz. Pros meus filhos e pra mim.
+**LUCIANA:** Eu não quero só um dia bom. Eu quero paz. Pros meus filhos e pra mim.
 **LUCIANA:** Eu falei com a minha irmã. Se precisar, a gente vai pra lá.
 [Silêncio. O Tião olha para o espelho.]
 **TIÃO:** Você tá certa.

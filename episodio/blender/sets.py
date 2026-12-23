@@ -471,7 +471,7 @@ def casa(feliz):
         box("post", (x, B - 0.05, 1.35), (0.2, 0.14, 2.7), beam, 0.03)
     box("beam_t", (0, B - 0.07, 2.45), (W1, 0.16, 0.18), beam, 0.03)
     if not feliz:                         # reboco caído com tijolos à mostra
-        for cx, cz, linhas in ((-2.35, 1.75, ((-1, 2), (-2, 3), (-2, 2), (-1, 1))), (1.25, 1.5, ((-1, 1), (-1, 2), (0, 1)))):
+        for cx, cz, linhas in ((-2.35, 1.75, ((-1, 2), (-2, 3), (-2, 2), (-1, 1))), (3.75, 1.5, ((-1, 1), (-1, 2), (0, 1)))):
             for r, (a0, a1) in enumerate(linhas):
                 for k in range(a0, a1):
                     box("brick", (cx + k * 0.2 + (0.1 if r % 2 else 0), B - 0.01, cz + r * 0.105), (0.185, 0.05, 0.09),
@@ -529,14 +529,14 @@ def casa(feliz):
                 box("cl", (tx - 0.895 + q * (i + 0.5), ty - 0.385 + 0.1283 * (j + 0.5), 0.783), (q, 0.1283, 0.012), cc, 0)
             for j in range(2):
                 box("cl2", (tx - 0.895 + q * (i + 0.5), ty - 0.392, 0.715 - 0.128 * j), (q, 0.012, 0.128), ("#FBF6E8", "#9DB9DE", "#4F7FC0")[(i % 2) + (j % 2)], 0)
-        cyl("vase", (tx + 0.42, ty, 0.93), 0.085, 0.28, "#2F62A8", 0.02, r2=0.06)
+        cyl("vase", (tx - 0.6, ty, 0.93), 0.085, 0.28, "#2F62A8", 0.02, r2=0.06)
         for k, (dx, dz, c0) in enumerate(((-0.13, 0.33, "#FFD34F"), (0.0, 0.42, "#FBF8F3"), (0.13, 0.34, "#F08AA0"), (-0.05, 0.25, "#F08A78"))):
-            box("stem", (tx + 0.42 + dx / 2, ty, 1.05 + dz / 2), (0.014, 0.014, dz), "#4E9C5E", 0)
+            box("stem", (tx - 0.6 + dx / 2, ty, 1.05 + dz / 2), (0.014, 0.014, dz), "#4E9C5E", 0)
             for m in range(6):
                 an = m * math.pi / 3
-                sphere("pet", (tx + 0.42 + dx + 0.045 * math.cos(an), ty - 0.05, 1.07 + dz + 0.045 * math.sin(an)), 0.034, c0, scale=(1, 0.4, 1))
-            sphere("mid", (tx + 0.42 + dx, ty - 0.075, 1.07 + dz), 0.03, "#E8A33C")
-        for bx in (-0.5, -0.05):
+                sphere("pet", (tx - 0.6 + dx + 0.045 * math.cos(an), ty - 0.05, 1.07 + dz + 0.045 * math.sin(an)), 0.034, c0, scale=(1, 0.4, 1))
+            sphere("mid", (tx - 0.6 + dx, ty - 0.075, 1.07 + dz), 0.03, "#E8A33C")
+        for bx in (-0.1, 0.4):
             cyl("bowl", (tx + bx, ty - 0.12, 0.835), 0.07, 0.09, "#E8813A", 0.01, r2=0.125)
             cyl("soup", (tx + bx, ty - 0.12, 0.877), 0.108, 0.01, "#F6B04A", 0)
     # banco caído (antes) ou em pé (depois)
@@ -561,7 +561,7 @@ def casa(feliz):
         box("remendo", (ax + 0.22, 0.37, 0.3), (0.2, 0.02, 0.17), "#8A7350", 0.01)
     cyl("rug", (-0.2, 0.0, 0.012), 1.35, 0.012, "#D9705F" if feliz else "#5A4046", 0)
     cyl("rug2", (-0.2, 0.0, 0.016), 1.05, 0.012, "#F6E3B8" if feliz else "#6F5551", 0)
-    anchor("mirror", (2.02 - 0.1, B, 1.55)); anchor("drawing", (0.75, B, 1.62)); anchor("window", (wx, B, wz))
+    anchor("mirror", (1.2, B, 1.6)); anchor("drawing", (0.45, B, 1.8)); anchor("window", (wx, B, wz))
     if feliz:
         area((0, 0, 2.5), (0, 0, 0), 2.6, 95, "#FFE6B8")
         area((-0.75, -2.6, 2.3), (62, 0, 0), 2.0, 45, "#FFF2D8")
@@ -580,6 +580,84 @@ def set_casa_antes():
 
 def set_casa_depois():
     return casa(True)
+
+
+def _casinha(x, y, w, h, wall, roof, door):
+    """casinha da vila: reboco claro, vigas aparentes e telhado de duas águas"""
+    box("ch", (x, y + 1.2, h / 2), (w, 2.4, h), wall, 0.02)
+    b = "#7A4B30"
+    for bx in (-w / 2 + 0.07, -w / 6, w / 6, w / 2 - 0.07):
+        box("cv", (x + bx, y - 0.02, h / 2), (0.13, 0.08, h), b, 0.015)
+    for bz in (0.12, h * 0.55, h - 0.06):
+        box("chz", (x, y - 0.03, bz), (w, 0.08, 0.13), b, 0.015)
+    rh = w * 0.5
+    me = bpy.data.meshes.new("gable")
+    v = [(-w / 2, 0, 0), (w / 2, 0, 0), (0, 0, rh), (-w / 2, 2.4, 0), (w / 2, 2.4, 0), (0, 2.4, rh)]
+    me.from_pydata(v, [], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2), (0, 3, 4, 1)])
+    ob = bpy.data.objects.new("gable", me); ob.location = (x, y, h); link(ob); ob.data.materials.append(mat(wall))
+    L = math.hypot(w / 2 + 0.3, rh + 0.3 * rh / (w / 2)); an = math.atan2(rh, w / 2)
+    for sx in (-1, 1):
+        r = box("tel", (x + sx * (w / 4 + 0.08), y + 1.05, h + rh / 2 + 0.02), (L, 2.9, 0.13), roof, 0.03)
+        r.rotation_euler = (0, sx * an, 0)
+    dx = -w * 0.33 if door else 0
+    if door:
+        box("cd", (x + dx, y - 0.05, 0.85), (0.62, 0.06, 1.7), door, 0.03)
+        sphere("cdk", (x + dx + 0.2, y - 0.1, 0.85), 0.035, "yellow")
+    for wx in ((w * 0.02, w * 0.33) if door else (-w * 0.3, 0.0, w * 0.3)):
+        box("cw", (x + wx, y - 0.05, h * 0.76 if not door else 1.15), (0.5, 0.05, 0.5), "#CFEAF2", 0.02, rough=0.3)
+        box("cwv", (x + wx, y - 0.08, h * 0.76 if not door else 1.15), (0.04, 0.03, 0.5), "white", 0)
+        box("cwf", (x + wx, y - 0.12, (h * 0.76 if not door else 1.15) - 0.3), (0.6, 0.16, 0.1), b, 0.02)
+        for k in range(4):
+            sphere("fl", (x + wx - 0.21 + k * 0.14, y - 0.15, (h * 0.76 if not door else 1.15) - 0.2), 0.055, ("#F08AA0", "#FFD34F")[k % 2])
+
+
+def set_vila():
+    """Vila (EP02): pracinha de pedra com casinhas de madeira, barraca e bandeirinhas."""
+    sc = reset()
+    set_world("#7CCBF5", 1.25)
+    box("chao", (0, 5, -0.05), (40, 26, 0.1), "#C9B79C", 0)
+    import random
+    rnd = random.Random(5)
+    for i in range(16):
+        y = -2.6 + i * 0.52
+        x = -9.0 + rnd.uniform(0, 0.6)
+        while x < 9:
+            w = rnd.uniform(0.55, 1.1)
+            box("pedra", (x + w / 2, y, 0.0), (w - 0.06, 0.46, 0.06), rnd.choice(("#D9C9AE", "#CDBB9F", "#E1D2B8", "#C4B196")), 0.03)
+            x += w
+    _casinha(-3.6, 5.2, 3.6, 2.2, "#F3DDB0", "#B5563F", "#3F8A62")
+    _casinha(0.6, 6.4, 3.4, 2.4, "#EFE3CB", "#8A5632", "#33668F")
+    _casinha(4.6, 5.4, 3.4, 2.1, "#F1CFA6", "#A04A3A", "#8A3F38")
+    # barraca de frutas
+    bx, by = 2.75, 2.6
+    box("bar", (bx, by, 0.45), (1.9, 0.7, 0.9), "#A66B3E", 0.03)
+    for sx in (-0.88, 0.88):
+        box("barp", (bx + sx, by - 0.3, 1.1), (0.07, 0.07, 2.2), "#7A4B30", 0.01)
+    for k in range(8):
+        r = box("toldo", (bx - 0.945 + k * 0.27, by - 0.25, 2.15), (0.27, 1.1, 0.05), ("#D9574A", "#FBF3E0")[k % 2], 0.01)
+        r.rotation_euler = (math.radians(18), 0, 0)
+    for k in range(7):
+        for j in range(2):
+            sphere("fruta", (bx - 0.75 + k * 0.25, by - 0.22 + j * 0.18, 0.97), 0.1, ("#F0903A", "#D9483F", "#7CC27A")[(k // 2) % 3])
+    # bandeirinhas
+    for k in range(27):
+        t = k / 26
+        x, z = -5.2 + t * 10.4, 3.35 - 0.55 * math.sin(t * math.pi)
+        r = box("band", (x, 3.2, z - 0.1), (0.2, 0.02, 0.2), ("#D9574A", "#FFD34F", "#4F8FC0", "#6DB56F")[k % 4], 0)
+        r.rotation_euler = (0, math.radians(45), 0)
+    for x, y0, s0 in ((-6.4, 5.5, 1.05), (7.2, 5.5, 1.0), (-1.6, 9.5, 1.45), (2.8, 10.0, 1.4), (-8.2, 10, 1.6)):
+        tree_round(x, y0, s0)
+    for x in (-5.0, -4.6, -2.2, 1.9):
+        sphere("arb", (x, 4.9, 0.22), 0.3, "leaf_dark", scale=(1, 0.8, 0.9))
+    for x in range(-9, 10, 3):
+        sphere("morro", (x, 24, -1.5), 5.2, "#8CC98A", scale=(1, 0.3, 1))
+    for x, z, s0 in ((-5, 8.2, 1), (0.8, 9.2, 1.2), (6, 8.0, 0.9)):
+        for dx, r in ((-0.9, 0.7), (0, 1.0), (0.95, 0.75)):
+            sphere("nuv", (x * 1.6 + dx * s0, 26, z + 0.1), r * s0, "#FFFFFF", scale=(1, 0.4, 0.75), emit=0.5)
+    sun((48, 0, -35), 3.2, "#FFE9C4")
+    cam = camera(width_m=7.0, dist=6.0, height=1.4, shift_y=0.06)
+    anchor("floor_l", (-3.5, 0, 0.03)); anchor("floor_r", (3.5, 0, 0.03))
+    return cam, {}
 
 
 def house(x, y, w, h, wall, roof, door=None, win=True, depth=3.0):
@@ -747,7 +825,7 @@ def set_praca_noite():
 
 
 SETS = {
-    "quarto": set_quarto, "cozinha": set_cozinha, "sala": set_sala, "casa_antes": set_casa_antes, "casa_depois": set_casa_depois, "rua": set_rua,
+    "quarto": set_quarto, "cozinha": set_cozinha, "sala": set_sala, "casa_antes": set_casa_antes, "casa_depois": set_casa_depois, "vila": set_vila, "rua": set_rua,
     "praca_dia": set_praca_dia, "praca_noite": set_praca_noite,
 }
 

@@ -11,7 +11,10 @@ from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 ref, out, falas, cfg, ex = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])), float(sys.argv[4]), float(sys.argv[5])
 # Como escrever para a voz clonada as falas que ela não lê bem (o texto do episódio não muda).
 DIZER = {"TIÃÃÃO!": "Tião!", "Tiãããão!": "Tião!", "Ti-ão! Ti-ão! Ti-ão!": "Tião! Tião! Tião!", "Ahhh...": "Ah...",
-         "A... a...": "Ah... ah...", "Mas por quê?!": "Mas... por quê?"}
+         "A... a...": "Ah... ah...", "Mas por quê?!": "Mas... por quê?",
+         "Aaah! O espelho fala!": "Ah! O espelho fala!", "Um múmia-ssauro!": "Um mumiassáuro!",
+         "TIÃO, VOCÊ COMEU MEU PÃO?!": "Tião, você comeu meu pão?!",
+         "Você dormiu o dia inteiro. E falou \"múmia-ssauro\" dormindo.": "Você dormiu o dia inteiro. E falou mumiassáuro dormindo."}
 torch.set_num_threads(int(os.environ.get("FIOS") or os.cpu_count()))
 m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 emb = lambda x: m.ve.embeds_from_wavs([x], sample_rate=16000).mean(0)
