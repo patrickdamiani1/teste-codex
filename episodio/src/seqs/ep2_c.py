@@ -13,7 +13,7 @@ def build_sol(k=1.0):
     c = Cena("ep2_12_sol", "casa_depois", 6, "O pôr do sol", k)
     S, u = c.S, c.u
     c.desenho()
-    c.luz("#FFB673", chaves=((0, 0.75), (40, 1.0)))
+    c.luz("#FFD6AE", chaves=((0, 0.75), (40, 1.0)))
     E = c.espelho("sad")
     R = c.ator("roberto", -0.25, voz="tiao", cara="neutral")
     c.cam(0.2, 6.0, zoom=0.9)
@@ -61,7 +61,7 @@ def build_sozinho(k=1.0):
     c = Cena("ep2_13_sozinho", "casa_depois", 6, "Só ele", k)
     S, u = c.S, c.u
     c.desenho()
-    c.luz("#FFB88C", chaves=((0, 0.9), (25, 1.0)))
+    c.luz("#FFCFB4", chaves=((0, 0.9), (25, 1.0)))
     c.espelho(vazio=True)
     R = c.ator("roberto", 0.62, cara="surprised", rs=66, re=-2)
     M = c.ator("luciana", 4.5, -1, 1.2, cara="neutral")

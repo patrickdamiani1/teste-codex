@@ -1,0 +1,27 @@
+# Título
+
+**E Se Você ENTRASSE no Corpo de um Pai Violento? | Episódio completo animado**
+
+# Descrição
+
+E se você acordasse no corpo de um pai violento?
+
+O Tião tem onze anos e falou sem pensar: "Se eu fosse o pai dela, só por um dia...". Só que uma estrela ouviu. Agora o Tião está preso no corpo do Roberto, numa casa cheia de garrafas, com uma família que tem medo dele. E o Roberto de verdade ficou preso no espelho, vendo tudo.
+
+Ele tem um dia para mostrar que dá para falar baixo, andar devagar e pedir desculpa. Mas será que um dia basta?
+
+💬 Conta nos comentários: qual foi a cena que mais tocou você?
+👍 Se gostou, deixa o like e se inscreve no canal!
+
+⚠️ Se alguém machuca você ou a sua família, a culpa não é sua. Conte para um adulto de confiança.
+📞 Ligue 180: violência contra a mulher
+📞 Disque 100: proteção de crianças e adolescentes
+📞 190: emergência
+
+Capítulos:
+@CAPITULOS@
+
+Personagens: Tião, Roberto, Luciana, Lara, Davi e Bia.
+Voz do criador do canal, gerada com IA. Música e efeitos originais.
+
+#animação #desenhoanimado #família
