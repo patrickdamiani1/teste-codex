@@ -88,6 +88,16 @@ def _eleven(who, text, out):
 
 # Falas já geradas na ElevenLabs (pelo conector da conta), convertidas para WAV 48 kHz.
 EL_DIR = os.path.join(ROOT, "build", "voz_el")
+@__import__("functools").lru_cache(maxsize=None)
+def risada(nome):
+    """(áudio, energia a 100 quadros/s) de uma risada pronta em VOZ_DIR/risos (feita por tools/risadas.py)"""
+    x, sr = _read_wav(os.path.join(os.environ["VOZ_DIR"], "risos", nome + ".wav"))
+    q = sr // 100
+    e = np.sqrt((x[: len(x) // q * q].reshape(-1, q) ** 2).mean(1))
+    e = np.convolve(e, np.ones(5) / 5, "same")
+    return x, np.clip(e / (np.percentile(e, 95) + 1e-9), 0, 1)
+
+
 # VOZ_DIR (opcional): pasta com outro manifest.json (ex.: vozes locais para prévias comparativas).
 # As falas dessa pasta têm prioridade; as que faltarem vêm de build/voz_el.
 VOZ_DIRS = ([os.path.abspath(os.environ["VOZ_DIR"])] if os.environ.get("VOZ_DIR") else []) + [EL_DIR]

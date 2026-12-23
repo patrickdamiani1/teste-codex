@@ -428,6 +428,7 @@ class Seq:
         self.items = []
         self.lines = []
         self.sfx_events = []
+        self.risos = []
         self.music_events = []
         self.cam = Animated(cx=self.set.W / 2, cy=self.set.H / 2, w=float(self.set.W))
         self.cuts = [0.0]
@@ -474,6 +475,13 @@ class Seq:
             # respiro entre falas (o ritmo ficava corrido demais)
             self.t = t0 + ln.dur + gap + GAP_EXTRA
         return t0, t0 + ln.dur
+
+    def ri(self, ator, t, nome, gain=1.0, corpo=True):
+        """risada com som: a boca abre e o corpo balança junto com o áudio. Devolve o fim."""
+        import voices
+        x, e = voices.risada(nome)
+        self.risos.append((ator, t, x, e, gain, corpo))
+        return t + len(e) / 100
 
     def sfx(self, t, name, gain=1.0):
         self.sfx_events.append((t, name, gain))
@@ -555,6 +563,14 @@ class Seq:
             ph = (t + a.seed * 0.37) % period
             if ph < 0.16:
                 p["lid"] = max(p["lid"], math.sin(ph / 0.16 * math.pi))
+        # risadas
+        for q, t0, _, e, _, corpo in self.risos:
+            i = int((t - t0) * 100)
+            if q is a and 0 <= i < len(e):
+                p["talk"], p["vowel"] = max(p["talk"], float(e[i]) * 0.9), "a"
+                if corpo:
+                    p["squash"] *= 1.02 - 0.055 * float(e[i])
+                    p["head_rot"] -= 2.5 * float(e[i])
         # sincronia labial
         for ln in self.lines:
             if ln["who"] == a.kname and ln["t0"] <= t < ln["t1"]:

@@ -539,6 +539,10 @@ def mix(timeline, total, voice_gain=1.0, out_full=None, out_me=None, out_voice=N
             s = int((off + ln["t0"]) * SR)
             e = min(n, s + len(d))
             voice[s:e] += d[: e - s] * voice_gain
+        for _, t, d, _, g, _ in S.risos:
+            s = int((off + t) * SR)
+            e = min(n, s + len(d))
+            voice[s:e] += d[: e - s] * g * voice_gain
         # efeitos (alarm em loop até alarm_stop)
         evs = sorted(S.sfx_events)
         stops = [t for t, nm, g in evs if nm == "alarm_stop"]

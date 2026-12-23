@@ -99,6 +99,16 @@ class Cena:
         s = SPECS[key]
         return self.fl + (-s["hip_y"] * s["height_m"] / 100 - alt) * self.u
 
+    def sentado(self, key, xm, facing, z, **kw):
+        """alguém sentado num banquinho: quadril no assento e os pés no chão"""
+        s, inc = SPECS[key], 14          # coxa um pouco inclinada para a frente
+        m = s["height_m"] / 100
+        alt = (s["leg"][0] * math.sin(math.radians(inc)) + s["leg"][1] - s["hip_y"] - sum(s["leg"])) * m
+        h = alt - (s["leg_w"] / 2 + 1.2) * m
+        self.S.prop("banco", self.x(xm - 0.03 * facing), self.fl + 0.02 * self.u, z=z - 0.02, w=0.5, h=h + 0.02)
+        return self.ator(key, xm, facing, z, y=self.assento(key, alt), legs="sit",
+                         lt=-inc, lk=-inc, rt=-inc, rk=-inc, **kw)
+
     def anda(self, a, t, xm, speed=1.0, face=True):
         return a.walk(t, self.x(xm), speed=speed, face=face)
 

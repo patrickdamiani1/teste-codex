@@ -702,7 +702,7 @@ def planta(c, u, st):
 
 def banco(c, u, st):
     """banquinho de madeira; o ponto de apoio é o chão"""
-    h, w = u * 0.5, u * st.get("w", 0.6)
+    h, w = u * st.get("h", 0.5), u * st.get("w", 0.6)
     for x in (-w * 0.36, w * 0.36):
         capsule(c, [(x, -h + u * 0.05), (x * 1.12, -u * 0.02)], u * 0.05, "#A9693C", outline=lw(u))
     _f(c, rrect_path(-w / 2, -h - u * 0.03, w / 2, -h + u * 0.04, u * 0.03), "#C98A5A", u, band=False)

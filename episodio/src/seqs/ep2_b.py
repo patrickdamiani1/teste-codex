@@ -202,15 +202,13 @@ def build_dino(k=1.0):
     # primeira risada da casa
     t = c.t
     D.arms(t - 0.2, "hug", 0.3)
-    for i in range(6):
-        D.pose(t + i * 0.24, 0.11, "out", squash=0.94); D.pose(t + 0.12 + i * 0.24, 0.11, "out", squash=1.03)
-        S.sfx(t + i * 0.24, "pop", 0.3)
-    D.pose(t + 1.5, 0.2, squash=1.0)
+    fim = S.ri(D, t, "davi", 1.0)
     c.cam(1.0, 5.4, zoom=0.88, dx=0.3)
     L.face(t + 0.5, "surprised"); M.face(t + 0.5, "surprised")
     L.turn(t + 0.9, 1); M.look(t + 0.9, gx=0.7, gy=0.6, head=8)
     L.look(t + 1.1, gx=0.7, gy=-0.5, head=-8)
     L.face(t + 1.6, "happy"); M.face(t + 1.6, "happy")
+    c.t = fim - 0.1
     c.n("Fazia muito tempo que aquela casa não ouvia esse som.", 0.2)
     L.turn(c.t - 0.4, -1); L.look(c.t - 0.3, gx=0.6, gy=0, head=0); M.look(c.t - 0.3, gx=0.6, gy=0.2, head=0)
     # o carinho
@@ -227,8 +225,8 @@ def build_dino(k=1.0):
     R.look(t + 0.7, gx=0.6, gy=0.4, head=6); R.face(t + 0.9, "happy")
     for i in range(12):
         R.pose(t + 1.6 + i * 0.55, 0.53, "sine", rs=134 + (6 if i % 2 else 0), re=-62 - (9 if i % 2 else 0))
-    D.face(t + 1.8, "joy")
-    c.t = t + 2.4
+    D.face(t + 1.7, "joy")
+    c.t = S.ri(D, t + 1.8, "davi_curta", 0.6) - 0.2
     c.fala("davi", "Pai... sua mão tá leve hoje.", 0.5)
     c.cam(1.95, 3.5, zoom=0.92)
     E.pose(c.t - 0.2, 0.6, rs=36, re=92); E.look(c.t, gx=0.5, gy=0.4, head=8)
@@ -304,6 +302,7 @@ def build_lara(k=1.0):
     R.pose(t + 1.7, 0.4, rs=44, re=36, ls=70, le=22, lean=4)
     L.face(t + 1.7, "joy"); R.face(t + 1.8, "joy")
     S.sfx(t + 1.7, "fof", 0.5); S.sfx(t + 1.8, "plim", 0.5)
+    S.ri(L, t + 2.3, "lara_curta", 0.6)
     c.cam(0.1, 3.7, zoom=0.86, t=t + 1.2)
     c.t = t + 4.3
     return c.fim(0.2, 0.5)
@@ -377,6 +376,7 @@ def build_esconde(k=1.0):
     t = c.t
     c.anda(D, t, -0.55, speed=2.4); c.anda(L, t + 0.2, 0.35, speed=1.8)
     c.anda(M, t, 2.75, speed=1.4)
+    S.ri(D, t + 0.4, "davi_curta", 0.5, corpo=False)
     c.t = t + 1.4
     c.cam(-0.7, 4.3)
     D.arms(c.t, "point", 0.2); D.face(c.t, "joy"); R.face(c.t + 0.3, "shock")
@@ -385,13 +385,12 @@ def build_esconde(k=1.0):
     R.face(c.t, "worried")
     c.fala("tiao", "Droga! Ser grande não ajuda.", 0.0)
     R.face(c.t, "joy"); L.face(c.t, "joy"); D.arms(c.t, "hug", 0.2)
-    for a, d in ((D, 0), (L, 0.1), (R, 0.05)):
-        for i in range(8):
-            a.pose(c.t + d + i * 0.25, 0.12, "out", squash=0.95); a.pose(c.t + d + 0.13 + i * 0.25, 0.11, "out", squash=1.02)
-        a.pose(c.t + d + 2.05, 0.2, squash=1.0)
-    c.espera(0.4)
+    # os três riem juntos; a risada das crianças continua ao fundo na fala da mãe
+    f = max(S.ri(D, c.t, "davi", 0.9), S.ri(L, c.t + 0.35, "lara", 0.8), S.ri(R, c.t + 0.6, "tiao", 0.6))
+    S.ri(L, f + 0.1, "lara_curta", 0.28); S.ri(D, f + 0.9, "davi_curta", 0.28)
+    c.espera(1.0)
     c.cam(0.6, 6.3, zoom=0.9, dx=0.2)
-    c.espera(1.1)
+    c.t = f - 0.2
     M.look(c.t, gx=0.7, gy=0.2)
     c.cam(2.1, 3.6)
     c.fala("luciana", "Faz tempo que eu não escuto eles rindo assim.", 0.1)
@@ -407,9 +406,8 @@ def build_conversa(k=1.0):
     c.desenho()
     c.luz("#FFD9A6", chaves=((0, 0.75),))
     E = c.espelho("neutral")
-    M = c.ator("luciana", -1.3, 1, 1.2, cara="neutral", y=c.assento("luciana", 0.44), legs="sit", ls=22, le=42, rs=28, re=46)
-    S.prop("banco", c.x(0.3), c.fl + 0.02 * u, z=0.9, w=0.55)
-    R = c.ator("roberto", 0.35, -1, 1.3, voz="tiao", cara="neutral", y=c.assento("roberto", 0.56), legs="sit", ls=20, le=46, rs=26, re=50)
+    M = c.sentado("luciana", -1.3, 1, 1.2, cara="neutral", ls=22, le=42, rs=28, re=46)
+    R = c.sentado("roberto", 0.35, -1, 1.3, voz="tiao", cara="neutral", ls=20, le=46, rs=26, re=50)
     c.cam(-0.1, 5.2, zoom=0.9)
     c.espera(0.8)
     M.look(0.2, gx=0.6, gy=0)
