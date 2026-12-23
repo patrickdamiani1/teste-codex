@@ -21,7 +21,7 @@ Capítulos:
 (tempo) (cena pós-créditos)
 
 Personagens: Tião, Bia e Dona Cida.
-Vozes sintéticas (ElevenLabs). Música e efeitos originais.
+Voz do criador do canal, gerada com IA. Música e efeitos originais.
 
 #animação #comédia #desenhoanimado (+ 1 hashtag do tema)
 
