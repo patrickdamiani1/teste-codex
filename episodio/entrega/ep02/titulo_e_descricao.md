@@ -26,8 +26,8 @@ Capítulos:
 3:34 Café da manhã
 5:00 A casa também é sua
 7:36 O pôr do sol
-8:54 O desenho novo
-10:13 De volta
+8:55 O desenho novo
+10:14 De volta
 
 Personagens: Tião, Roberto, Luciana, Lara, Davi e Bia.
 Voz do criador do canal, gerada com IA. Música e efeitos originais.

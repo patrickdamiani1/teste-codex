@@ -283,290 +283,290 @@ DAVI: Virou uma múmia!
 TIÃO: Um múmia-ssauro!
 
 72
-00:04:48,647 --> 00:04:51,937
+00:04:48,677 --> 00:04:51,967
 Fazia muito tempo que aquela casa não ouvia esse som.
 
 73
-00:04:54,737 --> 00:04:57,367
+00:04:55,047 --> 00:04:57,677
 DAVI: Pai... sua mão tá leve hoje.
 
 74
-00:05:03,467 --> 00:05:07,237
+00:05:03,777 --> 00:05:07,547
 TIÃO: Posso sentar aqui? Se você não quiser, tudo bem.
 
 75
-00:05:07,937 --> 00:05:09,947
+00:05:08,247 --> 00:05:10,257
 LARA: ...Pode. Mas longe.
 
 76
-00:05:10,847 --> 00:05:15,097
+00:05:11,157 --> 00:05:15,407
 Confiança não volta correndo. Ela volta de pouquinho em pouquinho.
 
 77
-00:05:15,497 --> 00:05:18,167
+00:05:15,807 --> 00:05:18,477
 LARA: Amanhã você vai ser assim também?
 
 78
-00:05:19,567 --> 00:05:21,637
+00:05:19,877 --> 00:05:21,947
 TIÃO: Eu não posso prometer por amanhã.
 
 79
-00:05:21,937 --> 00:05:23,767
+00:05:22,247 --> 00:05:24,077
 LARA: Então não adianta.
 
 80
-00:05:25,167 --> 00:05:30,617
+00:05:25,477 --> 00:05:30,927
 TIÃO: Lara! Você não tem culpa de nada. Nem você, nem o Davi, nem a sua mãe.
 
 81
-00:05:31,017 --> 00:05:34,747
+00:05:31,327 --> 00:05:35,057
 TIÃO: Criança nenhuma tem culpa quando um adulto grita.
 
 82
-00:05:35,347 --> 00:05:38,317
+00:05:35,657 --> 00:05:38,627
 LARA: Eu achava que era porque eu fazia barulho.
 
 83
-00:05:38,917 --> 00:05:43,987
+00:05:39,227 --> 00:05:44,297
 Nove anos de idade. E ela andava na ponta do pé dentro da própria casa.
 
 84
-00:05:44,387 --> 00:05:50,097
+00:05:44,697 --> 00:05:50,407
 TIÃO: Pode fazer barulho, Lara. Pode rir, pode cantar. A casa também é sua.
 
 85
-00:05:55,497 --> 00:05:57,907
+00:05:55,807 --> 00:05:58,217
 DAVI: Vamos brincar de esconde-esconde?
 
 86
-00:05:58,007 --> 00:06:00,257
+00:05:58,317 --> 00:06:00,567
 TIÃO: Vamos! Eu conto até dez.
 
 87
-00:06:01,557 --> 00:06:07,227
+00:06:01,867 --> 00:06:07,537
 O Tião contou. Procurou atrás da poltrona. Atrás da porta. Embaixo da mesa.
 
 88
-00:06:08,457 --> 00:06:12,127
+00:06:08,767 --> 00:06:12,437
 Nada. Nenhum barulho. Nem uma risadinha.
 
 89
-00:06:12,527 --> 00:06:15,157
+00:06:12,837 --> 00:06:15,467
 TIÃO: Nossa, vocês são muito bons nisso!
 
 90
-00:06:15,257 --> 00:06:17,247
+00:06:15,567 --> 00:06:17,557
 LARA: A gente treina muito.
 
 91
-00:06:18,447 --> 00:06:20,717
+00:06:18,757 --> 00:06:21,027
 ROBERTO: Eles se escondiam de mim.
 
 92
-00:06:21,417 --> 00:06:24,227
+00:06:21,727 --> 00:06:24,537
 Aquilo nunca tinha sido brincadeira.
 
 93
-00:06:24,927 --> 00:06:29,277
+00:06:25,237 --> 00:06:29,587
 TIÃO: Então mudou a regra! Agora quem se esconde sou eu!
 
 94
-00:06:30,877 --> 00:06:34,787
+00:06:31,187 --> 00:06:35,097
 Esconder um homem de um metro e oitenta e cinco não é fácil.
 
 95
-00:06:36,587 --> 00:06:39,157
+00:06:36,897 --> 00:06:39,467
 DAVI: Achei! Você tá inteiro de fora!
 
 96
-00:06:39,257 --> 00:06:41,807
+00:06:39,567 --> 00:06:42,117
 TIÃO: Droga! Ser grande não ajuda.
 
 97
-00:06:44,897 --> 00:06:48,387
+00:06:45,397 --> 00:06:48,887
 LUCIANA: Faz tempo que eu não escuto eles rindo assim.
 
 98
-00:06:48,687 --> 00:06:51,237
+00:06:49,187 --> 00:06:51,737
 TIÃO: Eles têm uma risada bonita, né?
 
 99
-00:06:52,937 --> 00:06:55,227
+00:06:53,437 --> 00:06:55,727
 LUCIANA: Foi um dia bonito, Roberto.
 
 100
-00:06:55,627 --> 00:07:00,037
+00:06:56,127 --> 00:07:00,537
 LUCIANA: Mas você já me deu um dia bonito antes. E depois voltou tudo.
 
 101
-00:07:00,437 --> 00:07:03,927
+00:07:00,937 --> 00:07:04,427
 TIÃO: Eu sei. Quer dizer... eu imagino.
 
 102
-00:07:04,327 --> 00:07:09,137
+00:07:04,827 --> 00:07:09,637
 LUCIANA: Eu não quero só um dia bom. Eu quero paz. Pros meus filhos e pra mim.
 
 103
-00:07:09,737 --> 00:07:13,607
+00:07:10,237 --> 00:07:14,107
 LUCIANA: Eu falei com a minha irmã. Se precisar, a gente vai pra lá.
 
 104
-00:07:14,607 --> 00:07:16,057
+00:07:15,107 --> 00:07:16,557
 TIÃO: Você tá certa.
 
 105
-00:07:16,257 --> 00:07:19,047
+00:07:16,757 --> 00:07:19,547
 ROBERTO: O quê? Não! Fala pra ela ficar!
 
 106
-00:07:19,147 --> 00:07:21,237
+00:07:19,647 --> 00:07:21,737
 TIÃO: Não. Você escuta.
 
 107
-00:07:21,737 --> 00:07:23,567
+00:07:22,237 --> 00:07:24,067
 LUCIANA: Com quem você tá falando?
 
 108
-00:07:23,967 --> 00:07:26,397
+00:07:24,467 --> 00:07:26,897
 TIÃO: Com alguém que precisava ouvir isso.
 
 109
-00:07:26,997 --> 00:07:30,907
+00:07:27,497 --> 00:07:31,407
 O Roberto tinha escutado gritos a vida toda. Os dele.
 
 110
-00:07:31,407 --> 00:07:34,997
+00:07:31,907 --> 00:07:35,497
 Naquele dia, ele escutou a Luciana.
 
 111
-00:07:36,997 --> 00:07:41,287
+00:07:37,497 --> 00:07:41,787
 TIÃO: O sol tá indo embora. Daqui a pouco o corpo é seu.
 
 112
-00:07:41,687 --> 00:07:44,237
+00:07:42,187 --> 00:07:44,737
 ROBERTO: Fica. Você é melhor do que eu.
 
 113
-00:07:44,537 --> 00:07:48,767
+00:07:45,037 --> 00:07:49,267
 TIÃO: Eu tenho onze anos! E tenho prova de matemática amanhã.
 
 114
-00:07:49,067 --> 00:07:51,477
+00:07:49,567 --> 00:07:51,977
 ROBERTO: Eu não sei fazer isso que você fez.
 
 115
-00:07:51,777 --> 00:07:56,127
+00:07:52,277 --> 00:07:56,627
 TIÃO: Eu limpei o chão, fiz pão ruim e não gritei. Só isso.
 
 116
-00:07:56,627 --> 00:07:58,617
+00:07:57,127 --> 00:07:59,117
 ROBERTO: E se eu beber de novo?
 
 117
-00:07:59,117 --> 00:08:04,627
+00:07:59,617 --> 00:08:05,127
 TIÃO: Então não faz sozinho. Pede ajuda. Gente grande também pode pedir.
 
 118
-00:08:07,627 --> 00:08:09,697
+00:08:08,127 --> 00:08:10,197
 ROBERTO: Obrigado, moleque.
 
 119
-00:08:10,097 --> 00:08:12,487
+00:08:10,597 --> 00:08:12,987
 TIÃO: Não me agradece. Cuida deles.
 
 120
-00:08:14,707 --> 00:08:19,057
+00:08:15,207 --> 00:08:19,557
 O Tião foi embora. E o Roberto ficou sozinho com as próprias mãos.
 
 121
-00:08:19,557 --> 00:08:22,887
+00:08:20,057 --> 00:08:23,387
 Agora não tinha mágica nenhuma. Só ele.
 
 122
-00:08:25,987 --> 00:08:33,537
+00:08:26,487 --> 00:08:34,037
 ROBERTO: Alô? Eu... eu preciso de ajuda pra parar de beber. E pra parar de machucar a minha família.
 
 123
-00:08:35,237 --> 00:08:40,627
+00:08:35,737 --> 00:08:41,127
 ROBERTO: Eu não vou te pedir pra esquecer. Eu vou dormir na casa do meu irmão. E vou me tratar.
 
 124
-00:08:40,927 --> 00:08:44,417
+00:08:41,427 --> 00:08:44,917
 ROBERTO: Você e as crianças ficam aqui. Em paz.
 
 125
-00:08:46,517 --> 00:08:48,567
+00:08:47,017 --> 00:08:49,067
 LUCIANA: Isso é um começo.
 
 126
-00:08:49,267 --> 00:08:53,577
+00:08:49,767 --> 00:08:54,077
 Não foi um final feliz. Foi melhor. Foi um começo de verdade.
 
 127
-00:08:55,677 --> 00:08:57,587
+00:08:56,177 --> 00:08:58,087
 Seis meses depois.
 
 128
-00:08:58,487 --> 00:09:02,957
+00:08:58,987 --> 00:09:03,457
 O Roberto não bebe há cento e oitenta e dois dias. Ele conta um por um.
 
 129
-00:09:03,257 --> 00:09:07,807
+00:09:03,757 --> 00:09:08,307
 Ele ainda mora no irmão. Visita quando a Luciana e as crianças querem.
 
 130
-00:09:10,707 --> 00:09:11,817
+00:09:11,207 --> 00:09:12,317
 ROBERTO: Posso entrar?
 
 131
-00:09:14,217 --> 00:09:14,987
+00:09:14,717 --> 00:09:15,487
 LUCIANA: Pode.
 
 132
-00:09:18,787 --> 00:09:21,137
+00:09:19,287 --> 00:09:21,637
 LARA: Fiz outro desenho.
 
 133
-00:09:25,637 --> 00:09:27,027
+00:09:26,137 --> 00:09:27,527
 ROBERTO: Eu tô de frente.
 
 134
-00:09:27,427 --> 00:09:30,177
+00:09:27,927 --> 00:09:30,677
 LARA: É. Agora dá pra desenhar.
 
 135
-00:09:34,977 --> 00:09:39,267
+00:09:35,477 --> 00:09:39,767
 Você não pode entrar no corpo de ninguém pra mudar uma casa.
 
 136
-00:09:39,767 --> 00:09:44,037
+00:09:40,267 --> 00:09:44,537
 Mas todo mundo pode entrar na própria vida... e mudar a si mesmo.
 
 137
-00:09:46,337 --> 00:09:52,807
+00:09:46,837 --> 00:09:53,307
 Se alguém machuca você ou a sua família, a culpa não é sua. Conte pra um adulto de confiança.
 
 138
-00:09:53,307 --> 00:09:58,917
+00:09:53,807 --> 00:09:59,417
 Ligue cento e oitenta, ou disque cem. É de graça, e funciona o dia todo.
 
 139
-00:10:15,817 --> 00:10:19,707
+00:10:16,317 --> 00:10:20,207
 TIÃO: Minhas mãos! Pequenininhas! Que lindas!
 
 140
-00:10:20,857 --> 00:10:25,127
+00:10:21,357 --> 00:10:25,627
 BIA: Você dormiu o dia inteiro. E falou "múmia-ssauro" dormindo.
 
 141
-00:10:25,427 --> 00:10:28,697
+00:10:25,927 --> 00:10:29,197
 TIÃO: Bia... obrigado por nunca gritar comigo.
 
 142
-00:10:29,597 --> 00:10:31,867
+00:10:30,097 --> 00:10:32,367
 BIA: TIÃO, VOCÊ COMEU MEU PÃO?!
 
 143
-00:10:32,667 --> 00:10:33,897
+00:10:33,167 --> 00:10:34,397
 TIÃO: ...Quase nunca.
 

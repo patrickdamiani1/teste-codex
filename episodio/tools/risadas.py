@@ -2,6 +2,7 @@
 
 Uso (ambiente do chatterbox): python tools/risadas.py FONTES SAIDA [REF.wav]
 Sem REF: a gravação real, só recortada e com o volume acertado, sem emenda nem efeito.
+A do Roberto ainda passa por tools/risada_grave.py (ambiente do praat), com o mesmo tom das falas dele.
 Com REF: a mesma risada real passada para o timbre da voz de REF (conversão de voz).
 """
 import sys, os, numpy as np, librosa, soundfile as sf
