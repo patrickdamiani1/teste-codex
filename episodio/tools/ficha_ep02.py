@@ -14,7 +14,7 @@ for i, (k, nome, desc, face, arms) in enumerate(ELENCO):
     x = 215 + i * 372
     p = dict(DEFAULT_POSE); p.update(FACES[face]); p.update(ARMS[arms]); p.update(x=x, y=900)
     if k == "roberto":
-        p["pencil"] = 0.0
+        pass
     Rig(k, 385).draw(c, p, shadow_y=900)
     for txt, y, s in ((nome, 975, 46), (desc, 1020, 30)):
         f = skia.Font(FONT, s)

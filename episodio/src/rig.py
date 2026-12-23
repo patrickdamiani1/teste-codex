@@ -132,7 +132,7 @@ SPECS = {
         cheek="#E08E7C",
         hip_y=-41, sh_y=-69, neck_y=-72, head_cy=-86, head_r=14.5,
         torso_w=(27, 31), hip_x=6.5, sh_x=16, arm=(16, 15), arm_w=7.0, leg=(20, 19), leg_w=8.2,
-        sleeve="short", hair_style="short", pencil=True, beard=True,
+        sleeve="short", hair_style="short", pencil=False, beard=True,
     ),
     "luciana": dict(
         name="Luciana", height_m=1.64, base="bia",
@@ -509,8 +509,7 @@ class Rig:
         filled(canvas, ellipse_path(ex, cy + r * 0.05, r * 0.2, r * 0.26), s["skin"], ls, band=False)
         if turn < 0.55:
             filled(canvas, ellipse_path(r * 0.92 + fx * 0.6, cy + r * 0.05, r * 0.18, r * 0.25), s["skin"], ls, band=False)
-        if self.key != "roberto":
-            self._pencil(canvas, p, ls, ex, r, cy)
+        self._pencil(canvas, p, ls, ex, r, cy)
         head = ellipse_path(0, cy, r * 1.0, r * 0.96)
         filled(canvas, head, s["skin"], ls)
         # bochechas
@@ -529,8 +528,6 @@ class Rig:
             canvas.restore()
         self._face(canvas, p, ls, fx, r, cy)
         self._hair_front(canvas, p, ls, fx, r, cy)
-        if self.key == "roberto":       # por cima do cabelo: é a pista de que o Tião está ali
-            self._pencil(canvas, p, ls, -r * 1.02 + fx * 0.6, r * 1.1, cy - r * 0.12)
 
     def _pencil(self, canvas, p, ls, ex, r, cy):
         s = self.s

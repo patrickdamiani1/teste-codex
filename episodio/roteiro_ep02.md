@@ -4,7 +4,7 @@ Episódio animado em 2D · português brasileiro · 10 a 12 minutos · mesma est
 
 **A regra:** o Tião acorda no corpo do Roberto e só sai no pôr do sol. O Roberto continua lá dentro: ele **vê e ouve tudo**, mas não consegue mexer nem um dedo. Só aparece no **espelho** da sala. Só o Tião consegue ouvi-lo.
 
-**Como o público sabe que é o Tião:** o lápis amarelo atrás da orelha do Roberto.
+**Como o público sabe que é o Tião:** o narrador conta, o jeito de criança no corpo grande e o espelho, onde aparece o Roberto.
 
 **Cuidados com o tema**
 - Nenhuma agressão aparece na tela. O passado é mostrado pelas garrafas, pela casa quebrada, pela sombra na parede e pelo medo da família.
@@ -35,7 +35,7 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 [A câmera passa devagar pelo chão: garrafas, latas, um quadro torto, uma cadeira caída.]
 **NARRADOR:** Essa é a casa do Roberto.
 **NARRADOR:** As garrafas no chão são dele. O medo aqui dentro... também veio dele.
-[Um homem grande acorda sentado no sofá. Tem um lápis amarelo atrás da orelha.]
+[Um homem grande acorda sentado no sofá.]
 **NARRADOR:** Mas hoje, quem acordou no corpo do Roberto... foi o Tião.
 [Ele olha a própria mão. Vira a mão. Olha a outra.]
 **TIÃO:** Por que a minha mão é desse tamanho?!
@@ -214,7 +214,6 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 **ROBERTO:** Obrigado, moleque.
 **TIÃO:** Não me agradece. Cuida deles.
 [O último raio de sol passa pelo espelho. Clarão.] *(plim longo)*
-[O lápis amarelo cai no chão.] *(toc)*
 **NARRADOR:** O Tião foi embora. E o Roberto ficou sozinho com as próprias mãos.
 [Ele olha as mãos, que tremem. Olha o lugar onde ficavam as garrafas. A música para.]
 **NARRADOR:** Agora não tinha mágica nenhuma. Só ele.
