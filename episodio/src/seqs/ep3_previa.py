@@ -156,15 +156,21 @@ def escola(k=1.0):
     D = c.ator("davi", -1.95, 1, 1.3, cara="grin", rs=150, re=-20, ls=-30, le=-10, tilt=6)
     for x, y, r in ((-1.0, 1.75, -14), (0.35, 2.1, 8), (2.5, 1.95, -20)):
         px, py = c.st.at(x, y)
-        S.prop("aviao", px, py, rot=r, z=1.5, scale=1.5, sx=1.0)
+        q = S.prop("aviao", px, py, rot=r, z=1.5, scale=1.5, sx=1.0)
+        q.move(0.0, 3.0, px + 2.6 * c.u, py - 0.3 * c.u, ease="lin")
     for x, y, r, kd in ((1.15, 0.8, 30, "book"), (-2.75, 1.3, -40, "pencil")):
         px, py = c.st.at(x, y)
-        S.prop(kd, px, py, rot=r, z=1.5, scale=1.5)
-    T, R = tiao(c, -3.4, 1, cara="grin", rs=40, re=70, hand_r="grip")
-    S.para_tempo(-1.0, INF)
-    c.cam(0.0, 6.6, t=0, zoom=0.88)
-    f = T.walk(0.0, c.x(0.0), speed=2.0)
-    passos(c, 0, f)
+        q = S.prop(kd, px, py + 0.35 * c.u, rot=r - 60, z=1.5, scale=1.5)
+        q.move(0.0, 0.7, px, py, rot=r, ease="lin")
+    T, R = tiao(c, -3.0, 1, cara="grin", rs=40, re=70, hand_r="grip")
+    t0 = 0.75
+    T.pose(t0 - 0.3, 0.2, "out", rs=80, re=40)
+    aperta(c, R, t0)
+    S.sfx(t0, "para_tempo", 0.7)
+    S.para_tempo(t0, INF, T.rig.hand_world(T.snapshot(t0), "r"))
+    c.cam(-0.15, 6.8, t=0, zoom=0.88)
+    f = T.walk(t0 + 0.4, c.x(0.0), speed=2.3)
+    passos(c, t0 + 0.4, f)
     T.pose(f, 0.25, "back", rs=138, re=2, ls=-120, le=-10)
     T.face(f, "joy")
     R.key(f, 0.3, glow=0.9)
@@ -181,19 +187,23 @@ def praca(k=1.0):
     c = Cena("ep3p_5_praca", "praca_fonte", 7, "E o tempo não voltou", k)
     S = c.S
     S.tom_parado = (0.82, 0.90, 1.12)
-    M = c.ator("luciana", 2.1, -1, 1.3, cara="happy", ls=-22, rs=24, re=25, lt=22, rt=-20, rk=18)
+    M = c.ator("luciana", 2.3, -1, 1.3, cara="happy", ls=-22, rs=24, re=25, lt=22, rt=-20, rk=18)
+    M.walk(0.0, c.x(1.2), speed=0.45)
     bx, by = M.rig.hand_world(M.snapshot(0), "r")
-    S.prop("balloon", bx, by, z=1.25, scale=1.7, rot=6)
+    S.prop("balloon", bx, by, z=1.25, scale=1.7, rot=6).attach(-1.0, M, "r", blend=0.0)
     V = c.ator("davi", 2.95, -1, 1.2, cara="joy", ls=100, rs=120, re=10, lift=0.12 * c.u)
     pombos(c, ((-2.7, 2.3, 1.0, 0.2), (-1.5, 2.8, 2.0, 0.2), (0.9, 2.5, 1.5, -0.2)))
     T, R = tiao(c, -0.9, 1, cara="happy", rs=58, re=72, hand_r="grip")
-    S.para_tempo(-1.0, INF)
     c.cam(0.3, 6.6, t=0, zoom=0.72, dx=-0.6)
     T.look(0, gx=0.5, gy=0.3, head=5)
     c.t = 0.3
     a, b = c.n("Só que, um dia, ele apertou de novo. E o tempo não voltou.")
-    m = a + (b - a) * 0.42
-    for i, q in enumerate((m, m + 0.75, m + 1.15, m + 1.5)):
+    t0 = a + 1.55
+    aperta(c, R, t0)
+    S.sfx(t0, "para_tempo", 0.8)
+    S.para_tempo(t0, INF, T.rig.hand_world(T.snapshot(t0), "r"))
+    m = a + 2.45
+    for i, q in enumerate((m, m + 0.6, m + 0.95, m + 1.25)):
         R.key(q, 0.05, aperta=1.0, glow=0.6); R.key(q + 0.13, 0.1, aperta=0.0, glow=0.0)
         T.pose(q, 0.06, rs=54); T.pose(q + 0.1, 0.12, rs=58)
         S.sfx(q, "tok", 0.7)
@@ -201,7 +211,7 @@ def praca(k=1.0):
     T.face(m + 1.5, "scared")
     T.look(b - 0.4, gx=0.9, gy=-0.1, head=0)
     c.t = b + 0.45
-    silencio(c, 0.0, c.t)
+    silencio(c, t0, c.t)
     return c.fim(0.0)
 
 
