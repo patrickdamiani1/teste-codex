@@ -212,7 +212,7 @@ Convenções: `[ação]` · **NOME:** fala · *(efeito sonoro)*
 **TIÃO:** Droga! Ser grande não ajuda.
 [Todo mundo ri. A Luciana, na porta, também.]
 **LUCIANA:** Faz tempo que eu não escuto eles rindo assim.
-**TIÃO:** Eles riem bonito, né?
+**TIÃO:** Eles têm uma risada bonita, né?
 
 **5.3 · A conversa**
 

@@ -216,10 +216,14 @@ def build_dino(k=1.0):
     # o carinho
     t = c.t
     c.cam(-0.1, 4.0, zoom=0.85)
-    q.move(t, 0.35, c.x(XR + 1.35), c.fl - 0.14 * u, rot=0, arc=0.3 * u)
+    q.place(t, c.x(XR + 1.35), c.fl - 0.14 * u)      # no corte, o dino já está no chão
     D.arms(t, "relax", 0.3); D.face(t, "happy")
     c.anda(D, t + 0.2, XR + 0.7, speed=0.6)
-    R.pose(t + 0.7, 0.8, rs=134, re=-62, ls=12, le=30, hand_r="open")
+    # a mão sobe perto do próprio corpo e desce devagar na cabeça: nunca cruza o rosto do Davi
+    R.pose(t, 0.01, rs=14, re=40, ls=12, le=30, hand_r="open")
+    R.pose(t + 0.35, 0.45, rs=52, re=100)
+    R.pose(t + 0.8, 0.45, rs=112, re=0)
+    R.pose(t + 1.25, 0.4, rs=134, re=-62)
     R.look(t + 0.7, gx=0.6, gy=0.4, head=6); R.face(t + 0.9, "happy")
     for i in range(12):
         R.pose(t + 1.6 + i * 0.55, 0.53, "sine", rs=134 + (6 if i % 2 else 0), re=-62 - (9 if i % 2 else 0))
@@ -393,7 +397,7 @@ def build_esconde(k=1.0):
     c.fala("luciana", "Faz tempo que eu não escuto eles rindo assim.", 0.1)
     c.cam(-0.6, 4.4)
     R.look(c.t, gx=0.8, gy=-0.1); R.face(c.t, "happy")
-    c.fala("tiao", "Eles riem bonito, né?", 0.5)
+    c.fala("tiao", "Eles têm uma risada bonita, né?", 0.5)
     return c.fim(0.2, 0.4)
 
 

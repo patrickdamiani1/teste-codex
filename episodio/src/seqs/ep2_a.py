@@ -3,6 +3,7 @@ import math
 import skia
 from scene import W, H, FONT
 from rig import P_fill, C
+from seqs.inscreva import inscreva
 from seqs.ep2_base import Cena
 from seqs.ep2_previa import garrafas
 
@@ -386,6 +387,7 @@ def build_limpa(k=1.0):
     t = c.t
     c.cam(-1.0, 4.9)
     c.anda(R, t, -4.3, speed=2.0)
+    inscreva(S, t + 0.3)          # o Tião pequenininho pede o like e a inscrição
     S.sfx(t + 1.4, "pour", 0.8)
     R.turn(t + 2.2, 1)
     c.anda(R, t + 2.4, -1.5, speed=1.9)
