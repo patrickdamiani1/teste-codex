@@ -91,7 +91,7 @@ EL_DIR = os.path.join(ROOT, "build", "voz_el")
 @__import__("functools").lru_cache(maxsize=None)
 def risada(nome):
     """(áudio, energia a 100 quadros/s) de uma risada pronta em VOZ_DIR/risos (feita por tools/risadas.py)"""
-    x, sr = _read_wav(os.path.join(os.environ["VOZ_DIR"], "risos", nome + ".wav"))
+    x, sr = _read_wav(os.path.join(os.environ["VOZ_DIR"], os.environ.get("RISOS", "risos"), nome + ".wav"))
     q = sr // 100
     e = np.sqrt((x[: len(x) // q * q].reshape(-1, q) ** 2).mean(1))
     e = np.convolve(e, np.ones(5) / 5, "same")
