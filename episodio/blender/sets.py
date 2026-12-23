@@ -148,7 +148,12 @@ def reset():
     sc.cycles.samples = SAMPLES
     # o Blender do Ubuntu vem sem OpenImageDenoise: sem denoise aqui, limpeza
     # feita depois com o filtro nlmeans do FFmpeg (ver tools/denoise_sets.sh)
-    sc.cycles.use_denoising = False
+    # Com o Blender oficial (pip install bpy) use --oidn: limpa o ruído sem embaçar.
+    sc.cycles.use_denoising = bool(arg("--oidn"))
+    if arg("--oidn"):
+        sc.cycles.denoiser = "OPENIMAGEDENOISE"
+        sc.cycles.denoising_input_passes = "RGB_ALBEDO_NORMAL"
+        sc.cycles.denoising_prefilter = "ACCURATE"
     sc.cycles.sample_clamp_indirect = 3.0
     sc.cycles.blur_glossy = 1.0
     sc.cycles.max_bounces = 6
@@ -419,6 +424,164 @@ def set_sala():
     return cam, {}
 
 
+def _curtain(cx, z, w, h, y, cols, torn=False):
+    """cortina listrada aberta, presa dos dois lados da janela"""
+    n = 7
+    for side in (-1, 1):
+        for i in range(n):
+            x = cx + side * (w / 2 + 0.16 - i * 0.075)
+            hh = h * (1.0 - i * 0.045)
+            if torn and side == 1:
+                hh *= (0.95, 0.7, 0.9, 0.55, 0.8, 0.45, 0.6)[i]
+            cyl("curt", (x, y + 0.02 * (i % 2), z + h / 2 - hh / 2), 0.042, hh, cols[i % 2], 0.0, verts=16)
+    cyl("rod", (cx, y, z + h / 2 + 0.03), 0.022, w + 0.75, "#5A3B2A", 0.0, axis="X")
+
+
+def casa(feliz):
+    """Casa rústica de madeira do Roberto (EP02). feliz=False: noite, reboco caído, tábuas gastas, cortina
+    rasgada. feliz=True: a mesma casa clara, com toalha xadrez, flores e lareira acesa.
+    Garrafas, espelho e desenho são objetos 2D por cima."""
+    sc = reset()
+    W1, B = 8.4, 1.6
+    set_world("#FFF0D2" if feliz else "#6E6F9E", 1.0 if feliz else 0.7)
+    plaster = "#F6DDA6" if feliz else "#9C938F"
+    wains = "#D79A5B" if feliz else "#6E4632"
+    beam = "#8A5632" if feliz else "#47302A"
+    tabua = ("#C98D57", "#BC804C", "#D39A64") if feliz else ("#6B4A3A", "#5E4033", "#775344")
+    box("floor", (0, (B - 7.0) / 2, -0.06), (W1, B + 7.0, 0.08), tabua[1], 0)
+    for i in range(13):       # tábuas do chão, de lado a lado
+        y = B - 0.2 - i * 0.4
+        for j in range(4):
+            x0 = -W1 / 2 + (j + (0.5 if i % 2 else 0.0)) * 2.4
+            box("tab", (x0 + 0.6, y, -0.01), (2.36, 0.375, 0.03), tabua[(i * 2 + j) % 3], 0.008)
+    box("wall", (0, B + 0.05, 1.4), (W1, 0.1, 2.9), plaster, 0)
+    for sx in (-1, 1):
+        box("side", (sx * (W1 / 2 + 0.05), (B - 7.0) / 2, 1.4), (0.1, B + 7.0, 2.9), plaster, 0)
+    box("ceil", (0, (B - 7.0) / 2, 2.76), (W1, B + 7.0, 0.1), "#B98153" if feliz else "#4A342C", 0)
+    for x in (-3.0, -1.0, 1.0, 3.0):      # vigas do teto
+        box("beam_c", (x, -1.5, 2.64), (0.2, 6.2, 0.18), beam, 0.03)
+    # lambri de madeira na metade de baixo
+    for i in range(28):
+        x = -W1 / 2 + 0.15 + i * 0.3
+        falta = (not feliz) and i in (9, 17)
+        if not falta:
+            box("lambri", (x, B - 0.02, 0.5), (0.285, 0.05, 1.0), wains, 0.012)
+    box("rail", (0, B - 0.05, 1.02), (W1, 0.1, 0.09), beam, 0.02)
+    for x in (-3.55, 1.72):               # colunas de madeira
+        box("post", (x, B - 0.05, 1.35), (0.2, 0.14, 2.7), beam, 0.03)
+    box("beam_t", (0, B - 0.07, 2.45), (W1, 0.16, 0.18), beam, 0.03)
+    if not feliz:                         # reboco caído com tijolos à mostra
+        for cx, cz, linhas in ((-2.35, 1.75, ((-1, 2), (-2, 3), (-2, 2), (-1, 1))), (1.25, 1.5, ((-1, 1), (-1, 2), (0, 1)))):
+            for r, (a0, a1) in enumerate(linhas):
+                for k in range(a0, a1):
+                    box("brick", (cx + k * 0.2 + (0.1 if r % 2 else 0), B - 0.01, cz + r * 0.105), (0.185, 0.05, 0.09),
+                        ("#9A5444", "#85463A", "#A8604C")[(k + r) % 3], 0.012)
+    # janela com paisagem
+    wx, wz = -0.75, 1.62
+    box("sky", (wx, B - 0.005, wz), (1.15, 0.02, 0.85), "#A9DDF0" if feliz else "#27305F", 0, emit=0.9 if feliz else 0.35)
+    sphere("hill1", (wx - 0.3, B - 0.03, wz - 0.42), 0.4, "#7CC27A" if feliz else "#2C4A50", scale=(1, 0.03, 0.62), emit=0.25 if feliz else 0)
+    sphere("hill2", (wx + 0.32, B - 0.035, wz - 0.44), 0.36, "#5FAE72" if feliz else "#243E48", scale=(1, 0.03, 0.6), emit=0.25 if feliz else 0)
+    if not feliz:
+        for sx, sz in ((-0.35, 0.25), (0.1, 0.3), (0.38, 0.15), (-0.1, 0.08)):
+            sphere("star", (wx + sx, B - 0.03, wz + sz), 0.012, "#FFF3C4", emit=6)
+        sphere("moon", (wx + 0.3, B - 0.03, wz + 0.27), 0.07, "#FFF3C4", scale=(1, 0.2, 1), emit=3)
+    box("under", (wx, B - 0.05, wz - 0.62 + 0.13), (1.4, 0.12, 0.08), beam, 0.015)
+    box("w_t", (wx, B - 0.05, wz + 0.46), (1.3, 0.1, 0.08), beam, 0.015)
+    for x in (-0.61, 0, 0.61):
+        box("w_v", (wx + x, B - 0.05, wz), (0.07 if x else 0.045, 0.1, 0.95), beam, 0.012)
+    box("w_h", (wx, B - 0.05, wz), (1.2, 0.08, 0.045), beam, 0.01)
+    _curtain(wx, wz + 0.02, 1.3, 1.15, B - 0.16, ("#3E6FB5", "#FBF3E0") if feliz else ("#A65A3C", "#B9A58C"), torn=not feliz)
+    # porta
+    box("door_frame", (2.75, B - 0.04, 1.08), (1.2, 0.1, 2.16), beam, 0.02)
+    for i in range(5):
+        box("door", (2.75 - 0.4 + i * 0.2, B - 0.09, 1.02), (0.19, 0.06, 2.02), "#3F8A62" if feliz else "#33506B", 0.012)
+    for z in (0.45, 1.6):
+        box("hinge", (2.52, B - 0.13, z), (0.5, 0.02, 0.06), "#3A3038", 0.005)
+    sphere("door_knob", (3.13, B - 0.16, 1.0), 0.05, "yellow")
+    anchor("front_door", (2.75, 0, 0))
+    # lareira de pedra à esquerda
+    fx = -2.75
+    box("fp", (fx, 1.35, 0.62), (1.25, 0.5, 1.24), "#B9A99A" if feliz else "#6F6668", 0.05)
+    for i in range(14):
+        box("fp_s", (fx - 0.5 + (i % 5) * 0.25, 1.09, 0.95 + (i // 5) * 0.13), (0.22, 0.03, 0.11),
+            ("#CDBDAC", "#A8988B", "#BFAE9E")[i % 3] if feliz else ("#7D7374", "#5F5759", "#746A6B")[i % 3], 0.02)
+    box("fp_hole", (fx, 1.09, 0.42), (0.72, 0.06, 0.62), "#2B1C1E", 0.05)
+    box("mantel", (fx, 1.28, 1.29), (1.45, 0.66, 0.1), beam, 0.02)
+    for a0 in (-0.14, 0.14):
+        cyl("log", (fx + a0, 1.04, 0.17), 0.055, 0.42, "#5A3B2A", 0.01, axis="X")
+    if feliz:
+        for x, h, c0 in ((-0.13, 0.3, "#FF9A3C"), (0.02, 0.42, "#FF7A2F"), (0.15, 0.28, "#FFB84A"), (0.02, 0.24, "#FFE08A")):
+            sphere("fire", (fx + x, 1.02 - (0.03 if h < 0.25 else 0), 0.22 + h / 2), h / 2, c0, scale=(0.42, 0.2, 1), emit=3)
+        point((fx, 0.75, 0.5), 25, "#FFB066", 0.2)
+    # mesa e bancos ao fundo, no meio (o palco fica livre na frente)
+    tx, ty = 0.62, 0.95
+    box("table", (tx, ty, 0.74), (1.75, 0.75, 0.07), "#A66B3E" if feliz else "#5E4033", 0.02)
+    for sx in (-0.75, 0.75):
+        for sy in (-0.28, 0.28):
+            box("leg", (tx + sx, ty + sy, 0.36), (0.09, 0.09, 0.7), beam, 0.015)
+    anchor("table_top", (tx, 0.95, 0.78)); anchor("table_front", (tx, ty - 0.375, 0.78))
+    if feliz:
+        n, q = 14, 1.79 / 14
+        for i in range(n):                 # toalha xadrez: tampo e barra
+            for j in range(6):
+                m = (i % 2) + (j % 2)
+                cc = ("#FBF6E8", "#9DB9DE", "#4F7FC0")[m]
+                box("cl", (tx - 0.895 + q * (i + 0.5), ty - 0.385 + 0.1283 * (j + 0.5), 0.783), (q, 0.1283, 0.012), cc, 0)
+            for j in range(2):
+                box("cl2", (tx - 0.895 + q * (i + 0.5), ty - 0.392, 0.715 - 0.128 * j), (q, 0.012, 0.128), ("#FBF6E8", "#9DB9DE", "#4F7FC0")[(i % 2) + (j % 2)], 0)
+        cyl("vase", (tx + 0.42, ty, 0.93), 0.085, 0.28, "#2F62A8", 0.02, r2=0.06)
+        for k, (dx, dz, c0) in enumerate(((-0.13, 0.33, "#FFD34F"), (0.0, 0.42, "#FBF8F3"), (0.13, 0.34, "#F08AA0"), (-0.05, 0.25, "#F08A78"))):
+            box("stem", (tx + 0.42 + dx / 2, ty, 1.05 + dz / 2), (0.014, 0.014, dz), "#4E9C5E", 0)
+            for m in range(6):
+                an = m * math.pi / 3
+                sphere("pet", (tx + 0.42 + dx + 0.045 * math.cos(an), ty - 0.05, 1.07 + dz + 0.045 * math.sin(an)), 0.034, c0, scale=(1, 0.4, 1))
+            sphere("mid", (tx + 0.42 + dx, ty - 0.075, 1.07 + dz), 0.03, "#E8A33C")
+        for bx in (-0.5, -0.05):
+            cyl("bowl", (tx + bx, ty - 0.12, 0.835), 0.07, 0.09, "#E8813A", 0.01, r2=0.125)
+            cyl("soup", (tx + bx, ty - 0.12, 0.877), 0.108, 0.01, "#F6B04A", 0)
+    # banco caído (antes) ou em pé (depois)
+    if feliz:
+        for bx in (-0.35, 0.45):
+            cyl("stool", (tx + bx, 0.42, 0.42), 0.17, 0.05, "#B87B48", 0.015)
+            for an in (0.6, 2.2, 3.8, 5.4):
+                cyl("sl", (tx + bx + 0.11 * math.cos(an), 0.42 + 0.11 * math.sin(an), 0.2), 0.022, 0.4, beam, 0)
+    else:
+        cyl("stool", (tx + 1.0, 0.55, 0.17), 0.17, 0.05, "#6B4A3A", 0.015, axis="X")
+        for dy, dz in ((-0.1, 0.07), (0.1, 0.07), (-0.1, 0.27), (0.1, 0.27)):
+            cyl("sl", (tx + 1.2, 0.55 + dy, dz), 0.022, 0.4, beam, 0, axis="X")
+    # poltrona velha do Roberto, onde ele acorda
+    ax = -1.35
+    cp, cd = ("#C9674F", "#B5563F") if feliz else ("#6D4B4E", "#5C3F43")
+    box("arm_seat", (ax, 0.75, 0.28), (0.95, 0.75, 0.4), cp, 0.09)
+    box("arm_back", (ax, 1.08, 0.72), (0.95, 0.24, 0.8), cp, 0.11)
+    for sx in (-1, 1):
+        box("arm_a", (ax + sx * 0.5, 0.75, 0.42), (0.2, 0.78, 0.55), cd, 0.09)
+    anchor("sofa_seat", (ax, 0.0, 0.5))
+    if not feliz:
+        box("remendo", (ax + 0.22, 0.37, 0.3), (0.2, 0.02, 0.17), "#8A7350", 0.01)
+    cyl("rug", (-0.2, 0.0, 0.012), 1.35, 0.012, "#D9705F" if feliz else "#5A4046", 0)
+    cyl("rug2", (-0.2, 0.0, 0.016), 1.05, 0.012, "#F6E3B8" if feliz else "#6F5551", 0)
+    anchor("mirror", (2.02 - 0.1, B, 1.55)); anchor("drawing", (0.75, B, 1.62)); anchor("window", (wx, B, wz))
+    if feliz:
+        area((0, 0, 2.5), (0, 0, 0), 2.6, 95, "#FFE6B8")
+        area((-0.75, -2.6, 2.3), (62, 0, 0), 2.0, 45, "#FFF2D8")
+        sun((52, 0, -50), 2.0, "#FFE2AE")
+    else:
+        area((0.4, -0.2, 2.5), (0, 0, 0), 1.6, 105, "#FFC98A")
+        area((-3, -3.2, 2.3), (62, 0, -35), 2.0, 80, "#8D96E0")
+    cam = camera()
+    anchor("ceil_l", (-3.5, 0, 2.55)); anchor("ceil_r", (3.5, 0, 2.55))
+    return cam, {}
+
+
+def set_casa_antes():
+    return casa(False)
+
+
+def set_casa_depois():
+    return casa(True)
+
+
 def house(x, y, w, h, wall, roof, door=None, win=True, depth=3.0):
     box("house", (x, y + depth / 2, h / 2), (w, depth, h), wall, 0.04)
     box("roof", (x, y + depth / 2, h + 0.12), (w + 0.3, depth + 0.3, 0.24), roof, 0.05)
@@ -584,7 +747,7 @@ def set_praca_noite():
 
 
 SETS = {
-    "quarto": set_quarto, "cozinha": set_cozinha, "sala": set_sala, "rua": set_rua,
+    "quarto": set_quarto, "cozinha": set_cozinha, "sala": set_sala, "casa_antes": set_casa_antes, "casa_depois": set_casa_depois, "rua": set_rua,
     "praca_dia": set_praca_dia, "praca_noite": set_praca_noite,
 }
 

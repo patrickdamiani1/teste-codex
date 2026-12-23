@@ -14,5 +14,7 @@ for S in quarto cozinha sala rua praca_dia praca_noite; do
   done
   touch assets/sets/.done_$S
 done
+# Casas do EP02: Blender oficial (pip install bpy) com OpenImageDenoise, imagem nítida:
+#   python blender/sets.py -- --set casa_antes --res 3200 --samples 20 --oidn   (e casa_depois)
 echo FIM
 python3 "$(dirname "$0")/make_masks.py"

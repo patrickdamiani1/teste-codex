@@ -628,7 +628,7 @@ class Seq:
         canvas.save()
         canvas.scale(s, s)
         canvas.translate(-(cx - w / 2), -(cy - w * 9 / 32))
-        blur = w < self.set.W * 0.42
+        blur = w < self.set.W * 0.42 and not getattr(self, "nitido", False)
         self._blur = blur
         if self.bg_layer:
             img = self.set.image(None, blur=blur)

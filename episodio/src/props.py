@@ -521,10 +521,56 @@ def teddy(c, u, st):
     c.drawCircle(0, -s * 0.5, s * 0.14, P_fill("#5A2436"))
 
 
+def bottle(c, u, st):
+    """garrafa de cerveja (sem marca), em pé; rot=90 deita"""
+    w, h = u * 0.075, u * 0.27
+    p = skia.Path()
+    p.moveTo(-w / 2, h / 2)
+    p.lineTo(-w / 2, -h * 0.08)
+    p.cubicTo(-w / 2, -h * 0.22, -w * 0.2, -h * 0.24, -w * 0.2, -h * 0.34)
+    p.lineTo(-w * 0.2, -h / 2); p.lineTo(w * 0.2, -h / 2); p.lineTo(w * 0.2, -h * 0.34)
+    p.cubicTo(w * 0.2, -h * 0.24, w / 2, -h * 0.22, w / 2, -h * 0.08)
+    p.lineTo(w / 2, h / 2); p.close()
+    _f(c, p, "#9A5B2C" if st.get("cor", 0) < 0.5 else "#4F7F55", u, k=0.8)
+    _f(c, rrect_path(-w / 2, h * 0.02, w / 2, h * 0.3, 1), "#F4E3B8", u, band=False, k=0.6)
+    c.drawCircle(0, h * 0.16, w * 0.2, P_fill("#D9705F"))
+
+
+def can(c, u, st):
+    """lata amassada"""
+    w, h = u * 0.068, u * 0.12
+    p = skia.Path()
+    p.moveTo(-w / 2, -h / 2); p.lineTo(w / 2, -h / 2); p.lineTo(w * 0.32, 0); p.lineTo(w / 2, h / 2)
+    p.lineTo(-w / 2, h / 2); p.lineTo(-w * 0.36, h * 0.05); p.close()
+    _f(c, p, "#C9C3C8", u, k=0.8)
+    c.drawLine(-w * 0.4, -h * 0.2, w * 0.4, -h * 0.2, P_line(lw(u, 1.2), "#D9705F"))
+
+
+def family_drawing(c, u, st):
+    """desenho da Lara: a família e o pai de costas (novo=1: de frente, de mãos dadas)"""
+    w, h = u * 0.62, u * 0.46
+    _f(c, rrect_path(-w / 2, -h / 2, w / 2, h / 2, 2), "#FFFDF5", u, band=False, k=0.8)
+    novo = st.get("novo", 0) > 0.5
+    for x, k, col in ((-0.2, 0.62, "#A78BD0"), (-0.07, 0.5, "#6DB56F"), (0.06, 0.85, "#F2B84B"), (0.21, 1.0, "#6C86AE")):
+        cx, b, H = x * u, h * 0.4, k * h * 0.72
+        r = H * 0.19
+        c.drawLine(cx, b - H * 0.62, cx, b - H * 0.25, P_line(lw(u, 2.6), col))
+        for sx in (-1, 1):
+            c.drawLine(cx, b - H * 0.25, cx + sx * r * 0.7, b, P_line(lw(u, 0.9)))
+            c.drawLine(cx, b - H * 0.5, cx + sx * r * 1.5, b - H * 0.38, P_line(lw(u, 0.8)))
+        costas = k == 1.0 and not novo
+        c.drawCircle(cx, b - H * 0.8, r, P_fill("#5A3A30" if costas else "#F6CDB3"))
+        c.drawCircle(cx, b - H * 0.8, r, P_line(lw(u, 0.8)))
+        if not costas:
+            for sx in (-1, 1):
+                c.drawCircle(cx + sx * r * 0.35, b - H * 0.82, r * 0.12, P_fill("#321A38"))
+            c.drawArc(skia.Rect.MakeXYWH(cx - r * 0.4, b - H * 0.8 - r * 0.2, r * 0.8, r * 0.7), 20, 140, False, P_line(lw(u, 0.6)))
+
+
 DRAW = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in (
     "lw", "C", "P_fill", "P_line", "filled", "capsule", "rrect_path", "ellipse_path", "shade", "light")}
 # tamanho aproximado (metros, meia-altura) para encostar no teto
-HALF_H = {"clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
+HALF_H = {"bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
           "flake": 0.02, "milk": 0.13, "toast": 0.1, "spoon": 0.05, "remote": 0.09, "cushion": 0.2, "sneaker": 0.06,
           "trash_bag": 0.2, "purse": 0.05, "ball": 0.11, "wrapper": 0.03, "cap": 0.06, "coin": 0.025,
           "orange": 0.05, "orange_bag": 0.15, "watermelon": 0.22, "star": 0.3, "elastic": 0.04, "pencil": 0.02,
