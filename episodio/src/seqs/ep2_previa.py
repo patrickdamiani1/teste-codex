@@ -11,14 +11,17 @@ LIXO = [(-2.3, -0.55, 90, "bottle", 0), (-1.95, -0.2, 0, "bottle", 1), (-0.75, -
 
 
 def garrafas(S):
-    st = S.set
+    st, objs = S.set, []
     for x, d, rot, kind, cor in LIXO:
         meio = (0.135 if kind == "bottle" else 0.06) if rot == 0 else 0.036
         px, py = st.at(x, meio, d)
-        S.prop(kind, px, py, rot=rot, z=3.0 - d if d < 0 else 0.4 - d, depth=d, cor=cor)
+        p = S.prop(kind, px, py, rot=rot, z=3.0 - d if d < 0 else 0.4 - d, depth=d, cor=cor)
+        objs.append((x, p))
     for x, kind, cor in ((0.05, "bottle", 0), (0.3, "bottle", 1), (0.5, "can", 0), (1.15, "bottle", 0)):
         px, py = st.at(x, 0.775 + (0.135 if kind == "bottle" else 0.06), 0.85)
-        S.prop(kind, px, py, z=-0.5, depth=0.85, cor=cor)
+        p = S.prop(kind, px, py, z=-0.5, depth=0.85, cor=cor)
+        objs.append((x * 0.85, p))
+    return sorted(objs, key=lambda o: o[0])
 
 
 def build(k=1.0):

@@ -567,10 +567,151 @@ def family_drawing(c, u, st):
             c.drawArc(skia.Rect.MakeXYWH(cx - r * 0.4, b - H * 0.8 - r * 0.2, r * 0.8, r * 0.7), 20, 140, False, P_line(lw(u, 0.6)))
 
 
+def dino(c, u, st):
+    """dinossauro de brinquedo do Davi. fita=0: pata quebrada; fita=1: enrolado em fita (múmia-ssauro)"""
+    s = u * 0.14
+    g = "#6CC08B"
+    p = skia.Path()
+    p.moveTo(-s * 1.7, s * 0.15)
+    p.cubicTo(-s * 1.1, s * 0.1, -s * 0.9, -s * 0.5, -s * 0.2, -s * 0.5)
+    p.cubicTo(s * 0.3, -s * 0.5, s * 0.35, -s * 0.9, s * 0.35, -s * 1.25)
+    p.cubicTo(s * 0.35, -s * 1.75, s * 1.35, -s * 1.75, s * 1.4, -s * 1.2)
+    p.cubicTo(s * 1.4, -s * 0.85, s * 0.95, -s * 0.8, s * 0.9, -s * 0.5)
+    p.cubicTo(s * 0.9, s * 0.5, s * 0.3, s * 0.6, -s * 0.3, s * 0.55)
+    p.cubicTo(-s * 0.9, s * 0.55, -s * 1.2, s * 0.5, -s * 1.7, s * 0.15)
+    p.close()
+    fita = st.get("fita", 0) > 0.5
+    pernas = (-0.45, 0.45)
+    for i, x in enumerate(pernas):
+        if i == 1 and not fita:
+            _f(c, rrect_path(x * s - s * 0.2, s * 0.35, x * s + s * 0.2, s * 0.62, s * 0.08), g, u, band=False)
+        else:
+            _f(c, rrect_path(x * s - s * 0.2, s * 0.35, x * s + s * 0.24, s * 1.05, s * 0.12), g, u, band=False)
+    for k in range(4):
+        q = skia.Path(); x, y = -s * 0.95 + k * s * 0.36, -s * (0.2 + 0.13 * k)
+        q.moveTo(x - s * 0.16, y + s * 0.1); q.lineTo(x, y - s * 0.3); q.lineTo(x + s * 0.18, y); q.close()
+        _f(c, q, "#F2B84B", u, band=False, k=0.7)
+    _f(c, p, g, u)
+    if fita:
+        c.save(); c.clipPath(p, doAntiAlias=True)
+        for x, y, a in ((-1.1, 0.2, 60), (-0.6, 0, 75), (-0.1, 0, 95), (0.35, -0.1, 70), (0.7, -0.75, 10), (0.9, -1.5, -14), (0.6, 0.2, 20)):
+            c.save(); c.translate(x * s, y * s); c.rotate(a)
+            c.drawRect(skia.Rect.MakeLTRB(-s, -s * 0.11, s, s * 0.11), P_fill("#FBF3E0"))
+            c.drawRect(skia.Rect.MakeLTRB(-s, -s * 0.11, s, s * 0.11), P_line(lw(u, 0.35)))
+            c.restore()
+        c.restore()
+        c.drawPath(p, P_line(lw(u)))
+        for x in pernas:
+            c.drawRect(skia.Rect.MakeLTRB(x * s - s * 0.2, s * 0.66, x * s + s * 0.24, s * 0.84), P_fill("#FBF3E0"))
+    c.drawCircle(s * 0.98, -s * 1.28, s * 0.12, P_fill("#321A38"))
+    c.drawArc(skia.Rect.MakeXYWH(s * 0.85, -s * 1.2, s * 0.45, s * 0.3), 20, 110, False, P_line(lw(u, 0.5)))
+
+
+def copo(c, u, st):
+    """copo de leite; cheio=1/0"""
+    w, h = u * 0.1, u * 0.17
+    if st.get("cheio", 1) > 0.5:
+        c.drawRect(skia.Rect.MakeLTRB(-w * 0.44, -h * 0.28, w * 0.44, h * 0.47), P_fill("#FFFFFF"))
+    c.drawPath(rrect_path(-w / 2, -h / 2, w / 2, h / 2, w * 0.12), P_fill("#CFE8F2", 90))
+    c.drawPath(rrect_path(-w / 2, -h / 2, w / 2, h / 2, w * 0.12), P_line(lw(u, 0.9)))
+
+
+def poca(c, u, st):
+    """poça de leite no chão; w = largura em metros"""
+    w = u * st.get("w", 0.6)
+    if w < 2:
+        return
+    p = ellipse_path(0, 0, w / 2, w * 0.1)
+    p.addOval(skia.Rect.MakeXYWH(w * 0.28, -w * 0.02, w * 0.34, w * 0.1))
+    p.addOval(skia.Rect.MakeXYWH(-w * 0.62, w * 0.0, w * 0.3, w * 0.09))
+    c.drawPath(p, P_line(lw(u, 1.6)))
+    c.drawPath(p, P_fill("#FDFBF6"))
+
+
+def pano(c, u, st):
+    s = u * 0.13
+    p = skia.Path()
+    p.moveTo(-s, -s * 0.2); p.cubicTo(-s * 0.4, -s * 0.7, s * 0.4, -s * 0.3, s, -s * 0.4)
+    p.cubicTo(s * 1.2, s * 0.2, s * 0.6, s * 0.5, 0, s * 0.35); p.cubicTo(-s * 0.5, s * 0.55, -s * 1.2, s * 0.4, -s, -s * 0.2)
+    p.close()
+    _f(c, p, "#7CC4E0", u, band=False)
+
+
+def pao(c, u, st):
+    """pão meio torto"""
+    s = u * 0.1
+    p = skia.Path()
+    p.moveTo(-s * 1.3, s * 0.3); p.cubicTo(-s * 1.4, -s * 0.7, s * 0.6, -s * 1.0, s * 1.3, -s * 0.1)
+    p.cubicTo(s * 1.4, s * 0.5, -s * 0.8, s * 0.8, -s * 1.3, s * 0.3); p.close()
+    _f(c, p, "#DE9A54", u)
+    for x in (-0.6, 0.0, 0.6):
+        c.drawLine(x * s - s * 0.12, -s * 0.45, x * s + s * 0.16, -s * 0.05, P_line(lw(u, 0.7), "#A8662F"))
+
+
+def bandeja(c, u, st):
+    """bandeja com uma flor numa caneca (pão e copo são objetos soltos)"""
+    w = u * 0.3
+    x = -w * 0.62
+    c.drawLine(x, -u * 0.12, x - u * 0.01, -u * 0.27, P_line(lw(u, 1.0), "#5F9E5A"))
+    for k in range(5):
+        a = k * 2 * math.pi / 5
+        c.drawCircle(x - u * 0.01 + math.cos(a) * u * 0.03, -u * 0.28 + math.sin(a) * u * 0.03, u * 0.024, P_fill("#F08AA0"))
+    c.drawCircle(x - u * 0.01, -u * 0.28, u * 0.02, P_fill("#FFD34F"))
+    _f(c, rrect_path(x - u * 0.045, -u * 0.13, x + u * 0.045, -u * 0.02, u * 0.012), "#4F8FC0", u, band=False)
+    _f(c, rrect_path(-w, -u * 0.025, w, u * 0.015, u * 0.015), "#C98A5A", u, band=False)
+
+
+def foto(c, u, st):
+    """foto antiga: o Roberto sorrindo com a Lara bebê no colo"""
+    w, h = u * 0.4, u * 0.5
+    _f(c, rrect_path(-w / 2, -h / 2, w / 2, h / 2, u * 0.02), "#A8663A", u, band=False)
+    m = skia.Rect.MakeLTRB(-w * 0.38, -h * 0.4, w * 0.38, h * 0.4)
+    c.drawRect(m, P_fill("#F3E2BE")); c.save(); c.clipRect(m)
+    _f(c, ellipse_path(0, h * 0.36, w * 0.27, h * 0.3), "#7FA3C4", u, band=False, k=0.6)
+    r = w * 0.17
+    c.drawCircle(0, -h * 0.12, r, P_fill("#EDBD9E")); c.drawCircle(0, -h * 0.12, r, P_line(lw(u, 0.7)))
+    c.save(); c.clipRect(skia.Rect.MakeLTRB(-w, -h, w, -h * 0.18)); c.drawCircle(0, -h * 0.12, r, P_fill("#3E2A25")); c.restore()
+    b = (w * 0.1, h * 0.17)
+    _f(c, ellipse_path(b[0], b[1] + r * 0.9, r * 0.9, r * 0.75), "#F4B8C6", u, band=False, k=0.6)
+    c.drawCircle(b[0], b[1], r * 0.66, P_fill("#F8D2B8")); c.drawCircle(b[0], b[1], r * 0.66, P_line(lw(u, 0.6)))
+    for x, y, q in ((0, -h * 0.12, 1), (b[0], b[1], 0.62)):
+        for sx in (-1, 1):
+            c.drawCircle(x + sx * r * 0.36 * q, y + r * 0.02, r * 0.11 * q, P_fill("#321A38"))
+        c.drawArc(skia.Rect.MakeXYWH(x - r * 0.4 * q, y, r * 0.8 * q, r * 0.6 * q), 15, 150, False, P_line(lw(u, 0.6)))
+    c.restore(); c.drawRect(m, P_line(lw(u, 0.7)))
+
+
+def saco_pao(c, u, st):
+    s = u * 0.1
+    for x, a in ((-0.4, -12), (0.4, 9)):
+        c.save(); c.translate(x * s, -s * 1.5); c.rotate(a)
+        _f(c, rrect_path(-s * 0.32, -s * 1.2, s * 0.32, s, s * 0.3), "#DE9A54", u, band=False); c.restore()
+    _f(c, rrect_path(-s, -s * 1.1, s, s * 1.5, s * 0.1), "#E9D3A8", u)
+
+
+def planta(c, u, st):
+    h = u * 0.62
+    for a, k in ((-38, 0.8), (-16, 1.0), (10, 1.05), (34, 0.85), (56, 0.6), (-60, 0.6)):
+        c.save(); c.translate(0, -u * 0.26); c.rotate(a)
+        q = skia.Path(); q.moveTo(0, 0); q.cubicTo(-u * 0.09, -h * k * 0.4, -u * 0.05, -h * k * 0.8, 0, -h * k)
+        q.cubicTo(u * 0.05, -h * k * 0.8, u * 0.09, -h * k * 0.4, 0, 0)
+        _f(c, q, "#5DAF6E" if k > 0.8 else "#7CC48A", u, band=False, k=0.8); c.restore()
+    q = skia.Path(); q.moveTo(-u * 0.17, -u * 0.3); q.lineTo(u * 0.17, -u * 0.3); q.lineTo(u * 0.12, 0); q.lineTo(-u * 0.12, 0); q.close()
+    _f(c, q, "#D9785A", u)
+
+
+def banco(c, u, st):
+    """banquinho de madeira; o ponto de apoio é o chão"""
+    h, w = u * 0.5, u * st.get("w", 0.6)
+    for x in (-w * 0.36, w * 0.36):
+        capsule(c, [(x, -h + u * 0.05), (x * 1.12, -u * 0.02)], u * 0.05, "#A9693C", outline=lw(u))
+    _f(c, rrect_path(-w / 2, -h - u * 0.03, w / 2, -h + u * 0.04, u * 0.03), "#C98A5A", u, band=False)
+
+
 DRAW = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in (
     "lw", "C", "P_fill", "P_line", "filled", "capsule", "rrect_path", "ellipse_path", "shade", "light")}
 # tamanho aproximado (metros, meia-altura) para encostar no teto
-HALF_H = {"bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
+HALF_H = {"dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
           "flake": 0.02, "milk": 0.13, "toast": 0.1, "spoon": 0.05, "remote": 0.09, "cushion": 0.2, "sneaker": 0.06,
           "trash_bag": 0.2, "purse": 0.05, "ball": 0.11, "wrapper": 0.03, "cap": 0.06, "coin": 0.025,
           "orange": 0.05, "orange_bag": 0.15, "watermelon": 0.22, "star": 0.3, "elastic": 0.04, "pencil": 0.02,

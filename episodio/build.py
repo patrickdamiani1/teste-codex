@@ -5,6 +5,7 @@
   python3 build.py mix             # áudio: vozes + efeitos + trilha, -14 LUFS
   python3 build.py final           # concatena vídeo + áudio, legendas, versão M&E
   python3 build.py all
+  EP=2 python3 build.py ...        # o mesmo, para o episódio 2
   --until SEGUNDOS  limita a montagem aos primeiros N segundos (revisão do primeiro minuto)
 """
 import sys, os, json, time, importlib, subprocess, hashlib
@@ -37,7 +38,31 @@ ORDER = [
     ("c5_praca:build_pos", 2),
 ]
 
-TARGET = 600.0
+ORDER_EP02 = [
+    ("ep2_a:build", 7),
+    ("ep2_a:build_titulo", None),
+    ("ep2_a:build_vila", 2),
+    ("ep2_a:build_espelho", 7),
+    ("ep2_a:build_medo", 7),
+    ("ep2_a:build_limpa", 3),
+    ("ep2_b:build_cafe", 3),
+    ("ep2_b:build_viu", None),
+    ("ep2_b:build_dino", 5),
+    ("ep2_b:build_lara", 7),
+    ("ep2_b:build_esconde", 2),
+    ("ep2_b:build_conversa", 7),
+    ("ep2_c:build_sol", 5),
+    ("ep2_c:build_sozinho", 7),
+    ("ep2_c:build_seis", 5),
+    ("ep2_c:build_ajuda", None),
+    ("ep2_c:build_creditos", None),
+    ("ep2_c:build_pos", 2),
+]
+
+# EP=2 python3 build.py ...  monta o episódio 2
+NAME, TARGET = "tudo_que_o_tiao_solta_cai_pra_cima", 600.0
+if os.environ.get("EP") == "2":
+    ORDER, NAME, TARGET = ORDER_EP02, "ep02_no_corpo_de_um_pai_violento", 660.0
 
 
 def load(spec):
@@ -113,7 +138,8 @@ def fmt_srt(t):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-NAMES = {"narrador": "NARRADOR", "tiao": "TIÃO", "bia": "BIA", "cida": "DONA CIDA", "criancas": "CRIANÇAS"}
+NAMES = {"narrador": "NARRADOR", "tiao": "TIÃO", "bia": "BIA", "cida": "DONA CIDA", "criancas": "CRIANÇAS",
+         "roberto": "ROBERTO", "luciana": "LUCIANA", "lara": "LARA", "davi": "DAVI"}
 
 
 def final(until=None):
@@ -139,7 +165,7 @@ def final(until=None):
             f.write(f"file '{os.path.join(SCENES, it['seq'].sid + '.mp4')}'\n")
     video = os.path.join(ROOT, "build", "video.mp4")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", lst, "-c", "copy", video], check=True)
-    name = "tudo_que_o_tiao_solta_cai_pra_cima" + tag
+    name = NAME + tag
     for src, suffix in ((full, ""), (me, "_musica_e_efeitos")):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", src, "-map", "0:v", "-map", "1:a",
                         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
