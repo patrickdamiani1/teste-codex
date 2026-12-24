@@ -29,7 +29,7 @@ def _fuligem(c, t0, x, y, r=0.8):
             for i in range(16):
                 a = i * 2.4; q = (1 - (1 - d) ** 3) * r * (0.5 + (i * 7 % 10) / 18)
                 cv.drawCircle(x + math.cos(a) * q * c.u, y + math.sin(a) * q * 0.55 * c.u - 0.2 * d * c.u, (0.1 + 0.1 * d + 0.02 * (i % 4)) * c.u, P_fill("#8A7F8C", int(190 * (1 - d))))
-    c.S.custom(draw, z=1.9)
+    c.S.custom(draw, z=1.1)
 
 
 def chegada(k=1.0):
@@ -39,7 +39,7 @@ def chegada(k=1.0):
     c.S.keep_feet = False
     a, b = 0.35, 0
     a, b = c.fala("narr", "E se você encontrasse o Papai Noel no dia do Natal?")
-    D = b + 0.45
+    D = b + 0.1
 
     def onde(t):
         v = t / D
@@ -48,7 +48,7 @@ def chegada(k=1.0):
     S.sfx(0.3, "guizos", 0.55); S.sfx(1.6, "guizos", 0.4)
     c.S.cut(0, c.x(-0.9), c.fl - 2.15 * u, 9.6 * u); c.S.move(0.05, D - 0.1, c.x(0.1), c.fl - 2.15 * u, 9.0 * u, ease="lin")
     c.t = b
-    c.S.end(0.45); return S
+    c.S.end(0.1); return S
 
 
 def chamine(k=1.0):
@@ -73,9 +73,9 @@ def chamine(k=1.0):
     # puxa pelas botas
     p = b - 0.05
     T.pose(p, 0.25, "io", x=c.x(-0.95), rs=80, re=4, ls=86, le=2, lean=6, hand_l="grip", hand_r="grip"); T.face(p, "grit")
-    for i in range(2):
+    for i in range(1):
         T.pose(p + 0.3 + i * 0.3, 0.14, "out", lean=-14); T.pose(p + 0.45 + i * 0.3, 0.12, lean=-2); S.sfx(p + 0.3 + i * 0.3, "stretch", 0.3)
-    q = p + 1.0
+    q = p + 0.7
     N.pose(q, 0, visible=0.0); des = N.rig.draw
     S.sfx(q, "pop", 0.8); S.sfx(q + 0.32, "boom", 0.5); _fuligem(c, q, px, py - 0.35 * u); c.tremor(q + 0.32, 0.4, 0.025)
 
@@ -83,13 +83,13 @@ def chamine(k=1.0):
         cv.save(); cv.clipRect(skia.Rect.MakeLTRB(x0, y0, x1, y1), doAntiAlias=True); des(cv, p_, **dict(kw, shadow_y=None)); cv.restore()
     N.rig.draw = recorta
     # cai sentado no tapete
-    F = c.ator("noel", -1.2, 1, 1.2, cara="shock", visible=0.0, scale=0.98); F.kname = "noel"
+    F = c.ator("noel", -1.05, 1, 1.2, cara="shock", visible=0.0, scale=0.98); F.kname = "noel"
     F.pose(q, 0, visible=1.0); y_s = c.fl + c.desce("noel", "senta")
-    F.pose(q, 0, y=c.fl - 0.35 * u, lt=60, lk=0, rt=70, rk=0, ls=-120, rs=120); F.pose(q + 0.02, 0.3, "in", y=y_s, x=c.x(-0.95), lt=86, lk=4, rt=90, rk=4)
-    F.pose(q + 0.32, 0.08, "out", squash=0.86); F.pose(q + 0.4, 0.3, "back", squash=1.0, ls=-25, le=10, rs=25, re=10); F.face(q + 0.5, "grin")
+    F.pose(-1, 0, y=c.fl - 0.35 * u, lt=78, lk=0, rt=88, rk=0, ls=-120, rs=120); F.pose(q + 0.02, 0.3, "in", y=y_s, lt=86, lk=4, rt=90, rk=4)
+    F.pose(q + 0.32, 0.08, "out", squash=0.86); F.pose(q + 0.4, 0.3, "back", squash=1.0, ls=-70, le=-15, rs=70, re=25); F.face(q + 0.5, "grin")
     T.pose(q, 0.35, "out", x=c.x(0.75), rs=100, ls=-100, re=20, le=-20, lean=-10); T.pose(q + 0.38, 0.3, "back", lean=0, rs=30, ls=-30, re=20, le=-10); T.face(q, "shock"); T.face(q + 0.55, "joy"); T.pose(q, 0, hand_l="open", hand_r="open")
     S.sfx(q + 0.5, "guizos", 0.35)
-    c.t = q + 0.85
+    c.t = q + 0.75
     c._fecha(c.t); S.end(0.0); return S
 
 
@@ -111,7 +111,7 @@ def enfeite(k=1.0):
     T.face(a, "grin"); T.pose(a + 0.1, 0.25, "back", ls=-95, le=-6)
     D.look(a + 0.4, gx=0.7, gy=0.0, head=6); D.face(a + 0.7, "smug"); D.pose(b - 0.2, 0.3, rs=30, re=20)
     N.pose(b - 0.35, 0.1, lid=1.0, eyes="open"); N.pose(b - 0.15, 0.1, lid=0.0); S.sfx(b - 0.3, "tik", 0.5)
-    c.t = b + 0.25
+    c.t = b + 0.15
     c._fecha(c.t); S.end(0.0); return S
 
 
@@ -135,7 +135,7 @@ def ajuda(k=1.0):
     N.look(m, gx=0.6, gy=0.0, head=0); N.face(m, "happy"); N.pose(m, 0.3, rs=75, re=15)
     T.face(m + 0.6, "surprised"); T.face(b - 0.35, "joy"); T.jump(b - 0.35, h=0.2); T.pose(b - 0.35, 0.2, "back", rs=140, re=10, ls=-140, le=-10)
     T.pose(b - 0.05, 0, gorro=1.0); S.sfx(b - 0.05, "pop", 0.6); S.sfx(b, "plim", 0.5)
-    c.t = b + 0.5
+    c.t = b + 0.35
     c._fecha(c.t); S.end(0.0); return S
 
 
@@ -157,14 +157,14 @@ def voando(k=1.0):
     T.pose(-1, 0, gorro=1.0); N.face(-1, "grin"); T.face(-1, "surprised")
     N.pose(-1, 0, rs=62, re=30, ls=30, le=60, hand_r="fist"); T.pose(-1, 0, rs=70, re=10, ls=-20, le=10)
     S.sfx(0.0, "whoosh_up", 0.6); S.sfx(0.2, "guizos", 0.45); S.sfx(1.9, "guizos", 0.4)
-    c.t = 0.3
+    c.t = 0.15
     a, b = c.fala("noel", "Segura firme, meu filho!")
     c.t = b + 0.05
     a, b = c.fala("tiao", "A gente tá voando!")
     T.face(a - 0.1, "joy"); T.pose(a - 0.1, 0.2, "back", rs=150, re=12, ls=-150, le=-12); S.sfx(b, "whoosh_down", 0.4)
     neve(S, 150, -420, 4)
     S.cut(0, c.x(0.15), c.fl - 1.95 * u, 7.0 * u); S.move(0.05, b + 0.3, c.x(0.4), c.fl - 2.0 * u, 6.5 * u, ease="lin")
-    c.t = b + 0.4; S.end(0.0); return S
+    c.t = b + 0.2; S.end(0.0); return S
 
 
 def presente_final(k=1.0):
@@ -173,9 +173,9 @@ def presente_final(k=1.0):
     neve(S, 140, 10, 7); lua(c, 3.0, 4.6, 0.45)
     N = c.ator("noel", -0.95, 1, 1.0, cara="sad"); T = c.ator("tiao", 0.75, 1, 1.2, cara="sad", pencil=0.0, gorro=1.0); T.look(0, gx=0.2, gy=0.9, head=12)
     S.custom(lambda cv, t: (cv.save(), cv.translate(c.x(1.75), c.fl), cv.scale(M * u, M * u), saco(cv, 0, 0, 0.0), cv.restore()), z=0.9)
-    c.cam(0.3, 5.2, t=0, zoom=0.94); c.t = 0.15
+    c.cam(0.3, 5.2, t=0, zoom=0.94); c.t = 0.05
     a, b = c.fala("narr", "Mas, no fim, não sobrou nenhum presente pra ele.")
-    N.look(a, gx=0.7, gy=0.2); q = b + 0.05
+    N.look(a, gx=0.7, gy=0.2); q = b - 0.1
     N.face(q - 0.4, "smug"); N.pose(q - 0.4, 0.3, ls=-50, le=-30); N.pose(q, 0.35, "back", rs=72, re=18); T.turn(q + 0.1, -1); T.look(q + 0.15, gx=0.5, gy=0.1, head=0); T.face(q + 0.25, "surprised")
 
     def caixa(cv, t):
@@ -185,10 +185,10 @@ def presente_final(k=1.0):
         brilho(cv, x + 0.06 * u, y - 0.14 * u, 0.62 * u, t, e)
         cv.save(); cv.translate(x + 0.06 * u, y + 0.02 * u); cv.scale(M * u * e, M * u * e); presente(cv, 0, 0, 21, 17, "#3E7FD0", "#FFC94A"); cv.restore()
     S.custom(caixa, z=1.3); S.sfx(q, "plim", 0.7); S.sfx(q + 0.1, "guizos", 0.4)
-    c.t = q + 0.3
-    a, b = c.fala("noel", "Feliz Natal, Tião!")
+    c.t = q + 0.1
+    a, b = c.fala("noel", "Feliz Natal, meu querido Tião!")
     N.face(a, "joy"); T.face(a + 0.35, "joy"); T.jump(a + 0.4, h=0.16); T.pose(a + 0.4, 0.25, "back", rs=130, re=10, ls=-130, le=-10)
-    c.t = b + 0.75
+    c.t = b + 0.5
     c._fecha(c.t); S.end(0.0); S.fade_out = 0.4; return S
 
 

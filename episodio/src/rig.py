@@ -226,11 +226,11 @@ SPECS = {
     # ---- EP06
     "noel": dict(
         name="Papai Noel", height_m=1.7, base="bia",
-        skin="#F6CDB3", hair="#FBF8F3", top="#DE3A33", bottom="#C42F2C", shoe="#5E4658",
+        skin="#F6CDB3", hair="#FBF8F3", top="#DE3A33", bottom="#C42F2C", shoe="#96613A",
         cheek="#F0705F",
         hip_y=-33, sh_y=-61, neck_y=-63, head_cy=-79, head_r=16.5,
         torso_w=(46, 35), hip_x=9, sh_x=17, arm=(15, 13.5), arm_w=9.0, leg=(16.5, 15.5), leg_w=10.5,
-        sleeve="long", hair_style="gorro", pencil=False, papai=True, luva_cor="#2F8F5B", sobr="#B7AEC2",
+        sleeve="long", hair_style="gorro", pencil=False, papai=True, luva_cor="#FFFFFF", sobr="#B7AEC2",
     ),
     "tiao_bebe": dict(
         name="Tião", height_m=0.62, base="tiao",
