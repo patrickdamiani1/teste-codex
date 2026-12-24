@@ -2101,6 +2101,11 @@ def _carro(x, y, cor):
     sphere("cf", (x + 1.03, y - 0.28, 0.52), 0.09, "#FFF3B0", emit=1.2)
 
 
+PREDIOS = ((-10.2, 6.0, 3.6, 7.4, "#F2A65A", "agua", "#3FB8AC"), (-6.4, 6.3, 3.3, 5.0, "#5FB7D4", "caixa", "#E2433C"), (-2.9, 6.0, 3.1, 8.2, "#E9796B", "antena", "#FFC94A"),
+     (0.5, 6.4, 3.0, 4.2, "#FFD071", "caixa", "#6B5B95"), (3.9, 6.0, 3.3, 7.0, "#7FC8A9", "agua", "#E2433C"), (7.4, 6.3, 3.2, 5.4, "#B99BDD", "caixa", "#3E7FD0"), (11.0, 6.0, 3.6, 8.0, "#F08FA6", "antena", "#FFC94A"))
+PARTES_PREDIO = ("pr", "prt", "prj", "prv", "prl", "prd", "cxa", "cxt", "cxp", "cxs", "ant", "anb")
+
+
 def set_cidade():
     """Avenida colorida no meio da cidade, com prédios altos; larga, para caber um monstro gigante. Céu recortado."""
     global FILL
@@ -2113,9 +2118,7 @@ def set_cidade():
     box("mf", (0, 2.72, 0.05), (70, 0.16, 0.16), "#FBF6EC", 0.02); box("cal", (0, 4.4, 0.03), (70, 3.3, 0.14), "#D9CFE0", 0.01)
     for i in range(-14, 15):
         box("clj", (i * 1.6, 4.4, 0.102), (0.03, 3.3, 0.004), "#BDB2C8", 0)
-    P = ((-10.2, 6.0, 3.6, 7.4, "#F2A65A", "agua", "#3FB8AC"), (-6.4, 6.3, 3.3, 5.0, "#5FB7D4", "caixa", "#E2433C"), (-2.9, 6.0, 3.1, 8.2, "#E9796B", "antena", "#FFC94A"),
-         (0.5, 6.4, 3.0, 4.2, "#FFD071", "caixa", "#6B5B95"), (3.9, 6.0, 3.3, 7.0, "#7FC8A9", "agua", "#E2433C"), (7.4, 6.3, 3.2, 5.4, "#B99BDD", "caixa", "#3E7FD0"), (11.0, 6.0, 3.6, 8.0, "#F08FA6", "antena", "#FFC94A"))
-    for x, y, w, h, c, t, l in P:
+    for x, y, w, h, c, t, l in PREDIOS:
         _predio(x, y, w, h, c, topo=t, loja=l)
     for x, h, c in ((-13, 13, "#9DB4DE"), (-8.6, 10.5, "#A9C3E8"), (-4.2, 14, "#93A9D8"), (0.6, 11, "#B4C6EC"), (5.2, 13.5, "#9DB4DE"), (9.6, 10.8, "#A9C3E8"), (14, 13.5, "#93A9D8")):
         _predio(x, 15, 3.8, h, c, moldura="#C9D8F4", vidro="#D9ECFA")
@@ -2133,8 +2136,152 @@ def set_cidade():
     return cam, {}
 
 
+def _nova_colecao(nome):
+    """coleção-camada: o que estiver nela é renderizado à parte, com transparência"""
+    c = bpy.data.collections.new(nome); bpy.context.scene.collection.children.link(c); return c
+
+
+def _para_camada(antes, col):
+    for o in [o for o in bpy.context.scene.objects if o not in antes and o.type == "MESH"]:
+        for q in list(o.users_collection):
+            q.objects.unlink(o)
+        col.objects.link(o)
+
+
+def _toco(x, y, w, cor, seed=1):
+    """o que sobra do prédio: paredes quebradas, vergalhões e entulho"""
+    import random
+    r = random.Random(seed); n = int(w / 0.42)
+    for i in range(n):
+        h = 0.55 + 1.25 * r.random() ** 1.6 + (0.7 if i in (0, n - 1) else 0)
+        box("tc", (x - w / 2 + 0.06 + (w - 0.12) * (i + 0.5) / n, y + 0.9, h / 2), (w / n + 0.01, 0.4, h), cor, 0.02)
+        if i % 3 == 1:
+            cyl("tv", (x - w / 2 + w * (i + 0.5) / n, y + 0.9, h + 0.18), 0.02, 0.5, "#5B4A55", 0)
+    box("tf", (x, y + 2.4, 0.5), (w, 0.2, 1.0), cor, 0.03)
+    for i in range(16):
+        k = r.uniform(0.14, 0.42); o = box("te", (x + r.uniform(-w * 0.42, w * 0.42), y + r.uniform(0.25, 0.65), k * 0.4), (k, k, k * 0.8), (cor, "#C9C0D2", "#B5ABC2", cor)[i % 4], 0.04)
+        o.rotation_euler = (r.uniform(-0.6, 0.6), r.uniform(-0.6, 0.6), r.uniform(0, 3))
+
+
+def set_cidade_q():
+    """A mesma avenida com cinco prédios em camadas (p1 a p5) que podem cair; por trás ficam os tocos quebrados."""
+    set_cidade()
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH" and o.name.split(".")[0] in PARTES_PREDIO and o.location.y < 13:
+            bpy.data.objects.remove(o, do_unlink=True)
+    camadas = {}
+    for i, (x, y, w, h, c, t, l) in enumerate(PREDIOS):
+        if 1 <= i <= 5:
+            _toco(x, y, w, c, i)
+            antes = set(bpy.context.scene.objects); _predio(x, y, w, h, c, topo=t, loja=l)
+            col = _nova_colecao(f"p{i}"); _para_camada(antes, col); camadas[f"p{i}"] = col
+        else:
+            _predio(x, y, w, h, c, topo=t, loja=l)
+    col = _nova_colecao("frente")               # árvores, postes, hidrante: ficam na frente dos prédios
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH" and o.name.split(".")[0] in ("av", "avf", "ps", "pg", "hi", "hj"):
+            for q in list(o.users_collection):
+                q.objects.unlink(o)
+            col.objects.link(o)
+    camadas["frente"] = col
+    return bpy.context.scene.camera, camadas
+
+
+def _sala_do_sofa(cortina):
+    """a sala da Dona Cida do EP07: cortina amarela (ou só o varão, quando ela some) e o sofá numa camada à parte, para poder voar"""
+    global _janela
+    velha = _janela
+
+    def janela(cx, cz, w, h, cores, B=1.6, **kw):
+        antes = set(bpy.context.scene.objects)
+        velha(cx, cz, w, h, ("#FFC42E", "#FFD86B"), B, **kw)
+        if not cortina:
+            for o in [o for o in bpy.context.scene.objects if o not in antes and o.name.split(".")[0] == "curt"]:
+                bpy.data.objects.remove(o, do_unlink=True)
+    _janela = janela
+    set_sala_cida(); _janela = velha
+    col = _nova_colecao("sofa")
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH" and o.name.split(".")[0] in ("sofa", "sofe", "sofb", "alma", "flor"):
+            for q in list(o.users_collection):
+                q.objects.unlink(o)
+            col.objects.link(o)
+    return bpy.context.scene.camera, {"sofa": col}
+
+
+def set_sala_heroi():
+    return _sala_do_sofa(True)
+
+
+def set_sala_sem_cortina():
+    return _sala_do_sofa(False)
+
+
+def set_terraco():
+    """Terraço de um prédio alto, com a cidade lá atrás; céu recortado."""
+    global FILL
+    FILL = 330
+    reset(); set_world("#FFD9C2", 0.85)
+    bpy.context.scene.render.film_transparent = True
+    box("te1", (0, 0.2, -0.1), (30, 5.6, 0.2), "#C98F7A", 0)
+    for i in range(-12, 13):
+        box("te2", (i * 1.1, 0.2, 0.003), (0.03, 5.6, 0.008), "#B57B69", 0)
+    for j in range(5):
+        box("te3", (0, -2.2 + j * 1.1, 0.003), (30, 0.03, 0.008), "#B57B69", 0)
+    box("tm", (0, 2.95, 0.33), (30, 0.3, 0.66), "#F4E3D3", 0.03); box("tm2", (0, 2.95, 0.7), (30, 0.46, 0.12), "#E9796B", 0.03)
+    # casinha da escada
+    box("es", (2.95, 2.0, 1.2), (1.9, 1.5, 2.4), "#7FC8A9", 0.04); box("es2", (2.95, 2.0, 2.48), (2.2, 1.8, 0.16), "#FBF6EC", 0.04)
+    box("ep", (2.75, 1.23, 0.95), (0.95, 0.06, 1.9), "#3E6FB0", 0.03); sphere("em", (3.1, 1.16, 0.95), 0.05, "#FFC94A")
+    # caixa d'água, varal de roupa, vasos e antena
+    for sx in (-0.45, 0.45):
+        for sy in (-0.3, 0.3):
+            box("cp", (-3.35 + sx, 2.0 + sy, 0.55), (0.09, 0.09, 1.1), "#5B3A2B", 0)
+    cyl("ca", (-3.35, 2.0, 1.75), 0.72, 1.3, "#A8622F", 0.03); cyl("ct", (-3.35, 2.0, 2.65), 0.82, 0.5, "#7A4526", 0.02, r2=0.06)
+    for z in (1.35, 1.75, 2.15):
+        cyl("cc", (-3.35, 2.0, z), 0.735, 0.05, "#5B3A2B", 0)
+    for x in (-2.0, 1.3):
+        cyl("vp", (x, 2.3, 0.85), 0.035, 1.7, "#6E6A86", 0)
+    cyl("vf", (-0.35, 2.3, 1.62), 0.012, 3.3, "#FBF6EC", 0, axis="X")
+    for i, (cor, w, h) in enumerate((("#6FB8FF", 0.5, 0.62), ("#FFD34F", 0.42, 0.5), ("#F08FA6", 0.55, 0.7), ("#FBF6EC", 0.5, 0.55), ("#B99BDD", 0.4, 0.62))):
+        box("vr", (-1.6 + i * 0.62, 2.3, 1.6 - h / 2), (w, 0.03, h), cor, 0.02)
+    for x, s in ((1.75, 0.5), (-2.45, 0.42)):
+        plant(x, 1.6, s)
+    for x, h, c in ((-13, 5.4, "#F2A65A"), (-9.2, 3.6, "#5FB7D4"), (-5.6, 5.0, "#E9796B"), (-1.9, 3.0, "#FFD071"), (1.9, 4.5, "#B99BDD"), (5.6, 3.4, "#F08FA6"), (9.2, 5.6, "#7FC8A9"), (13, 4.2, "#5FB7D4")):
+        _predio(x, 9.5, 3.3, h + 3, c); _baixa("pr", 3.0); _baixa("cx", 3.0)
+    for x, h, c in ((-12, 6.4, "#C7A8D8"), (-7.4, 8.0, "#D3A9C9"), (-3.4, 6.2, "#C7A8D8"), (0.2, 7.6, "#D3A9C9"), (4.2, 6.6, "#C7A8D8"), (8.2, 8.2, "#D3A9C9"), (12.6, 6.6, "#C7A8D8")):
+        _predio(x, 18, 3.9, h + 3, c, moldura="#E8D2E6", vidro="#FFE9C9"); _baixa("pr", 3.0); _baixa("cx", 3.0)
+    sun((50, 0, -52), 2.6, "#FFD2A0")
+    cam = camera(width_m=8.0, dist=7.0, height=1.5, res=(RES, int(RES * 0.68)), shift_y=0.13)
+    anchor("floor_l", (-3, 0, 0.0)); anchor("floor_r", (3, 0, 0.0))
+    return cam, {}
+
+
+def _baixa(prefixo, dz):
+    """desce o último prédio criado (visto de cima, só aparecem os andares altos)"""
+    for o in bpy.context.scene.objects:
+        if o.name.startswith(prefixo) and not o.get("baixo") and o.type == "MESH":
+            o.location.z -= dz; o["baixo"] = 1
+
+
+def set_ceu_cidade():
+    """O alto da cidade: telhados coloridos embaixo e muito céu, para voar. Mais larga que a tela."""
+    global FILL
+    FILL = 380
+    reset(); set_world("#BFE3F7", 0.95)
+    bpy.context.scene.render.film_transparent = True
+    for x, y, w, h, c, t in ((-8.2, 3.0, 3.2, 0.9, "#7FC8A9", "agua"), (-4.6, 3.4, 3.2, 0.3, "#F08FA6", "caixa"), (-1.1, 3.0, 3.1, 1.0, "#FFD071", "antena"), (2.4, 3.4, 3.1, 0.2, "#5FB7D4", "caixa"), (5.8, 3.0, 3.2, 0.8, "#E9796B", "agua"), (9.2, 3.4, 3.2, 0.4, "#B99BDD", "caixa")):
+        _predio(x, y, w, h + 6, c, topo=t); _baixa("pr", 6.0); _baixa("c", 6.0); _baixa("an", 6.0)
+    for x, h, c in ((-13, 2.0, "#9DB4DE"), (-9, 1.2, "#A9C3E8"), (-5.0, 2.3, "#93A9D8"), (-0.8, 1.4, "#B4C6EC"), (3.4, 2.4, "#9DB4DE"), (7.6, 1.3, "#A9C3E8"), (12, 2.1, "#93A9D8")):
+        _predio(x, 12, 3.6, h + 6, c, moldura="#C9D8F4", vidro="#D9ECFA"); _baixa("pr", 6.0); _baixa("c", 6.0)
+    sun((46, 0, -38), 3.0, "#FFF0D2")
+    cam = camera(width_m=14.0, dist=11.0, height=2.6, res=(RES, int(RES * 0.72)), shift_y=0.12)
+    anchor("floor_l", (-3.5, 0, 0.0)); anchor("floor_r", (3.5, 0, 0.0))
+    return cam, {}
+
+
+
 SETS = {
-    "cidade": set_cidade,
+    "cidade": set_cidade, "cidade_q": set_cidade_q, "terraco": set_terraco, "sala_heroi": set_sala_heroi, "sala_sem_cortina": set_sala_sem_cortina, "ceu_cidade": set_ceu_cidade,
     "sala_nilo_natal": set_sala_nilo_natal, "quarto_davi_natal": set_quarto_davi_natal, "casa_amarela": set_casa_amarela, "casa_vermelha": set_casa_vermelha,
     "casa_verde": set_casa_verde, "telhado_neve": set_telhado_neve, "sala_natal_manha": set_sala_natal_manha,
     "vila_neve": set_vila_neve, "ceu_neve": set_ceu_neve, "sala_natal": set_sala_natal, "fabrica_natal": set_fabrica_natal,

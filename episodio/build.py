@@ -120,6 +120,12 @@ ORDER_EP06 = [(f"ep6_{m}:build_{n}", 8) for m, nn in (
     ("b", "fabrica doutora treino voo nevasca nilo rua amarela vermelha verde conta"),
     ("c", "carta davi despedida manha almoco recado creditos")) for n in nn.split()]
 
+# EP07: musiquinha normal (9) do começo ao fim, nada de Natal
+ORDER_EP07 = [(f"ep7_{m}:build_{n}", 9) for m, nn in (
+    ("a", "voo bola picada titulo teto sofa teste roupa"),
+    ("b", "ajuda gata cortina fome pessoas queda segura"),
+    ("c", "peteleco terraco socos golpe bebe obra meia recado creditos")) for n in nn.split()]
+
 # EP=2 python3 build.py ...  monta o episódio 2
 NAME, TARGET = "tudo_que_o_tiao_solta_cai_pra_cima", 600.0
 if os.environ.get("EP") == "2":
@@ -135,6 +141,10 @@ if os.environ.get("EP") == "5":
 
 if os.environ.get("EP") == "6":
     ORDER, NAME, TARGET = ORDER_EP06, "ep06_o_ajudante_do_papai_noel", 780.0
+
+
+if os.environ.get("EP") == "7":
+    ORDER, NAME, TARGET = ORDER_EP07, "ep07_e_se_voce_fosse_um_super_heroi", 780.0
 
 
 def load(spec):
@@ -210,7 +220,7 @@ def fmt_srt(t):
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-NAMES = {"narrador": "NARRADOR", "tiao": "TIÃO", "bia": "BIA", "cida": "DONA CIDA", "criancas": "CRIANÇAS",
+NAMES = {"narr": "NARRADOR", "monstro": "MONSTRO", "pedrinha": "PEDRINHA", "narrador": "NARRADOR", "tiao": "TIÃO", "bia": "BIA", "cida": "DONA CIDA", "criancas": "CRIANÇAS",
          "roberto": "ROBERTO", "luciana": "LUCIANA", "lara": "LARA", "davi": "DAVI",
          "joaozinho": "JOÃOZINHO", "pipoca": "PIPOCA", "trovao": "TROVÃO", "sardinha": "SARDINHA", "zebico": "ZÉ BICO",
          "lenta": "DONA LENTA", "nilo": "SEU NILO", "vo": "VÓ ZEFA", "mae": "MÃE", "tiaozinho": "TIÃO", "noel": "PAPAI NOEL", "duende": "PITOCO", "duenda": "NINA"}
@@ -257,7 +267,7 @@ def final(until=None):
                 a = it["offset"] + ln["t0"]
                 b = it["offset"] + ln["t1"] + 0.25
                 who = NAMES.get(ln["who"], ln["who"].upper())
-                txt = ln["text"] if ln["who"] == "narrador" else f"{who}: {ln['text']}"
+                txt = ln["text"] if ln["who"] in ("narrador", "narr") else f"{who}: {ln['text']}"
                 f.write(f"{n}\n{fmt_srt(a)} --> {fmt_srt(b)}\n{txt}\n\n")
                 n += 1
     # tempos e capítulos

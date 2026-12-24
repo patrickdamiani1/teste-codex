@@ -8,7 +8,7 @@ from seqs.inscreva import _botao, _faiscas, BW
 from monstro import monstro, rocha, estrela, PEDRA
 from rig import filled
 
-NOMES = ("Lucas", "Maria", "Pedro", "Ana", "Davi", "Sofia", "Miguel", "Julia", "Enzo", "Laura", "Gabriel", "Bia")
+NOMES = ("Lucas", "Maria", "Pedro", "Ana", "Davi", "Sofia", "Miguel", "Julia", "Enzo", "Laura", "Gabriel", "Bia", "Arthur", "Helena", "Theo", "Alice", "Heitor", "Clara", "Rafael", "Luiza", "Samuel", "Yasmin", "Caio", "Lívia")
 TONS = ("#3E9BE8", "#F2766B", "#3FB8AC", "#F0A030", "#A678D8", "#5DB96A")
 _G = lambda cv, x, y, r, cor, a: cv.drawCircle(x, y, r, skia.Paint(AntiAlias=True, Shader=skia.GradientShader.MakeRadial(skia.Point(x, y), r, [C(cor, int(a)), C(cor, 0)])))
 

@@ -131,6 +131,22 @@ def sfx_rugido():
     return x * np.clip(t / 0.1, 0, 1) * np.clip((d - t) / 0.35, 0, 1) * 0.9
 
 
+def sfx_crunch():
+    """mordida em coisa crocante"""
+    t = _t(0.32); r = np.random.default_rng(5); x = np.zeros(len(t))
+    for k in range(9):
+        a = int(r.uniform(0, 0.2) * SR); n = int(r.uniform(0.02, 0.06) * SR); x[a:a + n] += lp_fast(r.normal(0, 1, n), r.uniform(900, 2600)) * np.exp(-np.linspace(0, 5, n)) * r.uniform(0.6, 1.2)
+    return x / (np.max(np.abs(x)) + 1e-9) * 0.8
+
+
+def sfx_desaba():
+    """prédio caindo: ronco e pedrinhas, sem estourar"""
+    t = _t(1.7); r = np.random.default_rng(8); x = lp_fast(r.normal(0, 1, len(t)), 240) * np.minimum(1, t / 0.12) * np.exp(-1.6 * t); x /= np.max(np.abs(x)) + 1e-9
+    for k in range(26):
+        a = int((0.1 + r.uniform(0, 1) ** 1.4 * 1.2) * SR); n = int(r.uniform(0.02, 0.07) * SR); x[a:a + n] += 0.35 * lp_fast(r.normal(0, 1, n), r.uniform(700, 2200)) * np.exp(-np.linspace(0, 5, n)) * r.uniform(0.4, 1)
+    return x / (np.max(np.abs(x)) + 1e-9) * 0.9
+
+
 def sfx_slap():
     n = int(0.2 * SR)
     x = hp_fast(noise(n, 7), 900)
