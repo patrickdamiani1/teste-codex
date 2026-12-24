@@ -1,4 +1,4 @@
-"""Capas do EP04 (1280x720), em entrega/ep04/: thumbnail (medo de fogos) e thumbnail_abraco (não solte fogos)."""
+"""Capa do EP04 (1280x720), em entrega/ep04/: thumbnail (o Tião protege o Joãozinho: "Não solte fogos!")."""
 import sys, os, math
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); sys.path.insert(0, os.path.join(R, "src"))
 import skia
@@ -46,5 +46,4 @@ def capa(nome, abraco, linhas, tx, FX):
     i = Image.open(p).convert("RGB").resize((1280, 720), Image.LANCZOS); i.save(p); i.save(p[:-3] + "jpg", quality=93)
 
 
-capa("thumbnail", False, (("MEDO DE", 225, 185, "#FFFDF5"), ("FOGOS?!", 425, 215, "#FFC94A")), 1390, 540)
-capa("thumbnail_abraco", True, (("NÃO SOLTE", 460, 158, "#FFFDF5"), ("FOGOS!", 670, 235, "#FFC94A")), 1390, 930)
+capa("thumbnail", True, (("NÃO SOLTE", 460, 158, "#FFFDF5"), ("FOGOS!", 670, 235, "#FFC94A")), 1390, 930)

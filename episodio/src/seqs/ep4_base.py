@@ -263,10 +263,10 @@ class Noite(Cena):
         G.pose(-2, 0, x=x)
         return G
 
-    def noite_na_foto(self, forca=0.86, luzes=()):
+    def noite_na_foto(self, forca=0.86, luzes=(), cor="#4A55B8"):
         """escurece um cenário de dia e acende as luzes"""
-        self.luz("#4A55B8", z=-20, chaves=((0, forca),))       # só o cenário: os personagens continuam coloridos
-        self.luz("#A9AEE8", z=40, chaves=((0, 0.45),))
+        self.luz(cor, z=-20, chaves=((0, forca),))       # só o cenário: os personagens continuam coloridos
+        self.luz("#A9AEE8", z=40, chaves=((0, 0.2),))
         u = self.u
 
         def draw(c, t):

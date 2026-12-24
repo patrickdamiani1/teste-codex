@@ -196,7 +196,7 @@ def build_busca(k=1.0):
 def build_achou(k=1.0):
     c = Noite("ep4_15_achou", "praca_fonte", 7, "Bem baixinho", k, ceu=False)
     S, u = c.S, c.u; S.fade_in = 0.4
-    c.noite_na_foto(0.74, ((-2.98, 2.6, 1.6, 2.4), (2.98, 2.6, 1.6, 2.4), (0.05, 0.9, 1.4, 1.6)))
+    c.noite_na_foto(0.92, ((-2.98, 2.45, 1.6, 1.0), (2.98, 2.45, 1.6, 1.0), (0.05, 1.0, 1.4, 0.55)), "#3D62E0")
     T = c.ator("tiao", -2.4, 1, 1.0, cara="worried")
     # ele está atrás do banco, à direita da fonte
     J = c.bicho("joaozinho", 1.55, -1, 1.1, "triste", abaixa=1.0, rabo=-1.0, orelha=-1.0, treme=0.7, gaze_y=0.6)
@@ -242,8 +242,8 @@ def build_nilo(k=1.0):
     S, u = c.S, c.u
     N, A, D, U, Q = _vila(c)
     T = c.ator("tiao", -4.2, 1, 1.5, cara="determined")
-    B = c.ator("bia", -3.5, 1, 1.15, cara="worried", visible=0.0); c.branco(B)
-    J = c.bicho("joaozinho", -2.95, 1, 1.2, "medo", abaixa=1.0, treme=0.8, orelha=-1.0, rabo=-1.0, visible=0.0)
+    B = c.ator("bia", -2.75, 1, 1.15, cara="worried", visible=0.0); c.branco(B)
+    J = c.bicho("joaozinho", -2.15, -1, 1.2, "medo", abaixa=1.0, treme=0.8, orelha=-1.0, rabo=-1.0, visible=0.0)
     quando = [1e9]; caixa(c, 1.1, 1.0, fecha=quando)
     c.roteiro("nilo", [N, A, D, U, Q, T], (0.0, 6.8), "serio"); c.cam(0.1, 6.8, t=0, zoom=0.94); c._corte = 99
     S.sfx(0, "crowd_murmur", 0.35); c.espera(0.3)
@@ -261,9 +261,9 @@ def build_nilo(k=1.0):
     a, b = c.diz(cam=(1.0, 4.4), cara="worried", gesto="offer")
     # do outro lado da praça, a Bia com o Joãozinho
     a = c.t; B.pose(a - 0.2, 0, visible=1.0); J.pose(a - 0.2, 0, visible=1.0); c.baixa(B, a - 0.2, "joelhos", 0.01); B.pose(a, 0.1, rs=66, re=12)
-    U.pose(a - 0.12, 0, visible=0.0); A.pose(a - 0.12, 0, visible=0.0)
-    a, b = c.diz(cam=(-2.9, 3.2)); t1 = b + 0.3
-    B.pose(t1, 0, visible=0.0); J.pose(t1, 0, visible=0.0); U.pose(t1, 0, visible=1.0); A.pose(t1, 0, visible=1.0)
+    [q.pose(a - 0.12, 0, visible=0.0) for q in (U, A, D)]
+    a, b = c.diz(cam=(-2.2, 3.2)); t1 = b + 0.3
+    B.pose(t1, 0, visible=0.0); J.pose(t1, 0, visible=0.0); [q.pose(t1, 0, visible=1.0) for q in (U, A, D)]
     c.t = t1 + 0.1; N.face(t1, "sad"); N.look(t1, gx=0.2, gy=0.6, head=8); S.hush(t1, 1.5)
     a, b = c.diz(cam=(1.3, 4.0), cara="sad", gesto=None)
     a, b = c.diz(cam=None, cara="sad", gesto=None); N.pose(a, 1.0, lagrima=0.6)
@@ -377,7 +377,7 @@ def build_recado(k=1.0):
     S, u = c.S, c.u; S.fade_in = 0.5
     T = c.ator("tiao", -0.75, 1, 1.0, cara="happy")
     J = c.bicho("joaozinho", 0.2, 1, 1.4, "normal", senta=1.0, abana=0.3)
-    P = c.bicho("pipoca", -2.2, 1, 1.4, "normal", senta=1.0); V = c.bicho("trovao", 1.35, -1, 0.9, "normal"); G = c.no_telhado("normal", senta=1.0, abana=0.2)
+    P = c.bicho("pipoca", -2.2, 1, 1.4, "normal", senta=1.0); V = c.bicho("trovao", 1.6, -1, 0.9, "normal"); G = c.no_telhado("normal", senta=1.0, abana=0.2)
     c.roteiro("recado", [T, J], (0.0, 5.8), "terno"); c.cam(0.0, 6.0, t=0, zoom=0.92); c._corte = 99
     c.espera(0.4)
     c.diz(cam=None); a, b = c.diz(cam=(0.2, 3.0)); J.face(a, "triste"); J.pose(a, 0.5, orelha=-0.6)
