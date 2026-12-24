@@ -27,7 +27,7 @@ def quintal(k=1.0):
     a, b2 = c.fala("joaozinho", "Oi! Eu sou o Joãozinho!")
     J.face(a + 0.5, "feliz")
     T.face(a, "grin")
-    c.t = b2 + 0.12
+    c.t = b2 + 0.04
     return c.fim(0.0)
 
 
@@ -43,17 +43,22 @@ def turma(k=1.0):
     S = c.bicho("sardinha", 0, -1, 0.5, "deboche", y=gy, scale=0.95, senta=1.0, abana=0.25); S.sombra = False
     S.pose(-1, 0, x=gx)
     c.cam(0.35, 5.5, t=0, zoom=0.93)
-    c.t = 0.1
-    a, b = c.fala("trovao", "Barulho? Que barulho?")
-    V.face(a + 0.6, "medo"); V.pose(a + 0.5, 0.4, rabo=-1.0, orelha=-0.6, treme=0.6)
-    P.pose(b - 0.1, 0.2, senta=0.0)
-    c.t = b + 0.1
-    a, b = c.fala("pipoca", "Os fogos, Trovão! Os fogos!")
-    P.pula(a, 0.12, 0.35); P.face(a, "surpreso"); P.pula(a + 0.9, 0.12, 0.35)
-    V.pose(b - 0.7, 0.35, abaixa=1.0)
-    J.pose(b - 0.9, 0.3, facing=-1.0, orelha=-0.6); J.face(b - 0.9, "medo")
-    L.pose(b - 0.45, 0.3, "in", casco=1.0); Z.pose(b - 0.45, 0.3, y=c.fl - 0.27 * c.u); Z.face(b - 0.3, "surpreso")
-    c.t = b + 0.15
+    c.t = 0.08
+    a, b = c.fala("sardinha", "Hoje é a noite do barulho.")
+    V.face(b - 0.1, "surpreso"); V.pose(b - 0.1, 0.2, orelha=0.6, rabo=0.1, abana=0.0)
+    c.t = b
+    a, b = c.fala("trovao", "Que barulho?")
+    P.pose(b - 0.15, 0.15, senta=0.0)
+    c.t = b
+    a, b = c.fala("pipoca", "Os fogos!")
+    P.pula(a, 0.12, 0.35); P.face(a, "surpreso")
+    V.face(a + 0.2, "medo"); V.pose(a + 0.2, 0.35, abaixa=1.0, rabo=-1.0, orelha=-0.6, treme=0.6)
+    J.pose(a + 0.3, 0.3, facing=-1.0, orelha=-0.6); J.face(a + 0.3, "medo")
+    c.t = b + 0.05
+    a, b = c.fala("lenta", "Eu já estou em casa.")
+    Z.pose(a, 0.2, gaze_y=0.8)
+    L.pose(b - 0.05, 0.22, "in", casco=1.0); Z.pose(b - 0.05, 0.22, y=c.fl - 0.27 * c.u); Z.face(b, "surpreso")
+    c.t = b + 0.18
     return c.fim(0.0)
 
 
@@ -76,18 +81,23 @@ def festa(k=1.0):
             cv.drawRect(r, P_fill(cor)); cv.drawRect(r, P_line(PR.lw(u)))
     S.custom(caixa, z=1.45)
     c.cam(0.0, 7.0, t=0, zoom=1.0)
-    N.pose(0.1, 0.3, "back", rs=60, re=10, hand_r="point")
-    for q in (T, La):
-        q.look(0.2, gx=0.9, gy=0.0)
     c.t = 0.05
-    a, b = c.n("Três! Dois! Um!")
-    for q, d in ((T, 0), (B, 0.05), (A, 0.1), (La, 0.02), (Lu, 0.08)):
-        q.pose(a + d, 0.3, "back", rs=140, re=12); q.face(a, "grin")
+    a, b = c.fala("nilo", "Vai começar o show!")
+    N.pose(a, 0.3, "back", rs=60, re=10, hand_r="point")
+    for q in (T, La):
+        q.look(a + 0.2, gx=0.9, gy=0.0)
+    c.t = b
+    for q, nome, conta in ((A, "cida", "Três!"), (La, "lara", "Dois!"), (Lu, "luciana", "Um!")):
+        a, b = c.fala(nome, conta)
+        q.pose(a, 0.2, "back", rs=140, re=12); q.jump(a, h=0.12)
+        c.t = b + 0.02
     S.sfx(b - 0.25, "rojao", 0.5)
     c.t = b + 0.05
     t0 = c.t
     c.fogo(t0, -1.95, 3.2, "#FFD34F", 0.55, "fogo1", 0.4)
     a, b = c.fala("tiao", "Feliz ano novo!")
+    c.t = a + 0.75
+    a, b = c.fala("bia", "Feliz ano novo!")
     for i, (d, x, z, s) in enumerate(((0.35, 1.75, 3.25, "fogo_povo"), (0.8, 0.0, 3.3, "fogo2"), (1.3, -2.9, 3.3, "fogo3"), (1.7, 2.8, 3.2, None), (2.1, -1.0, 3.25, "faiscas"), (2.5, 0.9, 3.3, "fogo1"))):
         c.fogo(t0 + d, x, z, CORES[(i + 1) % 6], 0.55, s, 0.38 if d < 1.6 else 0.55)
     for i, q in enumerate((T, B, A, La, Lu, N)):
@@ -95,7 +105,7 @@ def festa(k=1.0):
         for j in range(3):
             q.jump(t0 + 0.05 * i + j * 0.75, h=0.16 if q is A else 0.26)
     S.sfx(t0 + 0.1, "crowd_cheer", 0.28)
-    c.t = max(b, t0 + 1.9) + 0.15
+    c.t = b + 0.2
     return c.fim(0.0)
 
 
@@ -117,17 +127,17 @@ def susto(k=1.0):
     for q in (P, J):
         q.pula(0.05, 0.16, 0.35)
     # o Zé Bico foge
-    a = 0.1
+    c.t = 0.15
+    a, b = c.fala("zebico", "Salve-se quem puder!")
     Z.pose(a, 0.15, voa=1.0)
-    Z.key(a, 2.0, "in", x=c.x(-3.6), y=c.fl - 2.6 * u)
+    Z.key(a + 0.1, 2.0, "in", x=c.x(-3.6), y=c.fl - 2.6 * u)
     G.pula(a + 0.5, 0.2, 0.3)
     f = P.walk(a + 0.4, c.x(-3.9), 2.6)
-    c.t = 0.4
-    a, b = c.fala("joaozinho", "Socorro! O céu está caindo!")
-    J.walk(a - 0.3, c.x(-0.05), 1.6); J.walk(a + 0.45, c.x(0.75), 1.8); J.walk(b - 0.35, c.x(1.25), 2.0)
-    J.pose(b + 0.05, 0.12, visible=1.0)
+    c.t = b
+    a, b = c.fala("joaozinho", "Socorro!")
+    J.walk(a - 0.6, c.x(1.25), 1.6)
     # dentro da casinha
-    t1 = b + 0.2
+    t1 = b + 0.1
     J.pose(t1, 0, visible=0.0); G.pose(t1, 0, visible=0.0); Z.pose(t1, 0, visible=0.0); L.pose(t1, 0, visible=0.0)
     ox, oy = c.st.at(2.15, 0.02, 1.55); kk = c.st.ppm_at(1.55) / u
     D = c.bicho("joaozinho", 0, -1, 0.4, "medo", y=oy - 0.02 * u, scale=0.86 * kk, abaixa=1.0, rabo=-1.0, orelha=-1.0, treme=1.0, lagrima=0.0, visible=0.0)
@@ -143,7 +153,7 @@ def susto(k=1.0):
     S.sfx(t1, "choro1", 0.5)   # aqui é só medo; o choro fica para o consolo do Tião
     c.fogo(t1 + 0.55, 0.6, 3.2, CORES[2], 0.5, "fogo_longe1", 0.9)
     D.pula(t1 + 0.55, 0.03, 0.2); D.pose(t1 + 0.55, 0.08, lid=1.0); D.pose(t1 + 0.9, 0.15, lid=0.0)
-    c.t = t1 + 1.35
+    c.t = t1 + 1.15
     return c.fim(0.0)
 
 
@@ -171,7 +181,7 @@ def abraco(k=1.0):
     J.pose(b - 0.4, 0.6, hx=3.0, hy=-1.5, head_rot=-6); J.pose(b, 0.3, lid=1.0)
     for i in range(6):
         T.pose(a + 0.8 + i * 0.6, 0.3, rs=56); T.pose(a + 1.1 + i * 0.6, 0.3, rs=66)
-    c.t = b + 1.0
+    c.t = b + 0.6
     t, i = 0.5, 0
     while t < c.t - 0.8:
         c.janela(t, CORES[(i * 2 + 1) % 6], som=("fogo_longe1", "fogo_longe2")[i % 2], vol=0.7)

@@ -20,27 +20,22 @@ Episódio animado em 2D · português brasileiro · 10 a 15 minutos · **só a p
 
 **Lugares da prévia:** quintal, vila na noite da virada, sala à noite.
 
-## PRÉVIA
+## PRÉVIA (25 s, todos os humanos e bichos falam)
 
 [Quintal. O Tião faz carinho no Joãozinho.]
 **NARRADOR:** E se você fosse um cachorro, na noite da virada?
 **JOÃOZINHO:** Oi! Eu sou o Joãozinho!
-[A turma do quintal.]
-**SARDINHA:** Aproveita, Joãozinho. Hoje é a noite do barulho.
-**TROVÃO:** Barulho? Que barulho?
-**PIPOCA:** Os fogos, Trovão! Os fogos!
+**SARDINHA:** Hoje é a noite do barulho.
+**TROVÃO:** Que barulho?
+**PIPOCA:** Os fogos!
 **DONA LENTA:** Eu já estou em casa.
 [Vila, meia-noite.]
 **SEU NILO:** Vai começar o show!
-**NARRADOR:** Três! Dois! Um!
-**TIÃO:** Feliz ano novo!
-[Quintal. Os estouros assustam todo mundo.]
+**DONA CIDA:** Três! **LARA:** Dois! **LUCIANA:** Um!
+**TIÃO e BIA:** Feliz ano novo!
+[Quintal. Os estouros assustam todo mundo; o Joãozinho treme na casinha, sem chorar.]
 **ZÉ BICO:** Salve-se quem puder!
-**JOÃOZINHO:** Socorro! O céu está caindo!
-[Ele se esconde na casinha.]
-**NARRADOR:** Pra você, é uma festa. Pra ele, que escuta muito mais do que a gente, é um susto atrás do outro.
-[Sala, à noite.]
-**TIÃO:** Joãozinho? Cadê você?
+**JOÃOZINHO:** Socorro!
+[Sala, à noite. As lágrimas só aparecem quando o Tião vai consolar.]
 **JOÃOZINHO:** Tião... faz parar?
 **TIÃO:** Calma, amigão. Eu estou aqui.
-**NARRADOR:** Ele não sabe que é festa. Ele só sabe que está com medo.
