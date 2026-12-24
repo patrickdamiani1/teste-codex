@@ -1679,6 +1679,81 @@ def set_ceu_neve():
 LAR = (-1.75, 0.92)                           # centro e frente da lareira da sala de Natal
 
 
+def set_fabrica_natal():
+    """Fábrica do Papai Noel: esteira com brinquedos, máquina de embrulhar, engrenagens, estante de presentes e janelas com neve."""
+    global FILL
+    FILL = 270
+    _comodo("#C9574B", "#F6DDB4", ("#B97848", "#AC6C3E", "#C68453"), listras="#D3675A")
+    B = 1.6
+    cor = ("#E2433C", "#3FA06A", "#4F8FD0", "#FFC94A", "#B77BD0", "#FF8F5A")
+    for sx in (-1, 1):                        # colunas de bengala doce
+        x = sx * 2.02
+        cyl("cd", (x, 1.4, 1.3), 0.13, 2.5, "#FFFDF5", 0.02)
+        for k in range(8):
+            t = cyl("cdl", (x, 1.4, 0.25 + k * 0.32), 0.138, 0.13, "#E2433C", 0.01); t.rotation_euler = (0, 0.42, 0)
+    for wx in (-1.05, 1.05):                  # janelas com noite e montinho de neve
+        _janela(wx, 1.75, 0.95, 0.85, ("#3FA06A", "#FFF6DC"), ceu="#26337A", emit=0.5)
+        sphere("jmo", (wx, B - 0.04, 1.36), 0.4, NEVE, scale=(1, 0.03, 0.4), emit=0.3)
+    _tira("morro", "nuv")
+    # engrenagens girando na parede, no meio
+    for gx, gz, gr, gc, n in ((0.0, 1.95, 0.32, "#FFC94A", 10), (0.42, 1.52, 0.2, "#4FB3A8", 8), (-0.38, 1.5, 0.19, "#8FA0C8", 8)):
+        cyl("ge", (gx, B - 0.09, gz), gr, 0.1, gc, 0.02, axis="Y"); cyl("gei", (gx, B - 0.15, gz), gr * 0.4, 0.06, "#7A4526", 0.02, axis="Y")
+        for k in range(n):
+            a = k * math.tau / n
+            d = box("ged", (gx + gr * 1.08 * math.cos(a), B - 0.09, gz + gr * 1.08 * math.sin(a)), (gr * 0.3, 0.1, gr * 0.3), gc, 0.01); d.rotation_euler = (0, -a, 0)
+    # esteira
+    box("est", (0, 0.95, 0.62), (4.5, 0.62, 0.12), "#4B4763", 0.05); box("esb", (0, 0.63, 0.6), (4.5, 0.05, 0.2), "#FFC94A", 0.02)
+    for k in range(12):
+        cyl("esr", (-2.06 + k * 0.375, 0.6, 0.6), 0.055, 0.05, "#7A6FA0", 0.01, axis="Y")
+    for x in (-1.9, -0.65, 0.65, 1.9):
+        box("esp", (x, 0.95, 0.28), (0.12, 0.45, 0.56), "#3FA06A", 0.02)
+
+    def pres(x, y, z, w, h, a, b):
+        box("pr", (x, y, z + h / 2), (w, w * 0.8, h), a, 0.02); box("prf", (x, y, z + h / 2), (w * 0.18, w * 0.8 + 0.02, h + 0.02), b, 0.01)
+        for sx in (-1, 1):
+            sphere("prl", (x + sx * 0.06, y, z + h + 0.045), 0.06, b, scale=(1.2, 0.6, 0.7))
+    z = 0.68
+    pres(-1.95, 0.9, z, 0.34, 0.28, "#4F8FD0", "#FFD34F")
+    x = -1.45                                 # ursinho
+    sphere("ub", (x, 0.9, z + 0.13), 0.14, "#C68B59"); sphere("uh", (x, 0.88, z + 0.34), 0.115, "#C68B59"); sphere("uf", (x, 0.78, z + 0.32), 0.05, "#F3DDBB")
+    for sx in (-1, 1):
+        sphere("uo", (x + sx * 0.09, 0.88, z + 0.44), 0.045, "#C68B59"); sphere("up", (x + sx * 0.1, 0.8, z + 0.05), 0.055, "#C68B59"); sphere("ue", (x + sx * 0.04, 0.775, z + 0.37), 0.015, "#321A38")
+    pres(-0.95, 0.9, z, 0.3, 0.36, "#FFC94A", "#E2433C")
+    x = -0.35                                 # trenzinho
+    box("tb", (x, 0.88, z + 0.12), (0.42, 0.2, 0.12), "#E2433C", 0.02); box("tc", (x - 0.13, 0.88, z + 0.25), (0.17, 0.2, 0.2), "#4F8FD0", 0.02); cyl("tf", (x + 0.12, 0.88, z + 0.23), 0.035, 0.13, "#FFC94A", 0.01, r2=0.055)
+    for dx in (-0.14, 0.0, 0.14):
+        cyl("tr", (x + dx, 0.77, z + 0.055), 0.055, 0.04, "#4B4763", 0.01, axis="Y")
+    sphere("bo", (0.2, 0.88, z + 0.14), 0.14, "#4FB3A8"); cyl("bol", (0.2, 0.88, z + 0.14), 0.143, 0.05, "#FFFDF5", 0)
+    pres(0.7, 0.9, z, 0.32, 0.26, "#3FA06A", "#FFFDF5")
+    # máquina de embrulhar, à direita
+    mx = 1.55
+    box("mq", (mx, 1.05, 1.02), (0.95, 0.85, 0.8), "#4FB3A8", 0.08); box("mqb", (mx - 0.42, 0.95, 0.86), (0.2, 0.5, 0.36), "#321A38", 0.02)
+    cyl("fun", (mx, 1.05, 1.62), 0.16, 0.42, "#FFC94A", 0.02, r2=0.36)
+    cyl("mos", (mx, 0.6, 1.2), 0.14, 0.05, "#FFFDF5", 0.01, axis="Y"); d = box("mop", (mx + 0.03, 0.565, 1.24), (0.02, 0.02, 0.12), "#E2433C", 0); d.rotation_euler = (0, 0.6, 0)
+    for k, c0 in enumerate(("#FF5A4A", "#FFD34F", "#58D68A")):
+        sphere("mbo", (mx - 0.18 + k * 0.18, 0.62, 0.86), 0.05, c0, emit=2.0)
+    # estante de presentes, à esquerda, e pilha à direita
+    ex = -3.05
+    for zz in (0.08, 0.72, 1.36, 2.0):
+        box("etp", (ex, 1.25, zz), (1.4, 0.55, 0.06), "#8A5230", 0.01)
+    for sx in (-1, 1):
+        box("etl", (ex + sx * 0.7, 1.25, 1.03), (0.07, 0.55, 2.0), "#7A4526", 0.01)
+    for i, zz in enumerate((0.11, 0.75, 1.39, 2.03)):
+        for k in range(3):
+            pres(ex - 0.42 + k * 0.42, 1.15, zz, 0.32, (0.36, 0.26, 0.42)[(i + k) % 3] * (0.8 if i == 3 else 1), cor[(i * 2 + k) % 6], cor[(i * 2 + k + 3) % 6])
+    for x, y, zz, w, h, i in ((2.75, 1.1, 0, 0.62, 0.55, 0), (3.4, 1.15, 0, 0.56, 0.75, 2), (2.8, 1.1, 0.6, 0.46, 0.4, 3), (3.35, 1.15, 0.8, 0.42, 0.36, 4), (2.8, 1.1, 1.05, 0.32, 0.3, 1)):
+        pres(x, y, zz, w, h, cor[i], cor[(i + 3) % 6])
+    cyl("tap", (0, 0, 0.012), 2.0, 0.012, "#3FA06A", 0); cyl("tap2", (0, 0, 0.017), 1.8, 0.012, "#FFF6DC", 0); cyl("tap3", (0, 0, 0.022), 1.6, 0.012, "#D9433C", 0)
+    for x in range(24):
+        sphere("pis", (-4.0 + x * 0.35, B - 0.14, 2.44 - 0.07 * (x % 2)), 0.045, ("#FF5A4A", "#FFD34F", "#58D68A", "#6FB8FF")[x % 4], emit=3.5)
+    set_world("#FFE9CC", 0.65)
+    cam, l = _fim_comodo("#FFD49A")
+    for o in bpy.context.scene.objects:
+        if o.name.startswith("sun"):
+            o.data.energy = 0.6
+    return cam, l
+
+
 def set_sala_natal():
     """Sala do Tião na noite de Natal: chaminé grande de tijolo, meias, pinheiro enfeitado, presentes e neve na janela."""
     global FILL
@@ -1765,7 +1840,7 @@ def set_sala_natal():
 
 
 SETS = {
-    "vila_neve": set_vila_neve, "ceu_neve": set_ceu_neve, "sala_natal": set_sala_natal,
+    "vila_neve": set_vila_neve, "ceu_neve": set_ceu_neve, "sala_natal": set_sala_natal, "fabrica_natal": set_fabrica_natal,
     "maternidade": set_maternidade,
     "pista_avo": set_pista_avo, "casa_avo": set_casa_avo, "ringue_avo": set_ringue_avo, "academia_avo": set_academia_avo, "corredor_escola": set_corredor_escola,
     "vila_festa": set_vila_festa, "quintal": set_quintal, "sala_noite": set_sala_noite,

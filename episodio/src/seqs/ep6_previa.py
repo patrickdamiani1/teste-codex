@@ -156,10 +156,8 @@ def voando(k=1.0):
     R = Treno(c, onde, gente=(("noel", 0.42), ("tiao", -0.36)), z=1.0, scale=0.95); N, T = R.g["noel"], R.g["tiao"]
     T.pose(-1, 0, gorro=1.0); N.face(-1, "grin"); T.face(-1, "surprised")
     N.pose(-1, 0, rs=62, re=30, ls=30, le=60, hand_r="fist"); T.pose(-1, 0, rs=70, re=10, ls=-20, le=10)
-    S.sfx(0.0, "whoosh_up", 0.6); S.sfx(0.2, "guizos", 0.45); S.sfx(1.9, "guizos", 0.4)
-    c.t = 0.15
-    a, b = c.fala("noel", "Segura firme, meu filho!")
-    c.t = b + 0.05
+    S.sfx(0.0, "whoosh_up", 0.6); S.sfx(0.2, "guizos", 0.45); 
+    c.t = 0.3
     a, b = c.fala("tiao", "A gente tá voando!")
     T.face(a - 0.1, "joy"); T.pose(a - 0.1, 0.2, "back", rs=150, re=12, ls=-150, le=-12); S.sfx(b, "whoosh_down", 0.4)
     neve(S, 150, -420, 4)
@@ -192,4 +190,6 @@ def presente_final(k=1.0):
     c._fecha(c.t); S.end(0.0); S.fade_out = 0.4; return S
 
 
-CENAS = [chegada, chamine, enfeite, ajuda, voando, presente_final]
+from seqs.ep6_fabrica import escondido, fabrica
+
+CENAS = [chegada, chamine, enfeite, escondido, fabrica, voando, presente_final]

@@ -232,6 +232,20 @@ SPECS = {
         torso_w=(46, 35), hip_x=9, sh_x=17, arm=(15, 13.5), arm_w=9.0, leg=(16.5, 15.5), leg_w=10.5,
         sleeve="long", hair_style="gorro", pencil=False, papai=True, luva_cor="#FFFFFF", sobr="#B7AEC2",
     ),
+    "duende": dict(
+        name="Duende", height_m=1.0, base="bia",
+        skin="#F6CDB3", hair="#C8793A", top="#3FA06A", bottom="#C2453C", shoe="#7A4526", cheek="#F0806F",
+        hip_y=-25, sh_y=-48, neck_y=-50, head_cy=-73, head_r=23,
+        torso_w=(30, 24), hip_x=6, sh_x=10.5, arm=(12, 11), arm_w=7.6, leg=(12.5, 11.5), leg_w=8.6,
+        sleeve="long", hair_style="short", pencil=False, duende=True, gorro_cor="#3FA06A",
+    ),
+    "duenda": dict(
+        name="Duende", height_m=1.0, base="bia",
+        skin="#B97A52", hair="#4A2A22", top="#D9433C", bottom="#3FA06A", shoe="#7A4526", cheek="#F0806F",
+        hip_y=-25, sh_y=-48, neck_y=-50, head_cy=-73, head_r=23,
+        torso_w=(30, 24), hip_x=6, sh_x=10.5, arm=(12, 11), arm_w=7.6, leg=(12.5, 11.5), leg_w=8.6,
+        sleeve="long", hair_style="bowl", pencil=False, duende=True, gorro_cor="#D9433C",
+    ),
     "tiao_bebe": dict(
         name="Tião", height_m=0.62, base="tiao",
         skin="#F6CDB3", hair="#6B3F27", top="#CFEAF5", bottom="#CFEAF5", shoe="#F6CDB3",
@@ -634,8 +648,16 @@ class Rig:
         fx = turn * r * 0.42
         # orelhas
         ex = -r * 0.92 + fx * 0.6
-        filled(canvas, ellipse_path(ex, cy + r * 0.05, r * 0.2, r * 0.26), s["skin"], ls, band=False)
-        if turn < 0.55:
+        if s.get("duende"):                       # orelhas grandes e pontudas
+            for sx, k in ((-1, 1.0), (1, 0.9)):
+                bx = sx * r * 0.8 + fx * 0.6
+                q = skia.Path(); q.moveTo(bx, cy - r * 0.26)
+                q.quadTo(bx + sx * r * 0.5 * k, cy - r * 0.42, bx + sx * r * 0.98 * k, cy - r * 0.62); q.quadTo(bx + sx * r * 0.72 * k, cy + r * 0.22, bx, cy + r * 0.34); q.close()
+                filled(canvas, q, s["skin"], ls, outline=OUT - 0.2)
+                q = skia.Path(); q.moveTo(bx + sx * r * 0.2, cy - r * 0.08); q.quadTo(bx + sx * r * 0.45 * k, cy - r * 0.2, bx + sx * r * 0.72 * k, cy - r * 0.42); q.quadTo(bx + sx * r * 0.5 * k, cy + r * 0.06, bx + sx * r * 0.2, cy + r * 0.14); q.close()
+                canvas.drawPath(q, P_fill(s["cheek"], 150))
+        filled(canvas, ellipse_path(ex, cy + r * 0.05, r * 0.2, r * 0.26), s["skin"], ls, band=False) if not s.get("duende") else None
+        if turn < 0.55 and not s.get("duende"):
             filled(canvas, ellipse_path(r * 0.92 + fx * 0.6, cy + r * 0.05, r * 0.18, r * 0.25), s["skin"], ls, band=False)
         self._pencil(canvas, p, ls, ex, r, cy)
         head = ellipse_path(0, cy, r * 1.0, r * 0.96)
@@ -820,13 +842,13 @@ class Rig:
         q = skia.Path(); q.moveTo(-r * 0.98, cy - r * 0.5)
         q.cubicTo(-r * 1.0, cy - r * 0.95, -r * 1.02, cy - r * 1.15, -r * 1.42 + b, cy - r * 0.98)
         q.cubicTo(-r * 1.35 + b, cy - r * 1.75, r * 0.75, cy - r * 2.25, r * 1.0, cy - r * 0.5); q.close()
-        filled(canvas, q, "#DE3A33", ls)
+        filled(canvas, q, self.s.get("gorro_cor", "#DE3A33"), ls)
         filled(canvas, ellipse_path(-r * 1.42 + b, cy - r * 0.86, r * 0.27, r * 0.26), "#FBF8F3", ls, outline=OUT - 0.6)
         filled(canvas, rrect_path(-r * 1.14 + fx * 0.15, cy - r * 0.84, r * 1.14 + fx * 0.15, cy - r * 0.42, r * 0.2), "#FBF8F3", ls, outline=OUT - 0.4)
 
     def _hair_front(self, canvas, p, ls, fx, r, cy):
         self._cabelo(canvas, p, ls, fx, r, cy)
-        if self.s["hair_style"] == "gorro" or p["gorro"] > 0.5:
+        if self.s["hair_style"] == "gorro" or self.s.get("duende") or p["gorro"] > 0.5:
             self._gorro(canvas, p, ls, fx, r, cy - (0.0 if self.s["hair_style"] == "gorro" else r * 0.22))
 
     def _cabelo(self, canvas, p, ls, fx, r, cy):
