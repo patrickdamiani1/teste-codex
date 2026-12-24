@@ -99,6 +99,30 @@ def rrect_path(l, t, r, b, rad):
     return p
 
 
+def choro(c, x, y, rx, ry, desce, q, t, lado=1, linha=1.2, fechado=False):
+    """lágrimas de um olho: água na pálpebra, risco molhado e gotas escorrendo. q: 0 a 1; desce: até onde escorre"""
+    if q <= 0.02:
+        return
+    agua, borda = "#8ED6FA", "#3E8FC8"
+    c.save(); c.clipPath(ellipse_path(x, y, rx, 0.01 if fechado else ry), doAntiAlias=True)
+    c.drawOval(skia.Rect.MakeLTRB(x - rx * 1.2, y + ry * (1 - 0.62 * q), x + rx * 1.2, y + ry * 2.2), P_fill(agua, 225)); c.restore()
+    x0, y0 = x + lado * rx * 0.45, y + ry * (0.45 if fechado else 0.92)
+    if q > 0.3:
+        a = min(1.0, (q - 0.3) / 0.5)
+        c.drawLine(x0, y0, x0 + lado * rx * 0.18, y0 + desce * a, P_line(rx * 0.42, agua, a=190))
+    for i in range(2):
+        u = (t * 0.62 + i * 0.5 + (0.23 if lado > 0 else 0)) % 1.0
+        if q < 0.45 and i:
+            continue
+        g = rx * 0.42 * min(1.0, 0.45 + u * 2.2) * (0.75 + 0.35 * q)
+        gx, gy = x0 + lado * rx * 0.18 * u, y0 + desce * u * u * 1.15
+        d = skia.Path(); d.moveTo(gx, gy - g * 1.9)
+        d.cubicTo(gx + g * 0.5, gy - g * 0.9, gx + g, gy - g * 0.35, gx + g, gy + g * 0.15)
+        d.cubicTo(gx + g, gy + g * 1.35, gx - g, gy + g * 1.35, gx - g, gy + g * 0.15)
+        d.cubicTo(gx - g, gy - g * 0.35, gx - g * 0.5, gy - g * 0.9, gx, gy - g * 1.9); d.close()
+        c.drawPath(d, P_fill(agua)); c.drawPath(d, P_line(linha, borda)); c.drawCircle(gx - g * 0.35, gy + g * 0.1, g * 0.24, P_fill("#FFFFFF"))
+
+
 # ------------------------------------------------------------------ fichas
 SPECS = {
     "tiao": dict(
@@ -175,7 +199,7 @@ DEFAULT_POSE = dict(
     mouth="smile", talk=0.0, vowel="a",
     ls=-6.0, le=12.0, rs=14.0, re=14.0, hand_l="open", hand_r="open",
     legs="stand", walk=0.0, lt=0.0, lk=0.0, rt=0.0, rk=0.0,
-    reach=1.0, outfit="casual", feet="shoe", cap=0.0, pencil=1.0, hair="normal", visible=1.0,
+    reach=1.0, outfit="casual", feet="shoe", cap=0.0, pencil=1.0, hair="normal", visible=1.0, lagrima=0.0, tempo=0.0,
 )
 
 
@@ -607,6 +631,8 @@ class Rig:
             if self.base == "cida":
                 # óculos redondos
                 canvas.drawCircle(cx, ey, erx * 1.55, P_line(INN + 0.2))
+        for sx in (-1, 1):
+            choro(canvas, fx + sx * sep - fx * 0.15 * sx, ey, rx, ry, r * 0.5, p["lagrima"], p["tempo"], sx, fechado=lid > 0.9 or p["eyes"] == "happy")
         if self.base == "cida":
             canvas.drawLine(fx - sep * 0.4, ey, fx + sep * 0.4, ey, P_line(INN))
         # nariz

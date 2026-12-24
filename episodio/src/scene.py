@@ -611,6 +611,7 @@ class Seq:
         tg = t                     # tempo do vídeo (falas e risadas)
         t = self.relogio(a, t)     # tempo do ator (parado, se o tempo parou para ele)
         p = a.snapshot(t)
+        p["tempo"] = t
         # andar: fase pela distância (pés não escorregam)
         dt = 1 / 60
         v = abs(a.get("x", t + dt) - a.get("x", t - dt)) / (2 * dt)

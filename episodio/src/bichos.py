@@ -6,7 +6,7 @@ Tudo em centímetros, com a origem no chão e o bicho virado para a direita.
 import math, random
 import skia
 from anim import Animated, clamp, lerp
-from rig import P_fill, P_line, filled, ellipse_path, rrect_path, shade, C
+from rig import choro, P_fill, P_line, filled, ellipse_path, rrect_path, shade, C
 
 OUT, INN, ESC = 1.5, 0.95, "#321A38"
 
@@ -238,10 +238,8 @@ def _cabeca(c, p, s, r, gato):
             q = skia.Path(); q.moveTo(0, -r * 0.95); q.lineTo(sx * r * 0.42, -r * 1.25); q.lineTo(sx * r * 0.42, -r * 0.72); q.close()
             filled(c, q, s["laco"], 1, OUT * 0.8, band=False)
         filled(c, ellipse_path(0, -r * 0.96, r * 0.12, r * 0.12), s["laco"], 1, OUT * 0.7, band=False)
-    if p["lagrima"] > 0.02:
-        for sx in (-1, 1):
-            y = r * 0.15 + p["lagrima"] * r * 0.35
-            c.drawPath(ellipse_path(fx + sx * r * 0.5, y, r * 0.075, r * 0.12), P_fill("#7CCBF0")); c.drawPath(ellipse_path(fx + sx * r * 0.5, y, r * 0.075, r * 0.12), P_line(0.5))
+    for sx in (-1, 1):
+        choro(c, fx + sx * r * 0.4, -r * 0.16, r * 0.25, r * 0.31, r * 0.5, p["lagrima"], p.get("tempo", 0.0), sx, 0.7, p["lid"] > 0.9 or p["eyes"] == "happy")
 
 
 def _bemtevi(c, p, t):
@@ -330,7 +328,7 @@ class Bicho(Animated):
     def draw(self, c, t):
         if self.get("visible", t) < 0.5:
             return
-        p = self.snapshot(t); S = self.seq
+        p = self.snapshot(t); p["tempo"] = t; S = self.seq
         k = S.set.ppm / 100 * self.s["k"] * self.scale
         v = (self.get("x", t + 1 / 60) - self.get("x", t - 1 / 60)) * 30 / (k * 100)
         amp = clamp(abs(v) / 0.45); fase = p["x"] / (k * 14) if amp > 0.04 else 0.0
