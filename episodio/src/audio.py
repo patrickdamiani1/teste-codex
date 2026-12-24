@@ -474,7 +474,7 @@ def kick(d=0.3):
 
 
 CHAPTERS = {
-    9: dict(root=60, bpm=146, tema="heroi", lead="mallet", energy=1.0, minor=False),   # EP07: tema do Super Tião
+    9: dict(root=62, bpm=124, prog=[0, 4, 5, 3], lead="pluck", energy=0.9, minor=False, chocalho=False, entrada=0.15, ganho=1.7),   # EP07: violãozinho animado, sem sino nem chocalho
     8: dict(root=67, bpm=138, tema="jingle", lead="mallet", energy=0.8, minor=False),   # Natal: "Jingle Bells" sem parar
     # tom (MIDI raiz), bpm, progressão (graus), instrumento principal, energia
     0: dict(root=60, bpm=108, prog=[0, 5, 3, 4], lead="mallet", energy=0.5, minor=False),
@@ -551,52 +551,9 @@ def musica_tema(c, dur, suaves=()):
     return (st * 0.15 / (np.sqrt((st ** 2).mean()) + 1e-9)).astype(np.float32)
 
 
-def metal(f, d, forte=1.0):
-    """naipe de metais de mentirinha: serra filtrada, com ataque macio"""
-    t = _t(d)
-    x = sum(2 * ((f * (1 + dt) * t + p) % 1) - 1 for dt, p in ((-0.003, 0.1), (0.0, 0.45), (0.0035, 0.8))) / 3
-    x = lp_fast(x, 900 + 1500 * forte)
-    return x * np.clip(t / 0.025, 0, 1) * np.clip((d - t) / 0.07, 0, 1) * (0.75 + 0.25 * np.exp(-t * 6))
-
-
-def musica_heroi(c, dur):
-    """tema original de super-herói: marcha rápida com metais, baixo galopando e caixa, sem parar"""
-    beat = 60 / c["bpm"]; bar = 4 * beat; n = int((dur + 3) * SR)
-    L = np.zeros(n); R = np.zeros(n); r = c["root"]
-
-    def add(x, t, g=1.0, pan=0.0):
-        a = int(t * SR)
-        if a < n:
-            m = min(len(x), n - a); L[a:a + m] += x[:m] * g * (1 - pan) * 0.7; R[a:a + m] += x[:m] * g * (1 + pan) * 0.7
-    # (nota em semitons, duração em tempos), 8 compassos
-    mel = [(0, 1.5), (7, .5), (7, 2), (9, .75), (7, .25), (5, 1), (4, 2), (5, 1.5), (9, .5), (12, 2), (11, 1), (9, 1), (7, 2),
-           (0, 1.5), (7, .5), (12, 2), (14, .75), (12, .25), (11, 1), (9, 2), (5, 1), (9, 1), (7, 1), (11, 1), (12, 3), (7, .5), (7, .5)]
-    ac = [(0, 4, 7), (-3, 0, 4), (5, 9, 12), (7, 11, 14), (0, 4, 7), (-3, 0, 4), (5, 7, 11), (0, 4, 7)]
-    rn = np.random.default_rng(5); caixa = hp_fast(rn.uniform(-1, 1, int(0.12 * SR)), 1500) * np.exp(-_t(0.12)[:int(0.12 * SR)] * 34)
-    for b in range(int(dur / bar) + 2):
-        t0 = b * bar; ch = ac[b % 8]
-        for k in range(8):
-            add(bass(mtof(r + ch[0] - 24 + (7 if k in (3, 7) else 0)), beat * 0.6), t0 + k * beat / 2, 0.42)
-        for k in range(4):
-            add(kick(), t0 + k * beat, 0.42 if k % 2 == 0 else 0.2); add(caixa, t0 + k * beat, 0.2 if k % 2 else 0.05, 0.15)
-        add(caixa, t0 + 3.5 * beat, 0.11, 0.15); add(caixa, t0 + 3.75 * beat, 0.11, 0.15)
-        for i, q in enumerate(ch):
-            for h in (0, 1.5, 3):
-                add(metal(mtof(r + q), beat * (1.3 if h < 3 else 0.8), 0.3), t0 + h * beat, 0.07, (i - 1) * 0.45)
-            add(pad(mtof(r + q + 12), bar + 0.2), t0, 0.05, (1 - i) * 0.4)
-    t = 0.0; i = 0
-    while t < dur:
-        q, d = mel[i % len(mel)]; add(metal(mtof(r + 12 + q), d * beat * 0.94, 0.9), t, 0.2, 0.1); add(metal(mtof(r + q), d * beat * 0.94, 0.4), t, 0.1, -0.15); t += d * beat; i += 1
-    st = np.stack([L, R], axis=1)[: int(dur * SR)]
-    f = int(min(1.0, dur / 6) * SR); st[-f:] *= np.linspace(1, 0.25, f)[:, None]
-    return (st * 0.15 / (np.sqrt((st ** 2).mean()) + 1e-9)).astype(np.float32)
-
-
 def music(chapter, dur, seed=0, variant=0):
     """Trilha instrumental leve e original para um capítulo, com 'dur' segundos."""
     c = CHAPTERS[chapter]
-    if c.get("tema") == "heroi":
-        return musica_heroi(c, dur)
     if c.get("tema"):
         return musica_tema(c, dur)
     rng = np.random.default_rng(1000 + chapter * 17 + seed)
@@ -635,7 +592,8 @@ def music(chapter, dur, seed=0, variant=0):
                 for i, m in enumerate(ch):
                     add(pluck(mtof(m), beat * 1.5, 0.3, seed=b * 10 + k * 3 + i), t0 + k * beat + i * 0.012, 0.13,
                         pan=(i - 1) * 0.35)
-            add(shaker(0.1), t0 + k * beat + beat / 2, 0.06 * c["energy"], pan=0.4)
+            if c.get("chocalho", True):
+                add(shaker(0.1), t0 + k * beat + beat / 2, 0.06 * c["energy"], pan=0.4)
             if k in (1, 3):
                 add(wood(), t0 + k * beat, 0.08 * c["energy"], pan=-0.3)
             if c["energy"] >= 0.8 and k in (0, 2):
@@ -657,9 +615,10 @@ def music(chapter, dur, seed=0, variant=0):
     st = np.stack([L, R], axis=1)[: int(dur * SR)]
     # fade in/out suaves
     f = int(min(1.5, dur / 4) * SR)
-    st[:f] *= np.linspace(0, 1, f)[:, None]
+    f0 = int(c.get("entrada", f / SR) * SR)
+    st[:f0] *= np.linspace(0, 1, f0)[:, None]
     st[-f:] *= np.linspace(1, 0, f)[:, None]
-    return st.astype(np.float32)
+    return (st * c.get("ganho", 1.0)).astype(np.float32)
 
 
 # ------------------------------------------------------------------ mixagem

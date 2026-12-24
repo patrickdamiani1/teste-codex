@@ -17,7 +17,7 @@ if "som" in args or not args:
     items, off = [], 0.0
     for fn in CENAS:
         S = fn()
-        items.append(dict(spec=fn.__name__, seq=S, offset=off, music_ch=9))     # tema do Super Tião, na prévia inteira
+        items.append(dict(spec=fn.__name__, seq=S, offset=off, music_ch=9))     # violãozinho animado, na prévia inteira
         off += S.duration
     audio.mix(items, off, out_full=B + "/e7_raw.wav", out_me=B + "/e7_me.wav")
     audio.loudnorm(B + "/e7_raw.wav", B + "/e7.wav")

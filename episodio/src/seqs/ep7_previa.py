@@ -79,7 +79,7 @@ def picada(k=1.0):
     for i in range(4):
         T.pose(V + 0.08 + i * 0.13, 0.13, "lin", facing=(-1 if i % 2 == 0 else 1))
     _heroi(T, F, 0.9); T.pose(F + 0.05, 1.2, "io", vento=0.45)
-    S.sfx(V, "whoosh_up", 0.7); S.sfx(F, "boom", 0.25); S.sfx(F + 0.03, "plim", 0.35)
+    S.sfx(V, "whoosh_up", 0.7); S.sfx(F, "boom", 0.25); S.sfx(F + 0.03, "pop", 0.4)
 
     def poder(cv, t):
         y = c.fl - 0.72 * u; x = c.x(X)
