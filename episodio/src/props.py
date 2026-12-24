@@ -922,8 +922,15 @@ def estante(c, u, st):
 
 
 def chinelo(c, u, st):
-    _f(c, ellipse_path(0, 0, u * 0.13, u * 0.045), "#FFC94A", u, band=False, k=0.8)
-    c.drawArc(skia.Rect.MakeLTRB(-u * 0.01, -u * 0.075, u * 0.1, u * 0.05), 180, 180, False, P_line(u * 0.03, "#E2433C"))
+    """chinelo de dedo, em pé, visto de cima: sola amarela e tiras vermelhas em V"""
+    p = skia.Path(); p.moveTo(0, u * 0.04)
+    p.cubicTo(-u * 0.1, u * 0.04, -u * 0.09, -u * 0.12, -u * 0.105, -u * 0.22)
+    p.cubicTo(-u * 0.13, -u * 0.4, u * 0.13, -u * 0.4, u * 0.105, -u * 0.22)
+    p.cubicTo(u * 0.09, -u * 0.12, u * 0.1, u * 0.04, 0, u * 0.04); p.close()
+    _f(c, p, "#FFC94A", u, band=False, k=0.8)
+    t = skia.Path(); t.moveTo(-u * 0.085, -u * 0.12); t.quadTo(-u * 0.07, -u * 0.22, 0, -u * 0.27); t.quadTo(u * 0.07, -u * 0.22, u * 0.085, -u * 0.12)
+    for cor, w in (("#2B1836", 0.05), ("#E2433C", 0.028)):
+        c.drawPath(t, skia.Paint(Color=C(cor), AntiAlias=True, Style=skia.Paint.kStroke_Style, StrokeWidth=u * w, StrokeCap=skia.Paint.kRound_Cap, StrokeJoin=skia.Paint.kRound_Join))
 
 
 def caderno(c, u, st):

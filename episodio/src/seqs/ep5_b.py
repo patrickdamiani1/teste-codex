@@ -180,7 +180,7 @@ def ideia(cv, tipo, u):
         for i in range(4):
             cv.save(); cv.translate((i % 2) * 14, 60 - i * 46); r = skia.Rect.MakeLTRB(-105, -19, 105, 19); cv.drawRoundRect(r, 6, 6, P_line(12)); cv.drawRoundRect(r, 6, 6, P_fill(("#E2574C", "#3E7FD0", "#FFC94A", "#3FB8AC")[i])); cv.restore()
     elif tipo == "chinelo":
-        cv.scale(1.9, 1.9); PR.chinelo(cv, u, {})
+        cv.scale(1.9, 1.9); cv.translate(0, u * 0.16); PR.chinelo(cv, u, {})
     else:
         cv.scale(0.42, 0.42); PR.barra(cv, u, {"feira": 1, "kg": 100.0, "font": FONT})
     cv.restore()
