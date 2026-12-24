@@ -443,6 +443,26 @@ def shaker(d):
     return hp_fast(noise(n, 21), 5000) * env_ad(n, 0.003, 0.03)
 
 
+def guizo(d=0.3, seed=0):
+    """sininhos de trenó: vários sinos bem agudos batendo quase juntos"""
+    t = _t(d); r = np.random.default_rng(seed); x = np.zeros(len(t))
+    for i in range(14):
+        f, a = r.uniform(3400, 8200), r.uniform(0, 0.025); q = np.clip(t - a, 0, None)
+        x += np.sin(2 * np.pi * f * q) * np.exp(-q * r.uniform(16, 34)) * (t > a) * r.uniform(0.4, 1)
+    return x / 5 * np.minimum(1, (d - t) / 0.02)
+
+
+def sfx_guizos():
+    """trenó passando: sininhos sacudindo"""
+    n = int(1.6 * SR); x = np.zeros(n)
+    for i in range(11):
+        g = guizo(0.4, i); a = int((0.02 + i * 0.13) * SR); m = min(len(g), n - a); x[a:a + m] += g[:m] * (1.0 if i % 2 == 0 else 0.6) * (1 - i / 14)
+    return x
+
+
+SFX["guizos"] = sfx_guizos
+
+
 def wood(d=0.1):
     t = _t(d)
     return np.sin(2 * np.pi * 1200 * t) * np.exp(-t * 60)
@@ -455,6 +475,8 @@ def kick(d=0.3):
 
 
 CHAPTERS = {
+    8: dict(root=67, bpm=126, prog=[0, 3, 4, 0], lead="bell", energy=0.7, minor=False, guizo=True, motif=[4, 5, 4, 2, 0, 2, 4, 7]),   # Natal
+    9: dict(root=65, bpm=76, prog=[0, 5, 3, 4], lead="bell", energy=0.25, minor=False, guizo=False, motif=[4, 2, 0, 2, 4, 5, 4, 2]),   # Natal, terno
     # tom (MIDI raiz), bpm, progressão (graus), instrumento principal, energia
     0: dict(root=60, bpm=108, prog=[0, 5, 3, 4], lead="mallet", energy=0.5, minor=False),
     1: dict(root=62, bpm=112, prog=[0, 3, 4, 0], lead="pluck", energy=0.6, minor=False),
@@ -495,6 +517,8 @@ def music(chapter, dur, seed=0, variant=0):
     # motivo melódico do capítulo (8 colcheias por compasso, repetido com variação)
     motif = [int(rng.choice([0, 1, 2, 2, 3, 4, 4, 5, 6, 7])) for _ in range(8)]
     rests = [rng.uniform() < 0.3 for _ in range(8)]
+    if c.get("motif"):
+        motif, rests = c["motif"], [False] * 3 + [True] + [False] * 3 + [True]
     nbars = int(dur / bar) + 2
     for b in range(nbars):
         t0 = b * bar
@@ -513,6 +537,8 @@ def music(chapter, dur, seed=0, variant=0):
                 for i, m in enumerate(ch):
                     add(pluck(mtof(m), beat * 1.5, 0.3, seed=b * 10 + k * 3 + i), t0 + k * beat + i * 0.012, 0.13,
                         pan=(i - 1) * 0.35)
+            if c.get("guizo"):
+                add(guizo(0.22), t0 + k * beat, 0.16, pan=0.3); add(guizo(0.16), t0 + k * beat + beat / 2, 0.09, pan=0.3)
             add(shaker(0.1), t0 + k * beat + beat / 2, 0.06 * c["energy"], pan=0.4)
             if k in (1, 3):
                 add(wood(), t0 + k * beat, 0.08 * c["energy"], pan=-0.3)

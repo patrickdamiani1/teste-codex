@@ -223,6 +223,15 @@ SPECS = {
         torso_w=(32, 27), hip_x=7, sh_x=11, arm=(12, 11), arm_w=8.4, leg=(10.5, 9.5), leg_w=10.5,
         sleeve="long", hair_style="curly", pencil=False,
     ),
+    # ---- EP06
+    "noel": dict(
+        name="Papai Noel", height_m=1.7, base="bia",
+        skin="#F6CDB3", hair="#FBF8F3", top="#DE3A33", bottom="#C42F2C", shoe="#5E4658",
+        cheek="#F0705F",
+        hip_y=-33, sh_y=-61, neck_y=-63, head_cy=-79, head_r=16.5,
+        torso_w=(46, 35), hip_x=9, sh_x=17, arm=(15, 13.5), arm_w=9.0, leg=(16.5, 15.5), leg_w=10.5,
+        sleeve="long", hair_style="gorro", pencil=False, papai=True, luva_cor="#2F8F5B", sobr="#B7AEC2",
+    ),
     "tiao_bebe": dict(
         name="Tião", height_m=0.62, base="tiao",
         skin="#F6CDB3", hair="#6B3F27", top="#CFEAF5", bottom="#CFEAF5", shoe="#F6CDB3",
@@ -240,7 +249,7 @@ DEFAULT_POSE = dict(
     mouth="smile", talk=0.0, vowel="a",
     ls=-6.0, le=12.0, rs=14.0, re=14.0, hand_l="open", hand_r="open",
     legs="stand", walk=0.0, lt=0.0, lk=0.0, rt=0.0, rk=0.0,
-    reach=1.0, outfit="casual", feet="shoe", cap=0.0, pencil=1.0, hair="normal", visible=1.0, lagrima=0.0, tempo=0.0,
+    reach=1.0, outfit="casual", feet="shoe", cap=0.0, pencil=1.0, hair="normal", visible=1.0, lagrima=0.0, tempo=0.0, gorro=0.0,
 )
 
 
@@ -427,6 +436,9 @@ class Rig:
                 # bermuda
                 mid = (Hp[0] + (K[0] - Hp[0]) * 0.75, Hp[1] + (K[1] - Hp[1]) * 0.75)
                 capsule(canvas, [Hp, mid], w * 1.25, shade(s["bottom"], 0.12 if back else 0), ls)
+        if s.get("papai"):                        # botas de cano alto
+            j = (K[0] + (A[0] - K[0]) * 0.42, K[1] + (A[1] - K[1]) * 0.42)
+            capsule(canvas, [j, A], w * 0.94, shade(s["shoe"], 0.12 if back else 0), ls)
         # pé
         feet = p["feet"]
         col = s["shoe"] if feet == "shoe" else ("#F6EEE2" if feet == "sock" else s["skin"])
@@ -495,6 +507,15 @@ class Rig:
             filled(canvas, band, s["bottom"], ls, outline=INN + 0.8, band=False)
             canvas.drawArc(skia.Rect.MakeLTRB(-5, sy - 2, 5, sy + 4), 10, 160, False, P_line(INN))
 
+        if s.get("papai"):                        # casaco do Papai Noel: pelo branco, cinto e fivela
+            canvas.save(); canvas.clipPath(path, doAntiAlias=True)
+            canvas.drawRect(skia.Rect.MakeLTRB(-1, sy - 4, 6, bot + 4), P_fill("#FBF8F3"))
+            canvas.drawLine(-1, sy, -1, bot, P_line(INN * 0.8)); canvas.drawLine(6, sy, 6, bot, P_line(INN * 0.8))
+            canvas.drawRect(skia.Rect.MakeLTRB(-wh, hy - 10.5, wh, hy - 4), P_fill("#4A3444"))
+            canvas.restore(); canvas.drawPath(path, P_line(OUT))
+            filled(canvas, rrect_path(-3.2, hy - 11.8, 8.2, hy - 2.8, 1.6), "#FFC94A", ls, outline=INN + 0.5, band=False)
+            canvas.drawRect(skia.Rect.MakeLTRB(-0.2, hy - 9, 5.2, hy - 5.6), P_fill("#4A3444"))
+            filled(canvas, rrect_path(-wh / 2 - 2.6, hy + 0.6, wh / 2 + 2.6, hy + 7.4, 3.3), "#FBF8F3", ls, outline=OUT - 0.6)
         if s.get("listra"):
             canvas.drawLine(0.5, sy + 1, 0.5, bot - 3, P_line(1.4, "#FBF8F3"))
         if s.get("apito"):
@@ -523,7 +544,9 @@ class Rig:
         for hs, fn in held:
             if hs == side:
                 fn(canvas)
-        self._hand(canvas, p["hand_" + side], shade(s["skin"], dk), ls)
+        self._hand(canvas, p["hand_" + side], shade(s.get("luva_cor", s["skin"]), dk), ls)
+        if s.get("papai"):
+            filled(canvas, rrect_path(-6.4, -5.2, 6.4, 0.4, 2.6), shade("#FBF8F3", dk), ls, outline=OUT - 0.7, band=False)
         canvas.restore()
 
     def _hand(self, canvas, shape, col, ls):
@@ -631,6 +654,12 @@ class Rig:
             bd.lineTo(r * 1.1, cy + r * 1.1); bd.lineTo(-r * 1.1, cy + r * 1.1); bd.close()
             canvas.drawPath(bd, P_fill(mix(s["skin"], s["hair"], 0.42)))
             canvas.restore()
+        if s.get("papai"):
+            barba = skia.Path()
+            for x, y, rr in ((-0.86, 0.22, 0.27), (-0.8, 0.55, 0.34), (-0.5, 0.95, 0.4), (0, 1.2, 0.46), (0.5, 0.95, 0.4), (0.8, 0.55, 0.34), (0.88, 0.22, 0.25), (0, 0.86, 0.52), (-0.4, 0.7, 0.4), (0.4, 0.7, 0.4)):
+                barba.addCircle(x * r + fx * (0.35 if abs(x) > 0.6 else 0.7), cy + y * r, rr * r)
+            barba = skia.Op(barba, skia.Path(), skia.PathOp.kUnion_PathOp) or barba
+            filled(canvas, barba, "#FBF8F3", ls, outline=OUT - 0.4)
         self._face(canvas, p, ls, fx, r, cy)
         self._hair_front(canvas, p, ls, fx, r, cy)
 
@@ -650,7 +679,7 @@ class Rig:
         sep = r * 0.36
         ey = cy - r * 0.08
         rx, ry = r * 0.25, r * 0.31
-        if self.base == "cida":
+        if self.base == "cida" or s.get("papai"):
             rx, ry = r * 0.2, r * 0.24
         gx, gy = p["gaze_x"], p["gaze_y"]
         lid = max(0.0, min(1.0, p["lid"]))
@@ -670,7 +699,7 @@ class Rig:
                 canvas.drawPath(pth, P_line(INN + 0.9))
                 by = ey - ry - r * 0.12 - p["brow"] * r * 0.14
                 canvas.save(); canvas.translate(cx, by); canvas.rotate(-p["brow_ang"] * sx)
-                canvas.drawLine(-erx * 0.85, 0, erx * 0.85, 0, P_line(r * 0.1, "#321A38" if self.base != "cida" else "#8C7F90"))
+                canvas.drawLine(-erx * 0.85, 0, erx * 0.85, 0, P_line(r * 0.1, s.get("sobr", "#321A38" if self.base != "cida" else "#8C7F90")))
                 canvas.restore()
                 if self.base == "cida" or s.get("oculos"):
                     canvas.drawCircle(cx, ey, erx * (1.55 if self.base == "cida" else 1.4), P_line(INN))
@@ -698,7 +727,7 @@ class Rig:
             by = ey - ry - r * 0.12 - p["brow"] * r * 0.14
             ang = -p["brow_ang"] * sx
             canvas.save(); canvas.translate(cx, by); canvas.rotate(ang)
-            col = "#321A38" if self.base != "cida" and not s.get("oculos") else "#8C7F90"
+            col = s.get("sobr", "#321A38" if self.base != "cida" and not s.get("oculos") else "#8C7F90")
             canvas.drawLine(-erx * 0.85, 0, erx * 0.85, 0, P_line(r * 0.1, col))
             canvas.restore()
             if self.base == "cida" or s.get("oculos"):
@@ -715,7 +744,15 @@ class Rig:
         npth = skia.Path(); npth.moveTo(nx - r * 0.05, cy + r * 0.12)
         npth.quadTo(nx + r * 0.13, cy + r * 0.2, nx - r * 0.02, cy + r * 0.28)
         canvas.drawPath(npth, P_line(INN, mix(s["skin"], "#321A38", 0.55)))
-        self._mouth(canvas, p, fx * 1.1, cy + r * 0.5, r)
+        self._mouth(canvas, p, fx * 1.1, cy + r * (0.72 if s.get("papai") else 0.5), r)
+        if s.get("papai"):                        # bigode e nariz redondo por cima
+            big = skia.Path()
+            for sx in (-1, 1):
+                for x, y, rr in ((0.14, 0.4, 0.15), (0.3, 0.43, 0.16), (0.46, 0.4, 0.12), (0.57, 0.33, 0.08)):
+                    big.addCircle(nx + sx * x * r, cy + y * r, rr * r)
+            big = skia.Op(big, skia.Path(), skia.PathOp.kUnion_PathOp) or big
+            filled(canvas, big, "#FBF8F3", ls, outline=INN + 0.4, band=False)
+            filled(canvas, ellipse_path(nx, cy + r * 0.22, r * 0.17, r * 0.14), "#F0907C", ls, outline=INN + 0.3, band=False)
 
     def _mouth(self, canvas, p, mx, my, r):
         talk = max(0.0, min(1.0, p["talk"]))
@@ -777,7 +814,22 @@ class Rig:
         else:  # neutral
             canvas.drawLine(mx - r * 0.14, my + r * 0.02, mx + r * 0.14, my + r * 0.02, lc)
 
+    def _gorro(self, canvas, p, ls, fx, r, cy):
+        """gorro de Natal com a ponta caída, que balança"""
+        b = math.sin(p["tempo"] * 3.1) * 0.07 * r + p["head_rot"] * 0.01 * r
+        q = skia.Path(); q.moveTo(-r * 0.98, cy - r * 0.5)
+        q.cubicTo(-r * 1.0, cy - r * 0.95, -r * 1.02, cy - r * 1.15, -r * 1.42 + b, cy - r * 0.98)
+        q.cubicTo(-r * 1.35 + b, cy - r * 1.75, r * 0.75, cy - r * 2.25, r * 1.0, cy - r * 0.5); q.close()
+        filled(canvas, q, "#DE3A33", ls)
+        filled(canvas, ellipse_path(-r * 1.42 + b, cy - r * 0.86, r * 0.27, r * 0.26), "#FBF8F3", ls, outline=OUT - 0.6)
+        filled(canvas, rrect_path(-r * 1.14 + fx * 0.15, cy - r * 0.84, r * 1.14 + fx * 0.15, cy - r * 0.42, r * 0.2), "#FBF8F3", ls, outline=OUT - 0.4)
+
     def _hair_front(self, canvas, p, ls, fx, r, cy):
+        self._cabelo(canvas, p, ls, fx, r, cy)
+        if self.s["hair_style"] == "gorro" or p["gorro"] > 0.5:
+            self._gorro(canvas, p, ls, fx, r, cy - (0.0 if self.s["hair_style"] == "gorro" else r * 0.22))
+
+    def _cabelo(self, canvas, p, ls, fx, r, cy):
         s = self.s
         st = s["hair_style"]
         if p["cap"] > 0.5:

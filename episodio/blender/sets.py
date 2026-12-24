@@ -1553,7 +1553,219 @@ def set_maternidade():
     return _fim_comodo("#FFF6E6")
 
 
+# ---------------------------------------------------------------- EP06: Natal com neve
+NEVE = "#F4F8FF"
+
+
+def _pinheiro(x, y, s=1.0, z0=0.0, neve=True, cor="#2F7D5B"):
+    cyl("pt", (x, y, z0 + 0.2 * s), 0.11 * s, 0.4 * s, "#7A4526", 0.01)
+    for i, (r, h, z) in enumerate(((0.78, 0.95, 0.75), (0.6, 0.85, 1.25), (0.4, 0.75, 1.72))):
+        cyl("pc", (x, y, z0 + z * s), r * s, h * s, cor, 0.02 * s, r2=0.05 * s)
+        if neve:
+            cyl("pn", (x, y, z0 + (z + h * 0.24) * s), r * 0.58 * s, h * 0.56 * s, NEVE, 0.03 * s, r2=0.03 * s)
+
+
+def _casa_neve(x, y, w, h, wall, porta, guirlanda=True, z0=0.0, chamine=1):
+    """casinha com telhado coberto de neve, chaminé, janelas acesas e guirlanda na porta"""
+    b = "#8A5230"; F = 2.4
+    box("nc", (x, y + F / 2, z0 + h / 2), (w, F, h), wall, 0.03)
+    for bx in (-w / 2 + 0.07, w / 2 - 0.07):
+        box("nv", (x + bx, y - 0.02, z0 + h / 2), (0.14, 0.08, h), b, 0.015)
+    box("nh", (x, y - 0.03, z0 + h - 0.05), (w, 0.08, 0.14), b, 0.015)
+    rh = w * 0.46
+    me = bpy.data.meshes.new("ng")
+    me.from_pydata([(-w / 2, 0, 0), (w / 2, 0, 0), (0, 0, rh), (-w / 2, F, 0), (w / 2, F, 0), (0, F, rh)], [], [(0, 1, 2), (3, 5, 4), (0, 2, 5, 3), (1, 4, 5, 2), (0, 3, 4, 1)])
+    ob = bpy.data.objects.new("ng", me); ob.location = (x, y, z0 + h); link(ob); ob.data.materials.append(mat(wall))
+    L = math.hypot(w / 2 + 0.32, rh + 0.32 * rh / (w / 2)); an = math.atan2(rh, w / 2)
+    for sx in (-1, 1):
+        for esp, dz, cor, ex in ((0.12, 0.0, b, 0.0), (0.24, 0.17, NEVE, 0.1)):
+            r = box("nt", (x + sx * (w / 4 + 0.08), y + F / 2 - 0.15, z0 + h + rh / 2 + 0.02 + dz), (L + ex, F + 0.5 + ex, esp), cor, 0.04 if esp < 0.2 else 0.11)
+            r.rotation_euler = (0, sx * an, 0)
+        for k in range(5):                    # pingentes de neve na beirada
+            t = (k + 0.7) / 5.4
+            sphere("npi", (x + sx * t * (w / 2 + 0.25), y - 0.46, z0 + h + rh * (1 - t) - 0.02 - t * 0.12), 0.1 + 0.03 * (k % 2), NEVE, scale=(1, 0.8, 1.35))
+    if chamine:
+        cx = x + chamine * w * 0.24; cz = z0 + h + rh * 0.62
+        box("nch", (cx, y + 0.75, cz + 0.42), (0.5, 0.5, 1.25), "#C25B45", 0.02)
+        for i in range(4):
+            box("nct", (cx + (0.1 if i % 2 else -0.1), y + 0.49, cz + 0.05 + i * 0.24), (0.22, 0.02, 0.1), "#D97A62", 0.01)
+        box("ncb", (cx, y + 0.75, cz + 1.08), (0.64, 0.64, 0.12), "#A94A38", 0.02); box("ncn", (cx, y + 0.75, cz + 1.18), (0.68, 0.68, 0.16), NEVE, 0.07)
+    dx = -w * 0.27
+    box("np", (x + dx, y - 0.05, z0 + 0.82), (0.66, 0.07, 1.64), porta, 0.03); sphere("npk", (x + dx + 0.22, y - 0.11, z0 + 0.78), 0.04, "yellow")
+    box("npd", (x + dx, y - 0.25, z0 + 0.05), (0.95, 0.5, 0.14), NEVE, 0.05)
+    if guirlanda:
+        for k in range(12):
+            a = k * math.pi / 6; sphere("ngu", (x + dx + 0.16 * math.cos(a), y - 0.12, z0 + 1.2 + 0.16 * math.sin(a)), 0.06, "#2F8F5B")
+            if k % 3 == 0:
+                sphere("ngb", (x + dx + 0.16 * math.cos(a), y - 0.18, z0 + 1.2 + 0.16 * math.sin(a)), 0.028, "#E2433C")
+        box("ngl", (x + dx, y - 0.17, z0 + 1.02), (0.14, 0.03, 0.08), "#E2433C", 0.02)
+    for wx in (w * 0.05, w * 0.33):
+        box("nj", (x + wx, y - 0.05, z0 + 1.2), (0.56, 0.05, 0.62), "#FFD27A", 0.02, emit=1.5)
+        for a, q in (((0, 0), (0.045, 0.04, 0.62)), ((0, 0), (0.56, 0.04, 0.045))):
+            box("njb", (x + wx, y - 0.09, z0 + 1.2), q, "white", 0)
+        for sx in (-0.31, 0.31):
+            box("njl", (x + wx + sx, y - 0.08, z0 + 1.2), (0.07, 0.07, 0.74), "white", 0.01)
+        box("njp", (x + wx, y - 0.14, z0 + 0.84), (0.78, 0.22, 0.13), NEVE, 0.05)
+    n = int(w / 0.24)
+    for k in range(n):                        # luzinhas no beiral
+        sphere("nlz", (x - w / 2 + (k + 0.5) * w / n, y - 0.14, z0 + h - 0.17 - 0.05 * (k % 2)), 0.05, ("#FF5A4A", "#FFD34F", "#58D68A", "#6FB8FF")[k % 4], emit=3.0)
+
+
+def _chao_neve(largura=60):
+    box("nchao", (0, 9, -0.05), (largura, 34, 0.1), NEVE, 0)
+    import random
+    r = random.Random(9)
+    for i in range(26):
+        x = r.uniform(-14, 14); y = r.uniform(1.6, 9)
+        sphere("nmo", (x, y, -0.16), r.uniform(0.6, 1.5), NEVE, scale=(1.3, 0.7, 0.28))
+
+
+def set_vila_neve():
+    """Rua da vila na noite de Natal: chão de neve, casas com chaminé, pinheiros e lampiões. Mais larga que a tela, para passear."""
+    global FILL
+    FILL = 150
+    reset(); set_world("#4A5AA8", 0.75)
+    bpy.context.scene.render.film_transparent = True
+    _chao_neve()
+    _casa_neve(-6.1, 4.6, 3.6, 2.1, "#F2C98C", "#C23B3B"); _casa_neve(-1.7, 5.4, 3.4, 2.3, "#E79B7E", "#2F7F8F", chamine=-1)
+    _casa_neve(2.7, 4.8, 3.6, 2.0, "#9CCBC0", "#C23B3B"); _casa_neve(7.0, 5.4, 3.4, 2.3, "#F0D9A8", "#3F6FB0", chamine=-1)
+    for x, y, q in ((-8.9, 4.4, 1.5), (-3.85, 6.6, 1.7), (0.5, 7.0, 1.6), (4.9, 6.8, 1.75), (9.5, 4.6, 1.5), (-10.5, 8, 2.2), (11, 8, 2.2)):
+        _pinheiro(x, y, q)
+    for x in (-3.9, 0.55, 4.95):              # lampiões
+        cyl("nlp", (x, 2.7, 1.2), 0.05, 2.4, "#3A3F58", 0); sphere("nlg", (x, 2.7, 2.5), 0.19, "#FFE1A0", emit=4); cyl("nlt", (x, 2.7, 2.71), 0.23, 0.13, NEVE, 0.03, r2=0.08)
+        cyl("nlm", (x, 2.7, 0.06), 0.24, 0.16, NEVE, 0.05, r2=0.1); point((x, 2.2, 2.4), 75, "#FFC885", 0.4)
+        box("nla", (x, 2.62, 2.12), (0.3, 0.05, 0.13), "#E2433C", 0.03)
+    for x, y in ((-6.0, 3.6), (-1.6, 4.4), (2.8, 3.8), (7.0, 4.4)):
+        point((x, y, 1.3), 45, "#FFB860", 0.2)
+    bx, by = -2.75, 2.2                       # boneco de neve
+    sphere("bn1", (bx, by, 0.36), 0.42, NEVE); sphere("bn2", (bx, by, 0.92), 0.3, NEVE); sphere("bn3", (bx, by, 1.34), 0.21, NEVE)
+    for dx in (-0.075, 0.075):
+        sphere("bno", (bx + dx, by - 0.19, 1.4), 0.028, "#321A38")
+    cyl("bnn", (bx, by - 0.28, 1.33), 0.04, 0.2, "#FF8A3C", 0, axis="Y", r2=0.004).rotation_euler = (math.pi / 2, 0, 0)
+    cyl("bnc", (bx, by, 1.12), 0.22, 0.1, "#E2433C", 0.03); box("bnd", (bx + 0.13, by - 0.22, 0.98), (0.1, 0.05, 0.26), "#E2433C", 0.02)
+    cyl("bnh", (bx, by, 1.52), 0.25, 0.04, "#3A3F58", 0.01); cyl("bnj", (bx, by, 1.66), 0.16, 0.27, "#3A3F58", 0.02)
+    for z in (0.82, 0.98):
+        sphere("bnb", (bx, by - 0.29, z), 0.03, "#321A38")
+    _varal(-8.5, -3.9, 3.2, 2.7, 22, 0.4); _varal(-3.9, 0.55, 2.65, 2.7, 20, 0.35); _varal(0.55, 4.95, 2.65, 2.7, 20, 0.35); _varal(4.95, 9.5, 2.65, 2.7, 20, 0.35)
+    sun((48, 0, -35), 0.75, "#AFC4FF")
+    cam = camera(width_m=12.0, dist=9.0, height=1.5, res=(RES, int(RES * 0.62)), shift_y=0.12)
+    anchor("floor_l", (-3.5, 0, 0.0)); anchor("floor_r", (3.5, 0, 0.0))
+    return cam, {}
+
+
+def set_ceu_neve():
+    """A cidade nevada vista do alto: telhados brancos, chaminés e pinheiros lá embaixo; o trenó passa por cima."""
+    global FILL
+    FILL = 120
+    reset(); set_world("#4A5AA8", 0.8)
+    bpy.context.scene.render.film_transparent = True
+    box("nchao", (0, 40, -6.6), (160, 110, 0.1), NEVE, 0)
+    import random
+    r = random.Random(12); cores = ("#F2C98C", "#E79B7E", "#9CCBC0", "#F0D9A8", "#D98C8C", "#B9C7E8")
+    k = 0
+    for y, passo, x0 in ((9, 5.4, -13.5), (15, 5.8, -17.5), (22, 6.6, -26), (31, 7.6, -34)):
+        x = x0
+        while x < -x0 + 1:
+            _casa_neve(x, y, r.uniform(3.2, 3.9), r.uniform(1.8, 2.4), cores[k % 6], ("#C23B3B", "#2F7F8F", "#3F6FB0")[k % 3], z0=-6.5, chamine=(-1, 1)[k % 2]); k += 1
+            _pinheiro(x + passo / 2, y + r.uniform(-1.5, 1.5), r.uniform(1.0, 1.5), z0=-6.5); x += passo
+    for x in range(-15, 16, 5):
+        point((x, 7.0, -3.5), 260, "#FFC070", 0.6); point((x + 2, 13.0, -3.0), 260, "#FFC070", 0.6)
+    for x in range(-60, 61, 11):
+        sphere("nmt", (x, 62, -8), 12, "#C9D6F2", scale=(1, 0.3, 0.72 + 0.2 * ((x // 11) % 2)))
+    sun((40, 0, -35), 0.9, "#B9CBFF")
+    return camera(width_m=12.0, dist=9.0, height=1.5, res=(RES, int(RES * 0.62)), tilt_deg=-9, shift_y=0.1), {}
+
+
+LAR = (-1.75, 0.92)                           # centro e frente da lareira da sala de Natal
+
+
+def set_sala_natal():
+    """Sala do Tião na noite de Natal: chaminé grande de tijolo, meias, pinheiro enfeitado, presentes e neve na janela."""
+    global FILL
+    FILL = 270
+    _comodo("#3F8F86", "#F3E3C6", ("#A9683A", "#9C5D31", "#B87645"), listras="#4A9C92")
+    B = 1.6; fx, fy = LAR
+    # lareira aberta (a boca tem fundo de verdade) e chaminé até o teto
+    tij = ("#C25B45", "#B5503C", "#CD6B52")
+    for sx in (-1, 1):
+        box("ll", (fx + sx * 0.78, 1.26, 0.62), (0.42, 0.7, 1.24), "#A94A38", 0.03)
+        for j in range(5):
+            box("lt", (fx + sx * 0.78 + (0.05 if j % 2 else -0.05), 0.9, 0.13 + j * 0.24), (0.3, 0.05, 0.2), tij[(j + (sx > 0)) % 3], 0.03)
+    box("ltop", (fx, 1.26, 1.12), (1.98, 0.7, 0.26), "#A94A38", 0.03)
+    for i in range(5):
+        box("lt", (fx - 0.78 + i * 0.39, 0.9, 1.12), (0.34, 0.05, 0.18), tij[i % 3], 0.03)
+    box("lfu", (fx, 1.5, 0.5), (1.2, 0.05, 1.0), "#4A2A34", 0); box("lch", (fx, 1.2, 0.02), (1.2, 0.8, 0.05), "#5B3A3E", 0)
+    box("lpi", (fx, 0.72, 0.03), (2.2, 0.42, 0.08), "#8F8790", 0.03)
+    box("lcm", (fx, 1.38, 1.98), (1.25, 0.5, 1.4), "#B5503C", 0.03)
+    for j in range(5):
+        for i in range(3):
+            box("lt", (fx - 0.4 + i * 0.4 + (0.08 if j % 2 else -0.05), 1.12, 1.5 + j * 0.23), (0.33, 0.04, 0.18), tij[(i + j) % 3], 0.03)
+    box("lco", (fx, 1.16, 1.3), (2.25, 0.8, 0.11), "#7A4526", 0.02)
+    for k in range(21):                       # festão com bolas na prateleira
+        t = k / 20; x = fx - 1.05 + 2.1 * t; z = 1.27 - 0.09 * abs(math.sin(t * math.pi * 3))
+        sphere("fe", (x, 0.74, z), 0.085, ("#2F8F5B", "#3AA36A")[k % 2])
+        if k % 3 == 1:
+            sphere("feb", (x, 0.66, z), 0.05, ("#FFD34F", "#E2433C")[k % 2], emit=0.6)
+    for i, c0 in enumerate(("#E2433C", "#3FA06A", "#E2433C")):          # meias
+        x = fx - 0.78 + i * 0.78
+        if i == 1:
+            continue
+        box("me", (x, 0.84, 0.93), (0.17, 0.09, 0.36), c0, 0.05); box("mp", (x + 0.07, 0.83, 0.74), (0.27, 0.1, 0.15), c0, 0.06); box("mb", (x, 0.83, 1.1), (0.21, 0.12, 0.1), "#FFFFFF", 0.04)
+    for x, h in ((-0.75, 0.24), (-0.55, 0.17), (0.6, 0.2)):
+        cyl("ve", (fx + x, 1.1, 1.36 + h / 2), 0.05, h, "#FFF6E0", 0.01); sphere("vf", (fx + x, 1.1, 1.4 + h), 0.035, "#FFC24A", scale=(0.7, 0.7, 1.5), emit=6)
+    # janela com noite e neve
+    wx = 0.35
+    _janela(wx, 1.65, 1.2, 1.0, ("#D9433C", "#FFF6DC"), ceu="#26337A", emit=0.5)
+    _tira("morro", "nuv")
+    for dx, q in ((-0.3, 0.42), (0.28, 0.36)):
+        sphere("jmo", (wx + dx * 1.2, B - 0.04, 1.65 - 0.52), q * 0.9, NEVE, scale=(1, 0.03, 0.5), emit=0.3)
+    box("jpt", (wx, B - 0.09, 1.09), (1.34, 0.2, 0.14), "white", 0.02)
+    import random
+    r = random.Random(2)
+    for k in range(26):
+        sphere("jne", (wx + r.uniform(-0.55, 0.55), B - 0.045, 1.65 + r.uniform(-0.3, 0.46)), r.uniform(0.01, 0.02), "#FFFFFF", emit=1.2)
+    # pinheiro de Natal
+    px, py = 2.35, 0.95
+    cyl("vaso", (px, py, 0.16), 0.24, 0.32, "#D9433C", 0.03, r2=0.29); cyl("tro", (px, py, 0.4), 0.08, 0.3, "#7A4526", 0)
+    niv = ((0.82, 0.8, 0.82), (0.66, 0.72, 1.25), (0.48, 0.64, 1.64), (0.3, 0.52, 1.98))
+    for q, h, z in niv:
+        cyl("pina", (px, py, z), q, h, "#2F8F5B", 0.03, r2=0.08)
+    for i, (q, h, z) in enumerate(niv):
+        n = (11, 9, 7, 5)[i]
+        for k in range(n):
+            a = math.pi + math.pi * (k + 0.5) / n
+            rr = q * 0.9; c0 = ("#FFD34F", "#E2433C", "#6FB8FF", "#FFF3C8")[(k + i) % 4]
+            sphere("bola", (px + rr * math.cos(a), py + rr * math.sin(a), z - h * 0.36), 0.055 if k % 2 else 0.035, c0, emit=0.5 if k % 2 else 4.0)
+    for k in range(5):
+        a = math.pi / 2 + k * math.tau / 5
+        r0 = cyl("est", (px + 0.09 * math.cos(a), py - 0.02, 2.33 + 0.09 * math.sin(a)), 0.055, 0.16, "#FFD34F", 0, r2=0.004, emit=1.5); r0.rotation_euler = (0, math.pi / 2 - a, 0)
+    sphere("estm", (px, py - 0.02, 2.33), 0.075, "#FFD34F", emit=1.5)
+    for x, y, w, h, c0, c1 in ((1.62, 0.75, 0.42, 0.34, "#E2433C", "#FFF3C8"), (3.05, 0.7, 0.46, 0.44, "#4F8FD0", "#FFD34F"), (3.45, 1.05, 0.36, 0.62, "#FFC94A", "#E2433C"), (1.98, 0.52, 0.3, 0.22, "#58B98A", "#FFFFFF")):
+        box("pr", (x, y, h / 2), (w, w * 0.8, h), c0, 0.02); box("prf", (x, y, h / 2), (w * 0.18, w * 0.8 + 0.02, h + 0.02), c1, 0.01)
+        for sx in (-1, 1):
+            sphere("prl", (x + sx * 0.07, y, h + 0.05), 0.07, c1, scale=(1.2, 0.6, 0.7))
+    # poltrona e quadro
+    ax = -3.55
+    box("pol", (ax, 0.95, 0.33), (0.8, 0.75, 0.36), "#D9433C", 0.1); box("pole", (ax, 1.25, 0.75), (0.8, 0.22, 0.95), "#D9433C", 0.13)
+    for sx in (-1, 1):
+        box("polb", (ax + sx * 0.42, 0.95, 0.45), (0.18, 0.8, 0.5), "#B8332E", 0.08)
+    box("alm", (ax, 0.98, 0.68), (0.38, 0.16, 0.36), "#FFF6E0", 0.08)
+    cyl("tap", (0.3, 0, 0.012), 1.6, 0.012, "#D9433C", 0); cyl("tap2", (0.3, 0, 0.017), 1.4, 0.012, "#FFF6DC", 0); cyl("tap3", (0.3, 0, 0.022), 1.2, 0.012, "#2F8F5B", 0)
+    for x in range(24):                       # pisca-pisca no alto da parede
+        sphere("pis", (-4.0 + x * 0.35, B - 0.14, 2.44 - 0.07 * (x % 2)), 0.045, ("#FF5A4A", "#FFD34F", "#58D68A", "#6FB8FF")[x % 4], emit=3.5)
+    point((px, 0.1, 1.2), 25, "#FFD08A", 0.3); point((fx, 0.4, 1.5), 14, "#FFC070", 0.3)
+    set_world("#FFE9CC", 0.6)
+    cam, l = _fim_comodo("#FFD49A")
+    for o in bpy.context.scene.objects:
+        if o.name.startswith("sun"):
+            o.data.energy = 0.5
+    for n, p in (("boca_e", (fx - 0.57, fy, 0.05)), ("boca_t", (fx + 0.57, fy, 0.99))):
+        anchor(n, p)
+    return cam, l
+
+
 SETS = {
+    "vila_neve": set_vila_neve, "ceu_neve": set_ceu_neve, "sala_natal": set_sala_natal,
     "maternidade": set_maternidade,
     "pista_avo": set_pista_avo, "casa_avo": set_casa_avo, "ringue_avo": set_ringue_avo, "academia_avo": set_academia_avo, "corredor_escola": set_corredor_escola,
     "vila_festa": set_vila_festa, "quintal": set_quintal, "sala_noite": set_sala_noite,
