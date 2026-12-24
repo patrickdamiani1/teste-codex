@@ -22,22 +22,22 @@ Capítulos:
 0:00 E se você fosse um cachorro?
 0:24 O céu caindo
 0:44 A turma do quintal
-1:41 A caixa do Seu Nilo
-2:27 O ano passado
-3:05 O plano
-3:39 Au, au
-4:11 Só um pra testar
-4:32 Do lado de lá
-5:03 A estrela
-5:32 Ouvido de cachorro
-6:16 Mais alto que o mundo
-6:55 O portão aberto
-7:37 A busca
-8:17 Bem baixinho
-9:04 Cinco minutos
-10:23 A virada das luzes
-11:18 O primeiro dia do ano
-11:57 O recado
+1:40 A caixa do Seu Nilo
+2:22 O ano passado
+2:59 O plano
+3:31 Au, au
+4:03 Só um pra testar
+4:23 Do lado de lá
+4:53 A estrela
+5:22 Ouvido de cachorro
+6:05 Mais alto que o mundo
+6:45 O portão aberto
+7:26 A busca
+8:04 Bem baixinho
+8:51 Cinco minutos
+10:03 A virada das luzes
+10:56 O primeiro dia do ano
+11:34 O recado
 
 Personagens: Tião, Bia, Dona Cida, Seu Nilo, Luciana, Lara, Davi, Joãozinho, Pipoca, Trovão, Sardinha, Zé Bico e Dona Lenta.
 Falas com a voz do criador do canal, gerada com IA. Alguns efeitos (fogos e cachorro) são gravações reais de domínio público. Música original.
