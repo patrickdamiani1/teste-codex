@@ -236,7 +236,7 @@ def build_teste(k=1.0):
     v0 = a; T.pose(a, 0, y=c.fl - 3.4 * u)
     for i in range(6):
         T.pose(a + i * 0.45, 0.45, "sine", tilt=8 if i % 2 else -8, ls=-95 if i % 2 else -55, rs=95 if i % 2 else 55)
-    B.pose(a, 0.1, x=c.x(-1.2)); a, b = c.diz(cam=None, cara="shout", gesto="offer", reage=False); c.plano(a - 0.1, -0.6, 1.7, 5.4)
+    B.pose(a, 0.1, x=c.x(-1.2)); a, b = c.diz(cam=None, cara="shout", gesto="offer", reage=False); c.plano(a - 0.1, -0.6, 1.4, 5.4)
     a, b = c.diz(cam=None, cara="shock", gesto=None, reage=False); c.plano(a - 0.1, 0.1, 3.75, 4.2); f = b + 0.1; t = v0; i = 0
     while t < f - 0.5:                                   # paira enquanto conversa
         T.pose(t, 0.45, "sine", y=c.fl - (3.49 if i % 2 else 3.35) * u); t += 0.45; i += 1
@@ -248,7 +248,7 @@ def build_teste(k=1.0):
     a, b = c.diz(cam=None, cara="joy", gesto=None); T.pose(a, 0.2, rs=95, re=0); alvo = c.st.at(-0.15, 2.35, 3.0); tiro = a + 0.55; c.plano(a - 0.15, -0.3, 1.45, 5.4); T.pose(tiro - 0.1, 0.1, rs=128, re=0); c.teia(T, tiro, b + 0.9, alvo, splash=0.42); T.jump(tiro + 0.5, h=0.12)
     a, b = c.diz(cam=None, cara="worried", gesto="offer"); g = b - 0.2; peito = lambda t: (B.get("x", t), B.get("y", t) - 0.95 * u); T.pose(g - 0.15, 0.12, rs=88, re=0); T.face(g, "joy"); c.teia(T, g, g + 0.7, peito); c.grudado(g + 0.16, 1e9, peito, 0.42, 0.62, z=1.2); B.pose(g + 0.16, 0.1, "out", ls=2, le=6, rs=-2, re=6, lean=-6); B.pose(g + 0.3, 0.3, lean=0); B.face(g + 0.16, "annoyed"); T.face(g + 0.4, "shock"); solto = [0]
     c.t = g + 0.9; a, b = c.diz(cam=(-0.5, 4.6), cara="worried", gesto="shrug", reage=False); it = [q for q in S.items if getattr(q, "z", None) == 1.2 and hasattr(q, "fn")][-1]; f0 = it.fn; ate = b + 0.2; it.fn = lambda cv, t: f0(cv, t) if t < ate else None; S.sfx(ate, "rip", 0.4); B.arms(ate, "relax", 0.2)
-    c.t = b + 0.45; a, b = c.diz(cam=(-0.4, 4.9), cara="grin", gesto="cheer"); a, b = c.diz(cam=(0.4, 3.9), cara="surprised", gesto="think"); a, b = c.diz(cam=(-0.4, 4.9), cara="smug", gesto="point"); a, b = c.diz(cam=(0.4, 4.0), cara="determined", gesto="fists"); a, b = c.diz(cam=(-0.4, 4.9), cara="smug", gesto=None); T.look(b - 0.6, gx=0, gy=0.8, head=8); T.face(b - 0.3, "surprised")
+    c.t = b + 0.45; a, b = c.diz(cam=(-0.4, 4.9), cara="grin", gesto="cheer"); a, b = c.diz(cam=(-0.4, 4.7), cara="surprised", gesto="think"); a, b = c.diz(cam=(-0.4, 4.9), cara="smug", gesto="point"); a, b = c.diz(cam=(-0.4, 4.7), cara="determined", gesto="fists"); a, b = c.diz(cam=(-0.4, 4.9), cara="smug", gesto=None); T.look(b - 0.6, gx=0, gy=0.8, head=8); T.face(b - 0.3, "surprised")
     return c.fecha_cena(0.7)
 
 
