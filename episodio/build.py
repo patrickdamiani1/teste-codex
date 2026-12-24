@@ -148,7 +148,7 @@ def _render_one(spec):
     return S.sid, f"renderizada em {time.time() - t:.0f}s", S.duration
 
 
-def render(only=None, until=None, workers=4):
+def render(only=None, until=None, workers=int(os.environ.get("WORKERS", 4))):
     items, total = plan(verbose=False)
     specs = [it["spec"] for it in items if (not only or it["seq"].sid in only)
              and (until is None or it["offset"] < until)]
