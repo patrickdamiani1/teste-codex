@@ -237,12 +237,13 @@ def build_caixa(k=1.0):
 def build_sala(k=1.0):
     c = Noite("ep4_05_sala", "sala_cida", 2, "O ano passado", k, ceu=False)
     S, u = c.S, c.u
-    A = c.ator("cida", 1.55, -1, 1.2, cara="happy")
-    T = c.ator("tiao", 0.35, 1, 1.4, cara="happy")
-    B = c.ator("bia", -2.2, 1, 1.3, cara="happy")
-    J = c.bicho("joaozinho", -1.0, 1, 1.6, "feliz", senta=1.0, abana=1.0)
+    A = c.ator("cida", 1.05, -1, 1.2, cara="happy")
+    T = c.ator("tiao", -0.15, 1, 1.4, cara="happy")
+    B = c.ator("bia", -2.45, 1, 1.3, cara="happy")
+    J = c.bicho("joaozinho", -1.3, 1, 1.6, "feliz", senta=1.0, abana=1.0)
 
-    c.roteiro("sala", [A, T, B, J], (-0.2, 6.0)); c.cam(0.0, 6.4, t=0, zoom=0.92)
+    c.roteiro("sala", [A, T, B, J], (-0.2, 6.0)); c.cam(0.6, 7.0, t=0, zoom=0.97)
+    inscreva(S, 0.35)     # Tião pequeno no canto direito; a câmera fica aberta até ele sair
     solta = [1e9]     # a toalha branca entre os dois
     def toalha(cv, t):
         x0, y0 = A.rig.hand_world(S._actor_pose(A, t), "r")
@@ -258,21 +259,21 @@ def build_sala(k=1.0):
         q.pose(-1, 0, rs=62, re=14, hand_r="grip")
     c.espera(0.4)
     c.diz(cam=None, gesto=None)
-    a, b = c.diz(gesto=None, cara="joy"); T.jump(a + 0.4, h=0.12)
-    f = B.walk(b - 0.4, c.x(-1.75), 1.0)
-    a, b = c.diz(cam=(-0.9, 4.2), cara="worried", gesto="offer")
+    a, b = c.diz(cam=None, gesto=None, cara="joy"); T.jump(a + 0.4, h=0.12)
+    f = B.walk(b - 0.4, c.x(-2.15), 0.7)
+    a, b = c.diz(cam=None, cara="worried", gesto="offer")
     J.face(b - 0.3, "surpreso"); J.pose(b - 0.3, 0.2, orelha=0.7)
-    a, b = c.diz(gesto=None, cara="neutral"); T.turn(a - 0.1, -1); solta[0] = a - 0.1; T.pose(a - 0.1, 0.2, rs=14, re=14)
+    a, b = c.diz(cam=(-0.5, 5.1), gesto=None, cara="neutral"); T.turn(a - 0.1, -1); solta[0] = a - 0.1; T.pose(a - 0.1, 0.2, rs=14, re=14)
     A.pose(a - 0.1, 0.2, rs=30, re=40)
     c.clima = "serio"
-    c.diz(cara="sad", gesto="offer"); J.pose(c.t - 0.5, 0.4, orelha=-0.5, abana=0.4)
-    c.diz(cara="sad", gesto=None)
-    a, b = c.diz(cam=(-0.2, 4.6), cara="smug", gesto="shrug")
+    c.diz(cam=None, cara="sad", gesto="offer"); J.pose(c.t - 0.5, 0.4, orelha=-0.5, abana=0.4)
+    c.diz(cam=(1.25, 3.6), cara="sad", gesto=None)
+    a, b = c.diz(cam=(-0.5, 5.0), cara="smug", gesto="shrug")
     J.face(b - 1.2, "triste"); J.pose(b - 1.2, 0.5, orelha=-1.0, abana=0.15)
-    c.diz(cam=(-1.0, 3.0))
+    c.diz(cam=(-1.2, 3.4))
     a, b = c.diz(cam=None, cara="triste"); J.pose(a, 0.3, head_rot=10)
     a, b = c.diz(cam=None); J.pose(a + 1.0, 1.0, abana=0.0, rabo=-1.0); J.pose(b - 1.4, 0.4, gaze_y=0.7, hy=3)
-    S.move(a, b - a, c.x(-1.0), c.fl - 0.52 * u, 2.1 * u, ease="lin")
+    S.move(a, b - a, c.x(-1.22), c.fl - 0.72 * u, 2.95 * u, ease="lin")
     return c.fecha_cena(0.9)
 
 

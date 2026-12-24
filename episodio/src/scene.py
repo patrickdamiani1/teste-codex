@@ -660,6 +660,9 @@ class Seq:
     # ---------------------------------------------- render
     def camera_at(self, t):
         cx, cy, w = self.cam.get("cx", t), self.cam.get("cy", t), self.cam.get("w", t)
+        for t0, t1, dx, f in getattr(self, "abre", ()):      # plano aberto para ninguém importante ficar cortado
+            if t0 <= t < t1:
+                cx, cy, w = cx + dx, cy - w * (f - 1) * 9 / 32, w * f
         cx, cy, w = self._clamp(cx, cy, w)
         if getattr(self, "keep_feet", True):
             cx, cy, w = self._keep_feet(t, cx, cy, w)

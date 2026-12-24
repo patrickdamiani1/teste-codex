@@ -175,7 +175,8 @@ class Noite(Cena):
     def fecha_cena(self, pad=0.3, fade=0.0):
         resto = list(self._falas)
         assert not resto, f"{self.S.sid}: faltou {resto}"
-        return self.fim(pad, fade)
+        S = self.fim(pad, fade); S.abre = abre_planos(S, self.st.ppm)
+        return S
 
     # ------------------------------------------------ peças do episódio
     def ondas(self, T, t, dur=0.9, cor="#FFD34F"):
@@ -290,3 +291,28 @@ def _lampiao(c, x, y, k, cor, rot=0.0, alfa=1.0):
     for s in (0.28, 1.5):
         c.drawLine(-k * 0.28, k * s, k * 0.28, k * s, P_line(k * 0.14, a=int(255 * alfa)))
     c.restore()
+
+
+def abre_planos(S, k, quem=("joaozinho", "bia")):
+    """Joãozinho e Bia nunca ficam cortados na borda: em cada plano, a câmera abre (até 1,5x) ou desliza o mínimo para caberem inteiros."""
+    alvos = [a for a in S.items if getattr(a, "kname", "") in quem]
+    cortes = sorted(set(S.cuts)) + [S.duration]; saida = []
+    for t0, t1 in zip(cortes, cortes[1:]):
+        ts = [t0 + 0.05 + i * 0.1 for i in range(int((t1 - t0) * 10))]; pede = []; ruim = 0
+        for t in ts:
+            cx, _, w = S.camera_at(t); l, r = cx - w / 2, cx + w / 2; L, R = l, r
+            if w < 2.2 * k:                       # close de emoção: fica como está
+                continue
+            for a in alvos:
+                x = a.get("x", t); m = (0.62 if a.kname == "joaozinho" else 0.42) * k
+                if abs(a.get("x", t + 0.1) - a.get("x", max(0, t - 0.1))) > 2 or x + m < l + 0.12 * k or x - m > r - 0.12 * k:
+                    continue                      # andando, ou fora do quadro
+                L, R = min(L, x - m), max(R, x + m)
+            ruim += (L < l - 0.03 * k) or (R > r + 0.03 * k); pede.append((cx, w, L, R))
+        if ruim < 4:
+            continue
+        dx = sum((L + R) / 2 - cx for cx, w, L, R in pede) / len(pede)
+        f = max(2 * max(cx + dx - L, R - cx - dx) / w for cx, w, L, R in pede)
+        if f <= 1.5:
+            saida.append((t0, t1, dx, max(1.0, f)))
+    return saida
