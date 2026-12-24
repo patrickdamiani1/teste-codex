@@ -3,7 +3,7 @@ import math
 import skia
 from rig import P_fill, P_line, C, bebe_colo, filled, capsule, ellipse_path
 from scene import FONT, W
-from seqs.ep2_base import Cena
+from seqs.ep5_base import Treino as Cena
 
 
 def idade(c, texto, t0=0.1, fim=1e9):
@@ -96,7 +96,7 @@ def alcanca(q, t, x, y):
     return dict(rs=melhor[1], re=melhor[2])
 
 
-def nasceu(k=1.0):
+def nasceu(k=1.0, mais=None):
     """1. nasce o Tião: do colo da mãe para o colo da avó"""
     c = Cena("ep5p_1_nasceu", "maternidade", 7, "Recém-nascido", k)
     S, u = c.S, c.u
@@ -118,14 +118,16 @@ def nasceu(k=1.0):
     B.passa(b - 0.25, V); M.pose(b + 0.25, 0.5, rs=16, re=30, ls=0, le=14)
     M.look(b + 0.3, gx=0.7, gy=0.0, head=0); V.look(b, gx=0.3, gy=0.9, head=10); V.face(b, "grin")
     c.t = b + 0.6
-    a, b = c.fala("vo", "Oi, meu amor. Vem com a vovó.")
+    a, b = c.fala("vo", "Oi, meu amor. Vem aqui com a sua vó.")
     B.a.pose(a + 0.5, 0.25, lid=0.0); B.a.face(a + 0.6, "happy"); B.a.look(a + 0.6, gx=0.5, gy=-0.5)
     B.bal.append((a + 0.3, 99))
     c.t = b + 0.15
+    if mais:
+        return mais(c, M, V, B)
     return c.fim(0.0)
 
 
-def carinho(k=1.0):
+def carinho(k=1.0, mais=None):
     """2. em casa: aperta o dedinho da avó, ganha a chupeta e dorme no balanço"""
     c = Cena("ep5p_2_carinho", "casa_avo", 7, "Só carinho", k)
     S, u = c.S, c.u
@@ -182,10 +184,12 @@ def carinho(k=1.0):
     B.a.auto_blink = False; B.a.pose(a + 1.1, 0.5, lid=1.0); V.face(a, "happy")
     V.pose(a, 0.8, "sine", lean=3); V.pose(a + 0.8, 0.8, "sine", lean=-3)
     c.t = b + 0.3
+    if mais:
+        return mais(c, V, B)
     return c.fim(0.0)
 
 
-def um_ano(k=1.0):
+def um_ano(k=1.0, mais=None):
     """3. um aninho: começa o treino. Primeiro ele erra, depois se adapta"""
     c = Cena("ep5p_3_um_ano", "ringue_avo", 2, "1 ano", k)
     S, u = c.S, c.u
@@ -233,6 +237,8 @@ def um_ano(k=1.0):
     a, b = c.fala("vo", "Isso, meu filho!")
     V.face(a, "joy"); V.jump(a, h=0.16); V.pose(a, 0.25, "back", rs=150, re=10, ls=-150, le=-10)
     c.t = b + 0.5
+    if mais:
+        return mais(c, V, T)
     return c.fim(0.0)
 
 
@@ -341,7 +347,7 @@ NOMES = ("Ana", "Pedro", "Júlia", "Lucas", "Bia")
 KGS = (200, 300, 500, 800, 1000)
 
 
-def inscritos(k=1.0):
+def inscritos(k=1.0, mais=None):
     """5. a avó cochicha para quem está assistindo: cada inscrito é mais peso na barra"""
     c = Cena("ep5p_5_inscritos", "academia_avo", 2, "Cada inscrito pesa", k)
     S, u = c.S, c.u
@@ -402,10 +408,12 @@ def inscritos(k=1.0):
     a, b = c.fala("vo", "Nada não, meu filho!")
     V.face(a, "joy"); V.pose(a, 0.2, "back", rs=25, re=85, ls=-25, le=95)
     c.t = b + 0.1
+    if mais:
+        return mais(c, T, V)
     return c.fim(0.0)
 
 
-def escola(k=1.0):
+def escola(k=1.0, mais=None):
     """6. dez anos: ele salva o Davi na escola"""
     c = Cena("ep5p_6_escola", "corredor_escola", 6, "10 anos", k)
     S, u = c.S, c.u
@@ -449,6 +457,8 @@ def escola(k=1.0):
     c.t = b
     a, b = c.fala("tiao", "Eu não sei!")
     T.face(a, "surprised"); T.pose(a, 0.25, "back", ls=-25, le=95, rs=25, re=85)
+    if mais:
+        return mais(c, T, D, L, V)
     # a avó espia da ponta do corredor, com o caderninho do treino
     c.t = b + 0.08
     V.key(b, 0, visible=1.0); V.pose(b, 0, x=c.x(2.35))

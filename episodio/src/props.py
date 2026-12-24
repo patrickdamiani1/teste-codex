@@ -904,6 +904,28 @@ def armario(c, u, st):
         c.drawCircle(x, -h * 0.5, u * 0.022, P_fill("#FBF8F3")); c.drawCircle(x, -h * 0.5, u * 0.022, P_line(lw(u, 0.5)))
 
 
+def estante(c, u, st):
+    """estante de pesos da avó; a origem é o canto direito da base (tomba para a direita)"""
+    w, h = u * 0.8, u * 1.75
+    c.translate(-w / 2, 0)
+    _f(c, rrect_path(-w / 2, -h, w / 2, 0, u * 0.03), "#5E331B", u)
+    _f(c, rrect_path(-w / 2 + u * 0.06, -h + u * 0.06, w / 2 - u * 0.06, -u * 0.06, u * 0.02), "#8A5230", u, band=False, k=0.6)
+    cores = ("#E2433C", "#FFC02E", "#3E7FD0", "#8A5BC0", "#3FB8AC", "#F08AA0")
+    for i in range(4):
+        y = -u * 0.12 - i * u * 0.41
+        for j in range(2):
+            x = (-0.17 + j * 0.34) * u; r = (0.135 - 0.012 * i) * u
+            c.drawLine(x - u * 0.1, y - r, x + u * 0.1, y - r, P_line(u * 0.05)); c.drawLine(x - u * 0.1, y - r, x + u * 0.1, y - r, P_line(u * 0.026, "#D9D3DC"))
+            for sx in (-1, 1):
+                _f(c, rrect_path(x + sx * u * 0.1 - u * 0.035, y - 2 * r, x + sx * u * 0.1 + u * 0.035, y, u * 0.02), cores[(i * 2 + j) % 6], u, band=False, k=0.7)
+        _f(c, rrect_path(-w / 2, y, w / 2, y + u * 0.06, u * 0.01), "#B06D42", u, band=False, k=0.8)
+
+
+def chinelo(c, u, st):
+    _f(c, ellipse_path(0, 0, u * 0.13, u * 0.045), "#FFC94A", u, band=False, k=0.8)
+    c.drawArc(skia.Rect.MakeLTRB(-u * 0.01, -u * 0.075, u * 0.1, u * 0.05), 180, 180, False, P_line(u * 0.03, "#E2433C"))
+
+
 def caderno(c, u, st):
     """caderninho de treino da avó"""
     _f(c, rrect_path(-u * 0.1, -u * 0.13, u * 0.1, u * 0.13, u * 0.015), "#E2433C", u, band=False)
@@ -915,7 +937,7 @@ def caderno(c, u, st):
 DRAW = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in (
     "lw", "C", "P_fill", "P_line", "filled", "capsule", "rrect_path", "ellipse_path", "shade", "light")}
 # tamanho aproximado (metros, meia-altura) para encostar no teto
-HALF_H = {"bolinha": 0.075, "chupeta": 0.05, "caderno": 0.13, "barra": 0.3, "armario": 0.0, "flor": 0.15, "mala": 0.45, "cartaz": 0.8, "onibus": 1.2, "onibus_fundo": 1.0, "bolo": 0.16, "aviao": 0.05, "relogio": 0.12, "dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
+HALF_H = {"estante": 0.0, "chinelo": 0.05, "bolinha": 0.075, "chupeta": 0.05, "caderno": 0.13, "barra": 0.3, "armario": 0.0, "flor": 0.15, "mala": 0.45, "cartaz": 0.8, "onibus": 1.2, "onibus_fundo": 1.0, "bolo": 0.16, "aviao": 0.05, "relogio": 0.12, "dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
           "flake": 0.02, "milk": 0.13, "toast": 0.1, "spoon": 0.05, "remote": 0.09, "cushion": 0.2, "sneaker": 0.06,
           "trash_bag": 0.2, "purse": 0.05, "ball": 0.11, "wrapper": 0.03, "cap": 0.06, "coin": 0.025,
           "orange": 0.05, "orange_bag": 0.15, "watermelon": 0.22, "star": 0.3, "elastic": 0.04, "pencil": 0.02,

@@ -207,6 +207,14 @@ SPECS = {
         torso_w=(23, 22), hip_x=5, sh_x=9, arm=(16, 15), arm_w=5.8, leg=(19.5, 18), leg_w=7.2,
         sleeve="long", hair_style="long", pencil=False,
     ),
+    "zefa": dict(                    # a avó quando era a Zefa Relâmpago
+        name="Zefa Relâmpago", height_m=1.5, base="bia",
+        skin="#F3C6AB", hair="#6B3F27", top="#E2433C", bottom="#FFC94A", shoe="#FBF8F3",
+        cheek="#F09A8C",
+        hip_y=-37, sh_y=-66, neck_y=-70, head_cy=-88, head_r=17,
+        torso_w=(25, 23), hip_x=5, sh_x=10, arm=(15.5, 15), arm_w=6.6, leg=(18.5, 17), leg_w=8,
+        sleeve="long", hair_style="long", pencil=False,
+    ),
     "tiao_um": dict(                 # um aninho: já em pé, com os cachos crescendo
         name="Tião", height_m=0.76, base="tiao",
         skin="#F6CDB3", hair="#6B3F27", top="#F07D6A", bottom="#2FAFA3", shoe="#FBF8F3",
