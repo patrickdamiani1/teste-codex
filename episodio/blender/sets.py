@@ -2065,7 +2065,76 @@ def set_sala_natal_manha():
     return bpy.context.scene.camera, {}
 
 
+def _predio(x, y, w, h, cor, moldura="#FBF6EC", vidro="#BFE6F5", topo="caixa", cols=None, loja=None):
+    """prédio de cidade com janelas em grade; loja: cor do toldo no térreo"""
+    d = 3.0
+    box("pr", (x, y + d / 2, h / 2), (w, d, h), cor, 0.05)
+    box("prt", (x, y + d / 2, h + 0.1), (w + 0.22, d + 0.22, 0.22), moldura, 0.04)
+    n = cols or max(2, int(w / 0.95)); z = 1.9 if loja else 0.95; k = 0
+    while z < h - 0.5:
+        for i in range(n):
+            wx = x - w / 2 + w * (i + 0.5) / n
+            box("prj", (wx, y - 0.02, z), (0.56, 0.05, 0.72), moldura, 0)
+            box("prv", (wx, y - 0.05, z), (0.44, 0.04, 0.6), "#FFE3A0" if (i * 7 + k * 5 + int(x * 3)) % 6 == 0 else vidro, 0, rough=0.25, emit=0.25)
+        z += 1.08; k += 1
+    if loja:
+        box("prl", (x, y - 0.03, 0.62), (w * 0.86, 0.06, 1.0), "#DDF3FA", 0.02, rough=0.2, emit=0.3)
+        for i in range(8):
+            q = box("prd", (x - w * 0.45 + w * 0.9 * (i + 0.5) / 8, y - 0.34, 1.3), (w * 0.9 / 8, 0.75, 0.06), loja if i % 2 else "#FFFFFF", 0.01)
+            q.rotation_euler = (math.radians(24), 0, 0)
+    if topo == "agua":
+        cyl("cxa", (x + w * 0.18, y + 1.2, h + 1.0), 0.5, 0.9, "#A8622F", 0.03); cyl("cxt", (x + w * 0.18, y + 1.2, h + 1.62), 0.58, 0.4, "#7A4526", 0.02, r2=0.05)
+        for sx in (-0.32, 0.32):
+            box("cxp", (x + w * 0.18 + sx, y + 1.0, h + 0.4), (0.07, 0.07, 0.7), "#5B3A2B", 0)
+    elif topo == "antena":
+        cyl("ant", (x, y + 1.2, h + 1.1), 0.05, 2.0, "#3A3F58", 0); sphere("anb", (x, y + 1.2, h + 2.15), 0.13, "#FF5A4A", emit=2)
+    else:
+        box("cxs", (x - w * 0.2, y + 1.3, h + 0.45), (w * 0.35, 1.0, 0.6), moldura, 0.04)
+
+
+def _carro(x, y, cor):
+    box("ca", (x, y, 0.5), (2.1, 0.95, 0.5), cor, 0.16); box("cb", (x - 0.08, y, 0.9), (1.25, 0.85, 0.46), cor, 0.16)
+    for dx in (-0.36, 0.22):
+        box("cj", (x + dx, y - 0.44, 0.92), (0.46, 0.03, 0.28), "#CDEBF5", 0.03, rough=0.2)
+    for dx in (-0.65, 0.65):
+        cyl("cr", (x + dx, y - 0.46, 0.25), 0.25, 0.14, "#2B2A3A", 0.03, axis="Y"); cyl("cc", (x + dx, y - 0.54, 0.25), 0.11, 0.04, "#E9E4EC", 0.01, axis="Y")
+    sphere("cf", (x + 1.03, y - 0.28, 0.52), 0.09, "#FFF3B0", emit=1.2)
+
+
+def set_cidade():
+    """Avenida colorida no meio da cidade, com prédios altos; larga, para caber um monstro gigante. Céu recortado."""
+    global FILL
+    FILL = 420
+    reset(); set_world("#BFE3F7", 0.95)
+    bpy.context.scene.render.film_transparent = True
+    box("rua", (0, -2.0, -0.05), (70, 9.4, 0.1), "#6E6A86", 0)
+    for i in range(-12, 13):
+        box("fx", (i * 2.4, -1.7, 0.004), (1.3, 0.16, 0.012), "#FFF3C8", 0)
+    box("mf", (0, 2.72, 0.05), (70, 0.16, 0.16), "#FBF6EC", 0.02); box("cal", (0, 4.4, 0.03), (70, 3.3, 0.14), "#D9CFE0", 0.01)
+    for i in range(-14, 15):
+        box("clj", (i * 1.6, 4.4, 0.102), (0.03, 3.3, 0.004), "#BDB2C8", 0)
+    P = ((-10.2, 6.0, 3.6, 7.4, "#F2A65A", "agua", "#3FB8AC"), (-6.4, 6.3, 3.3, 5.0, "#5FB7D4", "caixa", "#E2433C"), (-2.9, 6.0, 3.1, 8.2, "#E9796B", "antena", "#FFC94A"),
+         (0.5, 6.4, 3.0, 4.2, "#FFD071", "caixa", "#6B5B95"), (3.9, 6.0, 3.3, 7.0, "#7FC8A9", "agua", "#E2433C"), (7.4, 6.3, 3.2, 5.4, "#B99BDD", "caixa", "#3E7FD0"), (11.0, 6.0, 3.6, 8.0, "#F08FA6", "antena", "#FFC94A"))
+    for x, y, w, h, c, t, l in P:
+        _predio(x, y, w, h, c, topo=t, loja=l)
+    for x, h, c in ((-13, 13, "#9DB4DE"), (-8.6, 10.5, "#A9C3E8"), (-4.2, 14, "#93A9D8"), (0.6, 11, "#B4C6EC"), (5.2, 13.5, "#9DB4DE"), (9.6, 10.8, "#A9C3E8"), (14, 13.5, "#93A9D8")):
+        _predio(x, 15, 3.8, h, c, moldura="#C9D8F4", vidro="#D9ECFA")
+    for x in (-8.2, -4.7, 2.2, 5.7, 9.2):
+        cyl("av", (x, 3.7, 0.55), 0.09, 1.0, "#8A5230", 0.01)
+        for dx, z, r in ((0, 1.65, 0.62), (-0.36, 1.35, 0.44), (0.36, 1.35, 0.44)):
+            sphere("avf", (x + dx, 3.7, z), r, "#54B36A")
+    for x in (-6.5, 0.4, 7.5):
+        cyl("ps", (x, 3.0, 1.75), 0.055, 3.5, "#3A3F58", 0); sphere("pg", (x, 3.0, 3.55), 0.2, "#FFF3C8", emit=1.5)
+    _carro(-9.4, 2.0, "#E2433C"); _carro(8.9, 2.0, "#FFC94A")
+    cyl("hi", (-1.6, 3.0, 0.42), 0.14, 0.62, "#E2433C", 0.03); sphere("hj", (-1.6, 3.0, 0.76), 0.15, "#E2433C")
+    sun((46, 0, -38), 3.0, "#FFF0D2")
+    cam = camera(width_m=14.0, dist=11.0, height=1.9, res=(RES, int(RES * 0.72)), shift_y=0.14)
+    anchor("floor_l", (-3.5, 0, 0.0)); anchor("floor_r", (3.5, 0, 0.0))
+    return cam, {}
+
+
 SETS = {
+    "cidade": set_cidade,
     "sala_nilo_natal": set_sala_nilo_natal, "quarto_davi_natal": set_quarto_davi_natal, "casa_amarela": set_casa_amarela, "casa_vermelha": set_casa_vermelha,
     "casa_verde": set_casa_verde, "telhado_neve": set_telhado_neve, "sala_natal_manha": set_sala_natal_manha,
     "vila_neve": set_vila_neve, "ceu_neve": set_ceu_neve, "sala_natal": set_sala_natal, "fabrica_natal": set_fabrica_natal,

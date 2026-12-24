@@ -263,7 +263,7 @@ DEFAULT_POSE = dict(
     mouth="smile", talk=0.0, vowel="a",
     ls=-6.0, le=12.0, rs=14.0, re=14.0, hand_l="open", hand_r="open",
     legs="stand", walk=0.0, lt=0.0, lk=0.0, rt=0.0, rk=0.0,
-    reach=1.0, outfit="casual", feet="shoe", cap=0.0, pencil=1.0, hair="normal", visible=1.0, lagrima=0.0, tempo=0.0, gorro=0.0,
+    reach=1.0, outfit="casual", feet="shoe", cap=0.0, pencil=1.0, hair="normal", visible=1.0, lagrima=0.0, tempo=0.0, gorro=0.0, heroi=0.0, vento=0.35,
 )
 
 
@@ -283,6 +283,18 @@ def bebe_colo(canvas, rig, x, y, ang, unit, p, mao=None, braco=None, manta="#CFE
         capsule_px = [((ox) / unit, (oy) / unit), (braco[0] / unit, braco[1] / unit)]
         canvas.save(); canvas.scale(unit, unit); capsule(canvas, capsule_px, 7.5, manta, 1)
         filled(canvas, ellipse_path(braco[0] / unit, braco[1] / unit, 4.8, 4.6), s["skin"], 1, outline=OUT - 0.6, band=False); canvas.restore()
+
+
+HEROI = dict(roupa="#E2332F", capa="#FFC42E", bota="#FFC42E")       # o uniforme do Super Tião
+
+
+def aranha(canvas, x, y, k=1.0, cor="#321A38"):
+    """aranhinha do uniforme"""
+    canvas.save(); canvas.translate(x, y); canvas.scale(k, k)
+    for sx in (-1, 1):
+        for (x1, y1), (x2, y2) in (((4.4, -4.2), (6.0, -7.6)), ((5.4, -1.4), (8.2, -2.6)), ((5.4, 1.4), (8.0, 3.4)), ((4.2, 3.8), (5.6, 7.4))):
+            q = skia.Path(); q.moveTo(0, 0); q.lineTo(sx * x1, y1); q.lineTo(sx * x2, y2); canvas.drawPath(q, P_line(1.25, cor))
+    canvas.drawOval(skia.Rect.MakeLTRB(-2.7, -0.8, 2.7, 5.4), P_fill(cor)); canvas.drawCircle(0, -2.3, 2.1, P_fill(cor)); canvas.restore()
 
 
 def _dir(a):
@@ -384,6 +396,8 @@ class Rig:
             canvas.drawOval(skia.Rect.MakeXYWH(p["x"] - w / 2, shadow_y - w * 0.09, w, w * 0.18),
                             P_fill("#321A38", int(60 * k)))
         held = held or []
+        if p["heroi"] > 0.5:
+            canvas.save(); canvas.concat(Mb); self._capa(canvas, p, ls); canvas.restore()
         canvas.save()
         canvas.concat(M0)
         if p["legs"] != "hidden":
@@ -432,11 +446,47 @@ class Rig:
             self._arm(canvas, p, "r", ls, held)
             canvas.restore()
 
+    # super-herói: capa e máscara
+    def _capa(self, canvas, p, ls):
+        """capa presa nos ombros; 'vento' de 0 (caída) a 1 (esticada para trás)"""
+        s = self.s; sy = s["sh_y"]; v = p["vento"]; t = p["tempo"]; L = -s["hip_y"] - sy - 24 + 4 * v
+        a = math.radians(8 + 74 * v); on = lambda k: (1.5 + 3.5 * v) * math.sin(t * (4 + 6 * v) + k)
+        dx, dy = -math.sin(a), math.cos(a); nx, ny = -dy, dx
+        wo = s["torso_w"][1] * 0.5; larg = 15 + 3 * v
+        P = lambda q, w, k: (dx * L * q + nx * (w + on(k) * q), sy + 2 + dy * L * q + ny * (w + on(k) * q))
+        q = skia.Path(); q.moveTo(-wo, sy + 1)
+        q.cubicTo(*P(0.35, larg * 0.75, 0.4), *P(0.7, larg * 0.95, 1.2), *P(1.0, larg, 2.0))
+        for i in range(3):                        # barra ondulada
+            u0, u1 = larg - 2 * larg * (i + 0.5) / 3, larg - 2 * larg * (i + 1) / 3
+            q.quadTo(*P(1.08, u0, 2.4 + i), *P(1.0, u1, 2.8 + i))
+        q.cubicTo(*P(0.7, -larg * 0.95, 2.6), *P(0.35, -larg * 0.7, 1.4), wo, sy + 1); q.close()
+        filled(canvas, q, HEROI["capa"], ls)
+        for w in (-0.35, 0.3):
+            z = skia.Path(); z.moveTo(*P(0.3, larg * w * 0.8, 1.0)); z.quadTo(*P(0.6, larg * w, 1.6), *P(0.92, larg * w * 1.1, 2.4)); canvas.drawPath(z, P_line(INN, shade(HEROI["capa"], 0.3)))
+
+    def _mascara(self, canvas, p, ls, fx, r, cy):
+        """máscara de carnaval, vermelha, em volta dos olhos"""
+        sep, ey = r * 0.36, cy - r * 0.08
+        q = skia.Path(); x0 = fx - r * 0.74; x1 = fx + r * 0.74
+        q.moveTo(x0 - r * 0.16, ey - r * 0.52)    # pontinha de cima
+        q.quadTo(fx - sep, ey - r * 0.56, fx, ey - r * 0.3); q.quadTo(fx + sep, ey - r * 0.56, x1 + r * 0.16, ey - r * 0.52)
+        q.cubicTo(x1 + r * 0.14, ey + r * 0.1, fx + sep * 1.4, ey + r * 0.56, fx + sep * 0.8, ey + r * 0.42); q.quadTo(fx + sep * 0.3, ey + r * 0.3, fx, ey + r * 0.14)
+        q.quadTo(fx - sep * 0.3, ey + r * 0.3, fx - sep * 0.8, ey + r * 0.42); q.cubicTo(fx - sep * 1.4, ey + r * 0.56, x0 - r * 0.14, ey + r * 0.1, x0 - r * 0.16, ey - r * 0.52); q.close()
+        canvas.save(); canvas.clipPath(ellipse_path(0, cy, r * 1.0, r * 0.96), doAntiAlias=True)
+        filled(canvas, q, HEROI["roupa"], ls, outline=OUT - 0.6, band=False); canvas.restore()
+
     # pernas
     def _leg(self, canvas, p, side, ls, back=False):
         s = self.s
         Hp, K, A = self.leg_points(p, side)
         w = s["leg_w"]
+        if p["heroi"] > 0.5:                      # calça vermelha e bota amarela de super-herói
+            dk = 0.12 if back else 0
+            capsule(canvas, [Hp, K, A], w * 0.98, shade(HEROI["roupa"], dk), ls)
+            j = (K[0] + (A[0] - K[0]) * 0.35, K[1] + (A[1] - K[1]) * 0.35)
+            capsule(canvas, [j, A], w * 1.06, shade(HEROI["bota"], dk), ls)
+            filled(canvas, rrect_path(A[0] - 3.4, A[1] - 3.6, A[0] + 9.8, A[1] + 2.4, 3.2), shade(HEROI["bota"], dk), ls, band=False)
+            return
         legc = s["skin"]
         if self.base == "bia":
             capsule(canvas, [Hp, K, A], w, shade(s["bottom"], 0.12 if back else 0), ls)
@@ -501,6 +551,15 @@ class Rig:
         col = s["top"]
         if self.base == "tiao" and p["outfit"] == "pajama":
             col = s["pajama"]
+        if p["heroi"] > 0.5:                      # roupa vermelha, cinto e a aranhinha no meio
+            filled(canvas, path, HEROI["roupa"], ls)
+            canvas.save(); canvas.clipPath(path, doAntiAlias=True)
+            canvas.drawRect(skia.Rect.MakeLTRB(-wh, bot - 6.0, wh, bot - 1.4), P_fill(HEROI["bota"])); canvas.drawLine(-wh, bot - 6.0, wh, bot - 6.0, P_line(INN * 0.8)); canvas.drawLine(-wh, bot - 1.4, wh, bot - 1.4, P_line(INN * 0.8))
+            canvas.restore(); canvas.drawPath(path, P_line(OUT))
+            aranha(canvas, 1.2, sy + 11.6, 1.0)
+            q = skia.Path(); q.moveTo(-ws / 2 + 0.5, sy + 0.5); q.quadTo(0, sy + 7.5, ws / 2 - 0.5, sy + 0.5)   # gola da capa
+            canvas.drawPath(q, P_line(5.2)); canvas.drawPath(q, P_line(2.8, HEROI["capa"]))
+            return
         filled(canvas, path, col, ls)
         if self.base == "tiao":
             if p["outfit"] == "pajama":
@@ -545,6 +604,8 @@ class Rig:
         top = s["top"]
         if self.base == "tiao" and p["outfit"] == "pajama":
             top = s["pajama"]
+        if p["heroi"] > 0.5:
+            top = HEROI["roupa"]
         dk = 0.12 if back else 0.0
         if s["sleeve"] == "long":
             capsule(canvas, [S, E, W], w, shade(top, dk), ls)
@@ -682,6 +743,8 @@ class Rig:
                 barba.addCircle(x * r + fx * (0.35 if abs(x) > 0.6 else 0.7), cy + y * r, rr * r)
             barba = skia.Op(barba, skia.Path(), skia.PathOp.kUnion_PathOp) or barba
             filled(canvas, barba, "#FBF8F3", ls, outline=OUT - 0.4)
+        if p["heroi"] > 0.5:
+            self._mascara(canvas, p, ls, fx, r, cy)
         self._face(canvas, p, ls, fx, r, cy)
         self._hair_front(canvas, p, ls, fx, r, cy)
 

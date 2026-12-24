@@ -9,6 +9,7 @@ CORES = ("#FFD34F", "#FF6F7D", "#6FE3D2", "#B59CFF", "#FF9F5A", "#8FD3FF")
 CEUS = {"noite": (("#131741", "#2A2F72", "#5A4C98"), None),
         "tarde": (("#5B6BB5", "#F08A78", "#FFD08A"), (1.32, 1.14, 1.0)),
         "anoitecer": (("#2B2F78", "#8A5AA8", "#F09A7A"), (1.12, 1.02, 1.05)),
+        "dia": (("#3FA9F0", "#8FD6FA", "#E6F7FF"), (1.0, 1.0, 1.0)),
         "manha": (("#5DB9F2", "#A8DDFA", "#FFF0CE"), (1.55, 1.5, 1.25))}
 CLIMA = {  # (pergunta, exclamação, normal) para gente e para bicho
     "alegre": (("happy", "grin", "happy"), ("surpreso", "alegre", "feliz")),
