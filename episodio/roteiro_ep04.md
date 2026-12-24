@@ -11,6 +11,7 @@ Episódio animado em 2D · português brasileiro · 10 a 15 minutos · **só a p
 - O Joãozinho fala, e os outros bichos também.
 - Mais bichos (cachorros, gata, pássaro e outros) e mais humanos, com o Tião dentro da história.
 - Todas as vozes são a voz do dono do canal, cada personagem num tom. **O Tião e o narrador ficam com a voz normal**, sem mudança.
+- Risadas: as das crianças como a risada do dono do canal (no EP03 soaram adultas); as dos adultos, mais graves. Sempre humanas, nunca robóticas. Pedida a ele uma gravação de uns 10 s rindo.
 - No episódio completo: o Tião pequeno dando soco no like e no inscrever-se (não entra na prévia).
 
 **Turma:** Joãozinho (vira-lata caramelo), Pipoca (cachorrinha branca), Trovão (cachorrão que tem medo de trovão), Sardinha (gata), Zé Bico (bem-te-vi), Dona Lenta (tartaruga) · Tião, Bia, Dona Cida, Seu Nilo (vizinho que solta os fogos), Luciana e Lara.
