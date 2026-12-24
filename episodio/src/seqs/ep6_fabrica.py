@@ -46,7 +46,7 @@ def escondido(k=1.0):
     fundo, alto = c.fl + 0.62 * u, c.fl - 0.12 * u
     T.pose(-1, 0, y=fundo); T.pose(0.2, 0.28, "back", y=alto); T.look(0.5, gx=0.9, gy=0); T.look(0.95, gx=-0.9, gy=0); T.face(1.2, "grin"); T.look(1.25, gx=0.5, gy=0)
     T.pose(1.6, 0.16, "in", y=fundo); S.sfx(0.2, "pop", 0.6); S.sfx(1.6, "fof", 0.6)
-    N.look(1.6, gx=-0.9, gy=0.1, head=-4); N.face(1.65, "surprised"); S.sfx(0.0, "guizos", 0.35)
+    N.look(1.6, gx=-0.9, gy=0.1, head=-4); N.face(1.65, "surprised")
     des = T.rig.draw
 
     def segue(cv, p, **kw):

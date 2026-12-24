@@ -45,7 +45,6 @@ def chegada(k=1.0):
         v = t / D
         return c.x(-7.2 + 11.6 * v), c.fl - (3.0 + 0.45 * math.sin(v * 2.6)) * u, -7 * math.cos(v * 2.6)
     Treno(c, onde, gente=(("noel", 0.1),), z=-20, scale=0.6)
-    S.sfx(0.3, "guizos", 0.55); S.sfx(1.6, "guizos", 0.4)
     c.S.cut(0, c.x(-0.9), c.fl - 2.15 * u, 9.6 * u); c.S.move(0.05, D - 0.1, c.x(0.1), c.fl - 2.15 * u, 9.0 * u, ease="lin")
     c.t = b
     c.S.end(0.1); return S
@@ -88,7 +87,6 @@ def chamine(k=1.0):
     F.pose(-1, 0, y=c.fl - 0.35 * u, lt=78, lk=0, rt=88, rk=0, ls=-120, rs=120); F.pose(q + 0.02, 0.3, "in", y=y_s, lt=86, lk=4, rt=90, rk=4)
     F.pose(q + 0.32, 0.08, "out", squash=0.86); F.pose(q + 0.4, 0.3, "back", squash=1.0, ls=-70, le=-15, rs=70, re=25); F.face(q + 0.5, "grin")
     T.pose(q, 0.35, "out", x=c.x(0.75), rs=100, ls=-100, re=20, le=-20, lean=-10); T.pose(q + 0.38, 0.3, "back", lean=0, rs=30, ls=-30, re=20, le=-10); T.face(q, "shock"); T.face(q + 0.55, "joy"); T.pose(q, 0, hand_l="open", hand_r="open")
-    S.sfx(q + 0.5, "guizos", 0.35)
     c.t = q + 0.75
     c._fecha(c.t); S.end(0.0); return S
 
@@ -156,7 +154,7 @@ def voando(k=1.0):
     R = Treno(c, onde, gente=(("noel", 0.42), ("tiao", -0.36)), z=1.0, scale=0.95); N, T = R.g["noel"], R.g["tiao"]
     T.pose(-1, 0, gorro=1.0); N.face(-1, "grin"); T.face(-1, "surprised")
     N.pose(-1, 0, rs=62, re=30, ls=30, le=60, hand_r="fist"); T.pose(-1, 0, rs=70, re=10, ls=-20, le=10)
-    S.sfx(0.0, "whoosh_up", 0.6); S.sfx(0.2, "guizos", 0.45); 
+    S.sfx(0.0, "whoosh_up", 0.6)
     c.t = 0.3
     a, b = c.fala("tiao", "A gente tá voando!")
     T.face(a - 0.1, "joy"); T.pose(a - 0.1, 0.2, "back", rs=150, re=12, ls=-150, le=-12); S.sfx(b, "whoosh_down", 0.4)
@@ -167,7 +165,7 @@ def voando(k=1.0):
 
 def presente_final(k=1.0):
     """6. o saco vazio... e a última caixinha"""
-    c = Noite("ep6p_6_presente", "vila_neve", 9, "A última caixinha", k); S, u = c.S, c.u
+    c = Noite("ep6p_6_presente", "vila_neve", 8, "A última caixinha", k); S, u = c.S, c.u
     neve(S, 140, 10, 7); lua(c, 3.0, 4.6, 0.45)
     N = c.ator("noel", -0.95, 1, 1.0, cara="sad"); T = c.ator("tiao", 0.75, 1, 1.2, cara="sad", pencil=0.0, gorro=1.0); T.look(0, gx=0.2, gy=0.9, head=12)
     S.custom(lambda cv, t: (cv.save(), cv.translate(c.x(1.75), c.fl), cv.scale(M * u, M * u), saco(cv, 0, 0, 0.0), cv.restore()), z=0.9)
@@ -182,7 +180,7 @@ def presente_final(k=1.0):
         x, y = N.rig.hand_world(S._actor_pose(N, t), "r"); e = min(1.0, (t - q) / 0.3)
         brilho(cv, x + 0.06 * u, y - 0.14 * u, 0.62 * u, t, e)
         cv.save(); cv.translate(x + 0.06 * u, y + 0.02 * u); cv.scale(M * u * e, M * u * e); presente(cv, 0, 0, 21, 17, "#3E7FD0", "#FFC94A"); cv.restore()
-    S.custom(caixa, z=1.3); S.sfx(q, "plim", 0.7); S.sfx(q + 0.1, "guizos", 0.4)
+    S.custom(caixa, z=1.3); S.sfx(q, "plim", 0.7)
     c.t = q + 0.1
     a, b = c.fala("noel", "Feliz Natal, meu querido Tião!")
     N.face(a, "joy"); T.face(a + 0.35, "joy"); T.jump(a + 0.4, h=0.16); T.pose(a + 0.4, 0.25, "back", rs=130, re=10, ls=-130, le=-10)

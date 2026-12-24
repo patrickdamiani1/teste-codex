@@ -443,26 +443,6 @@ def shaker(d):
     return hp_fast(noise(n, 21), 5000) * env_ad(n, 0.003, 0.03)
 
 
-def guizo(d=0.3, seed=0):
-    """sininhos de trenó: vários sinos bem agudos batendo quase juntos"""
-    t = _t(d); r = np.random.default_rng(seed); x = np.zeros(len(t))
-    for i in range(14):
-        f, a = r.uniform(3400, 8200), r.uniform(0, 0.025); q = np.clip(t - a, 0, None)
-        x += np.sin(2 * np.pi * f * q) * np.exp(-q * r.uniform(16, 34)) * (t > a) * r.uniform(0.4, 1)
-    return x / 5 * np.minimum(1, (d - t) / 0.02)
-
-
-def sfx_guizos():
-    """trenó passando: sininhos sacudindo"""
-    n = int(1.6 * SR); x = np.zeros(n)
-    for i in range(11):
-        g = guizo(0.4, i); a = int((0.02 + i * 0.13) * SR); m = min(len(g), n - a); x[a:a + m] += g[:m] * (1.0 if i % 2 == 0 else 0.6) * (1 - i / 14)
-    return x
-
-
-SFX["guizos"] = sfx_guizos
-
-
 def wood(d=0.1):
     t = _t(d)
     return np.sin(2 * np.pi * 1200 * t) * np.exp(-t * 60)
@@ -475,8 +455,7 @@ def kick(d=0.3):
 
 
 CHAPTERS = {
-    8: dict(root=67, bpm=126, prog=[0, 3, 4, 0], lead="bell", energy=0.7, minor=False, guizo=True, motif=[4, 5, 4, 2, 0, 2, 4, 7]),   # Natal
-    9: dict(root=65, bpm=76, prog=[0, 5, 3, 4], lead="bell", energy=0.25, minor=False, guizo=False, motif=[4, 2, 0, 2, 4, 5, 4, 2]),   # Natal, terno
+    8: dict(root=67, bpm=138, tema="jingle", lead="mallet", energy=0.8, minor=False),   # Natal: "Jingle Bells" sem parar
     # tom (MIDI raiz), bpm, progressão (graus), instrumento principal, energia
     0: dict(root=60, bpm=108, prog=[0, 5, 3, 4], lead="mallet", energy=0.5, minor=False),
     1: dict(root=62, bpm=112, prog=[0, 3, 4, 0], lead="pluck", energy=0.6, minor=False),
@@ -496,9 +475,63 @@ def chord(root, degree):
     return [sc[degree], sc[degree + 2], sc[degree + 4]]
 
 
+# "Jingle Bells" (J. Pierpont, 1857, domínio público): (semitons acima da tônica, tempos), um compasso por linha
+JINGLE = [
+    [(4, 1), (4, 1), (4, 2)], [(4, 1), (4, 1), (4, 2)], [(4, 1), (7, 1), (0, 1.5), (2, .5)], [(4, 4)],
+    [(5, 1), (5, 1), (5, 1.5), (5, .5)], [(5, 1), (4, 1), (4, 1), (4, .5), (4, .5)], [(4, 1), (2, 1), (2, 1), (4, 1)], [(2, 2), (7, 2)],
+    [(4, 1), (4, 1), (4, 2)], [(4, 1), (4, 1), (4, 2)], [(4, 1), (7, 1), (0, 1.5), (2, .5)], [(4, 4)],
+    [(5, 1), (5, 1), (5, 1.5), (5, .5)], [(5, 1), (4, 1), (4, 1), (4, .5), (4, .5)], [(7, 1), (7, 1), (5, 1), (2, 1)], [(0, 4)],
+]
+JINGLE_AC = [0, 0, 0, 0, 3, 0, 4, 4, 0, 0, 0, 0, 3, 0, 4, 0]
+
+
+def musica_tema(c, dur):
+    """'Jingle Bells' tocada em volta contínua, sem pausa, com marimba, violãozinho, baixo e percussão leve. Arranjo próprio."""
+    voltas = max(1, round(dur * c["bpm"] / 60 / 64))
+    beat = dur / (voltas * 64)
+    if not 0.38 < beat < 0.5:                 # trecho que não cabe em voltas inteiras: usa o andamento normal
+        beat = 60 / c["bpm"]
+    n = int((dur + 4) * SR); L = np.zeros(n); R = np.zeros(n); raiz = c["root"]; tons = {}
+
+    def add(x, t, g=1.0, pan=0.0):
+        a = int(t * SR)
+        if a < n:
+            m = min(len(x), n - a)
+            L[a:a + m] += x[:m] * g * (1 - pan) * 0.7; R[a:a + m] += x[:m] * g * (1 + pan) * 0.7
+
+    def som(f, *k):                           # guarda as notas repetidas
+        q = (f.__name__,) + k
+        if q not in tons:
+            tons[q] = f(*k)
+        return tons[q]
+    for b in range(int(dur / (beat * 4)) + 1):
+        t0 = b * beat * 4; volta = b // 16; ch = chord(raiz, JINGLE_AC[b % 16])
+        add(som(bass, mtof(ch[0] - 24), beat * 1.8), t0, 0.5); add(som(bass, mtof(ch[2] - 24), beat * 1.8), t0 + beat * 2, 0.42)
+        for i, m in enumerate(ch):
+            add(som(pad, mtof(m), beat * 4), t0, 0.05, pan=(i - 1) * 0.3)
+            for k in (1, 3):
+                add(som(pluck, mtof(m), beat * 0.9, 0.35, i), t0 + k * beat + i * 0.01, 0.14, pan=(i - 1) * 0.4)
+        for k in range(4):
+            add(som(kick) if k % 2 == 0 else som(wood), t0 + k * beat, 0.16 if k % 2 == 0 else 0.07, pan=0 if k % 2 == 0 else -0.3)
+            add(som(shaker, 0.08), t0 + (k + 0.5) * beat, 0.035, pan=0.35)
+        t = t0
+        for st, tempos in JINGLE[b % 16]:
+            d = max(0.6, tempos * beat * 1.2)
+            add(som(mallet, mtof(raiz + st), d), t, 0.42, pan=0.08); add(som(pluck, mtof(raiz + st), d, 0.6, 7), t, 0.24, pan=-0.12)
+            if volta % 2:                     # na segunda volta a melodia ganha a oitava de cima, baixinha
+                add(som(mallet, mtof(raiz + st + 12), 0.5), t, 0.09, pan=0.25)
+            t += tempos * beat
+    st = np.stack([L, R], axis=1)[: int(dur * SR)]
+    st[: int(0.03 * SR)] *= np.linspace(0, 1, int(0.03 * SR))[:, None]
+    f = int(0.5 * SR); st[-f:] *= np.linspace(1, 0, f)[:, None]
+    return (st * 0.15 / (np.sqrt((st ** 2).mean()) + 1e-9)).astype(np.float32)
+
+
 def music(chapter, dur, seed=0, variant=0):
     """Trilha instrumental leve e original para um capítulo, com 'dur' segundos."""
     c = CHAPTERS[chapter]
+    if c.get("tema"):
+        return musica_tema(c, dur)
     rng = np.random.default_rng(1000 + chapter * 17 + seed)
     bpm = c["bpm"]
     beat = 60 / bpm
@@ -517,8 +550,6 @@ def music(chapter, dur, seed=0, variant=0):
     # motivo melódico do capítulo (8 colcheias por compasso, repetido com variação)
     motif = [int(rng.choice([0, 1, 2, 2, 3, 4, 4, 5, 6, 7])) for _ in range(8)]
     rests = [rng.uniform() < 0.3 for _ in range(8)]
-    if c.get("motif"):
-        motif, rests = c["motif"], [False] * 3 + [True] + [False] * 3 + [True]
     nbars = int(dur / bar) + 2
     for b in range(nbars):
         t0 = b * bar
@@ -537,8 +568,6 @@ def music(chapter, dur, seed=0, variant=0):
                 for i, m in enumerate(ch):
                     add(pluck(mtof(m), beat * 1.5, 0.3, seed=b * 10 + k * 3 + i), t0 + k * beat + i * 0.012, 0.13,
                         pan=(i - 1) * 0.35)
-            if c.get("guizo"):
-                add(guizo(0.22), t0 + k * beat, 0.16, pan=0.3); add(guizo(0.16), t0 + k * beat + beat / 2, 0.09, pan=0.3)
             add(shaker(0.1), t0 + k * beat + beat / 2, 0.06 * c["energy"], pan=0.4)
             if k in (1, 3):
                 add(wood(), t0 + k * beat, 0.08 * c["energy"], pan=-0.3)
@@ -636,10 +665,13 @@ def mix(timeline, total, voice_gain=1.0, out_full=None, out_me=None, out_voice=N
     k2 = int(0.25 * SR)
     speech = _media(speech, k2)
     fala = np.clip(speech * 1.5, 0, 1)
-    duck = 1 - 0.68 * fala
+    tema = any(CHAPTERS[q[0]].get("tema") for q in segs)       # música conhecida: continua sempre audível sob a fala
+    duck = 1 - (0.65 if tema else 0.68) * fala
     fx *= (1 - 0.45 * fala)[:, None]      # os efeitos também abrem espaço para a voz
     mus_g = (duck * duck_hush)[:, None] * 0.55
     music_bus = mus * mus_g
+    f, z = int(0.6 * SR), int(total * SR)  # a música termina suave no fim do vídeo
+    music_bus[z - f:z] *= np.linspace(1, 0, f)[:, None]
     full = music_bus + fx * 0.75 + voice[:, None] * 1.0
     me = music_bus + fx * 0.75
     full = full[: int(total * SR)]
