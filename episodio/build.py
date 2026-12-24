@@ -84,12 +84,39 @@ ORDER_EP03 = [
     ("ep3_c:build_pos", 2),
 ]
 
+ORDER_EP04 = [
+    ("ep4_a:build", 2),
+    ("ep4_a:build_ceu", 6),
+    ("ep4_a:build_titulo", None),
+    ("ep4_a:build_turma", 2),
+    ("ep4_a:build_caixa", 3),
+    ("ep4_a:build_sala", 2),
+    ("ep4_a:build_plano", 2),
+    ("ep4_a:build_au", 7),
+    ("ep4_a:build_teste", 5),
+    ("ep4_a:build_susto", 7),
+    ("ep4_a:build_estrela", 7),
+    ("ep4_b:build_orelhas", 2),
+    ("ep4_b:build_estouro", 7),
+    ("ep4_b:build_portao", 6),
+    ("ep4_b:build_busca", 3),
+    ("ep4_b:build_achou", 7),
+    ("ep4_b:build_nilo", 7),
+    ("ep4_b:build_luzes", 5),
+    ("ep4_b:build_manha", 2),
+    ("ep4_b:build_recado", 7),
+    ("ep4_b:build_creditos", None),
+]
+
 # EP=2 python3 build.py ...  monta o episódio 2
 NAME, TARGET = "tudo_que_o_tiao_solta_cai_pra_cima", 600.0
 if os.environ.get("EP") == "2":
     ORDER, NAME, TARGET = ORDER_EP02, "ep02_no_corpo_de_um_pai_violento", 660.0
 if os.environ.get("EP") == "3":
     ORDER, NAME, TARGET = ORDER_EP03, "ep03_parar_o_tempo", 660.0
+
+if os.environ.get("EP") == "4":
+    ORDER, NAME, TARGET = ORDER_EP04, "ep04_um_cachorro_na_virada", 660.0
 
 
 def load(spec):
@@ -166,7 +193,9 @@ def fmt_srt(t):
 
 
 NAMES = {"narrador": "NARRADOR", "tiao": "TIÃO", "bia": "BIA", "cida": "DONA CIDA", "criancas": "CRIANÇAS",
-         "roberto": "ROBERTO", "luciana": "LUCIANA", "lara": "LARA", "davi": "DAVI"}
+         "roberto": "ROBERTO", "luciana": "LUCIANA", "lara": "LARA", "davi": "DAVI",
+         "joaozinho": "JOÃOZINHO", "pipoca": "PIPOCA", "trovao": "TROVÃO", "sardinha": "SARDINHA", "zebico": "ZÉ BICO",
+         "lenta": "DONA LENTA", "nilo": "SEU NILO"}
 
 
 def final(until=None):
