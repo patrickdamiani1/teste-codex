@@ -17,6 +17,14 @@ DIZER = {"TIÃÃÃO!": "Tião!", "Tiãããão!": "Tião!", "Ti-ão! Ti-ão! Ti-�
          "Você dormiu o dia inteiro. E falou \"múmia-ssauro\" dormindo.": "Você dormiu o dia inteiro. E falou mumiassáuro dormindo."}
 torch.set_num_threads(int(os.environ.get("FIOS") or os.cpu_count()))
 m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
+if os.environ.get("RAPIDO"):  # só a etapa que vira som usa o acelerador da CPU (bf16); a fala e o jeito de falar são os mesmos
+    est = m.s3gen.flow.decoder.estimator
+    lento = est.forward
+
+    def rapido(*a, **k):
+        with torch.autocast("cpu", dtype=torch.bfloat16):
+            return lento(*a, **k).float()
+    est.forward = rapido
 emb = lambda x: m.ve.embeds_from_wavs([x], sample_rate=16000).mean(0)
 E = emb(librosa.load(ref, sr=16000)[0])
 m.prepare_conditionals(ref, exaggeration=ex)
