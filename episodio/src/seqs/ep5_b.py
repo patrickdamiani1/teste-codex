@@ -5,6 +5,7 @@ from scene import FONT, W, H
 from rig import C, P_fill, P_line, filled
 import props as PR
 from seqs.ep2_a import _texto
+from seqs.ep2_base import ALT
 from seqs.ep5_base import Treino, boneco
 from seqs.ep5_a import livros
 from seqs.inscreva import inscreva
@@ -31,8 +32,8 @@ def build_forca(k=1.0):
         T.pose(t, 0.25, squash=0.92); B.move(t + 0.25, 0.25, c.x(0.55), c.fl - 0.4 * u); B.move(t + 0.55, 0.12, c.x(0.55), c.fl - 0.33 * u, ease="in"); T.pose(t + 0.6, 0.2, squash=1.0); S.sfx(t + 0.2, "stretch", 0.35); S.sfx(t + 0.66, "clank", 0.35)
     g = max(b - 0.4, a + 2.5); T.pose(g, 0.5, "io", rs=42, re=50, ls=-42, le=-50, squash=1.0); B.move(g + 0.05, 0.5, c.x(0.55), c.fl - 0.6 * u); S.sfx(g, "stretch", 0.45); S.sfx(g + 0.5, "clank", 0.4); c.t = g + 0.5
     ini = c.t
-    a, b = c.diz(cam=(0.1, 4.6), cara="worried", gesto=None); c.diz(cam=(-0.7, 3.9), cara="grin", gesto="shrug")
-    c.diz(cam=(0.4, 4.2), cara="bored", gesto=None); a, b = c.diz(cam=(-0.7, 3.9), cara="smug", gesto="point_up")
+    a, b = c.diz(cam=(0.1, 4.6), cara="worried", gesto=None); c.diz(cam=(-0.35, 4.7), cara="grin", gesto="shrug")
+    c.diz(cam=(0.4, 4.2), cara="bored", gesto=None); a, b = c.diz(cam=(-0.35, 4.7), cara="smug", gesto="point_up")
     a, b = c.diz(cam=(0.55, 3.8), cara="annoyed", gesto=None); T.look(a, gx=0.1, gy=0.9)
     a, b = c.diz(cam=(-0.2, 4.8), cara="grin", gesto="offer"); V.arms(b - 0.6, "cheer", 0.25)
     g = b - 0.3; segura_barra(c, T, B, 0.55, ini, g - 0.05)
@@ -61,7 +62,7 @@ def build_descanso(k=1.0):
     T = c.tiao(8, 0.15, -1, 1.4, "sad"); V = c.ator("vo", -2.6, 1, 1.1, cara="worried"); c.senta(T, -1, 0.01); T.look(0, gx=0.3, gy=0.9, head=10)
     c.roteiro("descanso", [T, V], (-0.3, 5.0), "serio"); c.cam(-0.3, 5.0, t=0, zoom=0.92); c._corte = 0
     a, b = c.diz(cam=None, reage=False); f = V.walk(a + 0.8, c.x(-0.85), 0.8)
-    a, b = c.diz(cam=(0.1, 3.4), cara="sad", gesto=None, reage=False); T.look(a, gx=0.4, gy=0.8, head=8); T.pose(b - 1.2, 0.8, lagrima=0.8); c.t = max(c.t, f)
+    a, b = c.diz(cam=(-0.2, 4.5), cara="sad", gesto=None, reage=False); T.look(a, gx=0.4, gy=0.8, head=8); T.pose(b - 1.2, 0.8, lagrima=0.8); c.t = max(c.t, f)
     g = c.t; c.senta(V, g, 0.6); V.face(g, "happy"); c.t += 0.35
     a, b = c.diz(cam=(-0.35, 4.0), cara="happy", gesto="offer"); T.look(a + 0.6, gx=0.7, gy=0, head=0)
     c.diz(cam=(0.1, 3.4), cara="sad", gesto=None); c.diz(cam=(-0.6, 3.4), cara="happy", gesto="offer"); a, b = c.diz(cam=(0.1, 3.4), cara="worried", gesto="shrug"); T.pose(b - 0.6, 0.6, lagrima=0.25); T.face(b - 0.2, "surprised")
@@ -94,7 +95,7 @@ def build_amigos(k=1.0):
     a, b = c.diz(cam=(-0.5, 4.4), cara="shock", gesto=None); T.turn(a, -1); c.diz(cam=None, cara="surprised", gesto=None)
     a, b = c.diz(cam=(0.7, 4.0), cara="happy", gesto="shrug"); T.turn(a, 1); a, b = c.diz(cam=(0.1, 4.2), cara="worried", gesto=None); D.face(b - 0.5, "worried"); L.face(b - 0.5, "worried")
     a, b = c.diz(cam=(0.0, 5.6), reage=False); T.face(a + 0.3, "surprised"); T.look(a + 0.6, gx=0.2, gy=-0.7, head=-6)
-    S.move(b - 1.6, 1.8, c.x(0.15), c.fl - 0.72 * u, 3.2 * u); S.sfx(b - 0.7, "ding", 0.4); T.arms(b - 1.4, "think", 0.4); B.key(b - 1.4, 0, visible=0.0)
+    S.move(b - 1.6, 1.8, c.x(0.15), c.fl - 0.8 * u, 3.9 * u); S.sfx(b - 0.7, "ding", 0.4); T.arms(b - 1.4, "think", 0.4); B.key(b - 1.4, 0, visible=0.0)
     return c.fecha_cena(0.8)
 
 
@@ -162,9 +163,9 @@ def build_sala(k=1.0):
     c.diz(cam=None); a, b = c.diz(cam=(-0.6, 4.4), gesto="cheer"); D.jump(a, h=0.15); T.look(a, gx=-0.7, gy=0.2)
     c.diz(cam=(0.9, 4.2), cara="surprised", gesto="offer"); c.diz(cam=(0.1, 4.6), cara="happy", gesto="shrug"); a, b = c.diz(cam=None, cara="determined", gesto="point")
     a, b = c.diz(cam=(0.4, 5.2), cara="happy", gesto=None, reage=False); T.look(a, gx=0.7, gy=0.4); T.pose(a + 0.5, 0.25, rs=62, re=20, hand_r="grip")
-    g = a + 0.95; T.pose(g, 0.45, rs=118, re=6); alt.add(g, 0.0, "lin"); alt.add(g + 0.45, 0.62, "back"); S.sfx(g, "whoosh_up", 0.5); D.face(g + 0.3, "shock"); L.face(g + 0.3, "shock"); T.face(g + 0.4, "grin"); c.t = max(b, g + 0.6)
+    g = a + 0.95; T.pose(g, 0.45, rs=88, re=6); alt.add(g, 0.0, "lin"); alt.add(g + 0.45, 0.34, "back"); S.sfx(g, "whoosh_up", 0.5); D.face(g + 0.3, "shock"); L.face(g + 0.3, "shock"); T.face(g + 0.4, "grin"); c.t = max(b, g + 0.6)
     a, b = c.diz(cam=(0.6, 5.0), cara="shock", gesto="panic", reage=False)
-    a, b = c.diz(cam=(0.3, 5.0), cara="happy", gesto=None, reage=False); g = b - 0.6; T.pose(g, 0.4, rs=62, re=20); alt.add(g, 0.62, "lin"); alt.add(g + 0.4, 0.0, "in"); S.sfx(g + 0.4, "thud", 0.5); T.arms(g + 0.6, "relax", 0.3)
+    a, b = c.diz(cam=(0.3, 5.0), cara="happy", gesto=None, reage=False); g = b - 0.6; T.pose(g, 0.4, rs=62, re=20); alt.add(g, 0.34, "lin"); alt.add(g + 0.4, 0.0, "in"); S.sfx(g + 0.4, "thud", 0.5); T.arms(g + 0.6, "relax", 0.3)
     a, b = c.diz(cam=(0.9, 4.4), cara="worried", gesto="shrug", reage=False); T.face(b - 0.6, "surprised"); T.look(b - 0.6, gx=0, gy=0)
     a, b = c.diz(cam=(0.1, 4.8), reage=False); T.arms(a + 0.5, "think", 0.4); T.look(a + 0.6, gx=0.2, gy=-0.8, head=-6); T.face(a + 0.5, "worried")
     return c.fecha_cena(0.8, 0.3)
@@ -181,7 +182,7 @@ def ideia(cv, tipo, u):
     elif tipo == "chinelo":
         cv.scale(1.9, 1.9); PR.chinelo(cv, u, {})
     else:
-        cv.scale(0.62, 0.62); PR.barra(cv, u, {"feira": 1, "kg": 100.0, "font": FONT})
+        cv.scale(0.42, 0.42); PR.barra(cv, u, {"feira": 1, "kg": 100.0, "font": FONT})
     cv.restore()
 
 
@@ -240,7 +241,7 @@ def pagina(c, t0, t1, marcos):
             _, _, id_ = PAG[atual]; d = t - marcos[atual]; e = 1 - math.exp(-9 * d) * math.cos(14 * d); u = c.u
             cv.save(); cv.translate(405, 330); cv.scale(max(0.01, e), max(0.01, e))
             cv.drawOval(skia.Rect.MakeLTRB(-190, -24, 190, 30), P_fill("#E9D9B8"))
-            alt = {1: 330, 3: 400, 5: 470, 6: 520, 7: 540, 8: 560}[id_]
+            alt = {1: 330, 3: 400, 5: 470, 6: 520, 7: 540, 8: 480}[id_]
             chave = "tiao_um" if id_ == 1 else "tiao"
             if id_ == 7:
                 boneco(cv, chave, -40, 0, alt, "grit", "fists", rs=88, re=4, hand_l="luva", hand_r="luva", lean=8)
@@ -254,7 +255,7 @@ def pagina(c, t0, t1, marcos):
                     r = skia.Rect.MakeLTRB(-80, -alt - 34 - j * 34, 80, -alt - 4 - j * 34); cv.drawRoundRect(r, 5, 5, P_line(9)); cv.drawRoundRect(r, 5, 5, P_fill(("#E2574C", "#3E7FD0", "#FFC94A", "#3FB8AC")[j]))
             elif id_ == 8:
                 boneco(cv, chave, 0, 0, alt, "grit", "rest", rs=158, re=14, ls=-158, le=-14, hand_l="grip", hand_r="grip")
-                cv.save(); cv.translate(0, -alt - 40); cv.scale(1.0, 1.0); PR.barra(cv, 330, {"feira": 1, "kg": 100.0, "font": FONT}); cv.restore()
+                cv.save(); cv.translate(0, -alt - 95); cv.scale(0.95, 0.95); PR.barra(cv, 330, {"feira": 1, "kg": 100.0, "font": FONT}); cv.restore()
             else:
                 boneco(cv, chave, 0, 0, alt, "joy", "rest", rs=110, re=6)
                 cv.save(); cv.translate(alt * 0.42, -alt * 0.62); cv.scale(1.5, 1.5); (PR.ball if id_ == 1 else PR.bolinha)(cv, 330, {}); cv.restore()
@@ -320,16 +321,17 @@ def build_segredo(k=1.0):
             q.key(t, 0, visible=1.0)
         for q in some:
             q.key(t, 0, visible=0.0)
+    sepia(c, faixas)
     c.roteiro("segredo", [V, T], (0.0, 4.4), "terno"); c.cam(0.0, 4.4, t=0, zoom=0.93); c._corte = 0
     a, b = c.diz(cam=None, gesto="offer"); V.face(b - 0.7, "determined"); V.arms(b - 0.7, "fists", 0.3); T.face(b, "surprised"); S.sfx(b, "ding", 0.5)
     c.diz(cam=(0.6, 3.6), cara="shock", gesto=None)
     # lembrança 1: a campeã
-    t0 = c.t + 0.05; corte(t0, [Z, P], [V, T] + bancos); c.cam(0.1, 4.4, t=t0, zoom=0.93); S.sfx(t0, "ding", 0.7); c.t = t0 + 0.1
+    t0 = c.t + 0.05; corte(t0, [Z, P], [V, T] + bancos); c.cam(0.25, 4.9, t=t0, zoom=0.93); S.sfx(t0, "ding", 0.7); c.t = t0 + 0.1
     a, b = c.diz(cam=None, gesto=None, reage=False); t = t0 + 0.5; i = 0
     while t < b - 1.5:
         q, p = (Z, P) if i % 3 != 1 else (P, Z)
         q.pose(t, 0.08, "out", rs=88, re=4, lean=10); q.pose(t + 0.14, 0.2, rs=35, re=105, lean=0); p.pose(t + 0.06, 0.12, "out", lean=-14); p.pose(t + 0.24, 0.2, lean=0); S.sfx(t, "fof", 0.4); t += 0.42; i += 1
-    g = max(t, b - 1.3); Z.pose(g, 0.09, "out", rs=96, re=2, lean=14); S.sfx(g + 0.05, "slap", 0.8); S.sfx(g + 0.05, "boom", 0.4); P.face(g + 0.05, "shock"); P.pose(g + 0.08, 0.5, "out", x=c.x(1.75), lean=-24); Z.arms(g + 0.45, "cheer", 0.25, hand_l="luva", hand_r="luva"); Z.pose(g + 0.45, 0.2, lean=0); Z.face(g + 0.45, "grin"); S.sfx(g + 0.5, "crowd_cheer", 0.6)
+    g = max(t, b - 1.3); Z.pose(g, 0.09, "out", rs=96, re=2, lean=14); S.sfx(g + 0.05, "slap", 0.8); S.sfx(g + 0.05, "boom", 0.4); P.face(g + 0.05, "shock"); P.pose(g + 0.08, 0.5, "out", x=c.x(1.5), lean=-16); Z.arms(g + 0.45, "cheer", 0.25, hand_l="luva", hand_r="luva"); Z.pose(g + 0.45, 0.2, lean=0); Z.face(g + 0.45, "grin"); S.sfx(g + 0.5, "crowd_cheer", 0.6)
     t1 = max(b, g + 1.5); faixas.append((t0, t1)); corte(t1, [V, T] + bancos, [Z, P]); c.cam(0.1, 4.4, t=t1, zoom=0.95); c.t = t1 + 0.05
     V.arms(t1, "relax", 0.01); V.face(t1, "smug"); c.diz(cam=None, cara="shock", gesto="point_up"); c.diz(cam=(-0.5, 3.6), cara="smug", gesto="shrug")
     a, b = c.diz(cam=(0.5, 3.6), cara="worried", gesto="offer"); V.face(b - 0.6, "sad")
@@ -374,10 +376,10 @@ def build_perigo(k=1.0):
     A.move(a, b - a - 0.2, c.x(PX), c.fl + 0.01 * u, rot=31, ease="in")
     H = S.prop("ball", c.x(PX + 0.1), c.fl - 1.7 * u, z=1.6, visible=0.0); H.key(a, 0, visible=0.0)
     T.pose(a, 0.12, lean=16); T.face(a, "determined"); T.look(a, gx=0.8, gy=0)
-    peso = dict(ini=a + 0.05, pega=a + d * 0.85)
+    peso = dict(ini=a + 0.05, pega=a + d * 0.85, fim=a + 2.0 * d)
 
     def halter(cv, t):                        # um pesinho voa da estante; ele agarra sem parar
-        if not peso["ini"] <= t < a + 3.4 * d:
+        if not peso["ini"] <= t < peso["fim"]:
             return
         if t < peso["pega"]:
             q = (t - peso["ini"]) / (peso["pega"] - peso["ini"]); x1, y1 = PV.mao(T, peso["pega"], "l"); x0, y0 = c.x(PX + 0.1), c.fl - 1.65 * u; x, y, r = x0 + (x1 - x0) * q, y0 + (y1 - y0) * q - 4 * q * (1 - q) * 0.35 * u, 500 * q
@@ -388,7 +390,7 @@ def build_perigo(k=1.0):
             q2 = skia.Rect.MakeXYWH(sx * 0.13 * u - 0.04 * u, -0.1 * u, 0.08 * u, 0.2 * u); cv.drawRoundRect(q2, 8, 8, P_line(0.045 * u)); cv.drawRoundRect(q2, 8, 8, P_fill("#FFC02E"))
         cv.restore()
     S.custom(halter, z=1.7)
-    T.pose(peso["pega"] - 0.2, 0.18, "out", ls=112, le=6); S.sfx(peso["ini"], "whoosh_down", 0.5); S.sfx(peso["pega"], "slap", 0.7)
+    T.pose(peso["pega"] - 0.2, 0.18, "out", ls=72, le=6); S.sfx(peso["ini"], "whoosh_down", 0.5); S.sfx(peso["pega"], "slap", 0.7)
     v0 = a + d * 1.0; T.pose(v0, d * 0.9, "in", x=c.x(0.35)); S.sfx(v0, "whoosh_up", 0.8); S.sfx(v0, "patter", 0.5)
     for i in range(5):
         T.pose(v0 + i * d * 0.18, d * 0.18, "lin", walk=(i + 1) * 3.14)
@@ -411,7 +413,7 @@ def build_perigo(k=1.0):
     f = B.walk(b - 0.4, c.x(0.75), 2.2); B.arms(f - 0.1, "reach", 0.15); a, b = c.diz(cam=(0.0, 5.4), cara="worried", gesto=None, reage=False); c.t = max(c.t, f)
     V.walk(b - 0.4, c.x(1.75), 1.5, face=False); B.walk(b - 0.4, c.x(2.4), 1.5, face=False); V.arms(b - 0.3, "relax", 0.3); V.face(b, "scared"); B.arms(b + 0.5, "mouth", 0.3)
     a, b = c.diz(cam=(0.1, 5.8), cara="scared", gesto="reach", reage=False)
-    a, b = c.diz(cam=(-0.6, 3.9), cara="grit", gesto=None, reage=False); T.face(b - 0.7, "grin"); V.face(b, "shock")
+    a, b = c.diz(cam=(-0.85, 3.9), cara="grit", gesto=None, reage=False); T.face(b - 0.7, "grin"); V.face(b, "shock")
     a, b = c.diz(cam=(0.0, 5.8), reage=False); fim = b - 0.9
     c.treme(T, ini, fim - 0.05, 2.0)
     T.face(a, "grit"); T.pose(fim, 0.45, "out", x=c.x(PX + 0.75), rs=94, re=2, ls=98, le=2, lean=10); A.move(fim, 0.5, c.x(PX), c.fl + 0.01 * u, rot=0, ease="in"); S.sfx(fim, "whoosh_up", 0.6); S.sfx(fim + 0.5, "thud", 0.9); S.sfx(fim + 0.6, "sting_up", 0.5)
@@ -436,7 +438,7 @@ def letra(c, a, d, palavras):
 def build_abraco(k=1.0):
     c = Treino("ep5_21_abraco", "academia_avo", 7, "Era a vez dele", k)
     S, u = c.S, c.u
-    cena_estante(c); T = c.tiao(10, -0.35, 1, 1.0, "happy"); V = c.ator("vo", 0.85, -1, 1.2, cara="worried"); B = c.bia(10, 2.2, -1, 0.9, "happy")
+    cena_estante(c); T = c.tiao(10, -0.35, 1, 1.3, "happy"); V = c.ator("vo", 0.85, -1, 1.2, cara="worried"); B = c.bia(10, 2.2, -1, 0.9, "happy")
     c.roteiro("abraco", [T, V, B], (0.2, 4.8), "terno"); c.cam(0.2, 4.8, t=0, zoom=0.92); c._corte = 0
     V.walk(0.0, c.x(0.45), 1.2)
     a, b = c.diz(cam=None, cara="worried", gesto="reach"); c.diz(cam=(0.0, 3.8), cara="happy", gesto="shrug")
@@ -446,7 +448,7 @@ def build_abraco(k=1.0):
     g = b - 0.5; T.pose(g, 0.5, x=c.x(-0.06)); T.arms(g, "hug", 0.4); V.arms(g, "hug", 0.4); V.pose(g, 0.5, x=c.x(0.3), lean=-4); T.face(g + 0.3, "joy"); V.face(g + 0.3, "joy"); c.t = b + 0.9; S.sfx(g + 0.4, "fof", 0.4)
     # ele pega a avó no colo
     a, b = c.diz(cam=(0.2, 4.8), reage=False); g = a + 2.0
-    T.pose(g, 0.4, ls=62, le=34, rs=58, re=36, hand_l="grip", hand_r="grip"); T.face(g, "grit"); V.face(g, "shock"); V.pose(g, 0.4, "back", x=c.x(0.36), y=c.fl - 0.3 * u, lt=82, lk=58, rt=88, rk=62, lean=-18, legs="sit"); V.arms(g + 0.1, "cheer", 0.3); S.sfx(g, "whoosh_up", 0.5); S.sfx(g + 0.4, "plim", 0.5)
+    T.pose(g, 0.4, ls=66, le=-4, rs=48, re=4, hand_l="grip", hand_r="grip"); T.face(g, "grit"); V.face(g, "shock"); V.pose(g, 0.4, "back", x=c.x(0.5), y=c.fl - 0.1 * u, lean=-4, **{k_: v for k_, v in ALT["senta"].items() if k_ != "y"}); V.arms(g + 0.1, "cheer", 0.3); S.sfx(g, "whoosh_up", 0.5); S.sfx(g + 0.4, "plim", 0.5)
     V.turn(g - 0.05, 1, 0.1); T.face(g + 0.5, "grin"); V.face(g + 0.6, "joy"); T.pose(g + 0.5, 0.3, lagrima=0.0); V.pose(g + 0.5, 0.6, lagrima=0.0)
     for i in range(6):
         t = g + 0.7 + i * 0.6; T.pose(t, 0.6, "sine", lean=3 if i % 2 else -3)
@@ -459,29 +461,29 @@ def build_final(k=1.0):
     S, u = c.S, c.u; S.fade_in = 0.3
     V = c.ator("vo", 0.0, -1, 1.0, cara="grin"); T = c.tiao(10, 1.2, -1, 1.1, "happy"); D = c.ator("davi", -1.15, 1, 1.4, cara="happy"); L = c.ator("lara", -2.05, 1, 1.3, cara="happy"); B = c.bia(10, 2.15, -1, 1.0, "happy")
     c.roteiro("final", [V, T, D, L, B], (0.0, 5.8)); c.cam(0.0, 5.8, t=0, zoom=0.95); c._corte = 0
-    c.diz(cam=None, reage=False); c.diz(cam=(-0.8, 4.6), cara="grin", gesto="offer"); c.diz(cam=(-0.4, 4.0), cara="smug", gesto="think")
-    a, b = c.diz(cam=(-0.6, 4.4), gesto="point", cara="grin")
+    c.diz(cam=None, reage=False); c.diz(cam=(-0.45, 4.8), cara="grin", gesto="offer"); c.diz(cam=(-0.45, 4.8), cara="smug", gesto="think")
+    a, b = c.diz(cam=(-0.45, 4.8), gesto="point", cara="grin")
     G = S.prop("orange_bag", c.x(-0.55), c.fl - 0.02 * u, z=1.6, scale=1.5, visible=0.0); G.key(a + 0.3, 0, visible=1.0); G.move(a + 0.3, 0.3, c.x(-0.72), c.fl - 0.2 * u, ease="in", arc=0.3 * u); S.sfx(a + 0.6, "boom", 0.5); c.tremor(a + 0.6, 0.25, 0.015)
     D.pose(b, 0.3, rs=40, re=6, ls=30, le=6, lean=12, squash=0.94); D.face(b, "grit")
     a, b = c.diz(cam=None, cara="grit", gesto=None, reage=False); t = a
     while t < b:
         G.move(t, 0.1, c.x(-0.72), c.fl - 0.24 * u); G.move(t + 0.12, 0.1, c.x(-0.72), c.fl - 0.2 * u); t += 0.3
-    a, b = c.diz(cam=(-0.4, 4.0), cara="smug", gesto="shrug"); D.pose(a, 0.3, lean=0, squash=1.0, rs=10, re=10, ls=0, le=10); D.face(a + 0.5, "shock")
+    a, b = c.diz(cam=(-0.45, 4.8), cara="smug", gesto="shrug"); D.pose(a, 0.3, lean=0, squash=1.0, rs=10, re=10, ls=0, le=10); D.face(a + 0.5, "shock")
     cai = [c.t - 0.3]; livros(c, L, cai, c.t + 0.62); it = S.items[-1]; dr, t0 = it.fn, c.t - 1.3
     it.fn = lambda cv, t: dr(cv, t) if t >= t0 else None
     L.pose(t0 - 0.3, 0.3, ls=-82, le=-4, rs=82, re=4); L.face(cai[0], "shock"); L.arms(cai[0] + 0.5, "relax", 0.3); c.espera(0.3)
-    c.diz(cam=(-1.2, 4.2), cara="worried", gesto=None, reage=False); c.diz(cam=(-0.4, 4.2), cara="smug", gesto=None); c.diz(cam=(-1.2, 4.2), cara="worried", gesto="shrug"); a, b = c.diz(cam=(-0.6, 4.6), cara="grin", gesto="offer"); L.face(b - 1.0, "joy")
+    c.diz(cam=(-0.45, 4.8), cara="worried", gesto=None, reage=False); c.diz(cam=(-0.45, 4.8), cara="smug", gesto=None); c.diz(cam=(-0.45, 4.8), cara="worried", gesto="shrug"); a, b = c.diz(cam=(-0.45, 4.8), cara="grin", gesto="offer"); L.face(b - 1.0, "joy")
     # a treinadora também treina
     q = S.prop("bolinha", 0, 0, z=1.7, visible=0.0); q.attach(-1, T, "r", blend=0)
-    a, b = c.diz(cam=(0.3, 5.0), cara="grin", gesto=None, reage=False); T.pose(a, 0.3, rs=45, re=70); q.key(a + 0.3, 0, visible=1.0); V.turn(a, -1); V.look(a, gx=0, gy=0)
+    a, b = c.diz(cam=(0.0, 5.7), cara="grin", gesto=None, reage=False); T.pose(a, 0.3, rs=45, re=70); q.key(a + 0.3, 0, visible=1.0); V.turn(a, -1); V.look(a, gx=0, gy=0)
     t = b - 0.2; T.pose(t - 0.22, 0.2, rs=-55, re=-20); T.pose(t - 0.02, 0.12, "out", rs=92, re=4); T.pose(t + 0.3, 0.3, rs=14, re=14); V.pose(t + 0.08, 0.16, "out", ls=-88, le=-14)
     x, y = PV.mao(V, t + 0.42, "l"); q.move(t + 0.03, 0.35, x, y, rot=360, ease="lin", arc=0.2 * u); q.attach(t + 0.38, V, "l", blend=0); S.sfx(t, "whoosh_up", 0.4); S.sfx(t + 0.38, "slap", 0.6); S.sfx(t + 0.42, "plim", 0.5); c.t = t + 0.7
     for z in (D, L, B, T):
         z.face(t + 0.45, "shock")
-    a, b = c.diz(cam=(0.0, 5.2), cara="smug", gesto=None, reage=False); T.face(a + 0.6, "joy"); T.arms(a + 0.6, "cheer", 0.3); D.face(a + 0.6, "joy"); L.face(a + 0.6, "joy"); V.pose(b, 0.3, ls=0, le=14); q.key(b + 0.1, 0, visible=0.0); T.arms(b, "relax", 0.3)
-    c.diz(cam=(1.2, 4.8), cara="worried", gesto="offer"); V.turn(c.t - 0.2, 1)
-    a, b = c.diz(cam=(1.0, 4.8), cara="smug", gesto="offer"); B.face(b - 0.6, "shock"); a, b = c.diz(cam=None, cara="joy", gesto="cheer"); B.jump(a, h=0.18)
-    a, b = c.diz(cam=(0.2, 5.4), reage=False)
+    a, b = c.diz(cam=(0.0, 5.7), cara="smug", gesto=None, reage=False); T.face(a + 0.6, "joy"); T.arms(a + 0.6, "cheer", 0.3); D.face(a + 0.6, "joy"); L.face(a + 0.6, "joy"); V.pose(b, 0.3, ls=0, le=14); q.key(b + 0.1, 0, visible=0.0); T.arms(b, "relax", 0.3)
+    c.diz(cam=(0.0, 5.7), cara="worried", gesto="offer"); V.turn(c.t - 0.2, 1)
+    a, b = c.diz(cam=(0.0, 5.7), cara="smug", gesto="offer"); B.face(b - 0.6, "shock"); a, b = c.diz(cam=None, cara="joy", gesto="cheer"); B.jump(a, h=0.18)
+    a, b = c.diz(cam=(0.0, 5.7), reage=False)
 
     def mais_um(cv, t):
         if t < a + 0.4:
