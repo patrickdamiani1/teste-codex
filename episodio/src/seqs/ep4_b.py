@@ -153,7 +153,7 @@ def build_portao(k=1.0):
     T.turn(c.t - 0.05, -1)
     a, b = c.diz(cam=(-0.7, 4.0), cara="surpreso", reage=False); P.pula(a, 0.12, 0.3)
     a, b = c.diz(cam=(-0.5, 4.2), cara="shock", gesto=None); T.pose(a, 0.1, gaze_x=0.7, gaze_y=0.6)
-    a, b = c.diz(cam=(1.8, 5.0), cara="normal"); T.turn(a + 0.3, 1); T.face(b - 0.4, "determined")
+    a, b = c.diz(cam=(1.8, 5.0), cara="normal"); T.turn(a + 0.3, 1); T.face(b - 0.4, "worried")
     a, b = c.diz(cam=(0.9, 5.4), cara="normal"); Z.pose(a, 0.1, voa=1.0, facing=1.0); Z.key(a + 0.3, 1.5, "in", x=c.x(4.4), y=c.fl - 2.8 * u); S.sfx(a + 0.3, "whoosh_up", 0.4)
     a, b = c.diz(cam=(0.0, 5.6), cara="alegre", reage=False); P.walk(a + 0.3, c.x(4.2), 2.6)
     a, b = c.diz(cam=(-0.5, 3.8), cara="medo"); V.pose(a, 0.4, abaixa=0.4); V.pose(b - 1.0, 0.4, abaixa=0.0, orelha=0.3, rabo=0.4); V.face(b - 1.0, "normal")
