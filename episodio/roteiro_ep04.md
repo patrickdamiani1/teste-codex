@@ -40,10 +40,11 @@ Episódio animado em 2D · português brasileiro · 10 a 15 minutos · **só a p
 **JOÃOZINHO:** Tião... faz parar?
 **TIÃO:** Calma, amigão. Eu estou aqui.
 
-## EPISÓDIO COMPLETO (10 a 12 min)
+## EPISÓDIO COMPLETO (10 a 13 min)
 
 Cartela depois da abertura: E SE VOCÊ FOSSE UM CACHORRO?
 O Tião pequeno bate no like e no inscrever-se no capítulo 7, quando o Seu Nilo traz o osso.
+O Tião passa a ouvir como um cachorro, mas continua com a aparência de sempre (sem orelhas).
 
 ### ABERTURA · QUINTAL
 
@@ -158,11 +159,11 @@ O Tião pequeno bate no like e no inscrever-se no capítulo 7, quando o Seu Nilo
 **NARRADOR:** Naquela hora, passou uma estrela bem em cima do quintal.  
 **NARRADOR:** E tem estrela que leva o pedido da gente muito a sério.  
 
-### CAPÍTULO 4 · Orelhas novas · QUARTO DO TIÃO, NOITE
+### CAPÍTULO 4 · Ouvido de cachorro · QUARTO DO TIÃO, NOITE
 
-**TIÃO:** Ué... Que coceira é essa na minha cabeça?  
-**TIÃO:** Eu tenho orelhas! Quer dizer, eu já tinha. Mas agora eu tenho mais!  
-**NARRADOR:** O Tião ganhou orelhas de cachorro. Com pelo e tudo.  
+**TIÃO:** Ué... Que barulhada é essa?  
+**TIÃO:** Eu estou ouvindo tudo! Até a formiga andando!  
+**NARRADOR:** A estrela tinha atendido o pedido. O Tião agora ouvia como um cachorro.  
 **TIÃO:** Que barulho é esse? Parece um martelo!  
 **NARRADOR:** Era o relógio. Da sala. Do outro lado da casa.  
 **TIÃO:** E isso? Parece uma cachoeira!  
@@ -205,14 +206,14 @@ O Tião pequeno bate no like e no inscrever-se no capítulo 7, quando o Seu Nilo
 ### CAPÍTULO 5 · A busca · PARQUINHO, NOITE
 
 **TIÃO:** Joãozinho! Joãozinho!  
-**BIA:** Tião! O que aconteceu? E que orelhas são essas?  
+**BIA:** Tião! O que aconteceu? E você está falando com os bichos?  
 **TIÃO:** Depois eu explico! O Joãozinho fugiu com medo dos fogos!  
 **BIA:** Ai, meu Deus. Tem muito cachorro que se perde nessa noite, e não acha mais o caminho.  
 **TIÃO:** Não o meu. O meu eu vou achar.  
 **ZÉ BICO:** Nada na padaria! Nada na escola! Nada na árvore grande!  
 **TROVÃO:** Eu achei uma coisa! Ah, não. É a minha sombra.  
 **BIA:** Tião, está muito barulho de festa. Como a gente vai ouvir ele?  
-**TIÃO:** Você, eu não sei. Mas eu tenho orelhas novas.  
+**TIÃO:** Você, eu não sei. Mas eu tenho ouvido de cachorro.  
 
 ### CAPÍTULO 5 · Bem baixinho · PRAÇA DA FONTE, NOITE
 
@@ -233,8 +234,8 @@ O Tião pequeno bate no like e no inscrever-se no capítulo 7, quando o Seu Nilo
 
 **SEU NILO:** Faltam cinco minutos, minha gente!  
 **TIÃO:** Seu Nilo! Para! Não solta!  
-**SEU NILO:** Tião? Que chapéu engraçado é esse?  
-**TIÃO:** Não é chapéu. São as orelhas do Joãozinho. Eu ouvi o que ele ouve.  
+**SEU NILO:** Tião? Que correria é essa?  
+**TIÃO:** Eu ouvi o que o Joãozinho ouve. E dói, Seu Nilo.  
 **SEU NILO:** Ah, menino. É só um barulhinho.  
 **TIÃO:** Eu também falava isso. Mas não é um barulhinho. Pra ele, é o céu caindo na cabeça.  
 **DAVI:** O Joãozinho está chorando?  
@@ -271,7 +272,7 @@ O Tião pequeno bate no like e no inscrever-se no capítulo 7, quando o Seu Nilo
 
 ### CAPÍTULO 7 · O primeiro dia do ano · QUINTAL, MANHÃ
 
-**NARRADOR:** No primeiro dia do ano, o Tião acordou só com as orelhas dele.  
+**NARRADOR:** No primeiro dia do ano, o Tião acordou ouvindo como gente outra vez.  
 **TIÃO:** Joãozinho! Fala comigo!  
 **JOÃOZINHO:** Au! Au!  
 **NARRADOR:** A mágica tinha acabado. Mas ele já não precisava dela.  

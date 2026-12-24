@@ -105,10 +105,10 @@ T Eu queria tanto saber o que você está ouvindo.
 N Naquela hora, passou uma estrela bem em cima do quintal.
 N E tem estrela que leva o pedido da gente muito a sério.
 """),
- ("orelhas", "CAPÍTULO 4 · Orelhas novas · QUARTO DO TIÃO, NOITE", """
-T Ué... Que coceira é essa na minha cabeça?
-T Eu tenho orelhas! Quer dizer, eu já tinha. Mas agora eu tenho mais!
-N O Tião ganhou orelhas de cachorro. Com pelo e tudo.
+ ("orelhas", "CAPÍTULO 4 · Ouvido de cachorro · QUARTO DO TIÃO, NOITE", """
+T Ué... Que barulhada é essa?
+T Eu estou ouvindo tudo! Até a formiga andando!
+N A estrela tinha atendido o pedido. O Tião agora ouvia como um cachorro.
 T Que barulho é esse? Parece um martelo!
 N Era o relógio. Da sala. Do outro lado da casa.
 T E isso? Parece uma cachoeira!
@@ -148,14 +148,14 @@ N Faltava uma hora para o ano novo. E o Joãozinho estava sozinho, no escuro.
 """),
  ("busca", "CAPÍTULO 5 · A busca · PARQUINHO, NOITE", """
 T Joãozinho! Joãozinho!
-B Tião! O que aconteceu? E que orelhas são essas?
+B Tião! O que aconteceu? E você está falando com os bichos?
 T Depois eu explico! O Joãozinho fugiu com medo dos fogos!
 B Ai, meu Deus. Tem muito cachorro que se perde nessa noite, e não acha mais o caminho.
 T Não o meu. O meu eu vou achar.
 Z Nada na padaria! Nada na escola! Nada na árvore grande!
 V Eu achei uma coisa! Ah, não. É a minha sombra.
 B Tião, está muito barulho de festa. Como a gente vai ouvir ele?
-T Você, eu não sei. Mas eu tenho orelhas novas.
+T Você, eu não sei. Mas eu tenho ouvido de cachorro.
 """),
  ("achou", "CAPÍTULO 5 · Bem baixinho · PRAÇA DA FONTE, NOITE", """
 N Ele fechou os olhos. E escutou como um cachorro escuta.
@@ -174,8 +174,8 @@ T Você não precisa. Quem vai lá sou eu.
  ("nilo", "CAPÍTULO 6 · Cinco minutos · VILA, QUASE MEIA-NOITE", """
 O Faltam cinco minutos, minha gente!
 T Seu Nilo! Para! Não solta!
-O Tião? Que chapéu engraçado é esse?
-T Não é chapéu. São as orelhas do Joãozinho. Eu ouvi o que ele ouve.
+O Tião? Que correria é essa?
+T Eu ouvi o que o Joãozinho ouve. E dói, Seu Nilo.
 O Ah, menino. É só um barulhinho.
 T Eu também falava isso. Mas não é um barulhinho. Pra ele, é o céu caindo na cabeça.
 D O Joãozinho está chorando?
@@ -210,7 +210,7 @@ J Tião... o céu não caiu.
 T Não caiu, amigão. Esse ano, não.
 """),
  ("manha", "CAPÍTULO 7 · O primeiro dia do ano · QUINTAL, MANHÃ", """
-N No primeiro dia do ano, o Tião acordou só com as orelhas dele.
+N No primeiro dia do ano, o Tião acordou ouvindo como gente outra vez.
 T Joãozinho! Fala comigo!
 J Au! Au!
 N A mágica tinha acabado. Mas ele já não precisava dela.

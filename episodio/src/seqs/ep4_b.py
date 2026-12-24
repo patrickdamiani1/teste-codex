@@ -1,4 +1,4 @@
-"""EP04 · capítulos 4 a 7: as orelhas, a fuga, a busca, o Seu Nilo, a virada das luzes e o recado."""
+"""EP04 · capítulos 4 a 7: o ouvido de cachorro, a fuga, a busca, o Seu Nilo, a virada das luzes e o recado."""
 import math
 import os
 import random
@@ -59,18 +59,16 @@ def _quarto(c):
 
 # ============================================================ capítulo 4
 def build_orelhas(k=1.0):
-    c = Noite("ep4_11_orelhas", "quarto_tiao", 2, "Orelhas novas", k, ceu=False)
+    c = Noite("ep4_11_orelhas", "quarto_tiao", 2, "Ouvido de cachorro", k, ceu=False)
     S, u = c.S, c.u; S.fade_in = 0.4
     _quarto(c)
     T = c.ator("tiao", 0.2, 1, 1.0, cara="neutral")
     J = c.bicho("joaozinho", -3.9, 1, 1.4, "normal", abana=0.4)
     c.roteiro("orelhas", [T, J], (0.0, 5.0)); c.cam(0.1, 4.2, t=0, zoom=0.92); c._corte = 99
-    T.arms(0.2, "up", 0.3, rs=150, re=30); 
-    for i in range(6):
-        T.pose(0.4 + i * 0.2, 0.1, rs=150 + (8 if i % 2 else -8), head_rot=(4 if i % 2 else -2))
+    T.arms(0.2, "think", 0.3)
     c.espera(0.5)
     a, b = c.diz(cam=None, gesto=None, cara="annoyed")
-    T.arms(b, "relax", 0.3); nasce = b + 0.25; c.orelhas(T, nasce); S.sfx(nasce, "pop", 0.8); S.sfx(nasce + 0.1, "plim", 0.5)
+    T.arms(b, "relax", 0.3); nasce = b + 0.25; c.ondas(T, nasce, 1.8); S.sfx(nasce + 0.1, "plim", 0.5)
     T.face(nasce, "shock"); T.jump(nasce, h=0.12); c.t = nasce + 0.8
     a, b = c.diz(cam=(0.2, 3.6), gesto=None, cara="surprised"); T.arms(a, "panic", 0.25); T.arms(b - 0.6, "relax", 0.4)
     c.diz(cam=None)
@@ -100,7 +98,7 @@ def build_estouro(k=1.0):
     c = Noite("ep4_12_estouro", "quarto_tiao", 6, "Mais alto que o mundo", k, ceu=False)
     S, u = c.S, c.u
     _quarto(c)
-    T = c.ator("tiao", 0.35, -1, 1.0, cara="grin"); c.orelhas(T)
+    T = c.ator("tiao", 0.35, -1, 1.0, cara="grin")
     J = c.bicho("joaozinho", -0.95, 1, 1.4, "normal", senta=1.0)
     c.roteiro("estouro", [T, J], (-0.2, 4.4), "serio"); c.cam(-0.2, 4.4, t=0, zoom=0.94)
     S.sfx(0, "crowd_murmur", 0.25)
@@ -134,7 +132,7 @@ def build_portao(k=1.0):
     P = c.bicho("pipoca", -1.75, 1, 1.4, "medo"); V = c.bicho("trovao", -1.0, 1, 1.0, "medo", orelha=-0.6, rabo=-0.4)
     L = c.bicho("lenta", 1.55, -1, 1.6, "normal", scale=1.15); G = c.no_telhado(senta=1.0, abana=0.2)
     Z = c.bicho("zebico", 1.57, -1, 1.7, y=c.fl - 0.325 * u, scale=0.9); Z.sombra = False
-    T = c.ator("tiao", -2.45, 1, 1.2, cara="worried"); c.orelhas(T)
+    T = c.ator("tiao", -2.45, 1, 1.2, cara="worried")
     J = c.bicho("joaozinho", 0.42, -1, 1.5, "normal", orelha=-0.2)
     c.roteiro("portao", [P, V, L, G, Z, T, J], (0.1, 6.4), "serio"); c.cam(0.1, 6.4, t=0, zoom=0.94); c._corte = 99
     a, b = c.diz(cam=None)
@@ -173,7 +171,7 @@ def build_busca(k=1.0):
     # céu de noite por cima do azul do dia: estrelas
     r = random.Random(4); E = [(r.random() * c.st.W, r.random() * c.st.H * 0.2, r.uniform(1, 2.6), r.uniform(0, 6)) for _ in range(50)]
     S.custom(lambda cv, t: [cv.drawCircle(x, y, q, P_fill("#FFF6DC", int(130 + 90 * math.sin(t * 2 + f)))) for x, y, q, f in E], z=-18)
-    T = c.ator("tiao", -4.0, 1, 1.2, cara="worried"); c.orelhas(T)
+    T = c.ator("tiao", -4.0, 1, 1.2, cara="worried")
     B = c.ator("bia", 3.9, -1, 1.0, cara="worried"); c.branco(B)
     P = c.bicho("pipoca", -3.9, 1, 1.5, "normal"); V = c.bicho("trovao", -4.6, 1, 0.9, "normal")
     Z = c.bicho("zebico", 4.3, -1, 1.7, "surpreso", y=c.fl - 2.6 * u, scale=0.9, voa=1.0); Z.sombra = False
@@ -199,7 +197,7 @@ def build_achou(k=1.0):
     c = Noite("ep4_15_achou", "praca_fonte", 7, "Bem baixinho", k, ceu=False)
     S, u = c.S, c.u; S.fade_in = 0.4
     c.noite_na_foto(0.74, ((-2.98, 2.6, 1.6, 2.4), (2.98, 2.6, 1.6, 2.4), (0.05, 0.9, 1.4, 1.6)))
-    T = c.ator("tiao", -2.4, 1, 1.0, cara="worried"); c.orelhas(T)
+    T = c.ator("tiao", -2.4, 1, 1.0, cara="worried")
     # ele está atrás do banco, à direita da fonte
     J = c.bicho("joaozinho", 1.55, -1, 1.1, "triste", abaixa=1.0, rabo=-1.0, orelha=-1.0, treme=0.7, gaze_y=0.6)
     c.roteiro("achou", [T, J], (0.0, 6.2), "serio"); c._corte = 99
@@ -243,7 +241,7 @@ def build_nilo(k=1.0):
     c = Noite("ep4_16_nilo", "vila_festa", 3, "Cinco minutos", k)
     S, u = c.S, c.u
     N, A, D, U, Q = _vila(c)
-    T = c.ator("tiao", -4.2, 1, 1.5, cara="determined"); c.orelhas(T)
+    T = c.ator("tiao", -4.2, 1, 1.5, cara="determined")
     B = c.ator("bia", -3.5, 1, 1.15, cara="worried", visible=0.0); c.branco(B)
     J = c.bicho("joaozinho", -2.95, 1, 1.2, "medo", abaixa=1.0, treme=0.8, orelha=-1.0, rabo=-1.0, visible=0.0)
     quando = [1e9]; caixa(c, 1.1, 1.0, fecha=quando)
@@ -253,7 +251,7 @@ def build_nilo(k=1.0):
     f = T.walk(b - 0.5, c.x(0.38), 2.4); passos(c, b - 0.5, f)
     a, b = c.diz(cam=None, cara="shout", gesto=None); c.t = max(c.t, f + 0.1); T.arms(b, "reach", 0.2); T.arms(f + 0.8, "relax", 0.3)
     a, b = c.diz(cam=(1.0, 4.2), cara="surprised", gesto="point")
-    a, b = c.diz(cam=(0.8, 4.0), cara="determined", gesto=None); T.arms(a + 1.0, "up", 0.25); T.arms(b - 0.3, "relax", 0.3)
+    a, b = c.diz(cam=(0.8, 4.0), cara="determined", gesto=None); T.arms(a + 1.0, "ears", 0.25); T.arms(b - 0.3, "relax", 0.3)
     a, b = c.diz(cam=(1.0, 4.2), cara="happy", gesto="shrug")
     a, b = c.diz(cam=(0.8, 3.9), cara="sad", gesto="offer"); N.face(b - 1.5, "worried")
     c.diz(cam=(-0.2, 4.4), cara="worried", gesto=None)
@@ -284,7 +282,7 @@ def build_luzes(k=1.0):
     c = Noite("ep4_17_luzes", "vila_festa", 5, "A virada das luzes", k)
     S, u = c.S, c.u
     N, A, D, U, Q = _vila(c)
-    T = c.ator("tiao", 0.5, 1, 1.5, cara="happy"); c.orelhas(T)
+    T = c.ator("tiao", 0.5, 1, 1.5, cara="happy")
     B = c.ator("bia", 1.2, -1, 1.1, cara="happy"); c.branco(B); N.pose(-1, 0, x=c.x(2.15)); Q.pose(-1, 0, x=c.x(3.0))
     J = c.bicho("joaozinho", -3.8, 1, 1.9, "normal", orelha=-0.4, abana=0.2, senta=0.0)
     P = c.bicho("pipoca", -4.4, 1, 2.0, "normal"); V = c.bicho("trovao", -5.0, 1, 1.8, "normal"); G = c.bicho("sardinha", 4.2, -1, 1.9, "normal", abana=0.3)

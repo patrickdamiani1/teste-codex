@@ -178,28 +178,6 @@ class Noite(Cena):
         return self.fim(pad, fade)
 
     # ------------------------------------------------ peças do episódio
-    def orelhas(self, T, desde=-1.0, ate=1e9):
-        """orelhas de cachorro na cabeça do Tião"""
-        r = 0.22 * SPECS["tiao"]["height_m"] * self.u
-
-        def draw(c, t):
-            if not desde <= t < ate:
-                return
-            e = min(1.0, (t - desde) / 0.35) if desde > 0 else 1.0
-            e = e * (1 + 0.25 * math.sin(e * math.pi))
-            p = self.S._actor_pose(T, t); hx, hy = T.rig.head_world(p)
-            c.save(); c.translate(hx, hy); c.scale(1 if p["facing"] >= 0 else -1, 1); c.rotate(p["head_rot"] + p["lean"])
-            for sx in (-1, 1):
-                c.save(); c.translate(sx * r * 0.62, -r * 0.86); c.scale(sx * e, e)
-                c.rotate(4 * math.sin(t * 5 + sx) + 10 * max(0, math.sin(t * 1.7 + sx)) ** 12)
-                q = skia.Path(); q.moveTo(-r * 0.3, r * 0.06); q.cubicTo(-r * 0.1, -r * 0.62, r * 0.5, -r * 0.66, r * 0.72, -r * 0.1)
-                q.cubicTo(r * 0.92, r * 0.36, r * 0.74, r * 0.72, r * 0.5, r * 0.62); q.cubicTo(r * 0.3, r * 0.52, r * 0.36, r * 0.12, -r * 0.3, r * 0.06); q.close()
-                c.drawPath(q, P_line(r * 0.13)); c.drawPath(q, P_fill("#A9622F"))
-                c.save(); c.clipPath(q, doAntiAlias=True); c.drawCircle(r * 0.95, r * 0.35, r * 0.42, P_fill("#8A4B2C")); c.drawCircle(r * 0.05, -r * 0.3, r * 0.22, P_fill("#C98148", 170)); c.restore()
-                c.restore()
-            c.restore()
-        self.S.custom(draw, z=T.z + 0.01)
-
     def ondas(self, T, t, dur=0.9, cor="#FFD34F"):
         """som chegando nas orelhas"""
         def draw(c, tt):
