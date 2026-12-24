@@ -1166,7 +1166,121 @@ def set_parquinho():
     return cam, {}
 
 
+# ---------------------------------------------------------------- EP04: noite da virada (céu transparente: os fogos entram por trás)
+def _tira(*nomes):
+    for o in list(bpy.context.scene.objects):
+        if o.name.split(".")[0] in nomes:
+            bpy.data.objects.remove(o, do_unlink=True)
+
+
+def _varal(x0, x1, z, y, n, queda=0.5):
+    for k in range(n):
+        t = k / (n - 1)
+        sphere("lamp", (x0 + (x1 - x0) * t, y, z - queda * math.sin(t * math.pi)), 0.06, ("#FFD34F", "#FF8A6B", "#6FE0D0", "#FFF3C8")[k % 4], emit=4.0)
+
+
+def _janelas_acesas():
+    for o in list(bpy.context.scene.objects):
+        if o.name.split(".")[0] == "cw":
+            x, y, z = o.location
+            box("cwn", (x, y - 0.012, z), (0.5, 0.05, 0.5), "#FFD27A", 0.02, emit=1.6)
+
+
+def set_vila_festa():
+    """A vila na noite da virada: casas acesas, varal de luzes, faixa e mesa da ceia."""
+    global FILL
+    FILL = 170
+    set_vila()
+    _tira("nuv", "sun", "cam", "area", "fruta", "morro")
+    set_world("#33407E", 0.55)
+    bpy.context.scene.render.film_transparent = True
+    _janelas_acesas()
+    _varal(-6.0, -1.35, 3.7, 2.4, 15); _varal(-1.35, 6.2, 3.7, 2.4, 23)
+    for x in (-6.2, -1.35, 6.3):
+        cyl("poste", (x, 2.6, 1.9), 0.05, 3.8, "#3A3F58", 0)
+    for x in (-4, -1, 2, 5):
+        point((x, 1.6, 3.0), 110, "#FFC885", 0.5)
+    for x, y in ((-3.6, 4.3), (0.7, 5.4), (4.4, 4.4)):
+        point((x, y, 1.3), 40, "#FFC070", 0.2)
+    # mesa da ceia
+    mx, my = -2.7, 2.7
+    box("mesa", (mx, my, 0.42), (2.0, 0.8, 0.84), "#FBF6EC", 0.04); box("mesaf", (mx, my - 0.41, 0.72), (2.0, 0.02, 0.14), "#E8B23E", 0)
+    for k in range(5):
+        cyl("prato", (mx - 0.8 + k * 0.4, my - 0.12, 0.87), 0.14, 0.03, "#FFFFFF", 0.005)
+        sphere("com", (mx - 0.8 + k * 0.4, my - 0.12, 0.93), 0.1, ("#E2574C", "#F0903A", "#7CC27A", "#FFD34F", "#B0603A")[k], scale=(1, 1, 0.7))
+    sun((48, 0, -35), 0.5, "#9FB4FF")
+    cam = camera(width_m=7.0, dist=6.0, height=1.4, res=(RES, int(RES * 0.8125)), shift_y=0.185)
+    return cam, {}
+
+
+def set_quintal():
+    """Quintal da casa da Dona Cida à noite: casinha de cachorro, cerca, árvore e varal de luzes."""
+    global FILL
+    FILL = 170
+    reset()
+    set_world("#33407E", 0.6)
+    bpy.context.scene.render.film_transparent = True
+    box("chao", (0, 5, -0.05), (40, 26, 0.1), "#5FA862", 0)
+    for i in range(7):                  # caminho de pedra
+        cyl("ped", (-3.4 + i * 0.85, 0.55 + 0.25 * math.sin(i * 1.7), 0.005), 0.36, 0.04, ("#CDBB9F", "#D9C9AE")[i % 2], 0.02)
+    # casa à esquerda
+    _casinha(-4.3, 3.0, 3.8, 2.5, "#F7CF6B", "#B5463F", "#3F8A62"); _janelas_acesas()
+    # cerca
+    for k in range(40):
+        box("cer", (-11 + k * 0.55, 5.6, 0.75), (0.46, 0.07, 1.5), ("#B9784A", "#AD6C40", "#C48554")[k % 3], 0.03)
+    for z in (0.4, 1.1):
+        box("cerh", (0, 5.52, z), (24, 0.05, 0.1), "#8A5230", 0.01)
+    # casinha do Joãozinho
+    cx, cy, w, h = 2.15, 1.55, 1.15, 0.82
+    for a, b in (((cx, cy + 0.96, h / 2), (w, 0.06, h)), ((cx - w / 2, cy + 0.5, h / 2), (0.07, 1.0, h)), ((cx + w / 2, cy + 0.5, h / 2), (0.07, 1.0, h)),
+                 ((cx - 0.45, cy, h / 2), (0.25, 0.07, h)), ((cx + 0.45, cy, h / 2), (0.25, 0.07, h)), ((cx, cy, h - 0.05), (0.652, 0.06, 0.1))):
+        box("cc", a, b, "#D9574A", 0.015)
+    box("ccd", (cx, cy + 0.5, 0.02), (w, 1.0, 0.05), "#6B3C28", 0)
+    rh = 0.5
+    me = bpy.data.meshes.new("cg")
+    me.from_pydata([(-w / 2, 0, 0), (w / 2, 0, 0), (0, 0, rh), (-w / 2, 1, 0), (w / 2, 1, 0), (0, 1, rh)], [], [(0, 1, 2), (3, 5, 4)])
+    ob = bpy.data.objects.new("cg", me); ob.location = (cx, cy - 0.03, h); link(ob); ob.data.materials.append(mat("#D9574A"))
+    L = math.hypot(w / 2 + 0.14, rh + 0.12); an = math.atan2(rh, w / 2)
+    for sx in (-1, 1):
+        r = box("cct", (cx + sx * (w / 4 + 0.04), cy + 0.45, h + rh / 2), (L, 1.25, 0.08), "#FFF3E0", 0.02); r.rotation_euler = (0, sx * an, 0)
+    cyl("osso", (cx, cy - 0.06, h + 0.17), 0.028, 0.2, "#FFFDF5", 0.0, axis="X")
+    for a in (-0.1, 0.1):
+        for b in (-0.03, 0.03):
+            sphere("ossob", (cx + a, cy - 0.06, h + 0.17 + b), 0.038, "#FFFDF5")
+    # pote, árvore, arbustos, varal
+    cyl("pote", (1.15, 1.2, 0.07), 0.17, 0.14, "#3E8FD0", 0.02, r2=0.22); cyl("potea", (1.15, 1.2, 0.135), 0.18, 0.01, "#A9E2F5", 0)
+    for x, y, s0 in ((4.6, 3.6, 1.35), (-7.4, 5, 1.2), (0.2, 8.4, 1.5), (6.8, 7.5, 1.6)):
+        tree_round(x, y, s0, leaf="#4FA36C")
+    for x in (-1.9, -1.4, 0.4, 3.6):
+        sphere("arb", (x, 5.0, 0.25), 0.36, "#3F8F5E", scale=(1, 0.8, 0.9))
+    _varal(-2.6, 4.4, 3.0, 3.2, 20, 0.45)
+    for x in (-1.5, 1.0, 3.0):
+        point((x, 2.0, 2.4), 70, "#FFC885", 0.5)
+    point((-3.8, 2.0, 1.3), 40, "#FFC070", 0.2)
+    sun((48, 0, -35), 0.6, "#9FB4FF")
+    cam = camera(width_m=7.0, dist=6.0, height=1.4, res=(RES, int(RES * 0.8125)), shift_y=0.185)
+    anchor("floor_l", (-3.5, 0, 0.0)); anchor("floor_r", (3.5, 0, 0.0))
+    return cam, {}
+
+
+def set_sala_noite():
+    """A sala da Dona Cida à noite, com um abajur aceso e a janela escura."""
+    global FILL
+    FILL = 150
+    set_sala_cida()
+    _tira("ceu", "morro", "nuv", "sun", "cam", "area")
+    set_world("#5A62A8", 0.45)
+    box("ceu", (-2.75, 1.58, 1.65), (1.05, 0.02, 0.95), "#1D2560", 0, emit=0.6)
+    cyl("abp", (0.62, 1.2, 0.75), 0.03, 1.5, "#7A4526", 0); cyl("abb", (0.62, 1.2, 0.03), 0.17, 0.06, "#7A4526", 0.01)
+    cyl("abc", (0.62, 1.2, 1.55), 0.26, 0.34, "#FFD98A", 0.01, r2=0.15, emit=1.8)
+    point((0.62, 0.8, 1.5), 60, "#FFC070", 0.25)
+    area((0.3, -0.5, 2.4), (0, 0, 0), 2.0, 45, "#FFC98A")
+    cam = camera()
+    return cam, {}
+
+
 SETS = {
+    "vila_festa": set_vila_festa, "quintal": set_quintal, "sala_noite": set_sala_noite,
     "quarto": set_quarto, "cozinha": set_cozinha, "sala": set_sala, "casa_antes": set_casa_antes, "casa_depois": set_casa_depois, "vila": set_vila, "rua": set_rua,
     "praca_dia": set_praca_dia, "praca_noite": set_praca_noite,
     "quarto_tiao": set_quarto_tiao, "quarto_bia": set_quarto_bia, "sala_cida": set_sala_cida, "escola": set_escola,

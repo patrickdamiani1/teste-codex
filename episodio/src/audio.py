@@ -366,11 +366,17 @@ def sfx_alarm_stop():
     return np.zeros(10)
 
 
+SFX_REAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "sfx")
 SFX = {k[4:]: v for k, v in globals().items() if k.startswith("sfx_") and callable(v)}
 
 
 @functools.lru_cache(maxsize=None)
 def get_sfx(name):
+    real = os.path.join(SFX_REAL, name + ".wav")      # gravações reais (CC0), já no volume certo
+    if os.path.exists(real):
+        import wave
+        with wave.open(real) as w:
+            return np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
     x = SFX[name]().astype(np.float32)
     m = np.max(np.abs(x)) + 1e-9
     return x / m * min(1.0, m) if m > 1 else x

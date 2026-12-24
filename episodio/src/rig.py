@@ -134,6 +134,14 @@ SPECS = {
         torso_w=(27, 31), hip_x=6.5, sh_x=16, arm=(16, 15), arm_w=7.0, leg=(20, 19), leg_w=8.2,
         sleeve="short", hair_style="short", pencil=False, beard=True,
     ),
+    "nilo": dict(                    # EP04: o vizinho que solta os fogos
+        name="Seu Nilo", height_m=1.72, base="bia",
+        skin="#C98F68", hair="#F1ECF2", top="#FBF8F3", bottom="#7FA8C9", shoe="#8C6A5A",
+        cheek="#C9705E",
+        hip_y=-38, sh_y=-67, neck_y=-70, head_cy=-86, head_r=15.5,
+        torso_w=(30, 36), hip_x=6.5, sh_x=14, arm=(16, 15), arm_w=6.8, leg=(18.5, 17.5), leg_w=8.0,
+        sleeve="short", hair_style="short", pencil=False, beard=True,
+    ),
     "luciana": dict(
         name="Luciana", height_m=1.64, base="bia",
         skin="#F0C3A4", hair="#5A3326", top="#F2B84B", bottom="#5C7A8C", shoe="#FBF8F3",
