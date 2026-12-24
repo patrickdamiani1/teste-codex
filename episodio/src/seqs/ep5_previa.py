@@ -294,4 +294,5 @@ def escola(k=1.0):
     return c.fim(0.0)
 
 
-CENAS = [nasceu, reflexo, corrida, forca, inscritos, escola]
+# prévia curta (25 s): bebê, reflexo e a piada dos inscritos; corrida, força e escola ficam para o episódio
+CENAS = [nasceu, reflexo, inscritos]
