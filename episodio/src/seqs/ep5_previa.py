@@ -63,7 +63,7 @@ class Colo:
         x, y, f, _ = self.lugar(d[-1][1], t)
         if len(d) > 1 and t < d[-1][0] + 0.8:
             x0, y0, f0, _ = self.lugar(d[-2][1], t); k = (t - d[-1][0]) / 0.8; k = k * k * (3 - 2 * k)
-            x, y, f = x0 + (x - x0) * k, y0 + (y - y0) * k - 0.08 * self.c.u * 4 * k * (1 - k), f0 + (f - f0) * k
+            x, y, f = x0 + (x - x0) * k, y0 + (y - y0) * k - 0.015 * self.c.u * 4 * k * (1 - k), f0 + (f - f0) * k
         return x, y, f
 
     def draw(self, cv, t):
@@ -132,7 +132,7 @@ def carinho(k=1.0):
     V = c.ator("vo", -0.1, 1, 1.0, cara="happy", ls=30, le=62, rs=48, re=92, hand_r="point")
     V.look(0, gx=0.4, gy=0.8, head=9)
     B = Colo(c, V, z=0.99 + 0.6, cara="happy", dx=17); B.a.look(0, gx=0.6, gy=-0.4)
-    c.cam(0.0, 3.45, t=0, zoom=0.95)
+    c.cam(0.0, 4.0, t=0, zoom=0.97)
     t1 = [99.0]
 
     def dedo(t):                              # ponta do dedo da avó
