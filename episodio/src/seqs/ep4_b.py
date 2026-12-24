@@ -362,7 +362,7 @@ def build_manha(k=1.0):
     a, b = c.diz(cam=(-1.3, 5.0), cara="grin", gesto=None); T.turn(a + 0.2, -1)
     for q in (J, P):
         q.pose(a + 0.8, 0.2, facing=-1.0, orelha=0.6, abana=1.0); q.face(a + 0.8, "alegre")
-    t0 = c.t; inscreva(S, t0 + 0.3)
+    t0 = c.t
     a, b = c.diz(cam=(0.6, 6.7)); c.t = max(c.t, t0 + 8.6)
     L.walk(c.t - 2.2, c.x(2.7), 0.7); c.t += 0.9
     a, b = c.diz(cam=(0.9, 5.4), cara="alegre", reage=False); T.turn(a, 1)
@@ -403,9 +403,11 @@ def build_recado(k=1.0):
     T.look(c.t, gx=0, gy=0, head=0)
     c.diz(cam=(-0.5, 3.8), cara="happy", gesto="offer")
     a, b = c.diz(cam=(0.1, 3.2), cara="alegre", reage=False); J.pula(a, 0.12, 0.3); T.face(b - 0.3, "joy")
-    a, b = c.diz(cam=(0.0, 5.8)); c.lanternas_no_ceu(a + 0.5, 12)
+    a, b = c.diz(cam=(0.75, 7.0)); c.lanternas_no_ceu(a + 0.5, 12); inscreva(S, a + 0.1)      # Tião pequeno bem no fim; a câmera abre para ele não tapar ninguém
+    for q, x in ((P, -2.35), (T, -1.45), (J, -0.55), (V, 0.6)):       # no corte, a turma chega para a esquerda
+        q.pose(a, 0, x=c.x(x))
     T.arms(c.t, "cheer", 0.25); T.jump(c.t, h=0.2); J.pose(c.t, 0.1, senta=0.0, abana=1.0); J.pula(c.t + 0.1, 0.2, 0.4); S.sfx(c.t, "plim", 0.5)
-    c.diz(cam=(0.0, 5.8), cara="joy", gesto=None)
+    c.diz(cam=None, cara="joy", gesto=None); J.pula(c.t + 0.3, 0.16, 0.4); T.jump(c.t + 0.5, h=0.15); c.espera(1.6)
     return c.fecha_cena(1.4, 0.6)
 
 
