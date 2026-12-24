@@ -73,7 +73,7 @@ def reflexo(k=1.0):
     c = Cena("ep5p_2_reflexo", "ringue_avo", 2, "3 anos", k)
     S, u = c.S, c.u
     V = c.ator("vo", -1.0, 1, 1.0, cara="determined", rs=16, re=16, ls=30, le=95, hand_l="luva_azul")
-    T = c.ator("tiao", 0.95, -1, 1.1, cara="determined", scale=0.62, pencil=0.0, rs=45, re=70, ls=40, le=70)
+    T = c.ator("tiao", 0.95, -1, 1.1, cara="determined", scale=0.62, voz="tiaozinho", pencil=0.0, rs=45, re=70, ls=40, le=70)
     c.cam(0.0, 4.4, t=0, zoom=0.88)
     idade(c, "3 ANOS")
     bs = [S.prop("bolinha", c.x(-0.7), c.fl, z=1.6) for _ in range(3)]
@@ -96,7 +96,7 @@ def reflexo(k=1.0):
     bs[2].move(ts[2] + 0.42, 0.55, c.x(1.9), c.fl - 0.08 * u, rot=200, ease="in", arc=0.35 * u)
     S.sfx(ts[2], "whoosh_down", 0.45); S.sfx(ts[2] + 0.42, "toim", 0.4)
     c.t = ts[2] + 0.55
-    a, b = c.fala("tiao", "Peguei, vó!")
+    a, b = c.fala("tiaozinho", "Peguei, vó!")
     T.face(a, "grin"); T.pose(a, 0.2, "back", rs=118, re=6, ls=-118, le=-6)
     V.face(a, "grin"); V.pose(a + 0.2, 0.3, rs=30, re=110, hand_r="fist")
     c.t = b + 0.1
