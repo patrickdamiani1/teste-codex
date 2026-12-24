@@ -13,7 +13,7 @@ T = c.ator("tiao", 0.0, 1, 1.0, cara="shock"); c.orelhas(T); T.arms(-1, "ears", 
 J = c.bicho("joaozinho", -0.72, 1, 1.2, "medo", abaixa=0.0, senta=1.0, orelha=-0.9, rabo=-0.8, gaze_x=0.5, gaze_y=-0.7, scale=1.25)
 S.custom(lambda cv, t: cv.drawRect(skia.Rect.MakeWH(c.st.W, c.st.H), P_fill("#1A1040", 45)), z=-30)
 S.custom(lambda cv, t: luz(cv, c.x(1.55), c.fl - 1.55 * u, 1.5 * u, "#FFB347", 150), z=-25)
-c.fogo(0.0, 1.55, 1.55, CORES[3], 0.62, None)
+c.fogo(0.4, 1.55, 1.55, CORES[3], 0.62, None)
 
 
 def texto(cv, t):
@@ -25,5 +25,5 @@ def texto(cv, t):
 
 S.custom(texto, screen=True); S.t = 3; S.duration = 3
 os.makedirs(R + "/entrega/ep04", exist_ok=True)
-p = R + "/entrega/ep04/thumbnail.png"; S.still(float(sys.argv[1]) if len(sys.argv) > 1 else 0.3, p)
+p = R + "/entrega/ep04/thumbnail.png"; S.still(float(sys.argv[1]) if len(sys.argv) > 1 else 0.7, p)
 i = Image.open(p).convert("RGB").resize((1280, 720), Image.LANCZOS); i.save(p); i.save(p[:-3] + "jpg", quality=93)
