@@ -222,7 +222,7 @@ L Cheguei! E aí? Já começou a festa?
  ("recado", "FINAL · O RECADO", """
 N Na noite da virada, muitos bichos fogem, se machucam, e se perdem de casa.
 N Eles não sabem que é festa. Eles só sabem que estão com medo.
-N Então, esse ano, faz um favor pra eles. Não solta fogos.
+N Então, esse ano, faça um favor pra eles. Não solte fogos.
 N E se na sua rua tiver barulho, deixa o seu bicho dentro de casa, com a porta fechada, num cantinho escurinho.
 N Coloca a coleira com o nome e o telefone. E o mais importante: fica pertinho dele.
 T Dá pra comemorar com luz, com música, e com abraço.

@@ -285,7 +285,7 @@ O Tião passa a ouvir como um cachorro, mas continua com a aparência de sempre 
 
 **NARRADOR:** Na noite da virada, muitos bichos fogem, se machucam, e se perdem de casa.  
 **NARRADOR:** Eles não sabem que é festa. Eles só sabem que estão com medo.  
-**NARRADOR:** Então, esse ano, faz um favor pra eles. Não solta fogos.  
+**NARRADOR:** Então, esse ano, faça um favor pra eles. Não solte fogos.  
 **NARRADOR:** E se na sua rua tiver barulho, deixa o seu bicho dentro de casa, com a porta fechada, num cantinho escurinho.  
 **NARRADOR:** Coloca a coleira com o nome e o telefone. E o mais importante: fica pertinho dele.  
 **TIÃO:** Dá pra comemorar com luz, com música, e com abraço.  
