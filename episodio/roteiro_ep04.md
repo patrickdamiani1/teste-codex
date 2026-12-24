@@ -11,6 +11,7 @@ Episódio animado em 2D · português brasileiro · 10 a 15 minutos · **só a p
 - O Joãozinho fala, e os outros bichos também.
 - Mais bichos (cachorros, gata, pássaro e outros) e mais humanos, com o Tião dentro da história.
 - Todas as vozes são a voz do dono do canal, cada personagem num tom. **O Tião e o narrador ficam com a voz normal**, sem mudança.
+- Vozes nada robóticas: o tom de cada personagem muda pouco (até 4,5 semitons) e sem efeito (`tools/voz_natural.py`). A 1ª prévia usou efeito forte e soou robótica.
 - Risadas: as das crianças como a risada do dono do canal (no EP03 soaram adultas); as dos adultos, mais graves. Sempre humanas, nunca robóticas. Pedida a ele uma gravação de uns 10 s rindo.
 - Choro: quem chora tem lágrimas de verdade, com água nos olhos e gotas escorrendo (no EP03 o Tião chorou sem lágrima).
 - No episódio completo: o Tião pequeno dando soco no like e no inscrever-se (não entra na prévia).

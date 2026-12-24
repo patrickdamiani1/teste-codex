@@ -98,15 +98,15 @@ def festa(k=1.0):
     S.sfx(b - 0.25, "rojao", 0.5)
     c.t = b + 0.05
     t0 = c.t
-    c.fogo(t0, -1.95, 3.2, "#FFD34F", 0.55, "fogo1", 0.75)
+    c.fogo(t0, -1.95, 3.2, "#FFD34F", 0.55, "fogo1", 0.4)
     a, b = c.fala("tiao", "Feliz ano novo!")
     for i, (d, x, z, s) in enumerate(((0.35, 1.75, 3.25, "fogo_povo"), (0.8, 0.0, 3.3, "fogo2"), (1.3, -2.9, 3.3, "fogo3"), (1.7, 2.8, 3.2, None), (2.1, -1.0, 3.25, "faiscas"), (2.5, 0.9, 3.3, "fogo1"))):
-        c.fogo(t0 + d, x, z, CORES[(i + 1) % 6], 0.55, s, 0.55)
+        c.fogo(t0 + d, x, z, CORES[(i + 1) % 6], 0.55, s, 0.38 if d < 1.6 else 0.55)
     for i, q in enumerate((T, B, A, La, Lu, N)):
         q.pose(t0 + i * 0.03, 0.2, "back", ls=-138, le=-10, rs=142, re=10); q.face(t0, "joy")
         for j in range(3):
             q.jump(t0 + 0.05 * i + j * 0.75, h=0.16 if q is A else 0.26)
-    S.sfx(t0 + 0.1, "crowd_cheer", 0.45)
+    S.sfx(t0 + 0.1, "crowd_cheer", 0.28)
     c.t = max(b, t0 + 2.3) + 0.5
     return c.fim(0.0)
 
@@ -151,12 +151,12 @@ def susto(k=1.0):
     def draw(cv, t):
         cv.save(); cv.clipRect(skia.Rect.MakeLTRB(x0, y0, x1, y1 + 3), doAntiAlias=True); des(cv, t); cv.restore()
     D.draw = draw
-    c.t = t1 + 0.35
+    c.t = t1 + 0.75
     c.perto(1.78, 0.62, 2.7, t=t1)
     a, b = c.n("Pra você, é uma festa. Pra ele, que escuta muito mais do que a gente, é um susto atrás do outro.")
     S.move(t1 + 0.7, b - t1, c.x(1.74), c.fl - 0.46 * u, 1.75 * u, ease="lin")
-    S.sfx(t1 + 0.3, "choro1", 0.45)   # aqui é só medo; o choro fica para o consolo do Tião
-    t = t1 + 0.9; i = 0
+    S.sfx(t1, "choro1", 0.35)   # aqui é só medo; o choro fica para o consolo do Tião
+    t = t1 + 2.0; i = 0
     while t < b:
         c.fogo(t, 0.6 + i, 3.2, CORES[(i * 2) % 6], 0.5, ("fogo_longe1", "fogo_longe2")[i % 2], 0.8)
         D.pula(t, 0.03, 0.2); D.pose(t, 0.08, lid=1.0); D.pose(t + 0.35, 0.15, lid=0.0)
