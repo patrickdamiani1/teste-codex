@@ -868,7 +868,15 @@ def bolinha(c, u, st):
 
 
 def barra(c, u, st):
-    """barra de academia disfarçada com sacolas de feira; feira=1/0"""
+    """barra de academia disfarçada com sacolas de feira; feira=1/0; n = discos a mais; kg = número da etiqueta"""
+    n = int(st.get("n", 0) + 0.01)
+    if n:
+        L = 0.86 + n * 0.1
+        c.drawLine(-u * L, 0, u * L, 0, P_line(u * 0.05, "#321A38")); c.drawLine(-u * L, 0, u * L, 0, P_line(u * 0.028, "#D9D3DC"))
+        for sx in (-1, 1):
+            for i in range(n):
+                x, h = 0.88 + i * 0.1, 0.22 + 0.035 * i
+                _f(c, rrect_path(sx * x * u - u * 0.05, -h * u, sx * x * u + u * 0.05, h * u, u * 0.025), ("#8A5BC0", "#3FB8AC", "#F08AA0", "#FF8A3C", "#E2433C")[i % 5], u)
     c.drawLine(-u * 0.86, 0, u * 0.86, 0, P_line(u * 0.05, "#321A38")); c.drawLine(-u * 0.85, 0, u * 0.85, 0, P_line(u * 0.028, "#D9D3DC"))
     for sx in (-1, 1):
         for x, h, col in ((0.78, 0.17, "#FFC02E"), (0.67, 0.25, "#3E7FD0"), (0.56, 0.32, "#E2433C")):
@@ -876,7 +884,7 @@ def barra(c, u, st):
         if st.get("feira", 1) > 0.5:
             c.save(); c.translate(sx * u * 0.4, u * 0.2); orange_bag(c, u * 0.8, {}); c.restore()
     if st.get("feira", 1) > 0.5:                      # a etiqueta que entrega o segredo
-        f = skia.Font(st.get("font"), u * 0.1); tx = "100 KG"
+        f = skia.Font(st.get("font"), u * 0.1); tx = f"{int(st.get('kg', 100) + 0.5)} KG"
         c.save(); c.translate(0, u * 0.17); c.rotate(-4)
         c.drawLine(0, -u * 0.17, 0, -u * 0.06, P_line(lw(u, 0.9)))
         _f(c, rrect_path(-u * 0.23, -u * 0.075, u * 0.23, u * 0.075, u * 0.02), "#FFC94A", u, band=False)

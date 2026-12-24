@@ -165,15 +165,81 @@ def forca(k=1.0):
     while t < b:
         d = 5 if int(t / 0.09) % 2 else -5
         B.move(t, 0.08, c.x(0.55) + d * 0.5, c.fl - 0.6 * u + d, ease="lin"); t += 0.09
-    # segredo: ela olha para a gente e faz "shhh"
-    V.look(b, gx=0.0, gy=0.1, turn=-0.5); V.face(b, "smug", mouth="o"); V.pose(b - 0.05, 0.22, "back", ls=-6, le=12, rs=52, re=112, hand_r="point")
-    c.t = b + 0.75
+    c.t = b + 0.08
+    return c.fim(0.0)
+
+
+NOMES = ("Ana", "Pedro", "Júlia", "Lucas", "Bia")
+KGS = (200, 300, 500, 800, 1000)
+
+
+def inscritos(k=1.0):
+    """5. a avó cochicha para quem está assistindo: cada inscrito é mais peso na barra"""
+    c = Cena("ep5p_5_inscritos", "academia_avo", 2, "Cada inscrito pesa", k)
+    S, u = c.S, c.u
+    T = c.ator("tiao", 1.12, -1, 1.2, cara="worried", scale=0.9, pencil=0.0, rs=42, re=50, ls=-42, le=-50, hand_l="grip", hand_r="grip")
+    V = c.ator("vo", -1.3, 1, 1.0, cara="smug", rs=62, re=108, ls=8, le=12)
+    V.look(0, gx=0.0, gy=0.05, turn=-0.5)
+    B = S.prop("barra", c.x(1.12), c.fl - 0.6 * u, z=1.4, feira=1, n=0.0, kg=100.0)
+    c.cam(0.28, 5.4, t=0, zoom=0.97)
+    idade(c, "8 ANOS", -1.0)
+    ap = []                                   # instantes dos apertos
+    bx = -0.62
+
+    def botao(cv, t):
+        d = min([t - q for q in ap if t >= q] or [9])
+        f = 0.05 * u * max(0.0, 1 - d / 0.2)
+        X, Y = c.x(bx), c.fl
+        r = skia.Rect.MakeLTRB(X - 0.17 * u, Y - 0.52 * u, X + 0.17 * u, Y)
+        cv.drawRoundRect(r, 12, 12, P_fill("#5B5367")); cv.drawRoundRect(r, 12, 12, P_line(0.022 * u))
+        r = skia.Rect.MakeLTRB(X - 0.33 * u, Y - 0.68 * u + f, X + 0.33 * u, Y - 0.49 * u + f * 0.4)
+        cv.drawRoundRect(r, 0.09 * u, 0.09 * u, P_fill("#E8303A")); cv.drawRoundRect(r, 0.09 * u, 0.09 * u, P_line(0.024 * u))
+        ft = skia.Font(FONT, 0.095 * u); ft.setEmbolden(True); tx = "Inscrever-se"
+        cv.drawString(tx, X - ft.measureText(tx) / 2, r.centerY() + 0.033 * u, ft, P_fill("#FFFFFF"))
+        for i, q in enumerate(ap):            # nome de quem chegou, subindo
+            e = t - q
+            if 0 <= e < 1.1:
+                a = int(255 * min(1, (1.1 - e) * 3)); ft = skia.Font(FONT, 0.13 * u); ft.setEmbolden(True)
+                tx = "+1 " + NOMES[i % 5]; w = ft.measureText(tx) + 0.16 * u
+                y = Y - (0.98 + 0.75 * e) * u; x = X + (0.06, -0.08, 0.12, -0.02, 0.05)[i % 5] * u
+                r = skia.Rect.MakeXYWH(x - w / 2, y - 0.12 * u, w, 0.2 * u)
+                cv.drawRoundRect(r, 0.1 * u, 0.1 * u, P_fill("#FFFDF5", a)); cv.drawRoundRect(r, 0.1 * u, 0.1 * u, P_line(0.018 * u, "#321A38", a=a))
+                cv.drawString(tx, x - w / 2 + 0.08 * u, y + 0.03 * u, ft, P_fill("#E8303A", a))
+    S.custom(botao, z=1.3)
+
+    def aperta(t):
+        i = len(ap); ap.append(t)
+        V.pose(t - 0.14, 0.12, "in", rs=74, re=4, lean=4); V.pose(t + 0.05, 0.13, "out", rs=98, re=14, lean=0)
+        S.sfx(t, "ding", 0.4); S.sfx(t + 0.04, "clank", 0.35)
+        B.key(t, 0.01, n=float(i + 1), kg=float(KGS[i]))
+        B.move(t, 0.12, c.x(1.12), c.fl - (0.6 - 0.035 * (i + 1)) * u, ease="out")
+        T.pose(t, 0.12, "out", squash=1 - 0.035 * (i + 1)); T.face(t, "grit" if i < 3 else "shock")
+
+    c.t = 0.05
+    a, b = c.fala("vo", "Ei, você aí atrás da tela! A cada inscrito, ele pega mais peso!")
+    V.pose(b - 0.25, 0.2, "back", rs=100, re=14); V.look(b - 0.2, gx=0.5, gy=0.4, turn=0.0)
+    t0 = b + 0.1
+    for q in (0.0, 0.42):
+        aperta(t0 + q)
+    c.t = t0 + 0.6
+    a, b = c.fala("tiao", "Ei, vó! O que você tá fazendo?")
+    T.look(a, gx=0.8, gy=0.1); aperta(a + 0.75); aperta(b - 0.1)
+    c.t = b + 0.05
+    a, b = c.fala("tiao", "Tá ficando muito pesado!")
+    aperta(a + 0.8); T.face(a + 0.85, "shock")
+    t = t0
+    while t < b + 0.9:                        # tremedeira
+        T.pose(t, 0.05, "lin", x=c.x(1.12) + (4 if int(t / 0.06) % 2 else -4)); t += 0.06
+    c.t = b
+    a, b = c.fala("vo", "Nada não, meu filho!")
+    V.face(a, "joy"); V.pose(a, 0.2, "back", rs=25, re=85, ls=-25, le=95)
+    c.t = b + 0.1
     return c.fim(0.0)
 
 
 def escola(k=1.0):
-    """5. dez anos: ele salva o Davi na escola"""
-    c = Cena("ep5p_5_escola", "corredor_escola", 6, "10 anos", k)
+    """6. dez anos: ele salva o Davi na escola"""
+    c = Cena("ep5p_6_escola", "corredor_escola", 6, "10 anos", k)
     S, u = c.S, c.u
     A = S.prop("armario", c.x(-1.25), c.fl + 0.01 * u, z=0.6, col="#E2574C")
     D = c.ator("davi", 0.28, -1, 1.1, cara="happy")
@@ -201,7 +267,7 @@ def escola(k=1.0):
         if 0 < d < 1.5:
             x = T.get("x", min(t, 1.24)); al = int(170 * min(1, (1.5 - d) * 2))
             for j, h in enumerate((0.25, 0.5, 0.75, 1.0, 1.25)):
-                cv.drawLine(x + (0.35 + 0.1 * (j % 2)) * u, c.fl - h * u, x + (1.15 + 0.2 * (j % 3)) * u * min(1, d * 2), c.fl - h * u, P_line(0.03 * u, "#FFFFFF", al))
+                cv.drawLine(x + (0.35 + 0.1 * (j % 2)) * u, c.fl - h * u, x + (1.15 + 0.2 * (j % 3)) * u * min(1, d * 2), c.fl - h * u, P_line(0.03 * u, "#FFFFFF", a=al))
     S.custom(rastro, z=1.3)
     T.pose(1.24, 0.08, "out", squash=0.9); T.pose(1.32, 0.25, "back", squash=1.0)
     c.t = max(b, 1.24) + 0.2
@@ -228,4 +294,4 @@ def escola(k=1.0):
     return c.fim(0.0)
 
 
-CENAS = [nasceu, reflexo, corrida, forca, escola]
+CENAS = [nasceu, reflexo, corrida, forca, inscritos, escola]
