@@ -14,7 +14,23 @@ E aí ele acha um caderninho vermelho com o nome: "Treino secreto do Tião".
 👍 Se gostou, deixa o like, se inscreve no canal e manda este vídeo pra sua avó!
 
 Capítulos:
-@@CAPITULOS@@
+0:00 O dia em que ele nasceu
+0:45 1 ano: o treino começa
+1:32 3 anos: reflexo
+1:55 4 anos: ouvido
+2:28 5 anos: equilíbrio
+3:08 6 anos: velocidade
+3:43 7 anos: a almofada
+4:17 8 anos: força
+5:03 Regra número um
+5:37 Os amigos
+6:16 10 anos: o armário da escola
+7:32 Tem alguma coisa errada
+8:01 O caderninho vermelho
+8:51 O segredo da Vó Zefa
+9:46 A prova final
+10:52 A nova treinadora
+11:41 Um recado para você
 
 Personagens: Tião, Vó Zefa, mãe do Tião, Bia, Lara e Davi.
 Falas com a voz do criador do canal, gerada com IA. Risadas gravadas por pessoas, de domínio público. Música original.

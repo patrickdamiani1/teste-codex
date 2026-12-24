@@ -199,7 +199,7 @@ def build_esconde(k=1.0):
     a, b = c.diz(cam=(0.2, 5.4), gesto=None, reage=False); T.turn(a + 0.2, 1); T.face(a + 0.5, "worried"); T.pose(b, 0.2, lid=1.0); B.look(a, gx=0.7)
     c.espera(0.5); S.sfx(c.t, "creak", 0.7); S.sfx(c.t + 0.25, "tok", 0.7); V.pose(c.t, 0.15, lift=0.05 * u); V.pose(c.t + 0.3, 0.2, lift=0); V.face(c.t, "shock"); c.t += 0.6; T.pose(c.t, 0.1, lid=0)
     a, b = c.diz(cam=(0.4, 4.9), cara="grin", gesto=None, reage=False); T.walk(a + 0.8, c.x(0.62), 1.7); T.arms(b - 1.2, "point", 0.25); V.pose(b - 0.5, 0.3, "back", lift=0.6 * u); V.face(b - 0.5, "surprised")
-    a, b = c.diz(cam=(1.1, 3.9), cara="annoyed", gesto=None, reage=False); T.face(a, "joy"); T.arms(a, "cheer", 0.2); T.jump(a + 0.2, h=0.15); T.arms(b, "relax", 0.3)
+    a, b = c.diz(cam=(1.0, 4.6), cara="annoyed", gesto=None, reage=False); T.face(a, "joy"); T.arms(a, "cheer", 0.2); T.jump(a + 0.2, h=0.15); T.arms(b, "relax", 0.3)
     a, b = c.diz(cam=(0.2, 5.4), reage=False); c.nota(a + 0.3, b + 0.9, "Ano 4", "Ouvido"); V.face(b - 1.2, "grin"); V.pose(b - 0.8, 0.3, lean=5)
     return c.fecha_cena(1.0)
 
