@@ -98,18 +98,50 @@ def rena(cv, t, fase=0.0, nariz=False, correndo=1.0):
     cv.restore()
 
 
+BOCA = 47          # altura da boca do saco aberto, em unidades do desenho
+
+
+def saco_aberto(cv, S, u, x, y, g, a, quem, k, t):
+    """saco aberto apoiado em (x, y), com alguém dentro: fundo, a pessoa (só o que passa da boca) e a frente do saco"""
+    m = M * u * k
+    cv.save(); cv.translate(x, y); cv.rotate(g); cv.scale(m, m * a)
+    filled(cv, rrect_path(-21, -BOCA - 7, 21, -BOCA + 4, 5), "#7E2530", 1, outline=OUT - 0.6, band=False)
+    cv.restore()
+    for q in quem:
+        p = S._actor_pose(q, t)
+        if p.get("visible", 1) < 0.5:
+            continue
+        cv.save(); cv.clipRect(skia.Rect.MakeLTRB(x - 5 * u, y - 9 * u, x + 5 * u, y - (BOCA - 2) * m * a), doAntiAlias=True); q.rig.draw(cv, p, shadow_y=None); cv.restore()
+    cv.save(); cv.translate(x, y); cv.rotate(g); cv.scale(m, m * a)
+    q = skia.Path(); q.moveTo(-18, -BOCA); q.cubicTo(-40, -38, -36, 1, -21, 1); q.lineTo(21, 1); q.cubicTo(36, 1, 40, -38, 18, -BOCA); q.close()
+    filled(cv, q, "#C2453C", 1)
+    filled(cv, rrect_path(-22, -BOCA - 2, 22, -BOCA + 6, 4), "#FBF8F3", 1, outline=OUT - 0.6, band=False)
+    cv.restore()
+
+
 class Treno:
     """trenó com renas e passageiros. onde(t) devolve (x, y, giro) em pixels do cenário (y = base dos patins)"""
 
     def __init__(self, c, onde, gente=(("noel", 0.42), ("tiao", -0.28)), z=1.0, scale=1.0, cheio=1.0, renas=2, correndo=1.0):
         self.c, self.onde, self.k, self.cheio, self.renas, self.correndo = c, onde, scale, cheio, renas, correndo
-        self.g = {}
+        self.g = {}; self.no_saco = None; self.nariz = lambda t: True
         for key, xm in gente:
             a = Actor(c.S, key, x=xm * c.u, y=0.0, facing=1, legs="sit", lt=-6, lk=0, rt=-10, rk=0, pencil=0.0)
             a.rig.px_per_m = c.u; s = a.rig.s
             a.alt = (-s["hip_y"] * s["height_m"] / 100 - 0.8) * c.u
             self.g[key] = a
         c.S.custom(self.draw, z=z)
+
+    def esconde(self, key="tiao", **pose):
+        """alguém dentro do saco: mexa no y (metros: 0 = espiando, 0.7 = escondido)"""
+        u = self.c.u; a = Actor(self.c.S, key, x=-66 * M * u, y=(0.7 - 26 * M) * u, pencil=0.0, **pose); a.rig.px_per_m = u; self.no_saco = a
+        a.espia = lambda t, sobe=True, dur=0.25: a.pose(t, dur, "back" if sobe else "in", y=((-0.04 if sobe else 0.7) - 26 * M) * u)
+        return a
+
+    def ponto(self, t, x, y):
+        """ponto do desenho (unidades) -> pixels do cenário"""
+        X, Y, g = self.onde(t); g = math.radians(g); m = M * self.c.u * self.k
+        return X + m * (x * math.cos(g) - y * math.sin(g)), Y + m * (x * math.sin(g) + y * math.cos(g))
 
     def mao(self, a, p, lado):
         return a.rig.hand_world(p, lado)
@@ -121,7 +153,10 @@ class Treno:
         cv.save(); cv.scale(m, m)
         for i in range(self.renas):                      # tirantes
             cv.drawLine(60, -36, 118 + i * 72, -50, P_line(3.6)); cv.drawLine(60, -36, 118 + i * 72, -50, P_line(1.8, "#8A5230"))
-        saco(cv, -66, -26, self.cheio)
+        if self.no_saco is None:
+            saco(cv, -66, -26, self.cheio)
+        else:
+            cv.restore(); saco_aberto(cv, self.c.S, u, -66 * m, -26 * m, 0, 1.0, [self.no_saco], 1.15, t); cv.save(); cv.scale(m, m)
         # patim de trás, casco e encosto
         q = skia.Path(); q.moveTo(-92, -46); q.cubicTo(-112, -70, -104, -104, -84, -98)           # voluta de trás
         q.cubicTo(-72, -94, -78, -78, -88, -84); q.cubicTo(-90, -70, -66, -44, -44, -44)
@@ -140,7 +175,7 @@ class Treno:
         q = skia.Path(); q.moveTo(-88, -4); q.lineTo(62, -4); q.cubicTo(86, -4, 96, -22, 84, -32)
         cv.drawPath(q, P_line(9)); cv.drawPath(q, P_line(4.6, "#FFC94A"))
         for i in reversed(range(self.renas)):
-            cv.save(); cv.translate(128 + i * 72, 0); rena(cv, t, i * 1.3, nariz=i == self.renas - 1, correndo=self.correndo); cv.restore()
+            cv.save(); cv.translate(128 + i * 72, 0); rena(cv, t, i * 1.3, nariz=i == self.renas - 1 and self.nariz(t), correndo=self.correndo); cv.restore()
         cv.restore()
         if "noel" in ps:                                 # rédea da mão até a primeira rena
             hx, hy = self.g["noel"].rig.hand_world(ps["noel"], "r"); q = skia.Path(); q.moveTo(hx, hy); q.quadTo((hx + 143 * m) / 2, hy + 0.12 * u, 143 * m, -60 * m)

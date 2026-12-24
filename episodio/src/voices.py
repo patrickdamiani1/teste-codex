@@ -129,6 +129,11 @@ class Line:
             self.dur = len(self.data) / sr
             self._env = None
             return
+        if os.environ.get("RASCUNHO"):        # fala ainda não gravada: silêncio do tamanho dela
+            self.path, self.key, self._env = "", "rascunho_" + _hash(who, text), None
+            self.dur = 0.35 + len(text) / 16.5
+            self.data = np.zeros(int(self.dur * 48000), np.float32)
+            return
         eng = engine()
         params = PIPER_CAST.get(who) if eng == "piper" else who
         self.key = _hash(eng, who, text, json.dumps(params, sort_keys=True))

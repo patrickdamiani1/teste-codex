@@ -134,6 +134,15 @@ def sfx_plim():
     return x * np.minimum(1, t / 0.002) * 0.35
 
 
+def sfx_sininho():
+    """um sino pequeno e macio, duas batidas calmas (sem chiado agudo)"""
+    x = np.zeros(int(1.9 * SR))
+    for t0, f, g in ((0.0, 784, 1.0), (0.42, 659, 0.7)):
+        t = _t(1.4); y = (np.sin(2 * np.pi * f * t) + 0.35 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t * 3) + 0.12 * np.sin(2 * np.pi * 3.0 * f * t) * np.exp(-t * 7)) * np.exp(-t * 3.2) * np.minimum(1, t / 0.004)
+        a = int(t0 * SR); x[a:a + len(y)] += y * g
+    return x * 0.3
+
+
 def sfx_ding():
     t = _t(1.0)
     return (np.sin(2 * np.pi * 1046 * t) + 0.4 * np.sin(2 * np.pi * 2093 * t)) * np.exp(-t * 4) * 0.3
@@ -485,7 +494,7 @@ JINGLE = [
 JINGLE_AC = [0, 0, 0, 0, 3, 0, 4, 4, 0, 0, 0, 0, 3, 0, 4, 0]
 
 
-def musica_tema(c, dur):
+def musica_tema(c, dur, suaves=()):
     """'Jingle Bells' tocada em volta contínua, sem pausa, com marimba, violãozinho, baixo e percussão leve. Arranjo próprio."""
     voltas = max(1, round(dur * c["bpm"] / 60 / 64))
     beat = dur / (voltas * 64)
@@ -506,20 +515,24 @@ def musica_tema(c, dur):
         return tons[q]
     for b in range(int(dur / (beat * 4)) + 1):
         t0 = b * beat * 4; volta = b // 16; ch = chord(raiz, JINGLE_AC[b % 16])
-        add(som(bass, mtof(ch[0] - 24), beat * 1.8), t0, 0.5); add(som(bass, mtof(ch[2] - 24), beat * 1.8), t0 + beat * 2, 0.42)
+        suave = any(a <= t0 + beat < z for a, z in suaves); jeito = volta % 4
+        add(som(bass, mtof(ch[0] - 24), beat * 1.8), t0, 0.32 if suave else 0.5); add(som(bass, mtof(ch[2] - 24), beat * 1.8), t0 + beat * 2, 0.26 if suave else 0.42)
         for i, m in enumerate(ch):
-            add(som(pad, mtof(m), beat * 4), t0, 0.05, pan=(i - 1) * 0.3)
+            add(som(pad, mtof(m), beat * 4), t0, 0.11 if suave else 0.07 if jeito == 2 else 0.05, pan=(i - 1) * 0.3)
             for k in (1, 3):
                 add(som(pluck, mtof(m), beat * 0.9, 0.35, i), t0 + k * beat + i * 0.01, 0.14, pan=(i - 1) * 0.4)
-        for k in range(4):
+        for k in range(0 if suave else 4):
             add(som(kick) if k % 2 == 0 else som(wood), t0 + k * beat, 0.16 if k % 2 == 0 else 0.07, pan=0 if k % 2 == 0 else -0.3)
             add(som(shaker, 0.08), t0 + (k + 0.5) * beat, 0.035, pan=0.35)
         t = t0
         for st, tempos in JINGLE[b % 16]:
             d = max(0.6, tempos * beat * 1.2)
-            add(som(mallet, mtof(raiz + st), d), t, 0.42, pan=0.08); add(som(pluck, mtof(raiz + st), d, 0.6, 7), t, 0.24, pan=-0.12)
-            if volta % 2:                     # na segunda volta a melodia ganha a oitava de cima, baixinha
+            gm, gp = (0.42, 0.1) if suave else ((0.42, 0.24), (0.42, 0.24), (0.2, 0.42), (0.5, 0.12))[jeito]      # cada volta tem um jeito
+            add(som(mallet, mtof(raiz + st), d * (1.5 if suave else 1)), t, gm, pan=0.08); add(som(pluck, mtof(raiz + st), d, 0.6, 7), t, gp, pan=-0.12)
+            if jeito == 1 and not suave:      # numa volta a melodia ganha a oitava de cima, baixinha; noutra, a de baixo
                 add(som(mallet, mtof(raiz + st + 12), 0.5), t, 0.09, pan=0.25)
+            if jeito == 3 and not suave:
+                add(som(pluck, mtof(raiz + st - 12), d, 0.4, 5), t, 0.2, pan=0.25)
             t += tempos * beat
     st = np.stack([L, R], axis=1)[: int(dur * SR)]
     st[: int(0.03 * SR)] *= np.linspace(0, 1, int(0.03 * SR))[:, None]
@@ -614,8 +627,9 @@ def mix(timeline, total, voice_gain=1.0, out_full=None, out_me=None, out_voice=N
             segs[-1][2] = item["offset"] + item["seq"].duration
         else:
             segs.append([ch, item["offset"], item["offset"] + item["seq"].duration])
+    suaves = [(it["offset"] + max(0, z[0]), it["offset"] + min(it["seq"].duration, z[1])) for it in timeline for z in [getattr(it["seq"], "suave", None)] if z]
     for i, (ch, a, b) in enumerate(segs):
-        m = music(ch, b - a + 0.6, seed=i)
+        m = musica_tema(CHAPTERS[ch], b - a + 0.6, [(p - a, q - a) for p, q in suaves]) if CHAPTERS[ch].get("tema") else music(ch, b - a + 0.6, seed=i)
         s = int(a * SR)
         e = min(n, s + len(m))
         mus[s:e] += m[: e - s]

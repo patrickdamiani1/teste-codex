@@ -3,29 +3,14 @@ import math
 import skia
 from rig import P_fill, P_line, OUT, filled, rrect_path
 from seqs.ep4_base import Noite
-from natal import neve, lua, M
-
-BOCA = 47          # altura da boca do saco, em unidades do desenho
+from natal import neve, lua, M, BOCA, saco_aberto
 
 
 def saco_com_gente(S, u, onde, quem, k=1.35, z=1.2):
     """saco aberto com alguém dentro: fundo, a pessoa (só o que passa da boca) e a frente do saco.
     onde(t) -> (x, y, giro, achata); quem = [atores desenhados pelo saco]"""
     def draw(cv, t):
-        x, y, g, a = onde(t); m = M * u * k
-        cv.save(); cv.translate(x, y); cv.rotate(g); cv.scale(m, m * a)
-        filled(cv, rrect_path(-21, -BOCA - 7, 21, -BOCA + 4, 5), "#7E2530", 1, outline=OUT - 0.6, band=False)
-        cv.restore()
-        for q in quem:
-            p = S._actor_pose(q, t)
-            if p.get("visible", 1) < 0.5:
-                continue
-            cv.save(); cv.clipRect(skia.Rect.MakeLTRB(x - 5 * u, y - 9 * u, x + 5 * u, y - (BOCA - 2) * m * a), doAntiAlias=True); q.rig.draw(cv, p, shadow_y=None); cv.restore()
-        cv.save(); cv.translate(x, y); cv.rotate(g); cv.scale(m, m * a)
-        q = skia.Path(); q.moveTo(-18, -BOCA); q.cubicTo(-40, -38, -36, 1, -21, 1); q.lineTo(21, 1); q.cubicTo(36, 1, 40, -38, 18, -BOCA); q.close()
-        filled(cv, q, "#C2453C", 1)
-        filled(cv, rrect_path(-22, -BOCA - 2, 22, -BOCA + 6, 4), "#FBF8F3", 1, outline=OUT - 0.6, band=False)
-        cv.restore()
+        x, y, g, a = onde(t); saco_aberto(cv, S, u, x, y, g, a, quem, k, t)
     S.custom(draw, z=z)
 
 

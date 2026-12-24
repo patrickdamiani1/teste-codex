@@ -15,6 +15,8 @@ DIZER = {"TIÃÃÃO!": "Tião!", "Tiãããão!": "Tião!", "Ti-ão! Ti-ão! Ti-�
          "Aaah! O espelho fala!": "Ah! O espelho fala!", "Um múmia-ssauro!": "Um mumiassáuro!",
          "TIÃO, VOCÊ COMEU MEU PÃO?!": "Tião, você comeu meu pão?!",
          "Você dormiu o dia inteiro. E falou \"múmia-ssauro\" dormindo.": "Você dormiu o dia inteiro. E falou mumiassáuro dormindo."}
+if os.path.exists("tools/dizer_ep06.json"):
+    DIZER.update(json.load(open("tools/dizer_ep06.json")))
 torch.set_num_threads(int(os.environ.get("FIOS") or os.cpu_count()))
 m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 if os.environ.get("RAPIDO"):  # só a etapa que vira som usa o acelerador da CPU (bf16); a fala e o jeito de falar são os mesmos

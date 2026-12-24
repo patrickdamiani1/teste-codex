@@ -114,6 +114,12 @@ ORDER_EP05 = [(f"ep5_{m}:build_{n}", ch) for m, n, ch in (
     ("b", "descanso", 7), ("b", "amigos", 3), ("b", "recreio", 7), ("b", "escola", 6), ("b", "sala", 2), ("b", "suspeita", 7),
     ("b", "caderno", 7), ("b", "segredo", 5), ("b", "perigo", 6), ("b", "abraco", 7), ("b", "final", 2), ("b", "recado", 5), ("b", "creditos", None))]
 
+# EP06: a música de Natal (8) toca sem parar do primeiro ao último segundo, inclusive no título e nos créditos
+ORDER_EP06 = [(f"ep6_{m}:build_{n}", 8) for m, nn in (
+    ("a", "vila espera titulo chamine biscoitos enfeite pe escondido subida"),
+    ("b", "fabrica doutora treino voo nevasca nilo rua amarela vermelha verde conta"),
+    ("c", "carta davi despedida manha almoco recado creditos")) for n in nn.split()]
+
 # EP=2 python3 build.py ...  monta o episódio 2
 NAME, TARGET = "tudo_que_o_tiao_solta_cai_pra_cima", 600.0
 if os.environ.get("EP") == "2":
@@ -126,6 +132,9 @@ if os.environ.get("EP") == "4":
 
 if os.environ.get("EP") == "5":
     ORDER, NAME, TARGET = ORDER_EP05, "ep05_treinado_pela_minha_avo", 780.0
+
+if os.environ.get("EP") == "6":
+    ORDER, NAME, TARGET = ORDER_EP06, "ep06_o_ajudante_do_papai_noel", 780.0
 
 
 def load(spec):
@@ -204,7 +213,7 @@ def fmt_srt(t):
 NAMES = {"narrador": "NARRADOR", "tiao": "TIÃO", "bia": "BIA", "cida": "DONA CIDA", "criancas": "CRIANÇAS",
          "roberto": "ROBERTO", "luciana": "LUCIANA", "lara": "LARA", "davi": "DAVI",
          "joaozinho": "JOÃOZINHO", "pipoca": "PIPOCA", "trovao": "TROVÃO", "sardinha": "SARDINHA", "zebico": "ZÉ BICO",
-         "lenta": "DONA LENTA", "nilo": "SEU NILO", "vo": "VÓ ZEFA", "mae": "MÃE", "tiaozinho": "TIÃO"}
+         "lenta": "DONA LENTA", "nilo": "SEU NILO", "vo": "VÓ ZEFA", "mae": "MÃE", "tiaozinho": "TIÃO", "noel": "PAPAI NOEL", "duende": "PITOCO", "duenda": "NINA"}
 
 
 def final(until=None):

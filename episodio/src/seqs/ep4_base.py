@@ -293,7 +293,7 @@ def _lampiao(c, x, y, k, cor, rot=0.0, alfa=1.0):
     c.restore()
 
 
-def abre_planos(S, k, quem=("joaozinho", "bia")):
+def abre_planos(S, k, quem=("joaozinho", "bia"), lim=1.5):
     """Joãozinho e Bia nunca ficam cortados na borda: em cada plano, a câmera abre (até 1,5x) ou desliza o mínimo para caberem inteiros."""
     alvos = [a for a in S.items if getattr(a, "kname", "") in quem]
     cortes = sorted(set(S.cuts)) + [S.duration]; saida = []
@@ -304,7 +304,9 @@ def abre_planos(S, k, quem=("joaozinho", "bia")):
             if w < 2.2 * k:                       # close de emoção: fica como está
                 continue
             for a in alvos:
-                x = a.get("x", t); m = (0.62 if a.kname == "joaozinho" else 0.42) * k
+                if "visible" in getattr(a, "tracks", {}) and a.get("visible", t) < 0.5:
+                    continue
+                x = a.get("x", t); m = max({"joaozinho": 0.62, "noel": 0.78, "duende": 0.62, "duenda": 0.62}.get(a.kname, 0.42), 0.66 if "gorro" in getattr(a, "tracks", {}) and a.get("gorro", t) > 0.5 else 0) * k
                 if abs(a.get("x", t + 0.1) - a.get("x", max(0, t - 0.1))) > 2 or x + m < l + 0.12 * k or x - m > r - 0.12 * k:
                     continue                      # andando, ou fora do quadro
                 L, R = min(L, x - m), max(R, x + m)
@@ -313,6 +315,6 @@ def abre_planos(S, k, quem=("joaozinho", "bia")):
             continue
         dx = sum((L + R) / 2 - cx for cx, w, L, R in pede) / len(pede)
         f = max(2 * max(cx + dx - L, R - cx - dx) / w for cx, w, L, R in pede)
-        if f <= 1.5:
+        if f <= lim:
             saida.append((t0, t1, dx, max(1.0, f)))
     return saida
