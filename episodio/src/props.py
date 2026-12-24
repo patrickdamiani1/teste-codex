@@ -851,10 +851,63 @@ def onibus(c, u, st):
         c.drawLine(-u * 0.12, 0, u * 0.12, 0, P_line(lw(u, 0.7))); c.drawLine(0, -u * 0.12, 0, u * 0.12, P_line(lw(u, 0.7))); c.restore()
 
 
+# ------------------------------------------------------------------ EP05
+def chupeta(c, u, st):
+    r = u * 0.05
+    c.drawCircle(0, -r * 1.3, r * 0.7, P_line(lw(u, 1.6), "#FFC94A"))
+    _f(c, ellipse_path(0, r * 0.9, r * 0.62, r * 0.8), "#F6D9B8", u, band=False, k=0.7)
+    _f(c, rrect_path(-r * 1.5, -r * 0.45, r * 1.5, r * 0.45, r * 0.4), "#3E8FD0", u, band=False, k=0.8)
+
+
+def bolinha(c, u, st):
+    """bola de tênis do treino de reflexo"""
+    r = u * 0.075
+    _f(c, ellipse_path(0, 0, r, r), "#CDE84A", u, band=False, k=0.8)
+    c.drawArc(skia.Rect.MakeLTRB(-r * 1.7, -r, -r * 0.2, r), -62, 124, False, P_line(lw(u, 0.6), "#FBF8F3"))
+    c.drawArc(skia.Rect.MakeLTRB(r * 0.2, -r, r * 1.7, r), 118, 124, False, P_line(lw(u, 0.6), "#FBF8F3"))
+
+
+def barra(c, u, st):
+    """barra de academia disfarçada com sacolas de feira; feira=1/0"""
+    c.drawLine(-u * 0.86, 0, u * 0.86, 0, P_line(u * 0.05, "#321A38")); c.drawLine(-u * 0.85, 0, u * 0.85, 0, P_line(u * 0.028, "#D9D3DC"))
+    for sx in (-1, 1):
+        for x, h, col in ((0.78, 0.17, "#FFC02E"), (0.67, 0.25, "#3E7FD0"), (0.56, 0.32, "#E2433C")):
+            _f(c, rrect_path(sx * x * u - u * 0.05, -h * u, sx * x * u + u * 0.05, h * u, u * 0.025), col, u)
+        if st.get("feira", 1) > 0.5:
+            c.save(); c.translate(sx * u * 0.4, u * 0.2); orange_bag(c, u * 0.8, {}); c.restore()
+    if st.get("feira", 1) > 0.5:                      # a etiqueta que entrega o segredo
+        f = skia.Font(st.get("font"), u * 0.1); tx = "100 KG"
+        c.save(); c.translate(0, u * 0.17); c.rotate(-4)
+        c.drawLine(0, -u * 0.17, 0, -u * 0.06, P_line(lw(u, 0.9)))
+        _f(c, rrect_path(-u * 0.23, -u * 0.075, u * 0.23, u * 0.075, u * 0.02), "#FFC94A", u, band=False)
+        c.drawString(tx, -f.measureText(tx) / 2, u * 0.036, f, P_fill("#321A38")); c.restore()
+
+
+def armario(c, u, st):
+    """armário de escola; a origem é o canto direito da base (tomba para a direita)"""
+    w, h = u * 0.62, u * 1.75
+    c.translate(-w / 2, 0)
+    _f(c, rrect_path(-w / 2, -h, w / 2, 0, u * 0.03), st.get("col", "#E2574C"), u)
+    c.drawLine(0, -h * 0.98, 0, -h * 0.02, P_line(lw(u, 0.9)))
+    for x in (-w * 0.25, w * 0.25):
+        for k in range(3):
+            c.drawLine(x - w * 0.13, -h * 0.88 + k * u * 0.06, x + w * 0.13, -h * 0.88 + k * u * 0.06, P_line(u * 0.02, "#FBF8F3"))
+    for x in (-w * 0.06, w * 0.06):
+        c.drawCircle(x, -h * 0.5, u * 0.022, P_fill("#FBF8F3")); c.drawCircle(x, -h * 0.5, u * 0.022, P_line(lw(u, 0.5)))
+
+
+def caderno(c, u, st):
+    """caderninho de treino da avó"""
+    _f(c, rrect_path(-u * 0.1, -u * 0.13, u * 0.1, u * 0.13, u * 0.015), "#E2433C", u, band=False)
+    _f(c, rrect_path(-u * 0.065, -u * 0.09, u * 0.075, -u * 0.02, u * 0.01), "#FBF8F3", u, band=False, k=0.5)
+    for k in range(5):
+        c.drawCircle(-u * 0.1, -u * 0.1 + k * u * 0.05, u * 0.012, P_line(lw(u, 0.6), "#FBF8F3"))
+
+
 DRAW = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in (
     "lw", "C", "P_fill", "P_line", "filled", "capsule", "rrect_path", "ellipse_path", "shade", "light")}
 # tamanho aproximado (metros, meia-altura) para encostar no teto
-HALF_H = {"flor": 0.15, "mala": 0.45, "cartaz": 0.8, "onibus": 1.2, "onibus_fundo": 1.0, "bolo": 0.16, "aviao": 0.05, "relogio": 0.12, "dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
+HALF_H = {"bolinha": 0.075, "chupeta": 0.05, "caderno": 0.13, "barra": 0.3, "armario": 0.0, "flor": 0.15, "mala": 0.45, "cartaz": 0.8, "onibus": 1.2, "onibus_fundo": 1.0, "bolo": 0.16, "aviao": 0.05, "relogio": 0.12, "dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
           "flake": 0.02, "milk": 0.13, "toast": 0.1, "spoon": 0.05, "remote": 0.09, "cushion": 0.2, "sneaker": 0.06,
           "trash_bag": 0.2, "purse": 0.05, "ball": 0.11, "wrapper": 0.03, "cap": 0.06, "coin": 0.025,
           "orange": 0.05, "orange_bag": 0.15, "watermelon": 0.22, "star": 0.3, "elastic": 0.04, "pencil": 0.02,

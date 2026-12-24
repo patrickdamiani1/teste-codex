@@ -190,6 +190,23 @@ SPECS = {
         torso_w=(27, 24), hip_x=6, sh_x=10, arm=(12, 11), arm_w=7.4, leg=(13, 12), leg_w=9.0,
         sleeve="short", hair_style="bowl", pencil=False,
     ),
+    # ---- EP05: a avó do Tião (cabelo cacheado, moletom e rosto iguais aos dele) e o Tião recém-nascido
+    "vo": dict(
+        name="Vó Zefa", height_m=1.46, base="bia",
+        skin="#F3C6AB", hair="#F4F0F6", top="#F07D6A", bottom="#2FAFA3", shoe="#FFC94A",
+        cheek="#F09A8C",
+        hip_y=-31, sh_y=-58, neck_y=-62, head_cy=-83, head_r=19.5,
+        torso_w=(31, 27), hip_x=6, sh_x=11, arm=(14, 13), arm_w=7.2, leg=(15.5, 14.5), leg_w=8.4,
+        sleeve="long", hair_style="curly", pencil=False, oculos=True, coque=True, apito=True, listra=True,
+    ),
+    "tiao_bebe": dict(
+        name="Tião", height_m=0.62, base="tiao",
+        skin="#F6CDB3", hair="#6B3F27", top="#CFEAF5", bottom="#CFEAF5", shoe="#F6CDB3",
+        pajama="#CFEAF5", cheek="#F09A8C",
+        hip_y=-19, sh_y=-41, neck_y=-43, head_cy=-69, head_r=29,
+        torso_w=(33, 26), hip_x=7, sh_x=10, arm=(12, 11), arm_w=8.5, leg=(17, 14), leg_w=10,
+        sleeve="long", hair_style="cachinho", pencil=False,
+    ),
 }
 
 DEFAULT_POSE = dict(
@@ -436,6 +453,13 @@ class Rig:
             filled(canvas, band, s["bottom"], ls, outline=INN + 0.8, band=False)
             canvas.drawArc(skia.Rect.MakeLTRB(-5, sy - 2, 5, sy + 4), 10, 160, False, P_line(INN))
 
+        if s.get("listra"):
+            canvas.drawLine(0.5, sy + 1, 0.5, bot - 3, P_line(1.4, "#FBF8F3"))
+        if s.get("apito"):
+            for q in (-4.5, 5.5):
+                canvas.drawLine(q, sy, 0.5, sy + 11, P_line(1.1, "#FFC94A"))
+            filled(canvas, rrect_path(-2.6, sy + 10, 4.4, sy + 14.2, 1.6), "#D9D3DC", ls, outline=0.9, band=False)
+
     # braços
     def _arm(self, canvas, p, side, ls, held, back=False):
         s = self.s
@@ -465,6 +489,13 @@ class Rig:
         if shape == "fist":
             filled(canvas, ellipse_path(0, 3.6, 4.0, 4.0), col, ls, outline=OUT - 0.6, band=False)
             canvas.drawLine(1.0, 2.2, 3.0, 4.2, P_line(INN * 0.8))
+            return
+        if shape in ("luva", "luva_azul"):               # luva de boxe
+            cor = "#E2433C" if shape == "luva" else "#3E7FD0"
+            filled(canvas, rrect_path(-4.6, -1.5, 4.6, 4.0, 1.6), "#FBF8F3", ls, outline=OUT - 0.8, band=False)
+            filled(canvas, ellipse_path(0, 9.2, 7.6, 7.2), cor, ls, outline=OUT - 0.4)
+            filled(canvas, ellipse_path(5.6, 6.6, 3.0, 4.0), cor, ls, outline=OUT - 0.9, band=False)
+            canvas.drawCircle(-2.4, 11.0, 1.5, P_fill("#FFFFFF", 130))
             return
         if shape == "point":
             capsule(canvas, [(1.5, 4), (2.0, 10.5)], 2.3, col, ls, outline=OUT - 1.0)
@@ -599,8 +630,8 @@ class Rig:
                 canvas.save(); canvas.translate(cx, by); canvas.rotate(-p["brow_ang"] * sx)
                 canvas.drawLine(-erx * 0.85, 0, erx * 0.85, 0, P_line(r * 0.1, "#321A38" if self.base != "cida" else "#8C7F90"))
                 canvas.restore()
-                if self.base == "cida":
-                    canvas.drawCircle(cx, ey, erx * 1.55, P_line(INN + 0.2))
+                if self.base == "cida" or s.get("oculos"):
+                    canvas.drawCircle(cx, ey, erx * (1.55 if self.base == "cida" else 1.4), P_line(INN))
                 continue
             canvas.drawPath(eye, P_fill("#FFFDF8"))
             canvas.save(); canvas.clipPath(eye, doAntiAlias=True)
@@ -625,14 +656,16 @@ class Rig:
             by = ey - ry - r * 0.12 - p["brow"] * r * 0.14
             ang = -p["brow_ang"] * sx
             canvas.save(); canvas.translate(cx, by); canvas.rotate(ang)
-            col = "#321A38" if self.base != "cida" else "#8C7F90"
+            col = "#321A38" if self.base != "cida" and not s.get("oculos") else "#8C7F90"
             canvas.drawLine(-erx * 0.85, 0, erx * 0.85, 0, P_line(r * 0.1, col))
             canvas.restore()
-            if self.base == "cida":
+            if self.base == "cida" or s.get("oculos"):
                 # óculos redondos
-                canvas.drawCircle(cx, ey, erx * 1.55, P_line(INN + 0.2))
+                canvas.drawCircle(cx, ey, erx * (1.55 if self.base == "cida" else 1.4), P_line(INN))
         for sx in (-1, 1):
             choro(canvas, fx + sx * sep - fx * 0.15 * sx, ey, rx, ry, r * 0.5, p["lagrima"], p["tempo"], sx, fechado=lid > 0.9 or p["eyes"] == "happy")
+        if s.get("oculos"):
+            canvas.drawLine(fx - r * 0.05, ey, fx + r * 0.05, ey, P_line(INN))
         if self.base == "cida":
             canvas.drawLine(fx - sep * 0.4, ey, fx + sep * 0.4, ey, P_line(INN))
         # nariz
@@ -720,7 +753,16 @@ class Rig:
             filled(canvas, brim, "#2E8F87", ls, band=False)
             canvas.drawCircle(0, cy - r * 1.26, r * 0.09, P_fill("#2E8F87"))
             return
+        if st == "cachinho":                      # recém-nascido: só um cachinho no topo
+            path = skia.Path()
+            for x, y, rr in ((-0.16, -1.0, 0.17), (0.08, -1.08, 0.2), (0.27, -0.96, 0.15)):
+                path.addCircle(x * r + fx * 0.3, cy + y * r, rr * r)
+            path = skia.Op(path, skia.Path(), skia.PathOp.kUnion_PathOp) or path
+            filled(canvas, path, s["hair"], ls, outline=OUT - 0.4)
+            return
         if st == "curly":
+            if s.get("coque"):
+                filled(canvas, ellipse_path(fx * 0.2, cy - r * 1.5, r * 0.4, r * 0.36), s["hair"], ls, outline=OUT - 0.4)
             path = skia.Path()
             pts = [(-0.85, -0.45, 0.32), (-0.6, -0.8, 0.36), (-0.2, -1.0, 0.38), (0.25, -0.98, 0.36),
                    (0.62, -0.78, 0.32), (0.85, -0.45, 0.26), (-0.95, -0.1, 0.24), (0.05, -1.18, 0.3),

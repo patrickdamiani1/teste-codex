@@ -1279,7 +1279,244 @@ def set_sala_noite():
     return cam, {}
 
 
+# ---------------------------------------------------------------- EP05: a casa nova da avó
+def _madeira(tons, escuro="#7A4526", W1=8.4, B=1.6, vigas=True):
+    """parede de tábuas em pé, com vigas"""
+    n = 28
+    for i in range(n):
+        w = W1 / n
+        box("tb", (-W1 / 2 + (i + 0.5) * w, B + 0.015, 1.35), (w - 0.012, 0.05, 2.7), tons[(i * 3 + i // 4) % len(tons)], 0.008)
+    if vigas:
+        for x in (-4.05, 4.05):
+            box("vg", (x, B - 0.06, 1.35), (0.2, 0.14, 2.7), escuro, 0.02)
+        for x in (-2.8, 0.0, 2.8):
+            box("vt", (x, (B - 7) / 2, 2.62), (0.2, B + 7, 0.16), escuro, 0.02)
+    box("rodm", (0, B - 0.05, 0.09), (W1, 0.08, 0.18), escuro, 0.015)
+    box("sanm", (0, B - 0.06, 2.54), (W1, 0.1, 0.12), escuro, 0.02)
+
+
+def _luvas(x, z, cor="#E2433C", y=1.5, k=1.0):
+    """par de luvas de boxe pendurado num gancho"""
+    cyl("gan", (x, y, z), 0.03 * k, 0.12, "#5B5367", 0.005, axis="Y")
+    for sx in (-1, 1):
+        r = cyl("cad", (x + sx * 0.06 * k, y - 0.04, z - 0.1 * k), 0.008, 0.22 * k, "#FBF8F3", 0); r.rotation_euler = (0, -sx * 0.5, 0)
+        cx = x + sx * 0.13 * k
+        box("lpu", (cx, y - 0.06, z - 0.24 * k), (0.13 * k, 0.12 * k, 0.12 * k), "#FBF8F3", 0.03 * k)
+        sphere("lma", (cx, y - 0.07, z - 0.4 * k), 0.13 * k, cor, scale=(0.92, 0.8, 1.05))
+        sphere("lde", (cx - sx * 0.1 * k, y - 0.11, z - 0.34 * k), 0.055 * k, cor, scale=(0.9, 0.9, 1.3))
+
+
+def _saco(x, y=0.95, cor="#D9443C", z=1.15):
+    cyl("scor", (x, y, 2.2), 0.014, 0.95, "#C9C3C8", 0)
+    cyl("sac", (x, y, z), 0.23, 1.2, cor, 0.06)
+    for dz in (-0.42, 0.42):
+        cyl("sfx", (x, y, z + dz), 0.235, 0.09, "#FBF8F3", 0.01)
+
+
+def _halter(x, y, z, r, cor, comp=0.3):
+    cyl("hb", (x, y, z), 0.022, comp + 0.1, "#C9C3C8", 0.004, axis="X")
+    for sx in (-1, 1):
+        cyl("hp", (x + sx * comp / 2, y, z), r, 0.1, cor, 0.02, axis="X")
+
+
+def _trofeu(x, y, z, k=1.0):
+    cyl("tb1", (x, y, z + 0.03 * k), 0.07 * k, 0.06 * k, "#5E331B", 0.008)
+    cyl("tb2", (x, y, z + 0.11 * k), 0.018 * k, 0.12 * k, "#FFC94A", 0.003)
+    cyl("tb3", (x, y, z + 0.24 * k), 0.05 * k, 0.17 * k, "#FFC94A", 0.012, r2=0.1 * k)
+
+
+def set_casa_avo():
+    """Sala da casa nova da avó: chalé de madeira, lareira, berço, troféus e luvas na parede."""
+    _comodo("#D79A5E", None, ("#A9683A", "#9C5D31", "#B87645"))
+    _madeira(("#DFA566", "#D59A5B", "#E6B073", "#CF9253"))
+    B = 1.6
+    # lareira de pedra com fogo e troféus
+    fx = -2.75
+    box("lar", (fx, 1.3, 0.62), (1.55, 0.55, 1.24), "#B9AFA8", 0.05); box("chm", (fx, 1.42, 1.95), (0.95, 0.34, 1.35), "#A89E98", 0.04)
+    for i in range(4):
+        for j in range(3):
+            if j < 2 and 0 < i < 3:
+                continue
+            box("ped", (fx - 0.57 + i * 0.38 + (0.05 if j % 2 else 0), 1.03, 0.2 + j * 0.37), (0.34, 0.06, 0.32), ("#CFC6BF", "#A79C95", "#BDB2AB")[(i + j) % 3], 0.05)
+    box("boc", (fx, 1.01, 0.4), (0.72, 0.05, 0.62), "#3A2430", 0.04)
+    for dx, h, c0 in ((-0.17, 0.26, "#FF8A3C"), (0.0, 0.4, "#FFB53C"), (0.16, 0.28, "#FF8A3C"), (0.02, 0.2, "#FFE58A")):
+        cyl("fogo", (fx + dx, 0.96, 0.18 + h / 2), 0.1, h, c0, 0.01, r2=0.005, emit=2.2)
+    r = cyl("len", (fx, 0.95, 0.15), 0.05, 0.6, "#7A4526", 0.01, axis="X")
+    box("corn", (fx, 1.2, 1.28), (1.75, 0.65, 0.1), "#7A4526", 0.02)
+    for x, k in ((-0.55, 0.9), (-0.2, 1.25), (0.2, 1.0), (0.55, 0.8)):
+        _trofeu(fx + x, 1.05, 1.33, k)
+    point((fx, 0.6, 0.5), 22, "#FF9F4A")
+    # luvas e cinturão de campeã na parede
+    _luvas(-1.35, 2.15, k=1.05)
+    _janela(0.0, 1.62, 1.25, 1.0, ("#E2574C", "#FFF6DC"))
+    box("cint", (1.5, B - 0.08, 1.95), (0.95, 0.04, 0.2), "#8C2F2A", 0.03); cyl("cin2", (1.5, B - 0.12, 1.95), 0.2, 0.05, "#FFC94A", 0.012, axis="Y"); sphere("cin3", (1.5, B - 0.16, 1.95), 0.08, "#FFF0B0", scale=(1, 0.2, 1))
+    # poltrona
+    ax = 1.55
+    box("pol", (ax, 1.0, 0.33), (0.95, 0.75, 0.36), "#2FA196", 0.1); box("pole", (ax, 1.3, 0.75), (0.95, 0.22, 0.95), "#2FA196", 0.13)
+    for sx in (-1, 1):
+        box("polb", (ax + sx * 0.5, 1.0, 0.45), (0.2, 0.8, 0.5), "#23877D", 0.09)
+    box("alm", (ax, 1.05, 0.68), (0.42, 0.16, 0.38), "#FFD34F", 0.08)
+    # abajur e estante com pesos pequenos
+    cyl("ab", (2.38, 1.2, 0.75), 0.022, 1.45, "#7A4526", 0); cyl("abb", (2.38, 1.2, 0.04), 0.15, 0.06, "#7A4526", 0.01); cyl("abc", (2.38, 1.2, 1.55), 0.26, 0.32, "#FFE3A0", 0.01, r2=0.16, emit=0.5)
+    box("est", (3.3, 1.35, 1.0), (1.1, 0.42, 1.95), "#8A5230", 0.02)
+    for j in range(3):
+        box("estv", (3.3, 1.13, 0.36 + j * 0.6), (0.98, 0.04, 0.5), "#5E331B", 0.01)
+    _livros(2.88, 1.33, 7, 1.08, ("#E2574C", "#3E8FD0", "#FFD34F", "#3F9A78"), 4); _trofeu(3.6, 1.06, 1.33, 1.1)
+    _halter(3.05, 1.04, 0.84, 0.09, "#3E8FD0", 0.22); _halter(3.52, 1.04, 0.84, 0.09, "#E2574C", 0.22)
+    _halter(3.28, 1.02, 0.27, 0.14, "#5B5367", 0.44)
+    cyl("tap", (0.1, 0, 0.012), 1.6, 0.012, "#C24B3F", 0); cyl("tap2", (0.1, 0, 0.017), 1.36, 0.012, "#F6E3B8", 0); cyl("tap3", (0.1, 0, 0.022), 1.05, 0.012, "#2FA196", 0)
+    return _fim_comodo("#FFDCA0")
+
+
+def set_ringue_avo():
+    """Galpão de madeira com o ringue de boxe da avó: cordas, sacos de pancada e luvas."""
+    _comodo("#A5633A", None, ("#8A5230", "#7F4A2A", "#96603A"))
+    _madeira(("#B06D42", "#A5633A", "#BB7A4D", "#9C5C34"), "#5E331B")
+    B = 1.6
+    # lona do ringue (o palco) e cordas atrás
+    box("lona", (0, -1.0, 0.0), (6.3, 4.1, 0.04), "#6CB7E0", 0.01)
+    box("lonb", (0, 0.99, 0.02), (6.3, 0.1, 0.05), "#E2433C", 0.01)
+    for sx in (-1, 1):
+        box("lonl", (sx * 3.1, -1.0, 0.022), (0.1, 4.1, 0.03), "#E2433C", 0.005)
+        c0 = "#E2433C" if sx < 0 else "#3E7FD0"
+        cyl("pos", (sx * 3.0, 0.9, 0.62), 0.055, 1.24, "#C9C3C8", 0.01)
+        box("prot", (sx * 2.93, 0.84, 0.72), (0.2, 0.2, 0.86), c0, 0.06)
+    for z, c0 in ((0.42, "#E2433C"), (0.72, "#FBF8F3"), (1.02, "#3E7FD0")):
+        cyl("cor", (0, 0.9, z), 0.026, 5.9, c0, 0, axis="X")
+    cyl("est1", (0, -0.2, 0.024), 0.95, 0.006, "#FFD34F", 0); cyl("est2", (0, -0.2, 0.028), 0.8, 0.006, "#6CB7E0", 0)
+    # parede: luvas, placar, sino, janela
+    for x, c0 in ((-2.35, "#E2433C"), (-1.75, "#3E7FD0"), (-1.15, "#FFC02E")):
+        _luvas(x, 2.2, c0)
+    box("gt", (-1.75, B - 0.05, 2.2), (1.7, 0.05, 0.12), "#5E331B", 0.01)
+    box("plc", (0.35, B - 0.05, 1.95), (1.35, 0.07, 0.75), "#5E331B", 0.03); box("plc2", (0.35, B - 0.09, 1.95), (1.22, 0.03, 0.62), "#FFF0C8", 0.01)
+    for sx, c0 in ((-1, "#E2433C"), (1, "#3E7FD0")):
+        sphere("pl", (0.35 + sx * 0.26, B - 0.12, 1.96), 0.17, c0, scale=(1, 0.2, 1)); box("plp", (0.35 + sx * 0.26, B - 0.12, 1.75), (0.18, 0.04, 0.09), "#FBF8F3", 0.02)
+    _janela(1.95, 1.85, 0.9, 0.75, ("#E2433C", "#FBF6EC"))
+    cyl("sin", (2.9, B - 0.08, 1.75), 0.17, 0.07, "#FFC94A", 0.02, axis="Y"); sphere("sin2", (2.9, B - 0.14, 1.75), 0.05, "#B98A2E")
+    _saco(-3.62); _saco(3.62, cor="#3E7FD0")
+    for x in (-1.6, 1.6):
+        cyl("lz", (x, 0.6, 2.42), 0.2, 0.16, "#3FB8AC", 0.01, r2=0.06); sphere("lzb", (x, 0.6, 2.32), 0.09, "#FFF3C0", emit=3.0)
+    return _fim_comodo("#FFE3B0")
+
+
+def set_academia_avo():
+    """Academia da avó no celeiro: pesos, barra, espelho, corda e cartazes."""
+    _comodo("#5FA98C", None, ("#4B4A66", "#45445E", "#52516E"))
+    _madeira(("#7CC0A0", "#74B898", "#86C9AA", "#6EB092"), "#8A5230")
+    B = 1.6
+    # espelho grande
+    box("esm", (-0.55, B - 0.05, 1.45), (2.3, 0.06, 1.35), "#8A5230", 0.03); box("esv", (-0.55, B - 0.09, 1.45), (2.14, 0.02, 1.19), "#CDEBF2", 0, emit=0.25)
+    for x in (-1.1, -0.85, 0.05):
+        r = box("esr", (x, B - 0.11, 1.45), (0.07, 0.005, 1.0), "#FFFFFF", 0, emit=0.4); r.rotation_euler = (0, 0.45, 0)
+    # estante de halteres
+    hx = -2.95
+    for sx in (-0.72, 0.72):
+        box("hpe", (hx + sx, 1.15, 0.6), (0.08, 0.5, 1.2), "#5B5367", 0.015)
+    for j, (z, r) in enumerate(((0.28, 0.15), (0.68, 0.12), (1.06, 0.095))):
+        box("hpr", (hx, 1.12, z - 0.02), (1.5, 0.42, 0.05), "#C9C3C8", 0.01)
+        for i in range(3):
+            _halter(hx - 0.47 + i * 0.47, 1.05, z + r, r, ("#E2433C", "#FFC02E", "#3E7FD0", "#8A5BC0")[(i + j) % 4], 0.22)
+    # banco com barra
+    bx = 0.75
+    box("bnc", (bx, 1.0, 0.46), (1.3, 0.42, 0.12), "#E2433C", 0.04)
+    for sx in (-0.45, 0.45):
+        box("bnp", (bx + sx, 1.0, 0.2), (0.08, 0.36, 0.42), "#5B5367", 0.01)
+    for sx in (-0.52, 0.52):
+        box("bns", (bx + sx, 1.25, 0.6), (0.07, 0.07, 1.2), "#C9C3C8", 0.01)
+    cyl("bar", (bx, 1.2, 1.18), 0.025, 2.3, "#E4E0E6", 0, axis="X")
+    for sx in (-1, 1):
+        cyl("an1", (bx + sx * 0.82, 1.2, 1.18), 0.3, 0.09, "#3E7FD0", 0.02, axis="X"); cyl("an2", (bx + sx * 0.93, 1.2, 1.18), 0.23, 0.08, "#FFC02E", 0.02, axis="X")
+    # cartaz do braço forte, luvas, kettlebells, bola e saco
+    _quadro(2.35, 1.75, 0.75, 0.9, "#8A5230", "#4C8FD8")
+    r = cyl("br1", (2.27, B - 0.09, 1.6), 0.07, 0.3, "#E89A72", 0.02, axis="X"); r = cyl("br2", (2.44, B - 0.09, 1.74), 0.06, 0.32, "#E89A72", 0.02); sphere("br3", (2.27, B - 0.1, 1.69), 0.1, "#E89A72", scale=(1.1, 0.3, 0.8)); sphere("br4", (2.44, B - 0.1, 1.94), 0.085, "#E89A72", scale=(1, 0.4, 1))
+    _luvas(3.2, 2.15)
+    for x, k, c0 in ((2.05, 1.0, "#E2433C"), (2.42, 0.85, "#3E7FD0"), (2.72, 0.7, "#FFC02E")):
+        sphere("ket", (x, 0.95, 0.15 * k), 0.16 * k, c0, scale=(1, 1, 0.95))
+        bpy.ops.mesh.primitive_torus_add(location=(x, 0.95, 0.34 * k), rotation=(math.pi / 2, 0, 0), major_radius=0.085 * k, minor_radius=0.024 * k)
+        bpy.context.object.data.materials.append(mat("#5B5367"))
+    sphere("bolg", (3.45, 0.95, 0.42), 0.42, "#F08AA0")
+    # pneu e tapete
+    cyl("tp", (0, 0, 0.012), 0.01, 0.01, "#4B4A66", 0)
+    box("tat", (0, -0.15, 0.01), (4.6, 1.5, 0.03), "#2FA196", 0.01); box("tat2", (0, -0.15, 0.017), (4.3, 1.25, 0.03), "#3FB8AC", 0.01)
+    for x in (-1.7, 1.7):
+        cyl("lz", (x, 0.6, 2.42), 0.2, 0.16, "#FFC02E", 0.01, r2=0.06); sphere("lzb", (x, 0.6, 2.32), 0.09, "#FFF3C0", emit=3.0)
+    return _fim_comodo("#FFF0D0")
+
+
+def set_corredor_escola():
+    """Corredor da escola: armários coloridos, porta, mural e estante alta."""
+    _comodo("#F6CF7E", None, ("#8FC4DC", "#B9DDEA", "#8FC4DC"))
+    B = 1.6
+    box("fxa", (0, B - 0.01, 2.2), (8.4, 0.03, 0.14), "#3E8FD0", 0)
+    for i in range(7):
+        x = -3.75 + i * 0.46
+        c0 = ("#E2574C", "#FFC02E", "#3FB8AC", "#3E8FD0")[i % 4]
+        box("arm", (x, 1.35, 1.0), (0.44, 0.45, 1.9), c0, 0.02)
+        for k in range(3):
+            box("ven", (x, 1.115, 1.66 - k * 0.07), (0.24, 0.02, 0.025), "#FFFDF5", 0.004)
+        cyl("tri", (x + 0.14, 1.1, 1.0), 0.028, 0.04, "#FBF8F3", 0.004, axis="Y")
+    # porta dupla
+    box("pm", (0.55, B - 0.04, 1.06), (1.7, 0.1, 2.12), "#FFFDF5", 0.02)
+    for sx in (-1, 1):
+        box("pf", (0.55 + sx * 0.38, B - 0.1, 1.02), (0.74, 0.05, 1.98), "#3FB8AC", 0.02); cyl("pv", (0.55 + sx * 0.38, B - 0.14, 1.45), 0.2, 0.03, "#CDEBF2", 0.005, axis="Y", emit=0.4)
+        box("pb", (0.55 + sx * 0.14, B - 0.16, 0.95), (0.05, 0.06, 0.3), "#FFC94A", 0.012)
+    box("rel", (0.55, B - 0.06, 2.36), (0.6, 0.06, 0.24), "#E2574C", 0.03)
+    # mural
+    box("mur", (2.35, B - 0.03, 1.6), (1.3, 0.06, 0.95), "#C98D57", 0.02)
+    for k, c0 in enumerate(("#FFF6DC", "#BFE8F5", "#FBD3DF", "#DDF0C8", "#FFE3A0", "#FBF8F3")):
+        x, z = 1.95 + (k % 3) * 0.4, 1.81 - (k // 3) * 0.42
+        box("des", (x, B - 0.08, z), (0.32, 0.01, 0.34), c0, 0); sphere("desb", (x, B - 0.09, z), 0.07, ("#E2574C", "#FFD34F", "#3E8FD0")[k % 3], scale=(1, 0.1, 1))
+    box("bnq", (2.35, 1.15, 0.42), (1.4, 0.4, 0.07), "#D8A05E", 0.02)
+    for sx in (-0.55, 0.55):
+        box("bnqp", (2.35 + sx, 1.15, 0.2), (0.07, 0.34, 0.4), "#5B93D6", 0.01)
+    plant(3.65, 1.1, 1.15, "#3E8FD0")
+    return _fim_comodo("#FFF6E0")
+
+
+def set_pista_avo():
+    """Pista de treino da avó: chão de terra com raias, chalé, pneus, troncos e faixa de chegada."""
+    _ceu_aberto("#7CC8F2", 1.2)
+    box("chao", (0, 5, -0.05), (44, 26, 0.1), "#7FC466", 0)
+    box("pista", (0, 0.1, 0.0), (44, 2.5, 0.05), "#D97B4E", 0)
+    for y in (-1.05, 0.75, 1.32):
+        box("raia", (0, y, 0.027), (44, 0.06, 0.01), "#FBF8F3", 0)
+    # chalé
+    hx = -3.1
+    box("ch", (hx, 5.2, 1.15), (3.4, 2.4, 2.3), "#C98650", 0.03)
+    for k in range(9):
+        cyl("tor", (hx, 3.98, 0.14 + k * 0.26), 0.13, 3.6, ("#D59A5E", "#C98650")[k % 2], 0.02, axis="X")
+    for sx in (-1, 1):
+        r = box("tel", (hx + sx * 1.05, 5.0, 2.92), (2.65, 3.2, 0.14), "#C2453A", 0.03); r.rotation_euler = (0, sx * 0.62, 0)
+    for k in range(5):
+        cyl("emp", (hx, 3.98, 2.44 + k * 0.23), 0.13, 3.15 - k * 0.65, ("#D59A5E", "#C98650")[k % 2], 0.02, axis="X")
+    box("prt", (hx - 0.8, 3.82, 0.85), (0.8, 0.08, 1.7), "#3E8FD0", 0.03); sphere("mac", (hx - 0.52, 3.76, 0.85), 0.05, "#FFD34F")
+    box("jn", (hx + 0.75, 3.82, 1.25), (0.95, 0.08, 0.8), "#FBF8F3", 0.02); box("jn2", (hx + 0.75, 3.77, 1.25), (0.8, 0.04, 0.65), "#FFE9A8", 0, emit=0.6)
+    box("jn3", (hx + 0.75, 3.73, 1.25), (0.05, 0.04, 0.65), "#FBF8F3", 0)
+    _luvas(hx + 0.0, 1.95, y=3.8, k=1.1)
+    # pneus, troncos e barra
+    for k, x in enumerate((0.2, 0.95, 1.7)):
+        bpy.ops.mesh.primitive_torus_add(location=(x, 2.5, 0.36), rotation=(math.pi / 2, 0, 0.25), major_radius=0.33, minor_radius=0.13)
+        bpy.context.object.data.materials.append(mat(("#4B4A66", "#E2433C", "#FFC02E")[k]))
+        for q in bpy.context.object.data.polygons: q.use_smooth = True
+    for sx in (-0.7, 0.7):
+        cyl("bf", (3.2 + sx, 2.7, 1.05), 0.06, 2.1, "#8A5230", 0.01)
+    cyl("bfh", (3.2, 2.7, 2.05), 0.04, 1.5, "#C9C3C8", 0.005, axis="X")
+    cyl("scor", (3.2, 2.7, 1.85), 0.02, 0.5, "#FBF8F3", 0); cyl("sac", (3.2, 2.7, 1.2), 0.2, 0.95, "#3E7FD0", 0.05); cyl("sfx", (3.2, 2.7, 1.5), 0.205, 0.08, "#FBF8F3", 0.01)
+    for k in range(40):
+        box("cer", (-11.7 + k * 0.6, 7.6, 0.45), (0.34, 0.06, 0.9), "#B97B4A", 0.03)
+    box("cerh", (0, 7.55, 0.6), (24, 0.05, 0.1), "#8A5230", 0.01)
+    for x, y, s0 in ((-7.4, 6.4, 1.3), (6.3, 5.6, 1.25), (0.6, 9.5, 1.5), (3.6, 9.8, 1.7), (-9.5, 9.5, 1.7), (9.2, 9.8, 1.7)):
+        tree_round(x, y, s0, leaf=("#6DBB7E", "#8CCB6A")[int(abs(x)) % 2])
+    for x in range(-12, 13, 4):
+        sphere("morro", (x, 24, -1.5), 5.4, "#9AD489", scale=(1, 0.3, 1))
+    sun((48, 0, -35), 3.0, "#FFF0D0")
+    cam = camera(width_m=7.0, dist=6.0, height=1.4, shift_y=0.06)
+    anchor("floor_l", (-3.5, 0, 0.0)); anchor("floor_r", (3.5, 0, 0.0))
+    return cam, {}
+
+
 SETS = {
+    "pista_avo": set_pista_avo, "casa_avo": set_casa_avo, "ringue_avo": set_ringue_avo, "academia_avo": set_academia_avo, "corredor_escola": set_corredor_escola,
     "vila_festa": set_vila_festa, "quintal": set_quintal, "sala_noite": set_sala_noite,
     "quarto": set_quarto, "cozinha": set_cozinha, "sala": set_sala, "casa_antes": set_casa_antes, "casa_depois": set_casa_depois, "vila": set_vila, "rua": set_rua,
     "praca_dia": set_praca_dia, "praca_noite": set_praca_noite,
