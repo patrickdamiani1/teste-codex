@@ -1,6 +1,7 @@
 """Prévia curta. EP05 · "E se a sua avó estivesse te treinando há 10 anos sem você saber?" · do nascimento aos 10 anos."""
+import math
 import skia
-from rig import P_fill, P_line, C
+from rig import P_fill, P_line, C, bebe_colo, filled, capsule, ellipse_path
 from scene import FONT, W
 from seqs.ep2_base import Cena
 
@@ -39,32 +40,199 @@ def arremessa(c, obj, t, de, para, lado="r", dur=0.38, arco=0.22):
     return t + dur
 
 
+class Colo:
+    """o Tião recém-nascido no colo de alguém: passa de um para o outro, balança e mexe a mãozinha"""
+
+    def __init__(self, c, dono, z=1.6, cara="neutral", dx=11):
+        self.dx, self.frente = dx, []         # frente: quando o braço da frente passa por cima do bebê
+        self.c, self.donos, self.bal = c, [(-9.0, dono)], []
+        self.a = c.ator("tiao_bebe", 0, 1, z, cara=cara, visible=0.0)
+        self.a.kname = "bebe"; self.braco = None
+        c.S.custom(self.draw, z=z)
+
+    def passa(self, t, dono):
+        self.donos.append((t, dono))
+
+    def lugar(self, q, t):
+        p = q.snapshot(t); f = 1 if p["facing"] >= 0 else -1; s = q.rig.s; m = s["height_m"] / 100 * self.c.u
+        M = q.rig.matrices(p)[1]; pt = M.mapXY(self.dx, s["sh_y"] + 13)
+        return pt.x(), pt.y(), f, m
+
+    def onde(self, t):
+        d = [(t0, q) for t0, q in self.donos if t0 <= t]
+        x, y, f, _ = self.lugar(d[-1][1], t)
+        if len(d) > 1 and t < d[-1][0] + 0.8:
+            x0, y0, f0, _ = self.lugar(d[-2][1], t); k = (t - d[-1][0]) / 0.8; k = k * k * (3 - 2 * k)
+            x, y, f = x0 + (x - x0) * k, y0 + (y - y0) * k - 0.08 * self.c.u * 4 * k * (1 - k), f0 + (f - f0) * k
+        return x, y, f
+
+    def draw(self, cv, t):
+        x, y, f = self.onde(t); u = self.c.u
+        b = sum(1 for t0, t1 in self.bal if t0 <= t < t1)
+        x += b * 0.045 * u * math.sin(t * 3.6); g = -66 * f + b * 7 * math.sin(t * 3.6)
+        p = self.a.snapshot(t); p = dict(p, legs="hidden")
+        alvo = self.braco(t) if self.braco else None
+        k = 0.7 / 100 * u
+        if alvo is None:
+            r = math.radians(g); alvo = (x + k * 17 * math.cos(r) + 0.01 * u * math.sin(t * 5), y - 0.05 * u + 0.015 * u * math.sin(t * 4))
+        bebe_colo(cv, self.a.rig, x, y, g, k, p, braco=alvo)
+        d = [q for t0, q in self.donos if t0 + 0.7 <= t][-1]               # o braço de quem segura passa por cima da manta
+        m = d.rig.s["height_m"] / 100 * u
+        cv.save(); cv.translate(x + 0.02 * u * f, y + 0.1 * u); cv.scale(m, m)
+        filled(cv, ellipse_path(0, 0, 5.4, 4.2), d.rig.s["skin"], 1, outline=2.0, band=False); cv.restore()
+        if not any(t0 <= t < t1 for t0, t1 in self.frente):
+            return
+        pd = d.snapshot(t); M = d.rig.matrices(pd)
+        cv.save(); cv.concat(M[1]); d.rig._arm(cv, pd, "r", M[4], ()); cv.restore()
+
+
+def alcanca(q, t, x, y):
+    """ombro e cotovelo da mão da frente para ela chegar em (x, y)"""
+    p = dict(q.snapshot(t)); melhor = (1e9, 0, 0)
+    for rs in range(-60, 130, 4):
+        for re in range(0, 160, 4):
+            p["rs"], p["re"] = rs, re; hx, hy = q.rig.hand_world(p, "r"); d = math.hypot(hx - x, hy - y)
+            melhor = min(melhor, (d, rs, re))
+    return dict(rs=melhor[1], re=melhor[2])
+
+
 def nasceu(k=1.0):
-    """1. recém-nascido, na casa de madeira da avó"""
-    c = Cena("ep5p_1_nasceu", "casa_avo", 2, "Recém-nascido", k)
+    """1. nasce o Tião: do colo da mãe para o colo da avó"""
+    c = Cena("ep5p_1_nasceu", "maternidade", 7, "Recém-nascido", k)
     S, u = c.S, c.u
-    V = c.ator("vo", -0.72, 1, 1.0, cara="happy", rs=16, re=16)
-    V.look(0, gx=0.6, gy=0.6, head=8)
-    S.prop("cushion", c.x(0.66), c.fl - 0.06 * u, z=0.9, scale=1.25, sy=0.5)
-    N = c.ator("tiao_bebe", 0.66, -1, 1.1, cara="happy", y=c.fl - 0.02 * u, legs="sit", outfit="pajama", lt=-4, lk=-8, rt=-10, rk=-10, rs=35, re=40, ls=30, le=30)
-    N.look(0, gx=0.5, gy=-0.6, head=-5)
-    P = S.prop("chupeta", c.x(-0.4), c.fl - 0.5 * u, z=1.6, scale=1.5); P.attach(-1, V, "r", blend=0)
-    c.cam(0.0, 4.3, t=0, zoom=0.86)
+    colo = dict(ls=30, le=62, rs=34, re=58)
+    M = c.sentado("mae", 0.62, -1, 1.0, cara="happy", **colo)
+    V = c.ator("vo", -0.95, 1, 1.1, cara="happy", rs=16, re=16)
+    B = Colo(c, M); B.a.pose(-1, 0, lid=1.0); B.a.auto_blink = False
+    M.look(0, gx=0.1, gy=0.9, head=10); V.look(0, gx=0.7, gy=0.4, head=5)
+    B.bal.append((0, 5.2))
+    c.cam(-0.1, 4.3, t=0, zoom=0.86)
     idade(c, "RECÉM-NASCIDO", 0.3)
     c.t = 0.15
     a, b = c.n("E se a sua avó estivesse te treinando há dez anos, sem você saber?")
-    for i in range(5):
-        N.pose(0.6 + i * 0.8, 0.35, rs=60, ls=55); N.pose(1.0 + i * 0.8, 0.35, rs=30, ls=30)
-    c.t = b + 0.02
-    a, b = c.fala("vo", "Nasceu! Então vamos começar o treino.")
-    V.jump(a, h=0.12); V.face(a, "grin")
-    V.face(a + 1.0, "determined"); V.pose(a + 1.0, 0.3, "back", rs=70, re=60)
-    N.pose(b - 0.45, 0.16, "out", rs=100, re=6, head_rot=0)
-    N.look(b - 0.45, gx=0.9, gy=0.0)
-    h = arremessa(c, P, b - 0.4, V, N)
-    N.face(h, "joy"); S.sfx(h + 0.06, "plim", 0.6); N.pose(h + 0.05, 0.2, "back", rs=130, re=6)
-    V.face(h + 0.1, "surprised"); V.face(h + 0.55, "grin")
-    c.t = h + 0.85
+    V.walk(1.6, c.x(-0.42), speed=0.5)
+    c.t = b + 0.05
+    a, b = c.fala("mae", "Olha, mãe. Esse é o Tião.")
+    M.look(a, gx=0.8, gy=-0.3, head=-3); M.face(a, "grin")
+    V.pose(a + 0.7, 0.4, **colo)
+    B.passa(b - 0.25, V); M.pose(b + 0.25, 0.5, rs=16, re=30, ls=0, le=14)
+    M.look(b + 0.3, gx=0.7, gy=0.0, head=0); V.look(b, gx=0.3, gy=0.9, head=10); V.face(b, "grin")
+    c.t = b + 0.6
+    a, b = c.fala("vo", "Oi, meu amor. Vem com a vovó.")
+    B.a.pose(a + 0.5, 0.25, lid=0.0); B.a.face(a + 0.6, "happy"); B.a.look(a + 0.6, gx=0.5, gy=-0.5)
+    B.bal.append((a + 0.3, 99))
+    c.t = b + 0.15
+    return c.fim(0.0)
+
+
+def carinho(k=1.0):
+    """2. em casa: aperta o dedinho da avó, ganha a chupeta e dorme no balanço"""
+    c = Cena("ep5p_2_carinho", "casa_avo", 7, "Só carinho", k)
+    S, u = c.S, c.u
+    V = c.ator("vo", -0.1, 1, 1.0, cara="happy", ls=30, le=62, rs=48, re=92, hand_r="point")
+    V.look(0, gx=0.4, gy=0.8, head=9)
+    B = Colo(c, V, z=0.99 + 0.6, cara="happy", dx=17); B.a.look(0, gx=0.6, gy=-0.4)
+    c.cam(0.0, 3.45, t=0, zoom=0.95)
+    t1 = [99.0]
+
+    def dedo(t):                              # ponta do dedo da avó
+        x, y = V.rig.hand_world(V.snapshot(t), "r")
+        return x + 0.035 * u, y - 0.045 * u + 0.01 * u * max(0.0, math.sin(t * 7))
+    B.braco = lambda t: dedo(t) if t < t1[0] else None
+    V.pose(-1, 0, rs=66, re=78)
+
+    def dedinhos(cv, t):
+        if t < t1[0]:
+            x, y = dedo(t); q = 0.7 / 100 * u
+            cv.save(); cv.scale(q, q)
+            for i in range(3):                # os dedinhos fecham em volta do dedo dela
+                k = (i - 1) * 0.02 * u
+                capsule(cv, [((x - 0.022 * u) / q, (y + k) / q), ((x + 0.022 * u) / q, (y + k) / q)], 2.8, "#F6CDB3", 1, outline=1.5)
+            cv.restore()
+    S.custom(dedinhos, z=1.62)
+    c.t = 0.2
+    a, b = c.fala("vo", "Nossa! Que mãozinha forte!")
+    V.face(a, "surprised"); V.face(a + 0.7, "grin"); S.sfx(a + 0.1, "pop", 0.35); B.a.face(a + 0.2, "joy")
+    t1[0] = b + 0.05
+    # a mão dela desce, pega a chupeta e leva até a boca dele
+    V.pose(b + 0.05, 0.3, rs=30, re=20); V.pose(b + 0.3, 0, hand_r="open"); B.frente.append((b + 0.34, b + 1.3))
+    tc = b + 0.34                             # a chupeta de frente: na mão dela, depois na boca dele
+
+    def boca(t):
+        x, y, f = B.onde(t); g = math.radians(-66 * f + 7 * math.sin(t * 3.6) * bool([1 for q in B.bal if q[0] <= t < q[1]]))
+        rr = B.a.rig.s["head_r"]; lx, ly = 0.28 * 0.42 * 1.1 * rr, B.a.rig.s["head_cy"] + 0.52 * rr + 26; k0 = 0.7 / 100 * u
+        return x + k0 * (math.cos(g) * lx - math.sin(g) * ly), y + k0 * (math.sin(g) * lx + math.cos(g) * ly), math.degrees(g)
+    bx, by, _ = boca(b + 1.0)
+    V.pose(b + 0.4, 0.5, **alcanca(V, b + 1.0, bx + 0.06 * u, by + 0.02 * u)); V.pose(b + 1.15, 0.4, rs=34, re=58)
+
+    def chupeta(cv, t):
+        if t < tc:
+            return
+        hx, hy = V.rig.hand_world(V.snapshot(t), "r"); mx, my, g = boca(t)
+        k = max(0.0, min(1.0, (t - tc - 0.5) / 0.14)); x, y = hx + (mx - hx) * k, hy + (my - hy) * k
+        q = 0.7 / 100 * u
+        cv.save(); cv.translate(x, y); cv.rotate(g); cv.scale(q, q)
+        filled(cv, ellipse_path(0, 0, 7.4, 4.6), "#3E8FD0", 1, outline=1.9, band=False)
+        cv.drawCircle(0, 3.4, 3.6, P_line(3.4)); cv.drawCircle(0, 3.4, 3.6, P_line(1.7, "#FFC94A"))
+        cv.restore()
+    S.custom(chupeta, z=1.63)
+    S.sfx(b + 1.0, "pop", 0.4); B.a.face(b + 1.05, "happy")
+    c.t = b + 0.45
+    a, b = c.n("No começo, era só carinho.")
+    B.a.auto_blink = False; B.a.pose(a + 1.1, 0.5, lid=1.0); V.face(a, "happy")
+    V.pose(a, 0.8, "sine", lean=3); V.pose(a + 0.8, 0.8, "sine", lean=-3)
+    c.t = b + 0.3
+    return c.fim(0.0)
+
+
+def um_ano(k=1.0):
+    """3. um aninho: começa o treino. Primeiro ele erra, depois se adapta"""
+    c = Cena("ep5p_3_um_ano", "ringue_avo", 2, "1 ano", k)
+    S, u = c.S, c.u
+    V = c.ator("vo", -1.0, 1, 1.0, cara="happy", rs=16, re=16)
+    T = c.ator("tiao_um", 0.85, -1, 1.1, cara="happy", rs=30, re=30, ls=-30, le=-20)
+    c.cam(0.0, 4.2, t=0, zoom=0.86)
+    idade(c, "1 ANO", 0.9)
+    for i in range(6):
+        T.pose(0.2 + i * 0.35, 0.3, "sine", tilt=4 if i % 2 else -4)
+    b1, b2, b3 = (S.prop("ball", c.x(-0.7), c.fl, z=1.6, scale=0.62, visible=0.0) for _ in range(3))
+    for q in (b1, b2, b3):
+        q.attach(-1, V, "r", blend=0)
+    c.t = 0.1
+    a, b = c.n("Mas quando ele fez um ano, o treino começou.")
+    V.face(b - 0.9, "determined"); b1.key(b - 0.9, 0, visible=1.0); V.pose(b - 0.9, 0.3, "back", rs=70, re=60)
+
+    def joga(q, t, xy, arco=0.25):
+        V.pose(t - 0.2, 0.18, rs=-50, re=-20); V.pose(t - 0.02, 0.12, "out", rs=88, re=4); V.pose(t + 0.35, 0.3, rs=16, re=16)
+        q.move(t, 0.42, xy[0], xy[1], rot=-300, ease="lin", arc=arco * u); S.sfx(t, "whoosh_up", 0.35)
+        return t + 0.42
+    c.t = b + 0.1
+    a, b = c.fala("vo", "Pega, Tião!")
+    T.pose(a, 0.1, tilt=0)
+    # 1ª: bate de leve na testa e ele cai sentado
+    hx, hy = T.rig.head_world(T.snapshot(a + 0.3))
+    h = joga(b1, a + 0.35, (hx - 0.16 * u, hy - 0.05 * u))
+    b1.move(h, 0.5, c.x(0.1), c.fl - 0.07 * u, rot=200, ease="in", arc=0.3 * u); S.sfx(h, "fof", 0.7)
+    T.face(h, "surprised"); T.pose(h, 0.12, "out", tilt=12)
+    sd = (21 - 6) * 0.76 / 100 * u
+    T.pose(h + 0.12, 0.22, "in", tilt=0, y=c.fl + sd, lt=84, lk=6, rt=84, rk=6); S.sfx(h + 0.32, "thud", 0.35)
+    T.pose(h + 0.34, 0.1, squash=0.92); T.pose(h + 0.44, 0.2, "back", squash=1.0); V.face(h + 0.05, "worried")
+    # 2ª: quase
+    b2.key(h + 0.5, 0, visible=1.0); V.face(h + 0.75, "happy")
+    t = h + 0.95; T.pose(t - 0.1, 0.2, "out", rs=95, re=6, ls=80, le=6); T.look(t - 0.2, gx=0.8, gy=-0.3)
+    p = joga(b2, t, mao(T, t + 0.4)); S.sfx(p, "tok", 0.4)
+    b2.move(p, 0.45, c.x(0.3), c.fl - 0.07 * u, rot=250, ease="in", arc=0.35 * u); T.face(p, "surprised"); T.face(p + 0.35, "determined")
+    # 3ª: pegou!
+    b3.key(p + 0.35, 0, visible=1.0); V.face(p + 0.3, "determined")
+    t = p + 0.75; T.pose(t, 0.2, "out", rs=88, re=10, ls=84, le=10)
+    p = joga(b3, t, mao(T, t + 0.4)); b3.attach(p, T, "r", blend=0); S.sfx(p, "slap", 0.5); S.sfx(p + 0.06, "plim", 0.6)
+    T.face(p + 0.03, "joy"); V.face(p, "surprised")
+    for i in range(3):
+        T.pose(p + 0.1 + i * 0.3, 0.13, "out", lift=0.05 * u); T.pose(p + 0.24 + i * 0.3, 0.13, "in", lift=0)
+    c.t = p + 0.3
+    a, b = c.fala("vo", "Isso, meu filho!")
+    V.face(a, "joy"); V.jump(a, h=0.16); V.pose(a, 0.25, "back", rs=150, re=10, ls=-150, le=-10)
+    c.t = b + 0.5
     return c.fim(0.0)
 
 
@@ -294,5 +462,5 @@ def escola(k=1.0):
     return c.fim(0.0)
 
 
-# prévia curta (25 s): bebê, reflexo e a piada dos inscritos; corrida, força e escola ficam para o episódio
-CENAS = [nasceu, reflexo, inscritos]
+# prévia 2: nasce, ganha carinho e só começa a treinar com 1 ano (as outras cenas ficam para o episódio)
+CENAS = [nasceu, carinho, um_ano]

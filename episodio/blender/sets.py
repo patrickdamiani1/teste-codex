@@ -1515,7 +1515,46 @@ def set_pista_avo():
     return cam, {}
 
 
+def set_maternidade():
+    """Quarto da maternidade: azul-claro, cama, bercinho, balões e flores."""
+    _comodo("#A9DDEA", "#7CC3D8", ("#E9C99A", "#E0BC88", "#F0D4A8"))
+    B = 1.6
+    # nuvens pintadas
+    for x, z in ((-3.3, 2.15), (0.45, 2.25), (3.55, 2.1)):
+        for dx, r in ((-0.17, 0.12), (0, 0.18), (0.19, 0.13)):
+            sphere("nv", (x + dx, B - 0.01, z), r, "#FFFFFF", scale=(1, 0.08, 0.75))
+    _janela(-0.75, 1.62, 1.25, 0.95, ("#FFC94A", "#FFF6DC"))
+    # cama de hospital
+    cx = -2.55
+    box("cb", (cx - 1.0, 1.0, 0.75), (0.1, 1.0, 1.1), "#FBF8F3", 0.05); box("cp", (cx + 1.0, 1.0, 0.55), (0.1, 1.0, 0.7), "#FBF8F3", 0.05)
+    box("cm", (cx, 1.0, 0.42), (2.0, 0.95, 0.12), "#C9D6DE", 0.03); box("cl", (cx, 1.0, 0.57), (1.95, 0.95, 0.2), "white", 0.08)
+    box("cc", (cx + 0.32, 1.0, 0.61), (1.3, 1.0, 0.24), "#F4A7B9", 0.09); box("ct", (cx - 0.65, 0.95, 0.75), (0.5, 0.75, 0.2), "#FFF6DC", 0.09)
+    for sx in (-0.85, 0.85):
+        cyl("cr", (cx + sx, 0.65, 0.17), 0.09, 0.06, "#5B5367", 0.01, axis="Y"); cyl("crh", (cx + sx, 0.75, 0.3), 0.025, 0.24, "#C9C3C8", 0)
+    # criado-mudo com flores
+    box("cri", (-1.15, 1.2, 0.35), (0.5, 0.45, 0.7), "#F6D9A8", 0.03); sphere("crk", (-1.15, 0.95, 0.45), 0.035, "#FFC94A")
+    cyl("vs", (-1.15, 1.15, 0.82), 0.08, 0.22, "#3E8FD0", 0.02, r2=0.06)
+    for dx, dz, c0 in ((-0.12, 0.2, "#E2574C"), (0.02, 0.3, "#FFD34F"), (0.14, 0.19, "#F08AA0")):
+        cyl("ca", (-1.15 + dx / 2, 1.15, 0.92 + dz / 2), 0.009, dz, "#4E9C5E", 0); sphere("fl", (-1.15 + dx, 1.12, 0.92 + dz), 0.075, c0)
+    # bercinho com rodinhas
+    bx = 1.75
+    box("bb", (bx, 1.05, 0.78), (0.95, 0.55, 0.3), "#D8F1F7", 0.06); box("bc", (bx, 1.05, 0.93), (0.82, 0.44, 0.1), "#FFFFFF", 0.04); box("bt", (bx + 0.1, 1.03, 0.97), (0.5, 0.46, 0.09), "#FFD98A", 0.04)
+    for sx in (-0.38, 0.38):
+        cyl("bp", (bx + sx, 1.05, 0.38), 0.025, 0.6, "#C9C3C8", 0); cyl("br", (bx + sx, 1.0, 0.07), 0.07, 0.05, "#5B5367", 0.01, axis="Y")
+    box("bh", (bx, 1.05, 0.2), (0.85, 0.05, 0.05), "#C9C3C8", 0.01)
+    # balões e quadro
+    for x, z, c0 in ((2.85, 1.95, "#E2574C"), (3.2, 2.15, "#FFC94A"), (3.05, 1.65, "#3FB8AC")):
+        sphere("bl", (x, 1.2, z), 0.2, c0, scale=(0.9, 0.9, 1.12)); r = cyl("bf", ((x + 3.05) / 2, 1.2, (z + 0.45) / 2 + 0.15), 0.006, z - 0.55, "#FBF8F3", 0); r.rotation_euler = (0, math.atan2(x - 3.05, z - 0.45), 0)
+    box("pr", (3.05, 1.2, 0.32), (0.5, 0.4, 0.4), "#F08AA0", 0.03); box("prf", (3.05, 0.99, 0.32), (0.09, 0.02, 0.41), "#FFF6DC", 0.004); box("prg", (3.05, 1.2, 0.53), (0.52, 0.09, 0.03), "#FFF6DC", 0.004)
+    _quadro(1.75, 1.85, 0.7, 0.62, "#FBF8F3", "#FFE3A0"); sphere("urs", (1.75, B - 0.08, 1.82), 0.17, "#B9764A", scale=(1, 0.15, 0.95))
+    for sx in (-0.13, 0.13):
+        sphere("uro", (1.75 + sx, B - 0.08, 1.98), 0.065, "#B9764A", scale=(1, 0.2, 1))
+    cyl("tap", (0.1, 0, 0.012), 1.5, 0.012, "#FFFFFF", 0); cyl("tap2", (0.1, 0, 0.017), 1.32, 0.012, "#F4A7B9", 0); cyl("tap3", (0.1, 0, 0.022), 1.05, 0.012, "#FFF6DC", 0)
+    return _fim_comodo("#FFF6E6")
+
+
 SETS = {
+    "maternidade": set_maternidade,
     "pista_avo": set_pista_avo, "casa_avo": set_casa_avo, "ringue_avo": set_ringue_avo, "academia_avo": set_academia_avo, "corredor_escola": set_corredor_escola,
     "vila_festa": set_vila_festa, "quintal": set_quintal, "sala_noite": set_sala_noite,
     "quarto": set_quarto, "cozinha": set_cozinha, "sala": set_sala, "casa_antes": set_casa_antes, "casa_depois": set_casa_depois, "vila": set_vila, "rua": set_rua,

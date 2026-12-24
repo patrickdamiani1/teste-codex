@@ -199,6 +199,22 @@ SPECS = {
         torso_w=(31, 27), hip_x=6, sh_x=11, arm=(14, 13), arm_w=7.2, leg=(15.5, 14.5), leg_w=8.4,
         sleeve="long", hair_style="curly", pencil=False, oculos=True, coque=True, apito=True, listra=True,
     ),
+    "mae": dict(
+        name="Mãe do Tião", height_m=1.6, base="bia",
+        skin="#F6CDB3", hair="#6B3F27", top="#F4A7B9", bottom="#7E9BC8", shoe="#FBF8F3",
+        cheek="#F09A8C",
+        hip_y=-39, sh_y=-68, neck_y=-72, head_cy=-90, head_r=15.5,
+        torso_w=(23, 22), hip_x=5, sh_x=9, arm=(16, 15), arm_w=5.8, leg=(19.5, 18), leg_w=7.2,
+        sleeve="long", hair_style="long", pencil=False,
+    ),
+    "tiao_um": dict(                 # um aninho: já em pé, com os cachos crescendo
+        name="Tião", height_m=0.76, base="tiao",
+        skin="#F6CDB3", hair="#6B3F27", top="#F07D6A", bottom="#2FAFA3", shoe="#FBF8F3",
+        pajama="#EDE3F2", cheek="#F09A8C",
+        hip_y=-21, sh_y=-45, neck_y=-48, head_cy=-73, head_r=27,
+        torso_w=(32, 27), hip_x=7, sh_x=11, arm=(12, 11), arm_w=8.4, leg=(10.5, 9.5), leg_w=10.5,
+        sleeve="long", hair_style="curly", pencil=False,
+    ),
     "tiao_bebe": dict(
         name="Tião", height_m=0.62, base="tiao",
         skin="#F6CDB3", hair="#6B3F27", top="#CFEAF5", bottom="#CFEAF5", shoe="#F6CDB3",
@@ -218,6 +234,24 @@ DEFAULT_POSE = dict(
     legs="stand", walk=0.0, lt=0.0, lk=0.0, rt=0.0, rk=0.0,
     reach=1.0, outfit="casual", feet="shoe", cap=0.0, pencil=1.0, hair="normal", visible=1.0, lagrima=0.0, tempo=0.0,
 )
+
+
+def bebe_colo(canvas, rig, x, y, ang, unit, p, mao=None, braco=None, manta="#CFEAF5"):
+    """recém-nascido enrolado na manta. (x, y): meio da manta; braco: ponta do bracinho em pixels do cenário"""
+    s = rig.s
+    canvas.save(); canvas.translate(x, y); canvas.rotate(ang); canvas.scale(unit, unit); canvas.translate(0, 26)
+    q = skia.Path(); q.moveTo(-17, -46)
+    q.cubicTo(-23, -28, -19, -4, 0, 2); q.cubicTo(19, -4, 23, -28, 17, -46); q.close()
+    filled(canvas, q, manta, 1)
+    canvas.drawLine(-15, -34, 13, -12, P_line(INN, "#8FC3D8")); canvas.drawLine(15, -36, 1, -21, P_line(INN, "#8FC3D8"))
+    rig._head(canvas, p, 1)
+    c2 = skia.Path(); c2.addRoundRect(skia.Rect.MakeLTRB(-20, -47, 20, -38), 4.5, 4.5); filled(canvas, c2, "#FBF8F3", 1, band=False)
+    canvas.restore()
+    if braco:
+        a = math.radians(ang); ox = x + unit * (math.cos(a) * 9 - math.sin(a) * -6); oy = y + unit * (math.sin(a) * 9 + math.cos(a) * -6)
+        capsule_px = [((ox) / unit, (oy) / unit), (braco[0] / unit, braco[1] / unit)]
+        canvas.save(); canvas.scale(unit, unit); capsule(canvas, capsule_px, 7.5, manta, 1)
+        filled(canvas, ellipse_path(braco[0] / unit, braco[1] / unit, 4.8, 4.6), s["skin"], 1, outline=OUT - 0.6, band=False); canvas.restore()
 
 
 def _dir(a):
