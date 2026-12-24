@@ -148,7 +148,7 @@ def build_noticia(k=1.0):
     c.cam(0.2, 4.6)
     A.look(c.t - 0.2, gx=0.2, gy=0.5, head=6); A.face(c.t, "worried")
     c.fala("bia", "No domingo. Às seis da tarde.", 0.4)
-    c.cam(0.3, 5.0, zoom=0.7, dx=1.0)
+    c.cam(0.1, 5.2, zoom=0.88, dx=0.1)
     T.look(c.t, gx=0.1, gy=0.8, head=10); T.face(c.t, "sad")
     for i in range(6):
         S.sfx(c.t + i * 0.5, "tik", 0.7)
