@@ -609,7 +609,9 @@ def mix(timeline, total, voice_gain=1.0, out_full=None, out_me=None, out_voice=N
     speech = (env > 0.01).astype(np.float32)
     k2 = int(0.25 * SR)
     speech = _media(speech, k2)
-    duck = 1 - 0.62 * np.clip(speech * 1.5, 0, 1)
+    fala = np.clip(speech * 1.5, 0, 1)
+    duck = 1 - 0.68 * fala
+    fx *= (1 - 0.45 * fala)[:, None]      # os efeitos também abrem espaço para a voz
     mus_g = (duck * duck_hush)[:, None] * 0.55
     music_bus = mus * mus_g
     full = music_bus + fx * 0.75 + voice[:, None] * 1.0
