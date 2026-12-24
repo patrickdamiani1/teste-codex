@@ -549,9 +549,11 @@ class Seq:
         return t - sum(max(0.0, min(t, b) - max(0.0, a)) for a, b, _ in self.paradas if t > a)
 
     def _itens(self, canvas, t, parado):
-        """fundo e itens; com parado=True, o que não é livre sai sem cor e azulado"""
+        """fundo e itens; com parado=True, o que não é livre sai sem cor e azulado.
+        Item com .cinza = (t0, t1) fica sem cor nesse intervalo mesmo com o tempo andando."""
         filtro = None
-        if parado:
+        cinzas = {id(it) for it in self.items if getattr(it, "cinza", None) and it.cinza[0] <= t < it.cinza[1]}
+        if parado or cinzas:
             q, (cr, cg, cb) = 0.22, getattr(self, "tom_parado", (0.92, 1.03, 1.2))
             L = [(1 - q) * v for v in (0.213, 0.715, 0.072)]
             m = []
@@ -559,12 +561,12 @@ class Seq:
                 m += [k * (L[j] + (q if i == j else 0)) for j in range(3)] + [0, 0.05 + 0.02 * i]
             filtro = skia.Paint(ColorFilter=skia.ColorFilters.Matrix(m + [0, 0, 0, 1, 0]))
         aberto = False
-        if filtro:
+        if parado:
             canvas.saveLayer(None, filtro); aberto = True
         if self.bg_layer:
             canvas.drawImage(self.set.image(None, blur=self._blur), 0, 0, skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear))
         for it in sorted(self.items, key=lambda it: it.z):
-            livre = getattr(it, "livre", False)
+            livre = not (id(it) in cinzas or (parado and not getattr(it, "livre", False)))
             if filtro and livre == aberto:
                 if aberto:
                     canvas.restore()
@@ -584,8 +586,11 @@ class Seq:
         """desenha a cena; na virada do tempo, a versão nova entra num círculo que cresce"""
         D = 0.55
         agora = any(a <= t < b for a, b, _ in self.paradas)
-        for a, b, c in self.paradas:
+        for a, b, c0 in self.paradas:
             for borda, depois in ((a, True), (b, False)):
+                c = c0
+                if c and isinstance(c[0], tuple):      # um centro para parar e outro para voltar
+                    c = c[0] if depois else c[1]
                 if c and borda <= t < borda + D:
                     u = (t - borda) / D
                     r = (0.05 + 1.15 * u ** 1.4) * self.set.W

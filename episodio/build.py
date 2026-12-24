@@ -59,10 +59,37 @@ ORDER_EP02 = [
     ("ep2_c:build_pos", 2),
 ]
 
+ORDER_EP03 = [
+    ("ep3_a:build", 2),
+    ("ep3_a:build_bola", 2),
+    ("ep3_a:build_titulo", None),
+    ("ep3_a:build_noticia", 2),
+    ("ep3_a:build_avo", 7),
+    ("ep3_a:build_segundo", 2),
+    ("ep3_a:build_bolo", 2),
+    ("ep3_b:build_cartaz", 3),
+    ("ep3_b:build_sono", 2),
+    ("ep3_b:build_balao", 3),
+    ("ep3_b:build_passos", 7),
+    ("ep3_c:build_sozinho", 5),
+    ("ep3_c:build_show", 5),
+    ("ep3_c:build_quebrou", 7),
+    ("ep3_c:build_tia", 7),
+    ("ep3_c:build_pode_ir", 5),
+    ("ep3_c:build_onibus", 7),
+    ("ep3_c:build_andou", 3),
+    ("ep3_c:build_cartaz2", 3),
+    ("ep3_c:build_volta", 5),
+    ("ep3_c:build_creditos", None),
+    ("ep3_c:build_pos", 2),
+]
+
 # EP=2 python3 build.py ...  monta o episódio 2
 NAME, TARGET = "tudo_que_o_tiao_solta_cai_pra_cima", 600.0
 if os.environ.get("EP") == "2":
     ORDER, NAME, TARGET = ORDER_EP02, "ep02_no_corpo_de_um_pai_violento", 660.0
+if os.environ.get("EP") == "3":
+    ORDER, NAME, TARGET = ORDER_EP03, "ep03_parar_o_tempo", 660.0
 
 
 def load(spec):

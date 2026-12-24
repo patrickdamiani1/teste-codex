@@ -73,7 +73,7 @@ class Cena:
         a.z = z
         if voz:
             a.kname = voz
-        a.face(0, cara, 0.01)
+        a.face(-1, cara, 0.01)
         return a
 
     def baixa(self, a, t, modo, dur=0.5):

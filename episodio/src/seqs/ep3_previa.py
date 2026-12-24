@@ -58,7 +58,7 @@ def quarto(k=1.0):
     return c.fim(0.0)
 
 
-def parque(k=1.0):
+def parque(k=1.0, mais=False):
     """2. o parquinho: a bola, o clique e o mundo parado"""
     c = Cena("ep3p_2_parque", "parquinho", 2, "O clique", k)
     S, u = c.S, c.u
@@ -107,6 +107,12 @@ def parque(k=1.0):
     c.t = b + 0.55
     a, b2 = c.fala("tiao", "Caramba... parou mesmo!")
     c.t = b2 + 0.4
+    if mais:                      # no episódio, a abertura continua
+        T.pose(c.t - 0.2, 0.4, ls=5, le=15, rs=58, re=72); T.look(c.t, gx=0.5, gy=0.3, head=5)
+        c.n("Esse é o Tião. Onze anos de idade, e o tempo inteiro na palma da mão.", 0.1)
+        c.cam(0.2, 6.8, zoom=0.92)
+        T.face(c.t + 1.0, "worried")
+        c.n("Mas essa história não começa com um relógio. Ela começa com uma despedida.", 0.5)
     silencio(c, t - 0.02, c.t)
     return c.fim(0.0)
 

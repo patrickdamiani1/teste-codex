@@ -757,10 +757,104 @@ def aviao(c, u, st):
     _f(c, p, "#CFE3F2", u, band=False, k=0.8)
 
 
+def flor(c, u, st):
+    """florzinha de canteiro; a origem é o chão"""
+    h = u * 0.3
+    c.drawLine(0, 0, 0, -h, P_line(lw(u, 2.2))); c.drawLine(0, 0, 0, -h, P_line(lw(u, 1.0), "#4E9C5E"))
+    q = skia.Path(); q.moveTo(0, -h * 0.25); q.quadTo(u * 0.1, -h * 0.65, u * 0.13, -h * 0.3); q.quadTo(u * 0.07, -h * 0.12, 0, -h * 0.25); q.close()
+    _f(c, q, "#6DBB7E", u, band=False, k=0.7)
+    for k in range(6):
+        a = k * math.pi / 3
+        _f(c, ellipse_path(math.cos(a) * u * 0.058, -h + math.sin(a) * u * 0.058, u * 0.042, u * 0.042), st.get("col", "#F0567A"), u, band=False, k=0.7)
+    _f(c, ellipse_path(0, -h, u * 0.035, u * 0.035), "#FFD34F", u, band=False, k=0.7)
+
+
+def mala(c, u, st):
+    """mala de rodinhas; a origem é o chão"""
+    c.drawPath(rrect_path(-u * 0.1, -u * 0.98, u * 0.1, -u * 0.6, u * 0.03), P_line(lw(u, 2.4)))
+    c.drawPath(rrect_path(-u * 0.1, -u * 0.98, u * 0.1, -u * 0.6, u * 0.03), P_line(lw(u, 1.0), "#CFC8DB"))
+    for x in (-0.17, 0.17):
+        _f(c, ellipse_path(u * x, -u * 0.035, u * 0.035, u * 0.035), "#5B5367", u, band=False, k=0.8)
+    _f(c, rrect_path(-u * 0.25, -u * 0.7, u * 0.25, -u * 0.06, u * 0.06), "#7E63C4", u)
+    for x in (-0.1, 0.1):
+        c.drawLine(u * x, -u * 0.64, u * x, -u * 0.12, P_line(lw(u, 0.8), "#5E47A0"))
+    _f(c, ellipse_path(u * 0.13, -u * 0.5, u * 0.07, u * 0.07), "#FFD34F", u, band=False, k=0.7)
+    q = skia.Path(); q.addPoly([skia.Point(u * a, u * b) for a, b in ((-0.17, -0.3), (-0.05, -0.36), (-0.01, -0.24), (-0.13, -0.18))], True)
+    _f(c, q, "#F08A78", u, band=False, k=0.7)
+
+
+def cartaz(c, u, st):
+    """cartaz num cavalete, 1,5 x 1 m; pronto 0..1 = quanto já foi pintado; a origem é o chão"""
+    for x0, x1 in ((-0.35, -0.55), (0.35, 0.55)):
+        c.drawLine(u * x0, -u * 1.6, u * x1, 0, P_line(lw(u, 3.2))); c.drawLine(u * x0, -u * 1.6, u * x1, 0, P_line(lw(u, 1.8), "#C9763E"))
+    r = rrect_path(-u * 0.75, -u * 1.55, u * 0.75, -u * 0.55, u * 0.02)
+    _f(c, r, "#FFFDF5", u, band=False)
+    c.save(); c.clipPath(r, doAntiAlias=True)
+    def des(cor):
+        P = lambda k, w=0: P_fill(k) if cor else P_line(lw(u, 0.6), "#B8AFC4")
+        c.drawRect(skia.Rect.MakeLTRB(-u, -u * 1.6, u, -u * 0.5), P_fill("#A9E0F7") if cor else P_fill("#FFFDF5"))
+        for k, col in enumerate(("#E2574C", "#F9A23C", "#FFD34F", "#6DBB7E", "#4B8FE0", "#8E6BD0")):
+            q = u * (0.62 - k * 0.06)
+            if cor:
+                c.drawCircle(0, -u * 0.72, q, P_fill(col))
+            else:
+                c.drawCircle(0, -u * 0.72, q, P(col))
+        if cor:
+            c.drawCircle(0, -u * 0.72, u * 0.26, P_fill("#A9E0F7"))
+        c.drawOval(skia.Rect.MakeLTRB(-u * 1.0, -u * 0.8, u * 0.2, -u * 0.35), P("#7CC97A")); c.drawOval(skia.Rect.MakeLTRB(-u * 0.1, -u * 0.77, u * 1.1, -u * 0.35), P("#5DAF6E"))
+        c.drawCircle(u * 0.56, -u * 1.36, u * 0.1, P("#FFC94A"))
+        for x, h, col in ((-0.42, 0.2, "#F28C4A"), (-0.22, 0.27, "#8E6BD0")):   # duas crianças de mãos dadas
+            c.drawCircle(u * x, -u * (0.66 + h), u * 0.055, P("#F6CBA8")); c.drawRect(skia.Rect.MakeLTRB(u * (x - 0.045), -u * (0.61 + h), u * (x + 0.045), -u * 0.64), P(col))
+        c.drawLine(-u * 0.38, -u * 0.78, -u * 0.26, -u * 0.78, P_line(lw(u, 1.0), "#F6CBA8" if cor else "#B8AFC4"))
+    des(False)
+    k = st.get("pronto", 0.0)
+    if k > 0:
+        c.save(); c.clipRect(skia.Rect.MakeLTRB(-u * 0.76, -u * 1.6, u * (-0.76 + 1.52 * k), 0)); des(True); c.restore()
+    c.restore()
+    c.drawPath(r, P_line(lw(u)))
+
+
+def _janelas_onibus(u):
+    return [rrect_path(u * x, -u * 1.95, u * (x + 0.62), -u * 1.22, u * 0.06) for x in (-0.72, 0.0, 0.72)]
+
+
+def onibus_fundo(c, u, st):
+    """interior do ônibus, atrás dos passageiros"""
+    c.drawRect(skia.Rect.MakeLTRB(-u * 1.6, -u * 2.05, u * 1.7, -u * 0.6), P_fill("#4A6A8A"))
+
+
+def onibus(c, u, st):
+    """ônibus com janelas vazadas; frente para a direita; porta = 0..1 aberta; a origem é o chão"""
+    p = rrect_path(-u * 1.75, -u * 2.35, u * 1.85, -u * 0.3, u * 0.22)
+    furos = skia.Path()
+    for j in _janelas_onibus(u):
+        furos.addPath(j)
+    corpo = skia.Op(p, furos, skia.PathOp.kDifference_PathOp)
+    c.save(); c.clipPath(corpo, doAntiAlias=True)
+    c.drawPath(p, P_fill("#F2A93B")); c.drawRect(skia.Rect.MakeLTRB(-u * 2, -u * 1.02, u * 2, -u * 0.8), P_fill("#FFF3D6"))
+    c.drawRect(skia.Rect.MakeLTRB(-u * 2, -u * 0.55, u * 2, 0), P_fill("#D98A28")); c.restore()
+    c.drawPath(p, P_line(lw(u, 1.2)))
+    for j in _janelas_onibus(u):
+        c.drawPath(j, P_fill("#CBEBFA", 60)); c.drawPath(j, P_line(lw(u)))
+    f = rrect_path(u * 1.45, -u * 1.95, u * 1.85, -u * 1.15, u * 0.06); _f(c, f, "#BFE6F7", u, band=False)
+    d = rrect_path(-u * 1.5, -u * 1.98, -u * 0.86, -u * 0.36, u * 0.05)
+    ab = st.get("porta", 0.0)
+    c.drawPath(d, P_fill("#3B4A66"))
+    w = 0.64 * (1 - ab)
+    if w > 0.03:
+        _f(c, rrect_path(-u * 1.5, -u * 1.98, u * (-1.5 + w), -u * 0.36, u * 0.05), "#CBEBFA", u, band=False)
+    c.drawPath(d, P_line(lw(u)))
+    c.drawCircle(u * 1.76, -u * 0.72, u * 0.075, P_fill("#FFF3B0")); c.drawCircle(u * 1.76, -u * 0.72, u * 0.075, P_line(lw(u, 0.8)))
+    for x in (-0.45, 1.15):
+        c.save(); c.translate(u * x, -u * 0.3); c.rotate(st.get("roda", 0.0))
+        _f(c, ellipse_path(0, 0, u * 0.3, u * 0.3), "#4A4258", u, band=False); _f(c, ellipse_path(0, 0, u * 0.14, u * 0.14), "#D9D3E2", u, band=False, k=0.8)
+        c.drawLine(-u * 0.12, 0, u * 0.12, 0, P_line(lw(u, 0.7))); c.drawLine(0, -u * 0.12, 0, u * 0.12, P_line(lw(u, 0.7))); c.restore()
+
+
 DRAW = {k: v for k, v in globals().items() if callable(v) and not k.startswith("_") and k not in (
     "lw", "C", "P_fill", "P_line", "filled", "capsule", "rrect_path", "ellipse_path", "shade", "light")}
 # tamanho aproximado (metros, meia-altura) para encostar no teto
-HALF_H = {"bolo": 0.16, "aviao": 0.05, "relogio": 0.12, "dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
+HALF_H = {"flor": 0.15, "mala": 0.45, "cartaz": 0.8, "onibus": 1.2, "onibus_fundo": 1.0, "bolo": 0.16, "aviao": 0.05, "relogio": 0.12, "dino": 0.14, "copo": 0.085, "pano": 0.05, "pao": 0.08, "bandeja": 0.02, "foto": 0.25, "saco_pao": 0.15, "bottle": 0.135, "can": 0.06, "clock": 0.11, "pillow": 0.13, "sock": 0.1, "shirt": 0.17, "phone": 0.08, "cereal_box": 0.15,
           "flake": 0.02, "milk": 0.13, "toast": 0.1, "spoon": 0.05, "remote": 0.09, "cushion": 0.2, "sneaker": 0.06,
           "trash_bag": 0.2, "purse": 0.05, "ball": 0.11, "wrapper": 0.03, "cap": 0.06, "coin": 0.025,
           "orange": 0.05, "orange_bag": 0.15, "watermelon": 0.22, "star": 0.3, "elastic": 0.04, "pencil": 0.02,
