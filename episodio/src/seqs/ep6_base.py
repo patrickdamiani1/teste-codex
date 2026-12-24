@@ -23,7 +23,31 @@ class Natal(Noite):
         S = self.fim(pad, fade)
         if abre:
             S.abre = abre_planos(S, self.st.ppm, [getattr(a, "kname", "") for a in S.items if hasattr(a, "rig") and getattr(a, "kname", "") not in ("tiao do canto", "pernas")], lim=1.9)
+            self._fora_do_quadro(S)
         return S
+
+    def _fora_do_quadro(self, S):
+        """quem só aparece pela metade na borda, durante o plano inteiro, fica fora daquele plano"""
+        cortes = sorted(set(S.cuts)) + [S.duration]
+        for a in S.items:
+            if not hasattr(a, "rig") or getattr(a, "kname", "") in ("tiao do canto", "pernas"):
+                continue
+            h = {"noel": 0.62, "duende": 0.5, "duenda": 0.5}.get(a.kname, 0.40) * self.u; some = []
+            for t0, t1 in zip(cortes, cortes[1:]):
+                meio = 0; inteiro = False
+                for i in range(1, max(2, int((t1 - t0) * 10))):
+                    t = t0 + i * 0.1
+                    if "visible" in a.tracks and a.get("visible", t) < 0.5:
+                        continue
+                    cx, _, w = S.camera_at(t); x = a.get("x", t); l, r = cx - w / 2, cx + w / 2
+                    if l < x < r and l < x + 0.6 * h and x - 0.6 * h < r and min(x + h, r) - max(x - h, l) > 1.6 * h:
+                        inteiro = True; break
+                    meio += x + h > l and x - h < r
+                if meio > 2 and not inteiro:
+                    some.append((t0, t1))
+            for t0, t1 in some:
+                antes = a.get("visible", max(0, t0 - 0.02)) if "visible" in a.tracks else 1.0
+                a.pose(t0 if t0 > 0 else -1, 0, visible=0.0); a.pose(t1, 0, visible=antes if antes > 0.5 else 1.0)
 
     def tiao(self, x, facing=1, z=1.4, cara="happy", **p):
         return self.ator("tiao", x, facing, z, cara=cara, pencil=0.0, **p)
