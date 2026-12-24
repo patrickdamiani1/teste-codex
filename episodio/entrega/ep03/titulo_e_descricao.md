@@ -28,7 +28,7 @@ Capítulos:
 7:02 Pode ir, Bia
 8:30 Seis horas
 9:30 O tempo andou
-10:39 Só dessa vez...
+10:40 Só dessa vez...
 
 Personagens: Tião, Bia, Dona Cida, Lara e Davi.
 Falas com a voz do criador do canal, gerada com IA. Risadas: gravações reais de domínio público (Freesound). Música e efeitos originais.

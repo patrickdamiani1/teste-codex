@@ -236,7 +236,7 @@ Convenções: `[ação]` · **NOME:** fala
 **BIA:** Dez? Quem é você, e o que fez com o meu irmão?
 [ESCOLA]
 **NARRADOR:** Teve cartaz novo, também. Esse levou a tarde inteira.
-**LARA:** Tião! Você borrou o sol!
+**LARA:** Tião! Você sujou o sol!
 **TIÃO:** Não fui eu! Foi a sua manga!
 **NARRADOR:** Ficou todo torto. Foi o melhor cartaz do mundo.
 [SALA DA DONA CIDA]

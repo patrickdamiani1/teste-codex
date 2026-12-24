@@ -475,7 +475,7 @@ def build_cartaz2(k=1.0):
     c.n("Teve cartaz novo, também. Esse levou a tarde inteira.", 0.0)
     c.cam(0.1, 4.6)
     L.face(c.t, "surprised")
-    c.fala("lara", "Tião! Você borrou o sol!", -0.2)
+    c.fala("lara", "Tião! Você sujou o sol!", -0.2)
     T.face(c.t, "smug")
     c.fala("tiao", "Não fui eu! Foi a sua manga!", -0.2)
     t = c.t
