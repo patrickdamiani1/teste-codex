@@ -222,6 +222,10 @@ def final(until=None):
     me = os.path.join(ROOT, "build", "mix_me.wav")
     m = audio.loudnorm(raw, full)
     audio.loudnorm(raw_me, me)
+    for f in (full, me):  # segura os picos: o AAC passava de 0 dBTP
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f, "-af",
+                        "aresample=192000,alimiter=limit=0.72:attack=2:release=60:level=disabled,aresample=48000", f + ".lim.wav"], check=True)
+        os.replace(f + ".lim.wav", f)
     print("loudness medido antes:", m["input_i"], "LUFS")
     # vídeo: concatena cenas
     lst = os.path.join(ROOT, "build", "concat.txt")
@@ -233,7 +237,7 @@ def final(until=None):
     name = NAME + tag
     for src, suffix in ((full, ""), (me, "_musica_e_efeitos")):
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video, "-i", src, "-map", "0:v", "-map", "1:a",
-                        "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                        "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-ac", "2",
                         "-movflags", "+faststart", "-t", f"{total:.3f}",
                         os.path.join(OUT, name + suffix + ".mp4")], check=True)
     # legendas
