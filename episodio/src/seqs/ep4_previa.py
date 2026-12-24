@@ -8,18 +8,20 @@ import props as PR
 def quintal(k=1.0):
     """1. o Joãozinho e o Tião no quintal"""
     c = Noite("ep4p_1_quintal", "quintal", 2, "Oi!", k)
-    T = c.ator("tiao", -0.62, 1, 1.0, cara="happy", ls=5, le=15, rs=46, re=10)
+    T = c.ator("tiao", -0.62, 1, 1.0, cara="happy", ls=5, le=15, rs=58, re=6)
     T.look(0, gx=0.8, gy=0.6, head=9)
     J = c.bicho("joaozinho", 0.2, 1, 0.9, "feliz", senta=1.0, abana=0.8, gaze_x=-0.6, gaze_y=-0.5)
     J.pose(0, 0, facing=-1.0)
     c.cam(0.0, 3.9, t=0, zoom=0.86)
     for i in range(4):                       # carinho na cabeça
-        T.pose(0.2 + i * 0.5, 0.25, rs=52); T.pose(0.45 + i * 0.5, 0.25, rs=43)
+        T.pose(0.2 + i * 0.5, 0.25, rs=62); T.pose(0.45 + i * 0.5, 0.25, rs=55)
         J.pose(0.2 + i * 0.5, 0.25, head_rot=-5); J.pose(0.45 + i * 0.5, 0.25, head_rot=3)
     c.t = 0.4
     a, b = c.n("E se você fosse um cachorro, na noite da virada?")
     J.pose(b - 0.1, 0.25, senta=0.0, facing=1.0, gaze_x=0.2, gaze_y=0.0, abana=1.0, head_rot=0)
     J.face(b, "alegre")
+    T.pose(b - 0.3, 0.3, "io", rs=12, re=14)
+    J.key(b - 0.1, 0.35, "io", x=c.x(0.5))
     c.t = b + 0.25
     J.pula(b + 0.1, 0.16, 0.36)
     a, b2 = c.fala("joaozinho", "Oi! Eu sou o Joãozinho!")
@@ -153,13 +155,12 @@ def susto(k=1.0):
     c.perto(1.78, 0.62, 2.7, t=t1)
     a, b = c.n("Pra você, é uma festa. Pra ele, que escuta muito mais do que a gente, é um susto atrás do outro.")
     S.move(t1 + 0.7, b - t1, c.x(1.74), c.fl - 0.46 * u, 1.75 * u, ease="lin")
-    S.sfx(t1 + 0.3, "choro1", 0.55); S.sfx(b - 1.2, "choro4", 0.4)
+    S.sfx(t1 + 0.3, "choro1", 0.45)   # aqui é só medo; o choro fica para o consolo do Tião
     t = t1 + 0.9; i = 0
     while t < b:
         c.fogo(t, 0.6 + i, 3.2, CORES[(i * 2) % 6], 0.5, ("fogo_longe1", "fogo_longe2")[i % 2], 0.8)
         D.pula(t, 0.03, 0.2); D.pose(t, 0.08, lid=1.0); D.pose(t + 0.35, 0.15, lid=0.0)
         t += 1.45; i += 1
-    D.pose(a + 2.0, 1.2, lagrima=1.0)
     c.t = b + 0.4
     return c.fim(0.0)
 
@@ -184,13 +185,14 @@ def abraco(k=1.0):
     S.sfx(f - 0.6, "choro3", 0.5)
     c.cam(-0.55, 3.5, t=f, zoom=0.9)
     a, b = c.fala("joaozinho", "Tião... faz parar?")
-    J.face(a, "triste"); J.pose(a, 0.5, lagrima=1.0)
+    J.face(a, "triste"); J.pose(b - 0.5, 0.6, lagrima=1.0)
     c.baixa(T, a + 0.35, "joelhos", 0.55)
     T.walk(b - 0.35, c.x(-0.28), 0.8)
     T.pose(b - 0.1, 0.45, "io", rs=62, re=18, ls=50, le=25, lean=9)
     c.t = b + 0.35
     a, b = c.fala("tiao", "Calma, amigão. Eu estou aqui.")
     T.face(a, "happy")
+    S.sfx(a - 0.45, "choro4", 0.35)
     J.pose(a + 0.6, 0.8, treme=0.25, orelha=-0.3)
     J.pose(b - 0.4, 0.6, hx=3.0, hy=-1.5, head_rot=-6); J.pose(b, 0.3, lid=1.0)
     for i in range(6):
