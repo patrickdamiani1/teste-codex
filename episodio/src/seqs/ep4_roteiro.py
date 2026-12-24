@@ -197,9 +197,9 @@ C Eu tenho uma caixa cheia, lá do Natal!
 U Eu acendo as janelas!
 T Mas tem que ser bem baixinho.
 O Então vamos lá. Baixinho, hein?
-C Três.
-A Dois.
-U Um.
+C Três!
+A Dois!
+U Um!
 T Feliz ano novo!
 B Feliz ano novo, Joãozinho.
 N Não teve estouro. Teve luz. E pela primeira vez, a turma do quintal viu a virada inteira.

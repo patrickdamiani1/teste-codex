@@ -258,9 +258,9 @@ O Tião passa a ouvir como um cachorro, mas continua com a aparência de sempre 
 **LUCIANA:** Eu acendo as janelas!  
 **TIÃO:** Mas tem que ser bem baixinho.  
 **SEU NILO:** Então vamos lá. Baixinho, hein?  
-**DONA CIDA:** Três.  
-**LARA:** Dois.  
-**LUCIANA:** Um.  
+**DONA CIDA:** Três!  
+**LARA:** Dois!  
+**LUCIANA:** Um!  
 **TIÃO:** Feliz ano novo!  
 **BIA:** Feliz ano novo, Joãozinho.  
 **NARRADOR:** Não teve estouro. Teve luz. E pela primeira vez, a turma do quintal viu a virada inteira.  
