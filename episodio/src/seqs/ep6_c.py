@@ -201,7 +201,7 @@ def build_recado(k=1.0):
     c.diz(cam=None); a, b = c.diz(cam=(0.05, 6.5)); T.arms(a + 0.4, "offer", 0.3); T.arms(a + 1.8, "relax", 0.3); B.face(a + 1.5, "joy"); N.arms(a + 2.4, "hug", 0.3); N.arms(b, "relax", 0.3)
     a, b = c.diz(cam=(0.05, 6.9), reage=False); T.look(a, gx=0, gy=0); N.look(a, gx=0, gy=0); T.arms(b - 1.0, "point", 0.3, rs=70, re=25); N.face(b - 0.8, "joy")
     a, b = c.diz(cam=(0.05, 6.4), cara="grin", gesto="point_up", reage=False); N.face(b - 1.0, "surprised"); a, b = c.diz(cam=None, cara="smug", gesto="shrug", reage=False); c.na_mao(N, lambda cv, t: biscoito(cv, 0, -4, 6.5), b - 1.0, b + 0.5); T.face(b - 0.5, "joy")
-    a, b = c.diz(cam=(1.0, 7.6), cara="joy", gesto="offer", reage=False); inscreva(S, a + 0.1)      # Tião pequeno bem no fim; a turma chega para a esquerda para ele não tapar ninguém
+    a, b = c.diz(cam=(1.0, 7.6), cara="joy", gesto="offer", reage=False); inscreva(S, a + 0.1, gorro=True)      # Tião pequeno bem no fim; a turma chega para a esquerda para ele não tapar ninguém
     for q, x in ((E, -2.4), (B, -1.65), (T, -0.75), (N, 0.45), (A, 1.35)):
         q.pose(a - 0.1, 0, x=c.x(x))
     a, b = c.diz(cam=None, cara="joy", gesto="offer", reage=False); N.pose(a, 0.3, rs=130, re=20)

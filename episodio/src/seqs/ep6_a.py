@@ -170,7 +170,7 @@ def build_pe(k=1.0):
     c = Natal("ep6_06_pe", "sala_natal", "O pé do Papai Noel", k); S, u = c.S, c.u; c.neve_na_janela()
     N = c.sentado("noel", -1.0, 1, 1.0, cara="sad", ls=30, le=30, rs=50, re=30); T = c.tiao(0.35, -1, 1.2, "happy"); N.look(0, gx=0.3, gy=0.5, head=6)
     c.no_chao(lambda cv, t: saco(cv, 0, 0, 0.0), -2.3, z=0.8)
-    c.roteiro("pe", [N, T], (0.35, 6.4)); c.cam(0.55, 6.4, t=0, zoom=0.98); c._corte = 0; inscreva(S, 0.35)
+    c.roteiro("pe", [N, T], (0.35, 6.4)); c.cam(0.55, 6.4, t=0, zoom=0.98); c._corte = 0; inscreva(S, 0.35, gorro=True)
     a, b = c.diz(cam=None, cara="sad", gesto=None)
     a, b = c.diz(cam=None, cara="happy", gesto="shrug"); T.look(b - 0.9, gx=0.7, gy=0.8, head=8); T.face(b - 0.9, "worried")
     a, b = c.diz(cam=None, cara="smug", gesto=None); N.look(a, gx=0.4, gy=0.8, head=6); m = a + (b - a) * 0.55; N.face(m, "grit"); N.pose(m, 0.12, "out", lift=0.05 * u); N.pose(m + 0.2, 0.2, lift=0); T.face(m, "shock"); N.face(b - 0.6, "worried"); c.t = max(b + 0.4, 10.4)

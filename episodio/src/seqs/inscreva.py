@@ -66,9 +66,12 @@ def _botao(cv, apertado, d):
         cv.save(); cv.translate(-w / 2 - 22, 0); cv.scale(0.95, 0.95); _sino(cv, d); cv.restore()
 
 
-def inscreva(S, t0):
+def inscreva(S, t0, gorro=False):
+    """gorro=True: versão de Natal, com gorrinho do Papai Noel e soco de mão fechada"""
     escala = ALTURA / SPECS["tiao"]["height_m"] / S.set.ppm
     a = Actor(S, "tiao", x=W + 160, y=CHAO, facing=-1, scale=escala)
+    if gorro:
+        a.pose(-1, 0, gorro=1.0)
     a.kname = "tiao do canto"      # não mexe a boca com as falas da cena
     T = lambda d: t0 + d
     # entra correndo, passa do joinha, freia e volta
@@ -77,7 +80,7 @@ def inscreva(S, t0):
     a.turn(T(1.6), 1); a.face(T(1.7), "smug"); a.look(T(1.7), gx=0.7, gy=0.1)
     a.pose(T(1.95), 0.45, x=LX - 128)
     # tapa no joinha
-    a.pose(T(2.5), 0.3, "out", rs=150, re=30, lean=-8, squash=0.94, hand_r="open"); a.face(T(2.5), "determined")
+    a.pose(T(2.5), 0.3, "out", rs=150, re=30, lean=-8, squash=0.94, hand_r="fist" if gorro else "open"); a.face(T(2.5), "determined")
     a.pose(T(2.95), 0.1, "in", rs=84, re=4, lean=10, squash=1.03)
     TAPA = T(3.03)
     a.face(TAPA, "joy"); a.pose(TAPA + 0.35, 0.3, rs=16, re=14, lean=0, squash=1.0)
@@ -86,7 +89,7 @@ def inscreva(S, t0):
     BOT = T(4.95)
     a.face(BOT, "surprised"); a.look(BOT, gx=0.7, gy=0.2); a.pose(BOT, 0.3, x=BX - BW / 2 - 78)
     a.face(BOT + 0.45, "determined")
-    a.pose(BOT + 0.6, 0.32, "out", rs=158, re=24, lean=-10, squash=0.93); a.pose(BOT + 1.05, 0.1, "in", rs=78, re=2, lean=14, squash=1.04)
+    a.pose(BOT + 0.6, 0.32, "out", rs=158, re=24, lean=-10, squash=0.93, **({"hand_r": "fist"} if gorro else {})); a.pose(BOT + 1.05, 0.1, "in", rs=78, re=2, lean=14, squash=1.04)
     CLIC = BOT + 1.13
     a.face(CLIC, "joy"); a.pose(CLIC + 0.35, 0.3, rs=16, re=14, lean=0, squash=1.0)
     a.arms(CLIC + 0.7, "relax", 0.2, ls=-118, le=-32, rs=118, re=32)
