@@ -39,7 +39,7 @@ for sd in sys.argv[6:]:
         if f"{who}|{text}" in sim:
             continue
         torch.manual_seed(int(sd))
-        wav = m.generate(DIZER.get(text, text), language_id="pt", exaggeration=ex, cfg_weight=cfg, temperature=0.7)
+        wav = m.generate(DIZER.get(text, text), language_id="pt", exaggeration=ex, cfg_weight=cfg, temperature=float(os.environ.get("TEMP_VOZ", 0.7)))
         name = f"{who}_{hashlib.sha1(text.encode()).hexdigest()[:10]}.wav"
         ta.save(os.path.join(d, name), wav, m.sr)
         e = emb(librosa.effects.trim(librosa.resample(wav.squeeze().numpy(), orig_sr=m.sr, target_sr=16000), top_db=30)[0])
