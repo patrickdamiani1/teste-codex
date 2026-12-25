@@ -256,12 +256,12 @@ def build_meia(k=1.0):
 
 def build_recado(k=1.0):
     c = Heroi("ep7_22_recado", "cidade_q", "O recado", k, ceu="dia"); S, u = c.S, c.u; S.fade_in = 0.4; S.keep_feet = False; c.nuvens()
-    T = c.tiao(0.0, 1, 1.4, "happy", heroi=True); B = c.ator("bia", -1.25, 1, 1.1, cara="happy"); D = c.ator("davi", 1.05, -1, 1.25, cara="happy"); L = c.ator("lara", 1.95, -1, 1.1, cara="happy"); C_ = c.ator("cida", -2.35, 1, 1.05, cara="happy"); P = c.filhote(3.15, 1.5, 1.0, feliz=0.6); T.pose(-1, 0, y=c.fl - 3.6 * u, x=c.x(-5.2)); c.pose_voo(T, -1, 0); T.pose(-1, 0, tilt=72)
+    T = c.tiao(0.0, 1, 1.4, "happy", heroi=True); B = c.ator("bia", -1.25, 1, 1.1, cara="happy"); D = c.ator("davi", 1.05, -1, 1.25, cara="happy"); L = c.ator("lara", 1.95, -1, 1.1, cara="happy"); C_ = c.ator("cida", -2.35, 1, 1.05, cara="happy"); P = c.filhote(3.15, 1.5, 1.0, feliz=0.6); T.pose(-1, 0, y=c.fl - 2.7 * u, x=c.x(-5.2)); c.pose_voo(T, -1, 0); T.pose(-1, 0, tilt=72)
     c.roteiro("recado", [T, B, D, L, C_], (0, 7.6)); c.el["pedrinha"] = P; c.plano(0, 0.3, 1.95, 7.9, ate=9, zoom=0.97); c.espera(0.5); a, b = c.diz(cam=None, reage=False); c.voa(T, a, 1.7, -1.0, 2.8, 60); c.pousa(T, a + 1.75, 0.0, 0.55)
     a, b = c.diz(cam=None, reage=False); T.arms(a + 0.8, "fists", 0.3); T.arms(b, "relax", 0.3)
     a, b = c.diz(cam=None, cara="grin", gesto=None, reage=False); c.plano(a - 0.1, 0.4, 1.8, 7.5, ate=b + 0.3, zoom=0.98); T.look(a, gx=0, gy=0); T.pose(a, 0.3, rs=62, re=20); T.pose(a, 0, hand_r="point"); T.arms(b - 2.0, "offer", 0.3); T.arms(b, "relax", 0.3); C_.pose(a - 0.1, 0, visible=1.0)
     a, b = c.diz(cam=None, cara="joy", gesto="cheer", reage=False); c.plano(a - 0.1, 0.3, 1.95, 7.9, ate=b + 6, zoom=0.97); D.jump(a, h=0.15); a, b = c.diz(cam=None, cara="joy", gesto="point_up", reage=False); a, b = c.diz(cam=None, cara="joy", gesto=None, reage=False); P.jump(a, 0.15); T.face(a + 0.5, "joy"); C_.face(a, "joy")
-    a, b = c.diz(cam=None, cara="joy", gesto="offer", reage=False); T.look(a, gx=0, gy=0); c.plano(a - 0.1, 0.9, 2.15, 8.8); X = {C_: -3.05, B: -2.15, T: -1.05, D: -0.1, L: 0.75, P: 1.75}; inscreva(S, a + 0.1, heroi=True)          # Super Tião pequenininho bem no fim, sem tapar ninguém
+    a, b = c.diz(cam=None, cara="joy", gesto="offer", reage=False); T.look(a, gx=0, gy=0); c.plano(a - 0.1, 0.78, 2.15, 8.8); X = {C_: -3.05, B: -2.15, T: -1.05, D: -0.1, L: 0.75, P: 1.75}; inscreva(S, a + 0.1, heroi=True)          # Super Tião pequenininho bem no fim, sem tapar ninguém
     for i, (q, x) in enumerate(X.items()):
         q.pose(a - 0.1, 0, x=c.x(x)); q.face(a + 0.5, "joy"); q.arms(b - 1.2 + 0.1 * i, "cheer", 0.3)
         for j in range(5):

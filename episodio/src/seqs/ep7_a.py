@@ -21,7 +21,7 @@ def build_voo(k=1.0):
     T = c.tiao(-4.4, 1, 2, "joy", heroi=True, scale=1.35); c.pose_voo(T, -1, 0); T.pose(-1, 0, y=c.fl - 2.0 * u, tilt=66); c.roteiro("voo", [], (0, 9)); c.espera(0.35)
     c.plano(0, -1.2, 2.3, 9.4, ate=3.2, xm2=0.8); a, b = c.diz(cam=None); T.face(0.9, "grin"); S.sfx(0.05, "whoosh_up", 0.6)
     c.voa(T, 0, b * 0.55, 0.0, 2.8, 70); c.voa(T, b * 0.55, b * 0.45 + 0.4, 4.2, 1.8, 80)
-    a, b = c.diz(cam=None); c.plano(a - 0.1, -0.6, 2.4, 6.4, ate=b + 0.3, zoom=0.86)          # paira e mostra a força
+    a, b = c.diz(cam=None); c.plano(a - 0.1, -0.6, 2.62, 6.6, ate=b + 0.3, zoom=0.92)          # paira e mostra a força
     T.pose(a - 0.1, 0, x=c.x(-3.9), y=c.fl - 3.3 * u, tilt=60, vento=0.9); c.voa(T, a - 0.05, 0.7, -0.6, 1.75, 0, ls=-60, le=-80, rs=60, re=80, lt=-6, lk=20, rt=10, rk=34, reach=1.0); T.face(a + 0.6, "smug"); T.look(a + 0.6, gx=0, gy=0)
     c.flutua(T, a + 0.75, b + 0.3, 1.78); S.sfx(a, "whoosh_down", 0.45); m = b - 0.95; T.pose(m, 0.2, "back", rs=112, re=6, ls=-112, le=-6); T.face(m, "grin"); S.sfx(m, "stretch", 0.25)
     for i in range(3):
@@ -48,7 +48,7 @@ def build_bola(k=1.0):
     c.roteiro("bola", [T, D, L], (-0.4, 5.6)); c.plano(0, -0.6, 1.62, 6.6, ate=4.4, zoom=0.95); c.espera(0.5)
     a, b = c.diz(cam=None, cara="worried", gesto="point_up"); D.look(a, gx=0.4, gy=-0.8, head=-10); T.look(a + 0.6, gx=0.3, gy=-0.8, head=-10)
     a, b = c.diz(cam=None, cara="determined", gesto="fists"); T.walk(b - 0.2, c.x(-1.75), 1.5)
-    q0 = c.t; a, b = c.diz(cam=None, cara="grit", gesto=None); c.plano(a - 0.3, -1.3, 1.55, 5.6, ate=b + 0.2, zoom=0.94)     # pulinhos
+    q0 = c.t; a, b = c.diz(cam=None, cara="grit", gesto=None); c.plano(a - 0.3, -0.6, 1.52, 6.2, ate=b + 0.2, zoom=0.98)     # pulinhos
     t = a - 0.1
     while t < b - 0.1:
         T.pose(t, 0.12, "out", rs=176, re=2, reach=1.2); T.jump(t, h=0.24); S.sfx(t + 0.12, "stretch", 0.18); t += 0.72
@@ -111,7 +111,7 @@ def build_teto(k=1.0):
     c = Heroi("ep7_04_teto", "quarto_tiao", "Acordou no teto", k); S, u = c.S, c.u; S.fade_in = 0.4; S.keep_feet = False
     alto = c.st.ceil_y; X = 0.15; T = c.tiao(X, 1, 1.4, "neutral", outfit="pajama"); T.pose(-1, 0, y=alto + 0.02 * u, tilt=180, lid=1.0, ls=6, rs=-4, le=10, re=10); T.auto_blink = False
     B = c.ator("bia", -4.2, 1, 1.1, cara="happy"); c.roteiro("teto", [T, B], (0, 6))
-    A = 1.38; c.plano(0, -2.35, 1.15, 3.2); S.move(1.0, 1.9, c.x(-0.4), c.fl - A * u, 5.5 * u, ease="io"); c.espera(0.4); a, b = c.diz(cam=None)       # da cama vazia até ele no teto
+    A = 1.38; c.plano(0, -2.35, 1.15, 3.2); T.pose(-1, 0, visible=0.0); T.pose(1.0, 0, visible=1.0); S.move(1.0, 1.9, c.x(-0.4), c.fl - A * u, 5.5 * u, ease="io"); c.espera(0.4); a, b = c.diz(cam=None)       # da cama vazia até ele no teto
 
     def zzz(cv, t):
         f = skia.Font(FONT, 0.24 * u); f.setEmbolden(True)
@@ -167,7 +167,7 @@ def build_sofa(k=1.0):
     c.roteiro("sofa", [T, B, C], (-0.6, 6.4)); c.cam(-0.6, 6.4, t=0, zoom=0.95); c._corte = 0; T.walk(0.2, c.x(-1.35), 1.5); B.walk(0.1, c.x(-2.35), 1.5); c.espera(0.5)
     a, b = c.diz(cam=None, cara="joy", gesto="offer"); a, b = c.diz(cam=None, cara="grin", gesto=None); p = T.walk(a + 0.3, c.x(0.62), 2.2); C.pose(a, 0.6, x=c.x(-0.25)); C.z = 1.1
     qx = p + 0.1
-    a, b = c.diz(cam=(0.3, 4.8), cara="worried", gesto="offer"); C.turn(a, 1); T.pose(max(qx, a), 0.3, rs=62, re=20); T.pose(max(qx, a) + 0.2, 0, hand_r="grip"); pega = max(qx, a) + 0.25
+    a, b = c.diz(cam=(-0.4, 5.6), cara="worried", gesto="offer"); C.turn(a, 1); T.pose(max(qx, a), 0.3, rs=62, re=20); T.pose(max(qx, a) + 0.2, 0, hand_r="grip"); pega = max(qx, a) + 0.25
     a, b = c.diz(cam=None, cara="shock", gesto=None); cr = a - 0.05; S.sfx(cr, "clank", 0.5); S.sfx(cr + 0.03, "tink", 0.4)
 
     def xic(cv, t):
@@ -182,7 +182,7 @@ def build_sofa(k=1.0):
             for i in range(9):
                 a_ = i * 0.7 + 0.3; X = x + math.cos(a_) * d * (0.6 + 0.2 * (i % 3)) * u; Y = min(c.fl + 0.05 * u, y - (1.4 + 0.4 * (i % 3)) * d * u * 0.8 + 4.4 * d * d * u); cv.save(); cv.translate(X, Y); cv.rotate(d * 500 + i * 40); q = skia.Path(); q.moveTo(-0.05 * u, 0); q.lineTo(0.05 * u, -0.03 * u); q.lineTo(0.02 * u, 0.05 * u); q.close(); cv.drawPath(q, P_line(0.025 * u)); cv.drawPath(q, P_fill("#FBF8F3" if i % 3 else "#F08FA6")); cv.restore()
     S.custom(xic, z=1.6); T.look(a + 0.2, gx=0, gy=0)
-    a, b = c.diz(cam=(0.2, 5.0), cara="annoyed", gesto="point"); T.face(a, "worried")
+    a, b = c.diz(cam=(-0.4, 5.6), cara="annoyed", gesto="point"); T.face(a, "worried")
     a, b = c.diz(cam=(-0.9, 6.0), cara="smug", gesto="offer"); C.turn(a, -1); xs, ys = _senta(c, C, 1.0); C.walk(a + 0.9, c.x(-0.7), 1.3)
     s0 = b + 0.1; C.pose(s0, 0.35, "io", x=xs, y=c.assento("cida", 0.56) - (c.fl - c.st.at(0, 0.56, 0.75)[1] - 0.56 * u), facing=1, lt=76, lk=70, rt=80, rk=74, scale=0.92); C.z = 0.7; S.sfx(s0 + 0.3, "fof", 0.5); c.t = s0 + 0.5
     a, b = c.diz(cam=(-0.75, 5.0), cara="happy", gesto=None); T.turn(a - 0.4, -1); 

@@ -79,7 +79,7 @@ B Não. A roupa.
 N E começou o desfile mais importante do mundo.
 T Que tal essa?
 B Você está parecendo a sopa da tia.
-T E essa?
+T E essa aqui?
 B Tião, isso é o seu pijama.
 T É um pijama corajoso.
 B Tem que ser vermelho! Com uma aranha bem no meio!
