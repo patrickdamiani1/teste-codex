@@ -7,7 +7,7 @@ s = """# EP07 · E se você fosse um super-herói?
 
 **Ideia:** uma aranha brilhante morde o Tião, ele ganha poderes, solta teias e defende a cidade de um monstro de pedra que come prédios.
 **Ensinamento:** herói é quem tenta ajudar, mesmo com medo. E às vezes quem parece malvado só está com fome.
-**Bonequinho do Super Tião no like e no inscrever-se:** aos 2min18 e no final.
+**Bonequinho do Super Tião no like e no inscrever-se:** aos 2min24 e no final.
 """
 for sid, tit, _ in e.CENAS:
     falas = e.FALAS[sid]
