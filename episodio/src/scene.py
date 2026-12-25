@@ -65,7 +65,7 @@ class SetInfo:
                 pt = skia.Paint(ImageFilter=skia.ImageFilters.Blur(5, 5, skia.TileMode.kClamp))
                 cv.drawImage(img, 0, 0, skia.SamplingOptions(), pt)
                 img = surf.makeImageSnapshot()
-            SetInfo._cache[key] = img.withDefaultMipmaps()
+            SetInfo._cache[key] = img.makeRasterImage().withDefaultMipmaps()   # já aberta: não relê o arquivo a cada quadro
         return SetInfo._cache[key]
 
 
