@@ -5,7 +5,7 @@ Mundo: X direita, Y para a porta, Z para cima. A cama fica no meio; a cabeceira 
 """
 import os, sys, math, random
 import bpy, bmesh
-from mathutils import Vector, noise
+from mathutils import Euler, Vector, noise
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sets as B
 from sets import box, cyl, sphere, area, sun, mat, link, arg

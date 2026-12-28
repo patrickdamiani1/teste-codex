@@ -15,6 +15,8 @@ A = lambda *v: np.array(v, float)
 
 
 def lin(h, k=1.0):
+    if not isinstance(h, str):
+        return np.asarray(h, float) * k
     h = h.lstrip("#"); c = np.array([int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]); return np.where(c > 0.04045, ((c + 0.055) / 1.055) ** 2.4, c / 12.92) * k
 
 
@@ -181,6 +183,9 @@ class Boneco:
 
     def zera(s):
         s.p, s.k = [], []
+
+    def parte(s, nome):
+        """avisa qual parte do corpo vem agora (o palco usa isso para deixar partes transparentes)"""
 
     def poe(s, P, cor, linha=LINHA, amb=1.0, chapado=False, pele=False):
         """P = grade (n, m, 3); cor '#hex', (3,) ou (n, m, 3); linha = espessura do contorno (0 sem)"""
@@ -355,7 +360,7 @@ def braco(B, S, E, W, r, cor, up=None, dobras=(0.42, 0.52, 0.80), lado=1, macio=
         a, b = np.linalg.norm(S - E), np.linalg.norm(W - E); p, q = E + (S - E) * min(1, macio / a), E + (W - E) * min(1, macio / b); C = [S] * (macio < a * 0.95) + [p * (1 - t) ** 2 + E * 2 * t * (1 - t) + q * t ** 2 for t in np.linspace(0, 1, 9)] + [W] * (macio < b * 0.95)
     T = Tubo(C, r, n, m, 7, up, 1.0, (1.0, 0.12)); B.poe(T.P, cor); dentro = uni((S + W) / 2 - E + A(1e-3, 0, 0))
     for i, t in enumerate(dobras):
-        j = int(t * (n - 1)); a = math.degrees(math.atan2(dentro @ T.B[j], dentro @ T.N[j])); g = np.linspace(-1, 1, 5) * (34 if i < 2 else 26) + a + (0, 14, -30)[i]; x, n = T.pele(t + 0.035 * np.abs(np.linspace(-1, 1, 5)) * (1 if i else -1), g, 0.003); B.tinta(x, [0.012, 0.026, 0.030, 0.026, 0.012], n, n=10, m=6, cap=2)
+        j = int(t * (n - 1)); a = math.degrees(math.atan2(dentro @ T.B[j], dentro @ T.N[j])); g = np.linspace(-1, 1, 5) * (34 if i < 2 else 26) + a + (0, 14, -30)[i]; x, nn = T.pele(t + 0.035 * np.abs(np.linspace(-1, 1, 5)) * (1 if i else -1), g, 0.003); B.tinta(x, [0.012, 0.026, 0.030, 0.026, 0.012], nn, n=10, m=6, cap=2)
     return T
 
 
@@ -370,6 +375,7 @@ def sapato(B, p, k=1.0, giro_=0.0, cor="#EB5E4D", sola="#FFFFFF", pe=0.0, chinel
 # ---------------------------------------------------------------- o personagem sem nome
 CASACO, CASACO2, CALCA, TENIS = "#FFC21F", "#F29A12", "#35308A", "#F0503F"
 CARA = dict(NEUTRO, palp=0.42, palp_ang=4, sa_e=-4, sa_d=-2, sy_d=0.12, boca_w=0.115, boca_c=0.25)
+MACIO = None                                   # curva do cotovelo (None = dobra marcada, como na prévia)
 TOPO = 5.75                                    # altura total, em raios
 
 
@@ -380,7 +386,7 @@ def interroga(espelha=False):
 
 def membro(B, s, b, mo="solta", Q=lambda p: np.asarray(p, float), d=None, palma=None, unhas=False):
     """um braço do personagem: s = -1 esquerda de quem vê, +1 direita; b = (cotovelo, pulso); d e palma mudam a direção da mão"""
-    T = braco(B, Q((s * 0.58, 0.06, 3.04)), Q(b[0]), Q(b[1]), [0.33, 0.33, 0.31, 0.28], CASACO); punho(B, T, CASACO2); r = T.T[-1]; d = r if d is None else uni(A(*d)); mao(B, T.C[-1] + r * 0.05, d, A(-s, 0.35, 0) if palma is None else A(*palma), 1.0, 1 if s > 0 else -1, mo); return T
+    B.parte("braco_e" if s < 0 else "braco_d"); T = braco(B, Q((s * 0.58, 0.06, 3.04)), Q(b[0]), Q(b[1]), [0.33, 0.33, 0.31, 0.28], CASACO, macio=0.0 if MACIO is None else MACIO); punho(B, T, CASACO2); B.parte("mao_e" if s < 0 else "mao_d"); r = T.T[-1]; d = r if d is None else uni(A(*d)); mao(B, T.C[-1] + r * 0.05, d, A(-s, 0.35, 0) if palma is None else A(*palma), 1.0, 1 if s > 0 else -1, mo); return T
 
 
 def unha(B, T, t=0.86, ang=0.0, rt=0.10, ra=34, cor="#F3E2FB"):
@@ -418,13 +424,27 @@ def quadro(B, a=0.56, b=0.44, moldura="#F29A3C", papel="#FFF6E4"):
     B.poe(Tubo(q, 0.050, 120, 16, 4, A(0, 0, 1)).P, moldura, LINHA * 0.8)
 
 
+def perna(B, s, L, z0, cor, larg=0.40, quadril=1.62, r=(0.31, 0.32, 0.30), kpe=0.92, n=24, m=28):
+    """uma perna: L = (passo, altura) ou dict(j=joelho, p=pé no chão, a=ponta do pé para cima em graus, g=giro do pé); devolve o tubo e o lugar do sapato"""
+    x = s * larg; quad = A(x * 0.92, 0.02, quadril + z0)
+    if isinstance(L, dict):
+        a, g = L.get("a", 0.0), L.get("g", 6 * s); p = A(*L["p"]); M = giro(g, a, 0); pe = p + M @ A(0, 0.02, 0.30); j = A(*L["j"]); quad = quad + A(*L.get("q", (0, 0, 0))); la, lb = np.linalg.norm(quad - j), np.linalg.norm(pe - j); w = 0.42; u, v = j + (quad - j) * min(1, w / la), j + (pe - j) * min(1, w / lb); C = [quad] * (w < la * 0.95) + [u * (1 - t) ** 2 + j * 2 * t * (1 - t) + v * t ** 2 for t in np.linspace(0, 1, 7)] + [pe] * (w < lb * 0.95); T = Tubo(C, list(r), n + 6, m, 5); onde = (p, kpe, g)
+    else:
+        py, pz = L; pe = A(x * 1.05, py, 0.30 + pz); joelho = (quad + pe) / 2 + A(0, -0.16 * min(1, abs(py) + pz * 2), 0.02); T = Tubo([quad, joelho, pe], list(r), n, m, 5); onde = ((x * 1.08, py - 0.02, pz), kpe, 6 * s)
+    B.poe(T.P, cor, amb=passo(np.linspace(0, 1, T.P.shape[0]), 0.0, 0.35)[:, None] * 0.5 + 0.5); return T, onde
+
+
+def onde_pe(L):
+    return L.get("a", 0.0) if isinstance(L, dict) else -60 * L[1]
+
+
 def voce(B, e=None, braco_e=None, braco_d=None, mao_e="solta", mao_d="solta", pernas=((0, 0), (0, 0)), espelha=False, inclina=0.0, sobe=0.0, cabeca=True, sem=(), palma_e=None, palma_d=None, dir_e=None, dir_d=None):
     """pés em z = 0; braço = (cotovelo, pulso); pernas = ((passo, altura) esquerda, direita)"""
     e = dict(CARA, **(e or {})); z0 = sobe; M = giro(0, 0, 0) @ A([1, 0, 0], [0, math.cos(inclina), -math.sin(inclina)], [0, math.sin(inclina), math.cos(inclina)]); q0 = A(0, 0, 1.45 + z0); Q = lambda p: (np.asarray(p, float) - A(0, 0, 1.45)) @ M.T + q0
-    for s, (py, pz) in zip((-1, 1), pernas or ()):
-        x = s * 0.40; quad, pe = A(x * 0.92, 0.02, 1.62 + z0), A(x * 1.05, py, 0.30 + pz); joelho = (quad + pe) / 2 + A(0, -0.16 * min(1, abs(py) + pz * 2), 0.02); T = Tubo([quad, joelho, pe], [0.31, 0.32, 0.30], 24, 28, 5); B.poe(T.P, CALCA, amb=passo(np.linspace(0, 1, T.P.shape[0]), 0.0, 0.35)[:, None] * 0.5 + 0.5); sapato(B, (x * 1.08, py - 0.02, pz), 0.92, 6 * s, TENIS, pe=-60 * pz)
+    for s, L in zip((-1, 1), pernas or ()):
+        B.parte("perna_e" if s < 0 else "perna_d"); T, onde = perna(B, s, L, z0, CALCA, 0.40, 1.62, (0.31, 0.32, 0.30)); B.parte("pe_e" if s < 0 else "pe_d"); sapato(B, *onde, TENIS, pe=onde_pe(L)); B.parte("perna_e" if s < 0 else "perna_d")
         x_, n = T.pele(np.array([0.93, 0.93, 0.93, 0.93, 0.93]), np.linspace(-80, 80, 5), 0.004); B.tinta(x_, 0.024, n, n=10, m=6, cap=2); x_, n = T.pele(np.linspace(0.50, 0.47, 4), np.linspace(20, 75, 4) * s, 0.003); B.tinta(x_, [0.010, 0.024, 0.010], n, n=8, m=6, cap=2)
-    sec = [(1.30, 0.80, 0.56, 0, 0), (1.42, 0.86, 0.61, 0, 0), (1.62, 0.87, 0.63, 0, -0.01), (2.10, 0.83, 0.60, 0, -0.01), (2.70, 0.78, 0.55, 0, 0), (3.15, 0.68, 0.48, 0, 0.02), (3.42, 0.50, 0.38, 0, 0.03), (3.62, 0.30, 0.28, 0, 0.04)]; o = q0 - M @ A(0, 0, 1.45)
+    B.parte("corpo"); sec = [(1.30, 0.80, 0.56, 0, 0), (1.42, 0.86, 0.61, 0, 0), (1.62, 0.87, 0.63, 0, -0.01), (2.10, 0.83, 0.60, 0, -0.01), (2.70, 0.78, 0.55, 0, 0), (3.15, 0.68, 0.48, 0, 0.02), (3.40, 0.52, 0.40, 0, 0.03), (3.48, 0.42, 0.34, 0, 0.03)]; o = q0 - M @ A(0, 0, 1.45)
     be, bd = braco_e or ((-1.02, 0.02, 2.40), (-1.02, -0.18, 1.78)), braco_d or ((1.02, 0.02, 2.40), (1.02, -0.18, 1.78)); C = Corpo(sec, M=M, o=o); z = np.linspace(0, 1, C.P.shape[0]); B.poe(C.P, CASACO, amb=1 - 0.55 * passo(z, 0.80, 0.94)[:, None])
     hem = Corpo([(1.22, 0.79, 0.555, 0, 0), (1.31, 0.86, 0.615, 0, 0), (1.42, 0.885, 0.64, 0, 0), (1.50, 0.87, 0.625, 0, 0)], 12, 64, M=M, o=o, fecha=3); B.poe(hem.P, CASACO2)
     for x in np.linspace(-0.78, 0.78, 15):
@@ -451,8 +471,8 @@ def voce(B, e=None, braco_e=None, braco_d=None, mao_e="solta", mao_d="solta", pe
         if s not in sem:
             membro(B, s, b, mo, Q, dir_e if s < 0 else dir_d, palma_e if s < 0 else palma_d)
     if cabeca:
-        P = bola((0, 0, 0), K.r, 60, 84) @ K.M.T + K.c; B.poe(P, "#FFFFFF", pele=True); rosto(B, K)
-    return C, K
+        B.parte("cabeca"); P = bola((0, 0, 0), K.r, 60, 84) @ K.M.T + K.c; B.poe(P, "#FFFFFF", pele=True); rosto(B, K)
+    B.parte("corpo"); return C, K
 
 
 # ---------------------------------------------------------------- a mãe
