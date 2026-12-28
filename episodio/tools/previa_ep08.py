@@ -1,9 +1,10 @@
 """Monta out/previa_ep08.mp4: o novo estilo, todo em 3D, com o personagem sem nome visto de fora.
 
-Uso (ambiente bpy, que tem o OpenCV): VOZ_DIR=build/voz_ep08_previa python tools/previa_ep08.py bocas|som|junta [pasta]
+Uso (ambiente bpy, que tem o OpenCV): VOZ_DIR=build/voz_ep08_previa python tools/previa_ep08.py bocas|som|junta [pasta] [arquivo]|troca [arquivo]
   bocas -> build/pov/bocas.json: quanto a boca abre a cada centésimo (o 3D lê esse arquivo)
-  som   -> build/e8.wav: vozes, sons e música
+  som   -> build/e8.wav: vozes e efeitos sonoros (sem música)
   junta -> pega os quadros de build/pov/<pasta>/<cena>/ (padrão: final), dá o acabamento e monta o vídeo
+  troca -> põe o build/e8.wav novo no vídeo que já está pronto (a imagem não muda em nada; leva segundos)
 """
 import sys, os, json, math, subprocess
 import numpy as np
@@ -45,22 +46,39 @@ def coracao():
     return (x * 0.9).astype(np.float32)
 
 
-def lencol():
-    n = int(0.55 * SR); t = np.arange(n) / SR; return (faixa(n, 500, 3200, 8) * np.exp(-((t - 0.17) / 0.12) ** 2) * (0.7 + 0.3 * np.sin(2 * np.pi * 17 * t)) * 0.6).astype(np.float32)
-
-
 def sopro():
     """ele some da foto"""
     n = int(1.5 * SR); t = np.arange(n) / SR; return (faixa(n, 900, 5200, 5) * np.sin(np.pi * np.clip(t / 1.5, 0, 1)) ** 2 * 0.5).astype(np.float32)
 
 
-SONS = [("dorme", 0.90, "fof", 0.16), ("senta", 0.0, "lencol", 0.55), ("senta", 0.18, "stretch", 0.10),
-        ("foto", 0.0, "whoosh_down", 0.12), ("foto", 1.00, "sopro", 0.42), ("foto", 2.05, "vazio", 0.28), ("reage", 0.70, "step", 0.20), ("reage", 0.98, "step", 0.26),
-        ("entra", 0.05, "creak", 0.30), ("entra", 0.62, "tok", 0.16), ("entra", 0.42, "step", 0.22), ("entra", 0.83, "step", 0.22), ("entra", 1.24, "step", 0.20),
-        ("quem", 1.75, "coracao", 0.70), ("susto", 0.0, "boom", 0.42), ("susto", 0.45, "coracao", 0.85), ("susto", 0.72, "lencol", 0.5), ("corre", 0.0, "whoosh_up", 0.22)] + \
-       [("corre", 0.05 + k * 0.2212, "step", 0.46) for k in range(6)] + \
-       [("espelho", 0.05, "step", 0.40), ("espelho", 0.22, "step", 0.30), ("espelho", 0.40, "vazio", 0.22), ("rosto", 0.0, "whoosh_down", 0.10), ("rosto", 0.35, "coracao", 0.45), ("rosto", 1.45, "coracao", 0.38), ("rosto", 2.32, "drip", 0.10),
-        ("dedo", 0.45, "dedo_no_vidro", 0.50), ("dedo", 1.72, "tok", 0.14), ("dedo", 2.45, "vazio", 0.20)]
+# só efeitos sonoros, sem música nenhuma; quase tudo é gravação real (assets/sfx, cortada por tools/sons_reais.py)
+SONS = [("dorme", 0.00, "sono", 0.30), ("senta", -0.06, "lencol_real", 0.50), ("senta", 0.42, "bocejo_real", 0.12), ("senta", 0.55, "pano_real", 0.34),
+        ("foto", 0.02, "pano_real", 0.22), ("foto", 0.98, "sopro", 0.36), ("reage", 0.62, "longe", 0.50), ("reage", 0.92, "longe2", 0.56),
+        ("entra", -0.16, "macaneta", 0.62), ("entra", 0.08, "porta_range", 0.52), ("entra", 0.42, "chinelo1", 0.50), ("entra", 0.83, "chinelo2", 0.46), ("entra", 1.24, "chinelo3", 0.42),
+        ("quem", 1.75, "coracao", 0.70), ("susto", 0.0, "boom", 0.30), ("susto", 0.03, "ar_susto", 0.62), ("susto", 0.45, "coracao", 0.85), ("susto", 0.66, "lencol_real", 0.60)] + \
+       [("corre", 0.05 + k * 0.2212, f"tenis{k % 7 + 1}", 1.05) for k in range(6)] + [("corre", 0.10, "pano_real", 0.26), ("corre", 0.72, "pano_real", 0.24)] + \
+       [("espelho", 0.05, "tenis3", 0.90), ("espelho", 0.24, "tenis5", 0.66), ("espelho", 0.25, "tenis_chia", 0.13), ("espelho", 0.58, "folego1", 0.26), ("espelho", 1.02, "pano_real", 0.22), ("espelho", 1.22, "folego2", 0.24),
+        ("rosto", 0.35, "coracao", 0.42), ("rosto", 1.20, "coracao", 0.36), ("rosto", 1.72, "funga1", 0.42), ("rosto", 2.05, "coracao", 0.30),
+        ("dedo", -0.10, "pano_real", 0.20), ("dedo", 0.42, "vidro_dedo", 0.30), ("dedo", 0.45, "dedo_no_vidro", 0.22), ("dedo", 1.72, "vidro_toque", 0.30), ("dedo", 2.42, "funga2", 0.34)]
+
+
+def longe(nome="chinelo1"):
+    """passo no corredor, abafado pela porta fechada"""
+    import audio
+    return audio.lp_fast(audio.get_sfx(nome), 520) * 1.6
+
+
+def passarinhos():
+    """a manhã lá fora, pela janela da esquerda; tudo se cala quando ele some da foto e quando a mãe não o reconhece"""
+    import audio
+    n = int(TOTAL * SR); t = np.arange(n) / SR; o = np.zeros((n, 2)); T = lambda c, d=0.0: INICIO[c] + d
+    def poe(nome, t0, g, lado, de=0.0):
+        x = audio.get_sfx(nome)[int(de * SR):]; i = int(t0 * SR); x = x[:n - i]; o[i:i + len(x), 0] += x * g * math.cos((lado + 1) * math.pi / 4); o[i:i + len(x), 1] += x * g * math.sin((lado + 1) * math.pi / 4)
+    poe("aves_fora1", 0.0, 0.50, -0.45); poe("aves_fora2", 0.0, 0.34, 0.35); poe("aves_fora2", 10.2, 0.30, 0.35)
+    for nome, t0, g in (("melro1", T("dorme"), 0.42), ("melro2", T("senta", 1.0), 0.40), ("melro1", T("entra", 0.55), 0.34), ("melro2", T("entra", 2.35), 0.40), ("melro1", T("rosto", 0.55), 0.24), ("melro2", T("dedo", 1.75), 0.34)):
+        poe(nome, t0, g, -0.25)
+    g = np.interp(t, [0, 0.20, T("foto", 0.95), T("foto", 1.20), T("reage", 0.75), T("entra", 0.45), T("quem", 1.70), T("quem", 1.95), T("espelho", 0.9), T("rosto", 0.6), TOTAL - 0.7, TOTAL], [0.2, 1, 1, 0, 0, 0.95, 0.95, 0, 0, 0.6, 0.75, 0]); ar = np.stack([faixa(n, 140, 900, 21), faixa(n, 140, 900, 22)], 1) * 0.010          # ar do quarto: nunca fica um silêncio de arquivo
+    return (o * g[:, None] + ar * np.interp(t, [0, 0.3, TOTAL - 0.5, TOTAL], [0, 1, 1, 0])[:, None]).astype(np.float32)
 
 
 class Trecho:
@@ -75,14 +93,18 @@ class Trecho:
 
 
 def som():
-    import audio
-    for f in (dedo_no_vidro, coracao, lencol, sopro):
+    import audio, wave
+    for f in (dedo_no_vidro, coracao, sopro, longe):
         audio.SFX[f.__name__] = f
-    S = Trecho(0, TOTAL); S.music_events = [(INICIO["quem"] + 0.35, 2.1)]                    # a música para no "quem é você?"
-    fim = 0.0
+    audio.SFX["longe2"] = lambda: longe("chinelo4"); S = Trecho(0, TOTAL); fim = 0.0
     for l in S.lines:
         a = l["t0"]; b = a + l["line"].dur; print(f"  {a:5.2f} -> {b:5.2f}  {l['line'].who}: {l['line'].text}" + ("   <-- EM CIMA DA ANTERIOR" if a < fim else "")); fim = b
-    audio.mix([dict(seq=S, offset=0.0, music_ch=7)], TOTAL, out_full=B + "/e8_raw.wav", out_me=B + "/e8_me.wav"); audio.loudnorm(B + "/e8_raw.wav", B + "/e8.wav"); print("som pronto")
+    audio.mix([dict(seq=S, offset=0.0, music_ch=None)], TOTAL, out_full=B + "/e8_raw.wav", out_me=B + "/e8_me.wav", out_voice=B + "/e8_voz.wav")
+    L = lambda f: np.frombuffer(wave.open(B + f).readframes(int(TOTAL * SR)), np.int16).reshape(-1, 2).astype(np.float32) / 32768
+    P = passarinhos(); fala = np.convolve(np.abs(L("/e8_voz.wav")[:, 0]) > 0.02, np.ones(SR // 4) / (SR // 4), "same"); P *= (1 - 0.35 * np.clip(fala * 1.5, 0, 1))[:, None]          # os passarinhos abrem espaço para a voz
+    for f in ("/e8_raw.wav", "/e8_me.wav"):
+        x = np.clip(L(f) + P[:len(L(f))], -1, 1); w = wave.open(B + f, "wb"); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((x * 32767).astype(np.int16).tobytes()); w.close()
+    audio.loudnorm(B + "/e8_raw.wav", B + "/e8.wav"); print("som pronto (sem música)")
 
 
 # ---------------------------------------------------------------- acabamento
@@ -111,6 +133,12 @@ def junta(pasta="final", saida="previa_ep08.mp4", res=(1920, 1080)):
     p.stdin.close(); p.wait(); print(f"pronto {len(qs) / FPS:.1f}s", out)
 
 
+def troca(saida="previa_ep08.mp4"):
+    out = os.path.join(ROOT, "out", saida); novo = out[:-4] + "_novo.mp4"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", out, "-i", B + "/e8.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-t", f"{TOTAL:.3f}", "-movflags", "+faststart", novo], check=True)
+    os.replace(novo, out); print("som trocado", out)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if "bocas" in a:
@@ -119,3 +147,5 @@ if __name__ == "__main__":
         som()
     if "junta" in a:
         junta(*a[a.index("junta") + 1:])
+    if "troca" in a:
+        troca(*a[a.index("troca") + 1:])

@@ -8,7 +8,7 @@ TOTAL = round(sum(DUR.values()), 3)
 # cena, segundo dentro da cena, quem fala, fala
 FALAS = [
     ("dorme", 0.20, "narr", "E se você acordasse... e ninguém lembrasse de você?"),
-    ("foto", 0.55, "narr", "Até das fotos... você sumiu."),
+    ("foto", 0.40, "narr", "Até das fotos... você sumiu."),
     ("reage", 0.25, "narr", "Aí sua mãe abre a porta."),
     ("entra", 0.82, "mae_voce", "Bom dia, meu amor!"),
     ("quem", 0.34, "mae_voce", "Ué? Mas... quem é você?"),
