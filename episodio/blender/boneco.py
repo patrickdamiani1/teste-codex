@@ -239,7 +239,7 @@ def _malha(nome, V, F, mat):
 
 # ---------------------------------------------------------------- rosto
 NEUTRO = dict(yaw=0.0, pitch=0.0, rol=0.0, olho=1.0, palp=0.0, palp_ang=0.0, gx=0.0, gy=0.0, feliz=0.0, sy_e=0.0, sy_d=0.0, sa_e=0.0, sa_d=0.0,
-              boca_w=0.13, boca_c=0.0, abre=0.0, redonda=0.0, treme=0.0, rubor=0.0, agua=0.0, gota=-1.0, gota2=-1.0, t=0.0)
+              boca_w=0.13, boca_c=0.0, torta=0.0, boca_x=0.0, abre=0.0, redonda=0.0, treme=0.0, rubor=0.0, agua=0.0, gota=-1.0, gota2=-1.0, t=0.0)
 
 
 class Cabeca:
@@ -297,7 +297,7 @@ def rosto(B, K, sep=0.37, ez=-0.16, rx=0.185, rz=0.225, iris="#6A4BE0", sob=(0.1
     if aberta:
         L = np.vstack([B0, B0[:1]]); K.traco(B, L[::4] if len(L[::4]) > 3 else L, 0.058, TINTA, 0.012, 40, 10)
     else:
-        tr = e["treme"]; ab_ = 1.32 if c_ > 0 else 1.05; an = np.linspace(-1, 1, 9) * ab_; P = np.stack([w * np.sin(an) / math.sin(ab_), boca_z + c_ * 0.05 - c_ * (0.125 if c_ > 0 else 0.095) * (np.cos(an) - math.cos(ab_)) / (1 - math.cos(ab_)) + tr * 0.005 * np.sin(np.linspace(-1, 1, 9) * 7.5 + T * 15)], 1); K.traco(B, P, 0.070, TINTA, 0.012, 40, 10)
+        tr = e["treme"]; ab_ = 1.32 if c_ > 0 else 1.05; an = np.linspace(-1, 1, 9) * ab_; P = np.stack([w * np.sin(an) / math.sin(ab_), boca_z + c_ * 0.05 - c_ * (0.125 if c_ > 0 else 0.095) * (np.cos(an) - math.cos(ab_)) / (1 - math.cos(ab_)) + tr * 0.005 * np.sin(np.linspace(-1, 1, 9) * 7.5 + T * 15)], 1); P[:, 1] += e["torta"] * P[:, 0]; P[:, 0] += e["boca_x"]; K.traco(B, P, 0.070, TINTA, 0.012, 40, 10)
     La = B.lagrimas or B
     for u, lado in ((e["gota"], 1), (e["gota2"], -1)):           # lágrimas em 3D escorrendo
         ch = float(np.clip(u / 0.2, 0, 1)); q = float(passo(u, 0.2, 1.0)); x = lado * (sep + rx * 0.42 + 0.05 * math.sin(q * 2.2)); z0 = ez - rz * 0.80; g = 0.055 * (0.4 + 0.7 * ch) if u > 0 else 1e-4; p, n = K.em(x, z0 - 0.62 * q, 0.03 if u > 0 else -0.3); up, _ = K.em(x, z0 - 0.62 * q + 0.1, 0.03 if u > 0 else -0.3); d = uni(up - p); gr = Tubo([p - d * g * 0.6, p, p + d * g * 0.9, p + d * g * 1.9], [g * 0.85, g, g * 0.6, g * 0.12], 14, 16, 5, n, 0.8); La.poe(gr.P, "#8FD3FA", 0.012 if u > 0 else 1e-5, 1.0)
@@ -321,13 +321,23 @@ def dobrado(base, d, up, r, ang=205, R=0.098):
 def mao(B, pulso, d, up, k=1.0, lado=1, pose="solta", cor="#FFFFFF", linha=LINHA):
     """mão de 4 dedos; d = para onde aponta, up = lado da palma (para onde os dedos fecham), lado = +1 polegar à direita de d x up"""
     d, up = uni(d), uni(np.asarray(up, float) - (np.asarray(up, float) @ uni(d)) * uni(d)); s = np.cross(d, up) * lado; w = np.asarray(pulso, float); M = np.stack([s, up, d], 1); c = w + d * 0.17 * k
-    B.poe(bola(c, A(0.185, 0.125, 0.20) * k, 18, 24, M), cor, linha); B.poe(Tubo([w - d * 0.16 * k, w + d * 0.12 * k], [0.125 * k, 0.13 * k], 6, 20, 4).P, cor, linha); D = dict(solta=((12, 22, 18), (18, 26, 18), (24, 28, 20), (-8, 18)), punho=((82, 88, 62), (84, 90, 62), (86, 92, 62), (55, 60)), aberta=((2, 5, 4), (0, 4, 4), (3, 6, 5), (-4, 6)), segura=((48, 62, 45), (50, 64, 45), (52, 66, 45), (30, 40)), aponta=((0, 4, 2), (84, 90, 62), (86, 92, 62), (52, 62)))[pose]
+    B.poe(bola(c, A(0.185, 0.125, 0.20) * k, 18, 24, M), cor, linha); B.poe(Tubo([w - d * 0.16 * k, w + d * 0.12 * k], [0.125 * k, 0.13 * k], 6, 20, 4).P, cor, linha); D = dict(solta=((12, 22, 18), (18, 26, 18), (24, 28, 20), (-8, 18)), punho=((82, 88, 62), (84, 90, 62), (86, 92, 62), (55, 60)), aberta=((2, 5, 4), (0, 4, 4), (3, 6, 5), (-4, 6)), segura=((48, 62, 45), (50, 64, 45), (52, 66, 45), (30, 40)), aponta=((0, 4, 2), (84, 90, 62), (86, 92, 62), (52, 62)), paz=((0, 5, 4), (0, 5, 4), (88, 94, 62), (58, 74)))[pose]
     for i, (x, L, ab) in enumerate(((0.115, 0.36, 6), (0.0, 0.40, 0), (-0.112, 0.34, -7))):
-        a = math.radians(ab * (2.0 if pose == "aberta" else 1.0)); b0 = c + (s * x + d * 0.10 + up * 0.01) * k
+        a = math.radians((17, -11, -7)[i] if pose == "paz" else ab * (2.0 if pose == "aberta" else 1.0)); b0 = c + (s * x + d * 0.10 + up * 0.01) * k
         if D[i][0] > 70:
             B.poe(dobrado(b0 - d * 0.02 * k, d, up, 0.080 * k, 200 + 6 * i, 0.10 * k).P, cor, linha); B.poe(bola(b0 + (up * 0.098 + d * 0.012) * k, 0.082 * k, 12, 16), cor, 0); continue          # a bolinha fecha o miolo da dobra
         B.poe(dedo(c + (s * x + d * 0.10 + up * 0.01) * k, d * math.cos(a) + s * math.sin(a), up, L * k, 0.074 * k, D[i]).P, cor, linha)
-    a = D[3]; B.poe(dedo(c + (s * 0.13 - d * 0.05 + up * 0.03) * k, d * 0.62 + s * 0.78, up * 0.8 + d * 0.5 - s * 0.55 if pose in ("punho", "segura", "aponta") else up, 0.33 * k, 0.078 * k, (a[0], a[1], a[1] * 0.6)).P, cor, linha); return c
+    a = D[3]; B.poe(dedo(c + (s * 0.13 - d * 0.05 + up * 0.03) * k, d * 0.62 + s * 0.78, up * 0.8 + d * 0.5 - s * 0.55 if pose in ("punho", "segura", "aponta", "paz") else up, 0.33 * k, 0.078 * k, (a[0], a[1], a[1] * 0.6)).P, cor, linha); return c
+
+
+def mao_v(B, pulso, d, up, k=1.0, lado=1, cor="#FFFFFF", linha=LINHA):
+    """mão em V vista pela palma: dois dedos para cima, um dobrado e o polegar por cima dele; lado = +1 polegar à direita de d x up"""
+    d = uni(d); up = np.asarray(up, float); up = uni(up - (up @ d) * d); s = np.cross(d, up) * lado; w = np.asarray(pulso, float); P = lambda x, f, z: w + (s * x + up * f + d * z) * k          # x = lado do polegar, f = para fora da palma, z = para a ponta
+    B.poe(bola(P(0, 0, 0.18), A(0.205, 0.140, 0.215) * k, 20, 28, np.stack([s, up, d], 1)), cor, linha); B.poe(Tubo([w - d * 0.16 * k, w + d * 0.12 * k], [0.125 * k, 0.13 * k], 6, 20, 4).P, cor, linha)
+    for x0, x1, L in ((0.085, 0.250, 0.50), (-0.075, -0.170, 0.52)):
+        B.poe(Tubo([P(x0, 0, 0.20), P((x0 + x1) / 2, 0, 0.20 + L * 0.52), P(x1, 0.012, 0.20 + L)], [0.084 * k, 0.082 * k, 0.076 * k], 20, 20, 8).P, cor, linha)
+    B.poe(Tubo([P(-0.125, 0.04, 0.24), P(-0.128, 0.15, 0.275), P(-0.122, 0.215, 0.20), P(-0.112, 0.205, 0.10)], [0.080 * k, 0.082 * k, 0.080 * k, 0.074 * k], 22, 20, 8).P, cor, linha)
+    B.poe(Tubo([P(0.140, 0.03, 0.115), P(0.128, 0.17, 0.140), P(0.030, 0.290, 0.165), P(-0.085, 0.325, 0.170)], [0.090 * k, 0.088 * k, 0.084 * k, 0.078 * k], 24, 20, 8).P, cor, linha); return P(0, 0, 0.18)
 
 
 def punho(B, T, cor, larg=0.13, k=1.10, linhas=6):
@@ -338,11 +348,14 @@ def punho(B, T, cor, larg=0.13, k=1.10, linhas=6):
     return q
 
 
-def braco(B, S, E, W, r, cor, up=None, dobras=(0.42, 0.52, 0.80), lado=1):
-    """manga macia do ombro ao pulso, com dobrinhas no cotovelo"""
-    S, E, W = (np.asarray(v, float) for v in (S, E, W)); T = Tubo([S, S + (E - S) * 0.6, E + ((S + W) / 2 - E) * 0.10, E + (W - E) * 0.45, W], r, 30, 26, 7, up, 1.0, (1.0, 0.12)); B.poe(T.P, cor); dentro = uni((S + W) / 2 - E + A(1e-3, 0, 0))
+def braco(B, S, E, W, r, cor, up=None, dobras=(0.42, 0.52, 0.80), lado=1, macio=0.0, n=30, m=26):
+    """manga macia do ombro ao pulso, com dobrinhas no cotovelo; macio = de que distância do cotovelo a curva começa (sem dobra por cima dela mesma)"""
+    S, E, W = (np.asarray(v, float) for v in (S, E, W)); C = [S, S + (E - S) * 0.6, E + ((S + W) / 2 - E) * 0.10, E + (W - E) * 0.45, W]
+    if macio:
+        a, b = np.linalg.norm(S - E), np.linalg.norm(W - E); p, q = E + (S - E) * min(1, macio / a), E + (W - E) * min(1, macio / b); C = [S] * (macio < a * 0.95) + [p * (1 - t) ** 2 + E * 2 * t * (1 - t) + q * t ** 2 for t in np.linspace(0, 1, 9)] + [W] * (macio < b * 0.95)
+    T = Tubo(C, r, n, m, 7, up, 1.0, (1.0, 0.12)); B.poe(T.P, cor); dentro = uni((S + W) / 2 - E + A(1e-3, 0, 0))
     for i, t in enumerate(dobras):
-        j = int(t * 29); a = math.degrees(math.atan2(dentro @ T.B[j], dentro @ T.N[j])); g = np.linspace(-1, 1, 5) * (34 if i < 2 else 26) + a + (0, 14, -30)[i]; x, n = T.pele(t + 0.035 * np.abs(np.linspace(-1, 1, 5)) * (1 if i else -1), g, 0.003); B.tinta(x, [0.012, 0.026, 0.030, 0.026, 0.012], n, n=10, m=6, cap=2)
+        j = int(t * (n - 1)); a = math.degrees(math.atan2(dentro @ T.B[j], dentro @ T.N[j])); g = np.linspace(-1, 1, 5) * (34 if i < 2 else 26) + a + (0, 14, -30)[i]; x, n = T.pele(t + 0.035 * np.abs(np.linspace(-1, 1, 5)) * (1 if i else -1), g, 0.003); B.tinta(x, [0.012, 0.026, 0.030, 0.026, 0.012], n, n=10, m=6, cap=2)
     return T
 
 
@@ -367,7 +380,7 @@ def interroga(espelha=False):
 
 def membro(B, s, b, mo="solta", Q=lambda p: np.asarray(p, float), d=None, palma=None, unhas=False):
     """um braço do personagem: s = -1 esquerda de quem vê, +1 direita; b = (cotovelo, pulso); d e palma mudam a direção da mão"""
-    T = braco(B, Q((s * 0.60, 0.02, 3.12)), Q(b[0]), Q(b[1]), [0.34, 0.33, 0.31, 0.28], CASACO); punho(B, T, CASACO2); r = T.T[-1]; d = r if d is None else uni(A(*d)); mao(B, T.C[-1] + r * 0.05, d, A(-s, 0.35, 0) if palma is None else A(*palma), 1.0, 1 if s > 0 else -1, mo); return T
+    T = braco(B, Q((s * 0.58, 0.06, 3.04)), Q(b[0]), Q(b[1]), [0.33, 0.33, 0.31, 0.28], CASACO); punho(B, T, CASACO2); r = T.T[-1]; d = r if d is None else uni(A(*d)); mao(B, T.C[-1] + r * 0.05, d, A(-s, 0.35, 0) if palma is None else A(*palma), 1.0, 1 if s > 0 else -1, mo); return T
 
 
 def unha(B, T, t=0.86, ang=0.0, rt=0.10, ra=34, cor="#F3E2FB"):
@@ -431,6 +444,7 @@ def voce(B, e=None, braco_e=None, braco_d=None, mao_e="solta", mao_d="solta", pe
     cz = 4.74; cab = Q((0, -0.02, cz)); K = Cabeca(cab, e)
     meia = [(0.035, -0.500, 3.470), (0.24, -0.470, 3.495), (0.50, -0.330, 3.555), (0.69, -0.080, 3.625), (0.790, 0.190, 3.700), (0.710, 0.570, 3.790), (0.385, 0.830, 3.785)]; g = [0.120, 0.130, 0.150, 0.190, 0.255, 0.310, 0.350]        # capuz: gola fininha embaixo do queixo, volume só atrás
     capuz = Tubo([Q((-x, y, z)) for x, y, z in meia] + [Q((0, 0.905, 3.745))] + [Q(v) for v in meia[::-1]], g + [0.36] + g[::-1], 76, 28, 7); B.poe(capuz.P, CASACO, amb=0.86)
+    B.poe(bola(Q((0, 0.02, 3.56)), (0.62, 0.50, 0.13), 14, 36, M), mix(CASACO, "#A8560F", 0.42), 0)          # forro do capuz
     for s in (-1, 1):                                            # cordões
         c = [C.frente(x, z, h)[0] for x, z, h in ((s * 0.19, 3.42, 0.100), (s * 0.27, 3.22, 0.085), (s * 0.21, 3.05, 0.070), (s * 0.28, 2.90, 0.070))]; T = Tubo(c, 0.042, 22, 14, 5); B.poe(T.P, "#FFF6E0", 0.022); d = uni(c[-1] - c[-2]); B.poe(Tubo([c[-1] - d * 0.01, c[-1] + d * 0.12], [0.050, 0.066], 6, 14, 4).P, "#FFF6E0", 0.022)
     for s, b, mo in ((-1, be, mao_e), (1, bd, mao_d)):
