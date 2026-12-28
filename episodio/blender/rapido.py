@@ -24,10 +24,14 @@ CAB = """#version 450
 in vec3 P; in vec3 N; in vec2 T; in vec4 C; in vec4 X; out vec4 S; uniform vec3 olho;
 float faixa(float v, float a, float b) { float t = clamp((v - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
 """
-# cor da peça x luz gravada + brilho próprio; no chão encerado entra o reflexo (mesma conta de Fresnel do Cycles)
-FS_LUZ = CAB + """uniform sampler2D luz, reflexo; uniform vec3 cera; uniform bool tem;
+# cor da peça x luz gravada + brilho próprio; no chão encerado entra o reflexo (mesma conta de Fresnel do Cycles), torto
+# conforme a curvinha de cada tábua: segue o raio até a parede (ou até o que está dentro do espelho) e vê onde ele cai na imagem refletida
+FS_LUZ = CAB + """uniform sampler2D luz, reflexo; uniform vec3 cera, sala0, sala1; uniform vec4 vidro; uniform bool tem; uniform mat4 VP;
 float fresnel(float c, float ior) { float g = ior * ior - 1. + c * c; if (g <= 0.) return 1.; g = sqrt(g); float a = (g - c) / (g + c), b = (c * (g + c) - 1.) / (c * (g - c) + 1.); return .5 * a * a * (1. + b * b); }
-void main() { vec3 c = texture(luz, T).rgb * C.rgb + X.rgb; if (C.a > .5 && tem) { float k = clamp(fresnel(abs(normalize(olho - P).z), cera.x) * cera.y + cera.z, 0., 1.); c = mix(c, texelFetch(reflexo, ivec2(gl_FragCoord.xy), 0).rgb, k); } S = vec4(c, 1); }"""
+void main() { vec3 c = texture(luz, T).rgb * C.rgb + X.rgb; if (C.a > .5 && tem) { vec3 n = normalize(N), v = normalize(olho - P); float k = clamp(fresnel(abs(dot(n, v)), cera.x) * cera.y + cera.z, 0., 1.);
+  vec3 r = reflect(-v, n); r.z = max(r.z, .01); vec3 m = max((sala0 - P) / r, (sala1 - P) / r); float d = min(min(m.x, m.y), m.z); vec3 q = P + d * r;
+  if (m.x <= d + .001 && r.x > 0. && q.y > vidro.x && q.y < vidro.y && q.z > vidro.z && q.z < vidro.w) q += 1.4 * r;
+  vec4 w = VP * vec4(q.xy, -q.z, 1); c = mix(c, texture(reflexo, clamp(w.xy / max(w.w, .01) * .5 + .5, 0., 1.)).rgb, k); } S = vec4(c, 1); }"""
 FS_SIMPLES = CAB + """uniform vec3 L; void main() { vec3 n = normalize(N); if (!gl_FrontFacing) n = -n; S = vec4(C.rgb * mix(X.x, X.y, faixa(dot(n, L), -.6, .8)), 1); }"""
 FS_BONECO = CAB + """uniform vec3 L, brilho, kE, kM, kA;
 void main() { vec3 n = normalize(N); if (!gl_FrontFacing) n = -n; float nl = dot(n, L), nv = dot(n, normalize(olho - P)); vec3 b = C.rgb, e = b * kE, m = b * kM;
@@ -57,11 +61,11 @@ class Rapido:
         s.p = dict(luz=P(FS_LUZ), simples=P(FS_SIMPLES), boneco=P(FS_BONECO), chapado=P(FS_CHAPADO), sombra=P(FS_SOMBRA), foto=P(FS_FOTO), vidro=P(FS_VIDRO)); s.fim = c.program(vertex_shader=VS_FIM, fragment_shader=FS_FIM); s.vfim = c.vertex_array(s.fim, [])
         s.mc = c.texture((W2, H2), 4, samples=4, dtype="f2"); s.ms = c.framebuffer([s.mc], c.depth_texture((W2, H2), samples=4)); s.tex, s.fb = {}, {}
         for k in ("espelho", "chao", "duplo"):
-            s.tex[k] = c.texture((W2, H2), 4, dtype="f2"); s.tex[k].filter = moderngl.NEAREST, moderngl.NEAREST; s.fb[k] = c.framebuffer([s.tex[k]])
+            s.tex[k] = c.texture((W2, H2), 4, dtype="f2"); s.tex[k].filter = moderngl.LINEAR, moderngl.LINEAR; s.tex[k].repeat_x = s.tex[k].repeat_y = False; s.fb[k] = c.framebuffer([s.tex[k]])
         s.saida = c.framebuffer([c.texture((s.W, s.H), 3)]); g = np.random.default_rng(1).random((s.H, s.W), np.float32); s.grao = c.texture((s.W, s.H), 1, g.tobytes(), dtype="f4"); s.grao.filter = moderngl.NEAREST, moderngl.NEAREST
         bh = lambda x: 0.35875 - 0.48829 * np.cos(2 * np.pi * x) + 0.14128 * np.cos(4 * np.pi * x) - 0.01168 * np.cos(6 * np.pi * x); L = ((0.375, 0.125), (0.875, 0.375), (0.125, 0.625), (0.625, 0.875))      # mesmo filtro do Cycles (Blackman-Harris 1,5)
         w = np.array([bh((((i >> 2) & 1) + L[i & 3][0]) / 2 / 1.5 - 0.5 / 1.5 + 0.5) * bh(((i >> 3) + L[i & 3][1]) / 2 / 1.5 - 0.5 / 1.5 + 0.5) for i in range(16)]); s.fim["peso"].value = tuple((w / w.sum()).tolist())
-        p = s.p["boneco"]; p["kE"].value, p["kM"].value, p["kA"].value = (tuple(map(float, lin(x))) for x in ("#B79BDC", "#D9C6F0", "#8F6FC4")); s.p["chapado"]["tinta"].value = tuple(map(float, lin(TINTA))); s.p["simples"]["L"].value = tuple(map(float, uni(np.array((-0.5, -0.55, 0.67)))))
+        p = s.p["boneco"]; p["kE"].value, p["kM"].value, p["kA"].value = (tuple(map(float, lin(x))) for x in ("#B79BDC", "#D9C6F0", "#8F6FC4")); s.p["chapado"]["tinta"].value = tuple(map(float, lin(TINTA))); L = s.p["luz"]; Q = E8.P; L["sala0"].value, L["sala1"].value, L["vidro"].value = (Q.X0, Q.Y0, -9.0), (E8.VIDRO, Q.Y1, Q.Z1), (Q.ESP["y"] - Q.ESP["w"] / 2, Q.ESP["y"] + Q.ESP["w"] / 2, Q.ESP["z0"], Q.ESP["z1"]); s.p["simples"]["L"].value = tuple(map(float, uni(np.array((-0.5, -0.55, 0.67)))))
         s.ceu = tuple(sc.world.node_tree.nodes["Background"].inputs[0].default_value)[:3]; s.fixo, s.movel, s.imgs = {}, {}, {}; s.dg = bpy.context.evaluated_depsgraph_get(); [s.prende(o) for o in sc.objects if o.type == "MESH"]; s.junta()
 
     # ---- texturas e malhas que não mudam

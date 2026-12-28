@@ -218,8 +218,9 @@ class Cenas:
     def espelho(s, t):
         T = DUR["espelho"]; s.coberta(False); s.porta(1); u = vai(t, 0, T, 1); ch = vai(t, 0.0, 0.34); q = vai(t, 0.48, 0.85); m = vai(t, 0.95, 1.35); o = (entre(1.16, 1.45, 1 - (1 - ch) ** 2), P.ESP["y"] - 0.17, 0.004); k = 1 - ch; f = 0.6 + t * 13
         be = tuple(tuple(entre(entre(A(*x), A(*y), q), A(*z), m)) for x, y, z in zip(((-1.02, 0.02, 2.40), (-1.02, -0.18, 1.78)), ((-1.04, -0.30, 2.42), (-0.62, -1.02, 2.72)), ((-1.10, -0.42, 2.66), (-0.94, -0.84, 3.72)))); bd = tuple((-x, y, z) for x, y, z in be)
+        g = vai(t, 0.80, 1.12); vira = lambda l, b: (tuple(entre(A(-l, 0.35, 0), A(-0.35 * l, 1, 0), g)), tuple(entre(uni(np.subtract(b[1], b[0])), A(-0.15 * l, 0.05, 1), g))); (pe, de), (pd, dd) = vira(-1, be), vira(1, bd)          # palmas para o rosto: de costas aparecem todos os dedos
         e = dict(palp=0.0, olho=1.10 * pisca(t, (0.40, 1.42)), pitch=-13 * q * (1 - m), gy=-0.7 * q * (1 - m), yaw=6 * math.sin(t * 2.1) * (1 - q) + 8 * m, rol=6 * m, sy_e=0.55, sy_d=0.65, sa_e=7, sa_d=7, boca_w=0.095, boca_c=-0.5, abre=0.05 * m, redonda=1.0)
-        s.ele(o, 90, e, be, bd, "aberta" if q > 0.5 else "solta", "aberta" if q > 0.5 else "solta", ((0.45 * math.sin(f) * k, 0.25 * max(0, math.cos(f)) * k), (-0.45 * math.sin(f) * k, 0.25 * max(0, -math.cos(f)) * k)), espelha=True, inclina=0.10 * k, L=(0.42, 0.58, 0.70)); s.mira(t, entre(A(-1.72, 1.04, 1.36), A(-1.40, 0.92, 1.36), u), (2.02, -0.50, entre(0.78, 0.77, u)), entre(55, 52, u), 0, 0.6)
+        s.ele(o, 90, e, be, bd, "aberta" if q > 0.5 else "solta", "aberta" if q > 0.5 else "solta", ((0.45 * math.sin(f) * k, 0.25 * max(0, math.cos(f)) * k), (-0.45 * math.sin(f) * k, 0.25 * max(0, -math.cos(f)) * k)), espelha=True, inclina=0.10 * k, L=(0.42, 0.58, 0.70), palma_e=pe, palma_d=pd, dir_e=de, dir_d=dd); s.mira(t, entre(A(-1.72, 1.04, 1.36), A(-1.40, 0.92, 1.36), u), (2.02, -0.50, entre(0.78, 0.77, u)), entre(55, 52, u), 0, 0.6)
 
     # 10. o rosto dele no espelho, por cima do ombro
     def frente(s, t, e, u, be=None, me="solta", **kw):
