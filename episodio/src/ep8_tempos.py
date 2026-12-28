@@ -9,7 +9,7 @@ TOTAL = round(sum(DUR.values()), 3)
 FALAS = [
     ("dorme", 0.20, "narr", "E se você acordasse... e ninguém lembrasse de você?"),
     ("foto", 0.40, "narr", "Até das fotos... você sumiu."),
-    ("reage", 0.25, "narr", "Aí sua mãe abre a porta."),
+    ("reage", 0.14, "narr", "Aí sua mãe abre a porta."),
     ("entra", 0.82, "mae_voce", "Bom dia, meu amor!"),
     ("quem", 0.34, "mae_voce", "Ué? Mas... quem é você?"),
     ("corre", 0.00, "narr", "Você corre pro espelho... e nem você se reconhece."),
