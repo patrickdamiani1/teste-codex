@@ -44,3 +44,8 @@ Fonte: conjunto FSD50K, gravações do Freesound. Recortados e com o volume ajus
 - tenis5.wav: Freesound 389658
 - tenis6.wav: Freesound 389658
 - tenis7.wav: Freesound 389658
+
+## Instrumentos da música do estilo 3D (src/trilha3d.py), também CC0
+
+- Piano de parede "Manthey", gravado por Meg: Freesound 83116, 83118, 83122, 83124, 83127, 83129, 83131, 83132, 83133
+- Orquestra VSCO 2 CE (Versilian Studios), publicada por Samulis: Freesound 372710, 372713, 372714, 372715, 372745, 372747, 372762, 372767, 372769, 372771, 372776, 372815, 372817, 372819, 372821, 372824, 372842, 372844, 372845, 372849, 372853, 373555, 373556, 373559, 373562, 373563, 373564, 373565, 373567, 373570, 373572, 374443, 374444, 374462
