@@ -2334,4 +2334,5 @@ def main():
             render(os.path.join(outdir, f"{SET}_{n}.png"))
 
 
-main()
+if __name__ == "__main__":
+    main()

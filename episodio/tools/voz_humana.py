@@ -8,9 +8,9 @@ import sys, os, json, hashlib, subprocess
 import torch, torchaudio as ta
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
-TOM = {"bia": 2.5, "lara": 4, "davi": 5, "cida": 1.0, "monstro": -1.2, "pedrinha": 4}  # narrador, Tião e Seu Nilo: voz natural
+TOM = {"bia": 2.5, "lara": 4, "davi": 5, "cida": 1.0, "monstro": -1.2, "pedrinha": 4, "mae_voce": 1.8}  # narrador, Tião e Seu Nilo: voz natural
 ref, out, falas, sd = sys.argv[1], sys.argv[2], json.load(open(sys.argv[3])), int(sys.argv[4])
-CFG, EX, TEMP = 0.3, 0.6, 0.8
+CFG, EX, TEMP = 0.3, float(os.environ.get("VIDA", 0.6)), 0.8          # VIDA maior = fala mais animada
 torch.set_num_threads(int(os.environ.get("FIOS", 2)))
 m = ChatterboxMultilingualTTS.from_pretrained(device="cpu")
 est = m.s3gen.flow.decoder.estimator
