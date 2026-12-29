@@ -150,6 +150,7 @@ if __name__ == "__main__":
     salva("ontem", cartao("1 DIA ANTES", 124, "#F0503F", icone="volta")); salva("hoje", cartao("HOJE", 124, "#2BA89A"))
     for a, b in (("r2330", "23:30"), ("r2338", "23:38"), ("r2345", "23:45"), ("r2352", "23:52"), ("r2359", "23:59"), ("r0000", "00:00")):
         salva(a, relogio(b, "#F0503F" if b != "00:00" else "#2BA89A"))
+    salva("n10", letras("10!", 460, "#FFE03A", "#FF8A1F", 24, 20)); salva("vez1", letras("1!", 400, "#FFE03A", "#FF8A1F", 24, 20)); salva("vez2", letras("2!", 400, "#FFE03A", "#FF8A1F", 24, 20))
     for n in "54321":
         salva("n" + n, letras(n, 460, "#FFE03A", "#FF8A1F", 24, 20))
     salva("inscrever", letras("INSCREVER-SE", 150, "#FFFFFF", "#FFFFFF", 2, 0, "#FFFFFF")); salva("inscrito", letras("INSCRITO!", 150, "#FFFFFF", "#FFFFFF", 2, 0, "#FFFFFF")); salva("interroga", letras("?", 300, "#FFE03A", "#FFA51F", 18, 12)); salva("exclama", letras("!", 300, "#FFE03A", "#FFA51F", 18, 12)); salva("bum", letras("POW!", 230, "#FFE03A", "#FF6A2A", 18, 14, solta=8)); salva("bum2", letras("PÁ!", 250, "#FFE03A", "#FF6A2A", 18, 14, solta=8)); salva("ploft", letras("PLOFT!", 230, "#FFF2B0", "#FFC21F", 18, 14, solta=10)); salva("toin", letras("TÓIM!", 220, "#FFFFFF", "#BFE6FF", 18, 12, solta=8)); salva("tarde", letras("MAIS TARDE...", 96, "#FFFFFF", "#DDEBFF", 10, 8))
