@@ -1,6 +1,6 @@
 """Som do EP08 completo: vozes, efeitos de verdade, o ar de cada lugar, passarinhos e a música, tudo no quadro certo.
 
-Uso: python3 tools/som8.py [voz] [efeitos] [lugares] [musica] [mistura]        (sem nada = tudo)
+Uso: python3 tools/som8.py [voz] [efeitos] [lugares] [musica] [mistura] [sem_voz]        (sem nada = tudo)
   cada parte fica guardada em build/ep8/som/*.npy; "mistura" junta tudo nos volumes da prévia aprovada -> build/ep8/som/final.wav
 """
 import sys, os, json, math, wave, hashlib
@@ -443,14 +443,27 @@ def segura(x, teto=0.80):
     return y, s
 
 
-def mistura():
+def pedacos():
+    """cada parte já no volume do vídeo: voz, efeitos, lugares, música e o ar da sala"""
     v = np.load(SOM + "/voz.npy"); fx, lu, mu = (np.load(SOM + f"/{k}.npy", mmap_mode="r") for k in ("efeitos", "lugares", "musica")); V = forca(v)
     fala = np.clip(audio._media((audio._media(np.abs(v), int(.03 * SR)) > .01).astype(np.float32), int(.25 * SR)) * 1.5, 0, 1).astype(np.float32); gm = 10 ** ((V + MUSICA + 40) / 20)
     # na música de ninar, a parte sem narração aparece um pouquinho mais
     AU = ([E("musica") - .6, E("musica") + .3, T("h10", .1), T("h10", .7), T("h11", .0), T("h11", .3), T("h12", 3.9), T("h13", .5)], [0, 5.5, 5.5, 1.5, 1.5, 3.0, 3.0, 0])
     pm = lambda a, b: mu[a:b] * (gm * 10 ** ((np.interp(np.arange(a, b) / SR, *AU) - 4 * fala[a:b]) / 20)).astype(np.float32)[:, None]
     pl = lambda a, b: lu[a:b] * (1 - .35 * fala[a:b])[:, None]; pf = lambda a, b: fx[a:b] * (.75 * (1 - .45 * fala[a:b]))[:, None]
-    ar = np.stack([faixa(20 * SR, 140, 900, 21), faixa(20 * SR, 140, 900, 22)], 1).astype(np.float32) * .010; x = np.empty((N, 2), np.float32); d = {k: np.empty(len(range(0, N, 6)), np.float32) for k in ("voz", "fx", "lu", "mu")}
+    ar = np.stack([faixa(20 * SR, 140, 900, 21), faixa(20 * SR, 140, 900, 22)], 1).astype(np.float32) * .010; return v, V, pf, pl, pm, ar
+
+
+def sem_voz():
+    """só música, efeitos e lugares, nos mesmos volumes do vídeo (para dublar em outra língua) -> build/ep8/som/musica_e_efeitos.wav"""
+    v, V, pf, pl, pm, ar = pedacos(); z = np.load(SOM + "/partes.npz")["voz"]; u = v[::6][:len(z)]; k = np.abs(u) > .05; g = float(np.median(z[k] / u[k])); y = np.empty((N, 2), np.float32)
+    for a in range(0, N, 40 * SR):
+        b = min(N, a + 40 * SR); y[a:b] = (pf(a, b) + pl(a, b) + pm(a, b) + np.tile(ar, (2, 1))[:b - a]) * np.float32(g)
+    f = int(.5 * SR); y[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]; y, s = segura(y); grava(SOM + "/musica_e_efeitos.wav", y); print(f"sem voz: {forca(y):.1f} LUFS, pico {20 * math.log10(max(y.max(), -y.min())):.1f} dB, ganho {g:.3f}")
+
+
+def mistura():
+    v, V, pf, pl, pm, ar = pedacos(); x = np.empty((N, 2), np.float32); d = {k: np.empty(len(range(0, N, 6)), np.float32) for k in ("voz", "fx", "lu", "mu")}
     for a in range(0, N, 40 * SR):
         b = min(N, a + 40 * SR); pt = dict(voz=v[a:b, None], fx=pf(a, b), lu=pl(a, b), mu=pm(a, b)); x[a:b] = pt["voz"] + pt["fx"] + pt["lu"] + pt["mu"] + np.tile(ar, (2, 1))[:b - a]
         for k, z in pt.items():
