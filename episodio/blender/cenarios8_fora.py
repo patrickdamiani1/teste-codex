@@ -114,16 +114,18 @@ def gramado(x0, x1, y0, y1, noite, seed=1, tufos=40):
 
 # ---------------------------------------------------------------- a rua das casas
 CASA_X, VIZINHA_X, VIZINHO_X, AVO_X, AMIGO_X = 0.9, -5.2, 6.5, 13.0, -11.0             # onde ficam as portas
+JAN_AMIGO = (-13.62, -12.42, 0.88, 2.06)                               # janela do quarto do amigo
 COZ = (-2.25, -0.75, 0.95, 2.05)                                      # janela da cozinha vista da rua
 
 
 def rua(noite=False):
+    LEVE[0] = True
     chao_rua(noite); gramado(-26, 26, 1.6, 3.5, noite, 2, 90)
     for x in (AMIGO_X, VIZINHA_X, CASA_X, VIZINHO_X, AVO_X):            # caminhos até as portas
         cx((x, 2.40, 0.002), (1.10, 1.70, 0.03), "#D8CBE0", 0.01)
     V = lambda *k: [(jx, jz, jw, jh, ac, ve, fl) for jx, jz, jw, jh, ac, ve, fl in k]
     casa(-18.2, 5.4, "#8E9BE8", "#6E7BD0", "#5B4FA8", "#6A5DBB", noite, janelas=V((-19.6, 1.5, 0.95, 1.05, False, "#FFF6E4", True), (-16.6, 1.5, 0.95, 1.05, True, "#FFF6E4", True)), px=-18.1, porta_cor=AMAR)
-    casa(-11.6, 5.2, "#8FD59B", "#66B878", "#E8604F", "#D8503F", noite, frente=True, janelas=V((-13.0, 1.45, 1.05, 1.10, True, "#FFF6E4", True)), px=AMIGO_X, porta_cor=AZUL, porta_nome="porta_amigo", chamine=True)
+    casa(-11.6, 5.2, "#8FD59B", "#66B878", "#E8604F", "#D8503F", noite, frente=True, px=AMIGO_X, porta_cor=AZUL, porta_nome="porta_amigo", vazada=JAN_AMIGO, chamine=True)
     casa(-5.6, 5.0, "#F9B3C2", "#EE8FA6", "#7E63C4", "#6D53B2", noite, janelas=V((-7.1, 1.5, 0.95, 1.05, True, TURQ, True)), px=VIZINHA_X, porta_cor=TURQ, porta_nome="porta_vizinha")
     casa(0.0, 5.4, "#6CC5D9", "#4AA6BE", "#F08A3C", "#E07A2C", noite, h=3.0, frente=True, alto=1.9, px=CASA_X, porta_cor=AMAR, porta_nome="porta_casa", vazada=COZ)
     casa(6.2, 5.0, "#FBC687", "#F0A860", "#3FA596", "#35958A", noite, janelas=V((4.75, 1.5, 0.95, 1.05, True, VERM, True)), px=VIZINHO_X, porta_cor=ROXO, porta_nome="porta_vizinho", chamine=True)
@@ -132,13 +134,16 @@ def rua(noite=False):
     # a janela da cozinha dele: moldura e um pedaço da cozinha lá dentro
     y = 3.4; janela("x", y, *COZ, -1, CREME, 1, 1, None); cx(((COZ[0] + COZ[1]) / 2, y - 0.18, COZ[2] - 0.16), (1.75, 0.24, 0.20), MAD2, 0.02); [bl((COZ[0] + 1.5 * i / 8, y - 0.22, COZ[2] - 0.03 + 0.03 * (i % 3)), 0.085, ("#5DAE63", "#74C274")[i % 2], n=14) for i in range(9)]; [bl((COZ[0] + 0.08 + 1.5 * i / 7, y - 0.30, COZ[2] - 0.01 + 0.04 * (i % 2)), 0.048, (VERM, AMAR, ROSA)[i % 3], n=12) for i in range(7)]
     cx((-1.55, y + 2.35, 1.35), (2.7, 0.08, 2.7), "#8FD0B8", 0); [cx((q, y + 1.25, 1.35), (0.08, 2.2, 2.7), "#7FC4AA", 0) for q in (-2.45, -0.12)]; cx((-1.5, y + 1.25, 2.66), (2.6, 2.2, 0.06), "#FFF1DC", 0); cx((-1.5, y + 1.25, -0.01), (2.6, 2.2, 0.05), "#F0957A", 0); geladeira = __import__("cenarios8").geladeira; geladeira(-1.95, y + 1.92); cx((-0.85, y + 2.05, 0.44), (1.2, 0.5, 0.88), VERM, 0.02); cx((-0.85, y + 2.03, 0.90), (1.24, 0.56, 0.05), CREME, 0.015); cx((-0.85, y + 2.15, 1.95), (1.2, 0.32, 0.62), VERM, 0.02); luminaria(-1.45, y + 1.0, 1.98, 2.62, 0.20, VERM, 1.2); mesa(-1.35, y + 0.95, 1.0, 0.6, 0.74, MAD, MAD2, toalha="#FFF6E4"); point((-1.45, y + 1.0, 1.72), 34 if noite else 14, "#FFCB90", 0.12)
+    # o quarto do amigo, atrás da janela dele: parede, estante, quadro e abajur
+    a, b, z0, z1 = JAN_AMIGO; m = (a + b) / 2; janela("x", y, a, b, z0, z1, -1, CREME, 0, 0, None); cx((m, y - 0.18, z0 - 0.16), (b - a + 0.25, 0.24, 0.20), MAD2, 0.02); [bl((a + (b - a) * i / 7, y - 0.22, z0 - 0.03 + 0.03 * (i % 3)), 0.085, ("#5DAE63", "#74C274")[i % 2], n=14) for i in range(8)]; [bl((a + 0.08 + (b - a) * i / 6, y - 0.30, z0 - 0.01 + 0.04 * (i % 2)), 0.048, (AMAR, LAR, ROSA)[i % 3], n=12) for i in range(6)]
+    [cx((q, y - 0.05, (z0 + z1) / 2), (0.30, 0.05, z1 - z0 + 0.10), "#FFF6E4", 0.02) for q in (a - 0.26, b + 0.26)]; cx((m, y + 2.05, 1.35), (2.5, 0.08, 2.7), "#8C7BE0", 0); [cx((q, y + 1.05, 1.35), (0.08, 2.0, 2.7), "#7B69D2", 0) for q in (m - 1.02, m + 1.2)]; cx((m, y + 1.05, 2.66), (2.5, 2.0, 0.06), "#FFF1DC", 0); cx((m, y + 1.05, -0.01), (2.5, 2.0, 0.05), "#C98A54", 0); cx((m + 0.62, y + 1.86, 1.50), (0.80, 0.26, 0.05), MAD, 0.01); livros(m + 0.30, y + 1.86, 1.525, 7, 3) if False else None; quadro("x", y + 2.00, m - 0.45, 1.75, 0.50, 0.60, AMAR, "#FFE9B8", -1, "sol"); [cx((m + 0.34 + 0.11 * i, y + 1.86, 1.66 + 0.02 * (i % 2)), (0.07, 0.18, 0.26 + 0.04 * (i % 2)), CORES[i % 8], 0.008) for i in range(5)]; bl((m + 0.98, y + 1.86, 1.64), 0.10, LAR); point((m, y + 0.95, 2.20), 30 if noite else 13, "#FFCB90", 0.12)
     for x, c in ((-8.35, TURQ), (3.10, VERM), (9.35, AMAR), (-14.6, ROXO)):
         correio(x, 1.95, c)
     for x0, x1 in ((-14.2, -11.7), (-10.3, -8.6), (-8.0, -5.9), (-4.5, -2.9), (3.4, 5.8), (7.2, 9.0), (9.7, 12.3), (13.7, 15.4), (15.8, 18.3), (19.7, 21.8), (-21.2, -18.8), (-17.4, -14.9)):
         cerca(x0, 1.72, x1, 1.72)
     for i, (x, y_, k, f) in enumerate(((-9.4, 2.9, 0.75, ROSA), (-3.35, 2.8, 0.85, (VERM, AMAR)), (2.35, 2.95, 0.80, (AMAR, "#FFFDF6")), (3.9, 2.7, 0.7, None), (8.7, 2.9, 0.8, ROSA), (10.1, 2.7, 0.75, (ROSA, VERM)), (14.9, 2.8, 0.85, (AMAR, ROSA, VERM)), (-14.3, 2.8, 0.8, None), (16.2, 2.8, 0.8, AMAR), (-15.8, 2.7, 0.7, VERM), (21.3, 2.8, 0.9, None), (-20.6, 2.7, 0.9, ROSA))):
         arbusto(x, y_, k, flor=f, seed=i)
-    for x, y_, k in ((-8.6, 5.4, 1.15), (3.3, 5.8, 1.25), (9.4, 5.6, 1.2), (15.8, 5.6, 1.1), (-14.9, 5.6, 1.2), (22.8, 3.4, 1.3), (-22.6, 3.4, 1.3)):
+    for x, y_, k in ((-8.6, 5.4, 1.15), (3.3, 5.8, 1.25), (9.4, 5.6, 1.2), (15.8, 5.6, 1.1), (-14.9, 9.2, 1.5), (22.8, 3.4, 1.3), (-22.6, 3.4, 1.3)):
         arvore(x, y_, k, seed=int(x * 3))
     for x in (-19.5, -14.0, -8.1, -2.6, 4.2, 9.9, 16.2, 22.2):
         poste(x, 1.05 if x not in (-2.6,) else 1.05, 3.3, noite)
@@ -159,8 +164,12 @@ def rua(noite=False):
         poste(x, -8.9, 3.3, noite)
     carro(-16.2, -5.65, 0, VERM); carro(11.8, -5.65, 180, AZUL, 0.98)
     fundo_fora(noite)
-    if noite:
-        luar(); [area((x, 0.9, 2.3), (62, 0, 0), 1.0, 9, "#FFC98A") for x in (-7.1, 4.75, 11.2, -13.0)]; area((-1.5, 2.6, 1.7), (52, 0, 0), 0.9, 12, "#FFCB90"); return info_fora(True)
+    if noite:                                                    # peças da corrida contra o relógio (só aparecem quando a cena pede)
+        with Solta("bici", (0, 0, 0)):
+            bicicleta(0, 0, 0, VERM)
+        with Solta("mesa_rua", (0, 0, 0)):
+            mesa(0, 0, 1.45, 0.80, 0.86, MAD, MAD2, toalha="#FFF6E4")
+        luar(); [area((x, 0.9, 2.3), (62, 0, 0), 1.0, 9, "#FFC98A") for x in (-7.1, 4.75, 11.2)]; area((-1.5, 2.6, 1.7), (52, 0, 0), 0.9, 12, "#FFCB90"); return info_fora(True)
     sol_dia(); return info_fora(False)
 
 
@@ -183,6 +192,7 @@ ZECA = (2.55, 0.55)
 
 
 def escola(noite=False):
+    LEVE[0] = True
     chao_rua(noite, 22, -7.4, -1.7, 1.7, -10.0); gramado(-22, 22, 1.7, 9.0, noite, 7, 120); cx((0, 4.6, 0.001), (2.9, 5.9, 0.03), "#E3D6E8", 0.01)
     # muro, pilares e portão
     for s in (-1, 1):
@@ -252,6 +262,7 @@ BALANCO = (5.6, 3.6); CARRINHO = (-4.6, 0.9); FONTE = (0.0, 5.4)
 
 
 def pracinha(noite=False):
+    LEVE[0] = True
     cx((0, 0, -0.04), (44, 40, 0.06), "#86CE74", 0); g = random.Random(11)
     for i in range(26):                                              # manchas de grama mais clara
         a, d = g.uniform(0, 6.28), g.uniform(7, 17); cl((d * math.cos(a), d * math.sin(a), -0.008), g.uniform(0.7, 1.9), 0.012, ("#93D880", "#7CC56B")[i % 2], 0, 40)

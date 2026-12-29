@@ -54,20 +54,37 @@ void main() { ivec2 q = ivec2(gl_FragCoord.xy) * F; vec3 c = vec3(0); for (int i
 _IDX = {}
 
 
-def indices(formas):
-    """triângulos de uma lista de grades (n, m): só depende das formas, então fica guardado"""
-    if formas not in _IDX:
-        o, a = [], 0
-        for n, m in formas:
-            f = G._faces(n, m) + a; o.append(np.concatenate([f[:, [0, 1, 2]], f[:, [0, 2, 3]]])); a += n * m
-        _IDX[formas] = np.concatenate(o).astype(np.int32).ravel()
-    return _IDX[formas]
+def indices(formas, fechadas=None):
+    """triângulos de uma lista de grades (n, m): só depende das formas, então fica guardado; com fechadas, as partes fechadas vêm primeiro"""
+    k = (formas, fechadas)
+    if k not in _IDX:
+        o, q, a = [], [], 0
+        for i, (n, m) in enumerate(formas):
+            f = G._faces(n, m) + a; (o if fechadas is None or fechadas[i] else q).append(np.concatenate([f[:, [0, 1, 2]], f[:, [0, 2, 3]]])); a += n * m
+        v = np.concatenate(o + q).astype(np.int32).ravel(); _IDX[k] = v if fechadas is None else (v, sum(3 * len(x) for x in o), sum(3 * len(x) for x in q))
+    return _IDX[k]
+
+
+def ralo(P, C, ppu, erro=0.28):
+    """de quantas em quantas linhas e colunas a grade pode pular: mede de verdade quanto o contorno e a cor mudariam (em pontos da tela)"""
+    def cabe(A_, q, k, eixo):
+        """tirando as linhas que não são múltiplas de k: distância de cada ponto tirado até a reta que passa a ligar os vizinhos"""
+        A_, q = (A_, q) if eixo == 0 else (A_.swapaxes(0, 1), q.swapaxes(0, 1)); n = A_.shape[0]; fica = np.unique(np.r_[np.arange(0, n, k), n - 1]) if eixo == 0 else np.arange(0, n + 1, k); i = np.setdiff1d(np.arange(n), fica % n); j = np.searchsorted(fica, i); a, b = fica[j - 1] % n, fica[j] % n; u = A_[b] - A_[a]; v = A_[i] - A_[a]; t = np.clip((v * u).sum(-1) / np.maximum((u * u).sum(-1), 1e-12), 0, 1); d = v - u * t[..., None]; w = ((i - fica[j - 1]) / (fica[j] - fica[j - 1])).reshape((-1,) + (1,) * (q.ndim - 1))
+        return (d * d).sum(-1).max() * ppu * ppu < erro * erro and np.abs(q[i] - q[a] * (1 - w) - q[b] * w).max() < 0.03
+    n, m = P.shape[:2]; r = []
+    for eixo, t in ((0, n), (1, m)):
+        k = 1
+        for x in (4, 3, 2):
+            if (t % x == 0 if eixo else t > 4) and t // x >= 5 and cabe(P, C, x, eixo):
+                k = x; break
+        r.append(np.unique(np.r_[np.arange(0, t, k), t - 1]) if eixo == 0 else np.arange(0, t, k))
+    return r
 
 
 class Ator(G.Boneco):
     """um boneco que não passa pelo Blender: guarda os pontos prontos para o OpenGL"""
     def __init__(s, nome, L=(-0.62, -0.42, 0.66), luz=(1.0, 1.0, 1.0)):
-        s.nome, s.fino, s.lagrimas, s.alfa = nome, 1.0, None, 1.0; s.o = s.h = s.top = s.mat = None; s.L, s.luz = uni(L), np.asarray(luz, float); s.reflete = True; s.alfas = {}; s.zera()
+        s.nome, s.fino, s.lagrimas, s.alfa = nome, 1.0, None, 1.0; s.o = s.h = s.top = s.mat = None; s.L, s.luz = uni(L), np.asarray(luz, float); s.reflete = True; s.alfas = {}; s.ppu = None; s.zera()
 
     def zera(s):
         s.p, s.k, s.al = [], [], []; s.alfa = s.alfas.get("corpo", 1.0)
@@ -79,10 +96,17 @@ class Ator(G.Boneco):
         P = G.Boneco.poe(s, *a, **k); s.al.append(s.alfa); return P
 
     def fecha(s, M=np.eye(3), o=(0, 0, 0), k=1.0):
-        M = np.asarray(M, float); o = np.asarray(o, float); F = tuple(p[0].shape[:2] for p in s.p); FH = tuple(p[0].shape[:2] for p in s.p if p[3]); n = sum(a * b for a, b in F); nh = sum(a * b for a, b in FH)
+        """ppu (pontos de tela por raio de cabeça), quando dado, tira os pontos que não fazem diferença no tamanho em que ele aparece"""
+        M = np.asarray(M, float); o = np.asarray(o, float); s.fechadas = tuple(bool(p[3]) and float(np.ptp(p[0][0], 0).max()) < 1e-5 and float(np.ptp(p[0][-1], 0).max()) < 1e-5 for p in s.p); fino = {}
+        if s.ppu:
+            for i, (P, c, am, w) in enumerate(s.p):
+                a, b = ralo(P, c[..., :3], s.ppu)
+                if len(a) < P.shape[0] or len(b) < P.shape[1]:
+                    N = G.normais(P); e = lambda x: x[a][:, b] if np.ndim(x) >= 2 and x.shape[:2] == P.shape[:2] else x[a] if np.ndim(x) >= 2 and x.shape[0] == P.shape[0] else x[:, b] if np.ndim(x) >= 2 and x.shape[1] == P.shape[1] else x; fino[i] = N[a][:, b]; s.p[i] = (P[a][:, b], e(c), e(np.asarray(am)), w)
+        F = tuple(p[0].shape[:2] for p in s.p); FH = tuple(p[0].shape[:2] for p in s.p if p[3]); n = sum(a * b for a, b in F); nh = sum(a * b for a, b in FH)
         V, H = np.empty((n, 12), np.float32), np.empty((nh, 4), np.float32); a = b = 0; fan = min(s.al) < 0.999 if s.al else False
-        for (P, c, am, w), al in zip(s.p, s.al):
-            q = P.shape[0] * P.shape[1]; N = G.normais(P) if G.normais is not None else None; v = V[a:a + q]; v[:, :3] = P.reshape(-1, 3); v[:, 3:6] = N.reshape(-1, 3); v[:, 6:10] = c.reshape(-1, 4); v[:, 10] = np.asarray(am).ravel(); v[:, 11] = al; a += q
+        for i, ((P, c, am, w), al) in enumerate(zip(s.p, s.al)):
+            q = P.shape[0] * P.shape[1]; N = fino[i] if i in fino else G.normais(P); v = V[a:a + q]; v[:, :3] = P.reshape(-1, 3); v[:, 3:6] = N.reshape(-1, 3); v[:, 6:10] = c.reshape(-1, 4); v[:, 10] = np.asarray(am).ravel(); v[:, 11] = al; a += q
             if w:
                 H[b:b + q, :3] = (P + N * w * s.fino).reshape(-1, 3); H[b:b + q, 3] = al; b += q
         V[:, :3] = V[:, :3] @ M.T * k + o; V[:, 3:6] = V[:, 3:6] @ M.T; H[:, :3] = H[:, :3] @ M.T * k + o; s.V, s.H, s.F, s.FH, s.fan = V, H, F, FH, fan; s.zera(); return s
@@ -91,7 +115,7 @@ class Ator(G.Boneco):
 # ---------------------------------------------------------------- desenho
 class Palco:
     def __init__(s, res=1920, ss=2):
-        s.W, s.H, s.ss = res, res * 9 // 16, ss; c = s.ctx = moderngl.create_context(standalone=True, backend="egl"); W2, H2 = ss * s.W, ss * s.H; P = lambda fs: c.program(vertex_shader=VS, fragment_shader=fs)
+        s.W, s.H, s.ss, s.poupa = res, res * 9 // 16, ss, True; c = s.ctx = moderngl.create_context(standalone=True, backend="egl"); W2, H2 = ss * s.W, ss * s.H; P = lambda fs: c.program(vertex_shader=VS, fragment_shader=fs)
         s.p = dict(luz=P(FS_LUZ), simples=P(FS_SIMPLES), boneco=P(FS_BONECO), tinta=P(FS_TINTA), sombra=P(FS_SOMBRA), figura=P(FS_FIGURA)); s.fim = c.program(vertex_shader=VS_FIM, fragment_shader=FS_FIM); s.pceu = c.program(vertex_shader=VS_FIM, fragment_shader=FS_CEU); s.vfim, s.vceu = c.vertex_array(s.fim, []), c.vertex_array(s.pceu, [])
         s.mc = c.texture((W2, H2), 4, samples=4, dtype="f2"); s.ms = c.framebuffer([s.mc], c.depth_texture((W2, H2), samples=4)); s.rw, s.rh = s.W, s.H; s.rc = c.texture((s.rw, s.rh), 4, samples=4, dtype="f2"); s.rms = c.framebuffer([s.rc], c.depth_texture((s.rw, s.rh), samples=4))          # o reflexo do chão não precisa de tantos pontos
         s.tref = c.texture((s.rw, s.rh), 4, dtype="f2"); s.tref.filter = moderngl.LINEAR, moderngl.LINEAR; s.tref.repeat_x = s.tref.repeat_y = False; s.fref = c.framebuffer([s.tref]); s.saida = c.framebuffer([c.texture((s.W, s.H), 3)])
@@ -116,7 +140,7 @@ class Palco:
         for k in list(s.cen):                                    # um cenário por vez na memória
             q = s.cen.pop(k); q["vbo"].release(); q["tex"].release(); [v["vbo"].release() for v in q["soltas"].values()]
         z = np.load(os.path.join(CEN, nome + ".npz"), allow_pickle=True); lm = z["luz"]; t = s.ctx.texture((lm.shape[1], lm.shape[0]), 3, np.ascontiguousarray(lm, np.float16).tobytes(), dtype="f2", alignment=1); t.filter = moderngl.LINEAR, moderngl.LINEAR
-        fm = (("pos", "3f"), ("nor", "3f"), ("uv", "2f"), ("cor", "4f"), ("ext", "4f")); T = z["malha"]; b = s.ctx.buffer(T.astype(np.float32).tobytes()); q = dict(nome=nome, tex=t, vbo=b, vao=s.vao("luz", b, fm), bl=z["blocos"], bc=z["caixas"].astype(float), soltas={}, info=z["info"].item())
+        fm = (("pos", "3f"), ("nor", "3f"), ("uv", "2f"), ("cor", "4f"), ("ext", "4f")); T = z["malha"]; b = s.ctx.buffer(T.astype(np.float32).tobytes()); q = dict(nome=nome, tex=t, vbo=b, vao=s.vao("luz", b, fm), bl=z["blocos"], bc=z["caixas"].astype(float), cu=z["fechados"] if "fechados" in z else np.zeros(len(z["blocos"]), bool), soltas={}, info=z["info"].item())
         for k in z["soltas"].item() if "soltas" in z else {}:
             m = z["soltas"].item()[k]; b = s.ctx.buffer(m["malha"].astype(np.float32).tobytes()); q["soltas"][k] = dict(vbo=b, vao=s.vao("simples", b, fm), eixo=np.asarray(m["eixo"], float), ang=float(m.get("ang", 0) or 0))
         s.cen[nome] = q; return q
@@ -139,11 +163,11 @@ class Palco:
             k = (a.nome, tipo); q = s.buf.get(k)
             if not len(V):
                 s.buf[k] = None; continue
-            if q is None or q[3] != F:
+            if q is None or q[3] != (F, a.fechadas):
                 if q:
                     [x.release() for x in q[:3]]
-                vb, ib = s.ctx.buffer(V.tobytes(), dynamic=True), s.ctx.buffer(indices(F).tobytes()); p = s.p[tipo]
-                va = s.ctx.vertex_array(p, [(vb, "3f 3f 4f 2f", "pos", "nor", "cor", "ext")], ib) if tipo == "boneco" else s.ctx.vertex_array(p, [(vb, "3f 12x" if False else "3f 1f", "pos", "ext")], ib); s.buf[k] = [vb, ib, va, F]
+                I, n1, n2 = indices(F, a.fechadas if tipo == "boneco" else None) if tipo == "boneco" else (indices(F), 0, 0); vb, ib = s.ctx.buffer(V.tobytes(), dynamic=True), s.ctx.buffer(I.tobytes()); p = s.p[tipo]
+                va = s.ctx.vertex_array(p, [(vb, "3f 3f 4f 2f", "pos", "nor", "cor", "ext")], ib) if tipo == "boneco" else s.ctx.vertex_array(p, [(vb, "3f 12x" if False else "3f 1f", "pos", "ext")], ib); s.buf[k] = [vb, ib, va, (F, a.fechadas), n1, n2]
             else:
                 q[0].write(V.tobytes())
 
@@ -159,7 +183,13 @@ class Palco:
         def boneco(a, modo=0):
             q, h = s.buf.get((a.nome, "boneco")), s.buf.get((a.nome, "tinta"))
             if q:
-                pb["L"].value, pb["brilho"].value = tuple(map(float, a.L)), tuple(map(float, a.luz)); q[2].render()
+                pb["L"].value, pb["brilho"].value = tuple(map(float, a.L)), tuple(map(float, a.luz))
+                if s.poupa and q[4]:
+                    c.enable(moderngl.CULL_FACE); c.cull_face = "back"; q[2].render(vertices=q[4]); c.disable(moderngl.CULL_FACE)
+                    if q[5]:
+                        q[2].render(vertices=q[5], first=q[4])
+                else:
+                    q[2].render()
             if h:
                 c.enable(moderngl.CULL_FACE); c.cull_face = "front"; h[2].render(); c.disable(moderngl.CULL_FACE)
         for a in atores:
@@ -177,8 +207,13 @@ class Palco:
         if corte is not None:
             fora |= (h @ np.asarray(corte) < 0).all(1)
         ve = np.flatnonzero(~fora); d = np.linalg.norm(np.clip(olho, bc[ve, 0], bc[ve, 1]) - olho, axis=1)
-        for i in ve[np.argsort(d)]:                               # de perto para longe: o que fica escondido não custa nada
-            a, n = Q["bl"][i]; Q["vao"].render(first=int(a), vertices=int(n))
+        cu = Q["cu"][ve] & s.poupa; ordem = np.argsort(d)            # de perto para longe: o que fica escondido custa menos
+        for fechado in (True, False):                            # peça fechada: o avesso nem é desenhado
+            if fechado:
+                c.enable(moderngl.CULL_FACE); c.cull_face = "back"
+            for i in ordem[cu[ordem] == fechado]:
+                a, n = Q["bl"][ve[i]]; Q["vao"].render(first=int(a), vertices=int(n))
+            c.disable(moderngl.CULL_FACE)
         c.disable_direct(0x3000); c.depth_func = "<="; p = s.pceu; p["inv"].write(np.linalg.inv(VP).T.astype("f4").tobytes()); ce = s.ceu
         for k, v in zip(("alto", "baixo", "chao"), ce[:3]):
             p[k].value = tuple(map(float, v))

@@ -18,20 +18,21 @@ CREME, MAD, MAD2, MAD3 = "#FBF3E4", "#E0A35C", "#B9713C", "#8A5632"
 VERM, AMAR, TURQ, ROXO, LAR, VERDE, AZUL, ROSA = "#E8604F", "#FFC94A", "#3FB8AC", "#7E63C4", "#F08A3C", "#6DB56F", "#3E8FD0", "#F58FA8"
 CORES = (VERM, AMAR, TURQ, ROXO, LAR, VERDE, AZUL, ROSA)
 SOLTAS = {}
+LEVE = [False]                                                          # cenários grandes (rua, escola, praça): menos pontos nas peças pequenas
 rad = math.radians
 
 
 # ---------------------------------------------------------------- formas
 def cx(c, t, cor, b=0.02, s=None, nome="p", **k):
-    b = min(b, min(t) / 2.02); return box(nome, c, t, cor, b, segs=s or (3 if max(t) > 0.45 else 2), **k)
+    b = min(b, min(t) / 2.02); return box(nome, c, t, cor, b, segs=s or ((2 if max(t) > 0.45 and sorted(t)[1] > 0.30 else 1) if LEVE[0] else (3 if max(t) > 0.45 else 2)), **k)
 
 
 def cl(c, r, h, cor, b=0.01, v=None, eixo="Z", r2=None, nome="p", **k):
-    return cyl(nome, c, r, h, cor, min(b, r / 2.1, h / 2.1), v or (40 if r > 0.25 else 24 if r > 0.05 else 12), eixo, r2, segs=2, **k)
+    v = v or (40 if r > 0.25 else 24 if r > 0.05 else 12); return cyl(nome, c, r, h, cor, min(b, r / 2.1, h / 2.1), max(8, round(v * (0.8 if LEVE[0] and v > 10 else 1))), eixo, r2, segs=1 if LEVE[0] else 2, **k)
 
 
 def bl(c, r, cor, esc=(1, 1, 1), n=None, nome="p", **k):
-    n = n or (32 if r > 0.4 else 22 if r > 0.1 else 14); me = bpy.data.meshes.new(nome); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=n, v_segments=max(8, n * 3 // 5), radius=r); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(nome, me); o.location = c; o.scale = esc; return B._finish(o, cor, 0, **k)
+    n = n or (32 if r > 0.4 else 22 if r > 0.1 else 14); n = max(10, round(n * 0.82)) if LEVE[0] else n; me = bpy.data.meshes.new(nome); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=n, v_segments=max(8, n * 3 // 5), radius=r); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new(nome, me); o.location = c; o.scale = esc; return B._finish(o, cor, 0, **k)
 
 
 def prisma(pts, y0, y1, cor, nome="p", b=0.0, **k):

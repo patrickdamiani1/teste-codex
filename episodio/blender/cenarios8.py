@@ -35,7 +35,7 @@ def luz_sala(x0, x1, y0, y1, z1, forca=1.0, cor="#FFEBD0", nx=1, ny=1):
 
 
 def forma_info(x0, x1, y0, y1, z1, ceu=CEU_DIA, cera=(1.35, 0.64, 0.02), m=0.13, **k):
-    return dict(ceu=ceu, cera=cera, sala=((x0, y0, -9.0), (x1, y1, z1)), corta=(x0 - m, x1 + m, y0 - m, y1 + m, z1 + 0.05), perto=0.03, longe=140.0, bloco=0.8, **k)
+    return dict(ceu=ceu, cera=cera, sala=((x0, y0, -9.0), (x1, y1, z1)), corta=(x0 - m, x1 + m, y0 - m, y1 + m, z1 + 0.05), perto=0.03, longe=140.0, bloco=1.3, **k)
 
 
 # ---------------------------------------------------------------- refeitório da escola
@@ -250,8 +250,8 @@ def cozinha():
         a = i * 2.399; bl((-26, -16 + 32 * ((i * 0.618) % 1), 2 + 13 * ((i * 0.381) % 1)), 0.05 + 0.03 * (i % 3), "#FFF6D8", n=8, nome="fora_estrela", emit=1.0); bl((-14 + 28 * ((i * 0.77) % 1), 26, 3 + 12 * ((i * 0.53) % 1)), 0.05 + 0.03 * (i % 3), "#FFF6D8", n=8, nome="fora_estrela", emit=1.0)
     for y, c in ((-6.5, "#3B3578"), (-1.0, "#453C86"), (4.6, "#37316F")):
         cx((-11, y, 1.6), (0.2, 4.2, 3.2), c, 0, nome="fora_casa", emit=1.0); prisma([(-2.5, 3.2), (2.5, 3.2), (0, 5.0)], -0.1, 0.1, "#2B2660", "fora_casa", emit=1.0).matrix_basis = Matrix.Translation((-11, y, 0)) @ Matrix.Rotation(rad(90), 4, "Z"); [cx((-10.85, y + s * 1.0, 1.7), (0.05, 0.7, 0.8), "#FFD27A", 0, nome="fora_jan", emit=1.0) for s in (-1, 1)]
-    B.set_world("#7C86D8", 0.20); area((0.55, -0.55, 1.78), (0, 0, 0), 0.40, 46, "#FFD09A").data.spread = rad(165); point((0.55, -0.55, 1.62), 34, "#FFCB90", 0.16); area((0, 0, 2.55), (0, 0, 0), 2.6, 38, "#FFDDB4"); point((1.80, y0 + 0.24, 1.15), 5, "#FFC878", 0.06); area((x0 + 0.3, -0.4, 1.6), (0, -84, 0), 1.2, 9, "#8FA2FF"); area((x1 + 0.5, -1.25, 2.4), (0, 0, 0), 0.8, 14, "#FFC98A")
-    i = forma_info(x0, x1, y0, y1, z1, CEU_NOITE, sol=(-0.2, -0.3, 0.9)); i["corta"] = (x0 - 0.15, x1 + 1.1, y0 - 0.13, y1 + 0.15, z1 + 0.05); return i
+    B.set_world("#7C86D8", 0.20); area((0.55, -0.55, 1.78), (0, 0, 0), 0.40, 22, "#FFD09A").data.spread = rad(165); point((0.55, -0.55, 1.62), 26, "#FFCB90", 0.16); area((0, 0, 2.55), (0, 0, 0), 2.6, 58, "#FFDDB4"); point((1.80, y0 + 0.24, 1.15), 5, "#FFC878", 0.06); area((x0 + 0.3, -0.4, 1.6), (0, -84, 0), 1.2, 9, "#8FA2FF"); area((x1 + 0.5, -1.25, 2.4), (0, 0, 0), 0.8, 14, "#FFC98A")
+    i = forma_info(x0, x1, y0, y1, z1, CEU_NOITE, sol=(-0.2, -0.3, 0.9), teto=1.02); i["corta"] = (x0 - 0.15, x1 + 1.1, y0 - 0.13, y1 + 0.15, z1 + 0.05); return i
 
 
 # ---------------------------------------------------------------- casa da avó por dentro
@@ -306,8 +306,8 @@ def casa_avo():
     cx((-0.2, y0 + 0.21, 0.42), (2.4, 0.38, 0.80), MAD, 0.025); cx((-0.2, y0 + 0.21, 0.84), (2.5, 0.44, 0.045), MAD2, 0.012); [(cx((-0.98 + 0.78 * i, y0 + 0.415, 0.42), (0.72, 0.03, 0.66), "#D9925A", 0.02), bl((-0.98 + 0.78 * i + 0.28, y0 + 0.445, 0.50), 0.024, AMAR)) for i in range(3)]; planta(-1.15, y0 + 0.22, 0.86, 0.6, VERM, 2, 5); livros(-0.6, y0 + 0.22, 0.865, 9, 6, 0.16); cl((0.35, y0 + 0.22, 0.93), 0.09, 0.14, TURQ, 0.02, r2=0.06); planta(0.80, y0 + 0.22, 0.86, 0.5, AMAR, seed=8); planta(2.75, y0 + 0.40, k=1.25, vaso=TURQ, seed=6); luminaria(0.35, -0.55, 2.02, z1, 0.28, "#FFF6E4", 0.9)
     for i in range(24):
         bl((-14 + 28 * ((i * 0.77) % 1), 26, 3 + 12 * ((i * 0.53) % 1)), 0.05 + 0.03 * (i % 3), "#FFF6D8", n=8, nome="fora_estrela", emit=1.0)
-    B.set_world("#8C86D8", 0.20); area((0.35, -0.55, 1.84), (0, 0, 0), 0.40, 44, "#FFCF96").data.spread = rad(165); point((0.35, -0.55, 1.66), 36, "#FFCB90", 0.16); area((0, 0, 2.5), (0, 0, 0), 3.0, 62, "#FFDDB0"); point((x0 + 0.36, 0.98, 0.95), 16, "#FFC070", 0.08); area((x1 - 0.75, 1.40, 0.45), (0, 90, 0), 0.35, 5, "#FFA050"); area((-0.45, y1 - 0.25, 1.6), (-84, 0, 0), 0.9, 6, "#8FA2FF")
-    i = forma_info(x0, x1, y0, y1, z1, CEU_NOITE, sol=(-0.2, -0.3, 0.9)); i["corta"] = (x0 - 0.13, x1 + 0.13, y0 - 0.13, y1 + 0.16, z1 + 0.05); return i
+    B.set_world("#8C86D8", 0.20); area((0.35, -0.55, 1.84), (0, 0, 0), 0.40, 20, "#FFCF96").data.spread = rad(165); point((0.35, -0.55, 1.66), 27, "#FFCB90", 0.16); area((0, 0, 2.5), (0, 0, 0), 3.0, 84, "#FFDDB0"); point((x0 + 0.36, 0.98, 0.95), 16, "#FFC070", 0.08); area((x1 - 0.75, 1.40, 0.45), (0, 90, 0), 0.35, 5, "#FFA050"); area((-0.45, y1 - 0.25, 1.6), (-84, 0, 0), 0.9, 6, "#8FA2FF")
+    i = forma_info(x0, x1, y0, y1, z1, CEU_NOITE, sol=(-0.2, -0.3, 0.9), teto=1.02); i["corta"] = (x0 - 0.13, x1 + 0.13, y0 - 0.13, y1 + 0.16, z1 + 0.05); return i
 
 
 # ---------------------------------------------------------------- quarto dele à noite (o mesmo quarto da abertura)
@@ -352,13 +352,13 @@ def estudio():
         cl((0, 0.35, z), r_, 0.008, c, 0, 96)
     g = random.Random(6)
     for i in range(70):                                              # confetes e bolinhas grudados no fundo
-        x, z = g.uniform(-9.5, 9.5), g.uniform(0.9, 6.4); y = 5.36 if z > 2.2 else 3.2 + 2.2 * math.sin(math.acos(1 - z / 2.2)) - 0.03; k = g.choice((0.07, 0.10, 0.14, 0.20)); c = (AMAR, ROSA, "#6FE0D2", "#FFFFFF", "#FF9E7A")[i % 5]
-        (bl((x, y, z), k, c, (1, 0.35, 1)) if i % 3 else gira(cx((x, y - 0.03, z), (k * 2.6, 0.05, k * 1.1), c, 0.03), 0, g.uniform(-60, 60)))
+        x, z = g.uniform(-9.5, 9.5), g.uniform(0.9, 6.4); k = g.choice((0.07, 0.10, 0.14, 0.20)); y = (5.40 if z > 2.2 else 3.2 + 2.2 * math.sin(math.acos(1 - z / 2.2))) - 0.55 - k; c = (AMAR, ROSA, "#6FE0D2", "#FFFFFF", "#FF9E7A")[i % 5]
+        (bl((x, y, z), k, c) if i % 3 else gira(cx((x, y - 0.03, z), (k * 2.6, 0.05, k * 1.1), c, 0.03), 0, g.uniform(-60, 60)))
     for i in range(26):
         a, d = g.uniform(0, 6.28), g.uniform(2.2, 4.2); x, y = d * math.cos(a) * 1.5, d * math.sin(a) * 0.7; c = (AMAR, ROSA, "#6FE0D2", "#FFFFFF", "#FF9E7A")[i % 5]
         if y < 2.9:
             gira(cx((x, y, 0.02), (0.16, 0.08, 0.02), c, 0.01), 0, 0, g.uniform(0, 180))
-    B.set_world("#D8CCFF", 0.62); area((-3.2, -3.4, 5.2), (38, -28, 0), 3.0, 620, "#FFF1DC"); area((3.6, -2.6, 4.8), (30, 34, 0), 3.0, 260, "#FFD9F2"); area((0, 3.0, 6.5), (0, 0, 0), 4.0, 160, "#FFFFFF")
+    B.set_world("#D8CCFF", 0.46); area((-3.2, -3.4, 5.2), (38, -28, 0), 3.0, 400, "#FFF1DC"); area((3.6, -2.6, 4.8), (30, 34, 0), 3.0, 170, "#FFD9F2"); area((0, 2.2, 6.5), (0, 0, 0), 4.0, 90, "#FFFFFF")
     return dict(ceu=("#7A5BE0", "#7A5BE0", "#7A5BE0", 1.0), cera=(1.35, 0.60, 0.02), sala=((-11, -9, -9), (11, 5.4, 7)), corta=None, perto=0.03, longe=60.0, bloco=2.0, sol=(-0.5, -0.6, 0.62))
 
 

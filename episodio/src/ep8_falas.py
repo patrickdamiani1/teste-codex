@@ -52,7 +52,7 @@ FALAS = [
     # bonequinho do like
     ("antes", "narr", "E, antes que você também esqueça...", "canal"),
     ("like1", "narr", "Gostou? Então deixe o like, se inscreve no canal e comenta aqui embaixo.", R("r6", 15.4, 19.75)),
-    ("danca", "narr", "Na pracinha, você dança no meio de todo mundo!", "alegria"),
+    ("danca", "narr", "Lá no parquinho, você dança no meio de todo mundo!", "alegria"),
     ("vergonha", "narr", "Passa vergonha? Passa! Mas quem é que vai lembrar?", "engracado"),
     ("rei", "narr", "Você é o rei do mundo!", "alegria"),
     ("problema", "narr", "Só que tem um problema.", R("r5", 21.0, 22.15)),
@@ -146,7 +146,7 @@ FALAS = [
     ("maesoueu", "voce", "Mãe... sou eu.", "triste"),
     ("desculpa", "mae", "Desculpa, meu anjo... eu não lembro de você.", "triste"),
     ("semtoque", "narr", "Com ela, não tem toque secreto. Nem assobio.", "triste"),
-    ("aindaestou", "voce", "Tudo bem. Eu ainda estou aqui. Vou lembrar por nós dois.", R("r4", 26.4, 27.275, "r4", 27.75, 31.7)),
+    ("aindaestou", "voce", "Tudo bem. Eu ainda estou aqui. Vou lembrar por nós dois.", R("r4", 27.05, 27.53, "r4", 28.05, 31.7)),
     ("cinco", "narr", "Cinco segundos! Quatro! Três!", R("r3", 7.7, 10.45)),
     ("abraca", "narr", "Então, você abraça ela. Bem forte.", "carinho"),
     ("parou", "narr", "O relógio parou. O vento parou.", R("r2", 23.2, 25.75)),
