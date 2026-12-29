@@ -20,14 +20,16 @@ float ruido(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f)
   return mix(mix(mix(sorte(i), sorte(i + e.yxx), f.x), mix(sorte(i + e.xyx), sorte(i + e.yyx), f.x), f.y), mix(mix(sorte(i + e.xxy), sorte(i + e.yxy), f.x), mix(sorte(i + e.xyy), sorte(i + e.yyy), f.x), f.y), f.z); }
 float pano(vec3 p) { vec3 q = p * vec3(4.3, 4.3, 3.4); q += .9 * vec3(ruido(p * 3.1), ruido(p * 3.1 + 7.), ruido(p * 3.1 + 13.)); float a = 1. - abs(2. * ruido(q) - 1.), b = 1. - abs(2. * ruido(q * 1.9 + 5.) - 1.); return a * a * .82 + b * b * .18; }
 void main() { vec3 n = normalize(N), v = normalize(olho - P); if (!gl_FrontFacing) n = -n; vec3 b = C.rgb; float claro = smoothstep(.45, .72, min(b.r, min(b.g, b.b))), nv = dot(n, v);
-  if (C.a < .3) { S = vec4(b, 1); return; }
+  if (C.a < .3) { S = fantasma ? vec4(mix(b, vec3(.02, .16, .62), smoothstep(0., .6, 1. - X.y)), mix(X.y, 1., .72)) : vec4(b, 1); return; }
   float pele = max(claro, step(C.a, .8)); vec3 m = n;
   if (pele < .5) { float d = .004, h = pano(P); vec3 g = vec3(pano(P + vec3(d, 0, 0)) - h, pano(P + vec3(0, d, 0)) - h, pano(P + vec3(0, 0, d)) - h) / d; g -= dot(g, n) * n; m = normalize(n - g * .055 * kM.x); }
   float nl = dot(m, L); vec3 s1 = mix(pow(b, vec3(1.38)) * .74, b * vec3(.60, .58, .90), claro), s2 = mix(pow(b, vec3(1.75)) * .46, b * vec3(.36, .34, .70), claro), hi = mix(b * 1.08 + vec3(.16, .15, .10) * (1. - .5 * claro), vec3(1), claro);
   float esc = 1. - smoothstep(.10, .45, max(b.r, max(b.g, b.b))); s1 = mix(s1, b * .74, esc); s2 = mix(s2, b * .46, esc); hi += vec3(.09, .10, .26) * esc; b *= 1. + .35 * esc;
   vec3 c = mix(s2, s1, smoothstep(-.52, -.40, nl)); c = mix(c, b * .93, smoothstep(.00, .10, nl)); c = mix(c, b * 1.03, smoothstep(.10, .60, nl)); c = mix(c, hi, smoothstep(.76, .86, nl) * mix(.75, .5, pele));
   c = mix(c * vec3(.42, .36, .60), c, clamp(X.x, 0., 1.)); float f = 1. - nv, lu = dot(n, L); c += vec3(1., .90, .62) * smoothstep(.58, .70, f) * smoothstep(.10, .45, lu) * mix(.42, .12, claro); c += vec3(.20, .45, 1.) * smoothstep(.60, .74, f) * smoothstep(-.05, -.45, lu) * .30;
-  if (fantasma) S = vec4(c * brilho, X.y); else S = vec4(c * brilho + (kE + kA) * 1e-9, 1); }"""
+  if (fantasma) S = vec4(mix(c * brilho, vec3(.42, .78, 1.), (1. - X.y) * .45), X.y); else S = vec4(c * brilho + (kE + kA) * 1e-9, 1); }"""
+PL.FS_TINTA = PL.CAB + """uniform vec3 tinta; uniform bool fantasma;
+void main() { S = fantasma ? vec4(mix(tinta, vec3(.02, .16, .62), smoothstep(0., .6, 1. - X.x)), mix(X.x, 1., .72)) : vec4(tinta, 1); }"""   # contorno azul na parte transparente, como no episódio, só que mais forte para aparecer na capa pequena
 PASSE = """float m = QUAL.x; vec3 c = m < .5 ? cor_ : m < 1.5 ? n * .5 + .5 : m < 2.5 ? luz_ * .5 : vec3(clamp(log(1. + distance(P, olho)) / 5.2, 0., 1.)); """
 PL.FS_LUZ = PL.CAB + """uniform sampler2D luz, reflexo; uniform vec3 cera, sala0, sala1, forca; uniform bool tem;
 void main() { vec3 n = normalize(N); if (dot(n, olho - P) < 0.) n = -n; vec3 luz_ = texture(luz, T).rgb, cor_ = C.rgb + X.rgb; """ + PASSE.replace("QUAL", "forca") + """if (tem) c += (texture(reflexo, vec2(0)).rgb + cera + sala0 + sala1) * 1e-9; S = vec4(c, 1); }"""
@@ -37,7 +39,7 @@ void main() { vec3 n = normalize(N); if (dot(n, olho - P) < 0.) n = -n; vec3 cor
 ROSTO = G.rosto; CARA = [None]
 G.rosto = lambda B, K, *a, **k: (CARA[0] or ROSTO)(B, K, *a, **k)
 MAO, SAPATO, GRANDE = G.mao, G.sapato, dict(mao=1.20, pe=1.12)      # mãos e pés um pouco maiores, como em desenho animado
-G.mao = lambda B, pulso, d, up, k=1.0, *a, **kw: MAO(B, pulso, d, up, k * GRANDE["mao"], *a, **kw)
+G.mao = lambda B, pulso, d, up, k=1.0, *a, **kw: MAO(B, pulso + uni(d) * (0.13 if getattr(B, "lugar", "") in GRANDE else 0), d, up, k * GRANDE.get(getattr(B, "lugar", ""), GRANDE["mao"]), *a, **kw)
 BRACO, PERNA = G.braco, G.perna
 
 
@@ -100,9 +102,10 @@ def olhar(cam):
     f = uni((A(*cam[1]) - A(*cam[0])) * A(1, 1, 0)); r = uni(np.cross(f, (0, 0, 1))); return f, r, math.degrees(math.atan2(-f[0], f[1]))
 
 
-def camada(F, cam, monta, L=(-0.55, -0.50, 0.67), luz=(1.0, 1.0, 1.0), fino=1.6, dentro=2.6, sombra=False):
+def camada(F, cam, monta, L=(-0.55, -0.50, 0.67), luz=(1.0, 1.0, 1.0), fino=1.6, dentro=2.6, sombra=False, vidro=None):
     """desenha o que monta(s, z) puser em cena (z = altura do chão) e devolve (altura, largura, 4) em 0..1 com a transparência certinha nas bordas
-    fino = contorno de fora; dentro = grossura (em pontos de uma tela de 1280) dos riscos entre uma peça e outra; sombra=True devolve também a sombra no chão"""
+    fino = contorno de fora; dentro = grossura (em pontos de uma tela de 1280) dos riscos entre uma peça e outra; sombra=True devolve também a sombra no chão
+    vidro = função(lugar, pontos) -> quanto cada ponto aparece (1 = inteiro, 0 = invisível): deixa uma parte transparente e azulada, igual no episódio"""
     s = D.Quadro(F, dict(id="capa", cen="estudio", q0=16290, q1=16350), 16310); s.L, s.luz = tuple(L), luz; z = A(0, 0, ALTO); s.cam(A(*cam[0]) + z, A(*cam[1]) + z, cam[2], cam[3] if len(cam) > 3 else 0.0, k=0); at = s.ator
     def ator(*a, **k):
         r = at(*a, **k); r.fino, r.ppu = fino, None; r.marca, r.lugar = [], "corpo"; po, pa = r.poe, r.parte
@@ -113,14 +116,25 @@ def camada(F, cam, monta, L=(-0.55, -0.50, 0.67), luz=(1.0, 1.0, 1.0), fino=1.6,
         r.poe, r.parte = poe, parte; return r
     s.ator = ator; monta(s, z); F.P.p["tinta"]["tinta"].value = tuple(map(float, lin(PRETO))); velha = lin(TINTA)
     for a in s.at:
-        q = np.abs(a.V[:, 6:9] - velha).max(1) < 2e-3; a.V[q, 6:9] = lin(PRETO)
+        i = 0
+        for n, m in a.F:                                         # só peça inteira da cor da tinta vira preta (o degradê do olho passa por essa cor e ficaria com pontinhos)
+            v = a.V[i:i + n * m]; i += n * m; q = np.abs(v[:, 6:9] - velha).max(1) < 2e-3
+            if q.mean() > 0.9:
+                v[q, 6:9] = lin(PRETO)
+        if vidro and len(a.marca) == len(a.F):
+            i = j = 0; fh = iter(a.FH)
+            for (n, m), (lugar, chapado, linha) in zip(a.F, a.marca):
+                a.V[i:i + n * m, 11] = vidro(lugar, a.V[i:i + n * m, :3] - z); i += n * m
+                if linha:
+                    n, m = next(fh); a.H[j:j + n * m, 3] = vidro(lugar, a.H[j:j + n * m, :3] - z); j += n * m
+            a.fan = bool(a.V[:, 11].min() < 0.999)
     def fora():
         p, b = (_foto(F, "estudio", s.camera, s.at, c) for c in ("#000000", "#FFFFFF")); a = np.clip(1 - (b - p).mean(2), 0, 1); a = np.where(a > 0.985, 1, np.where(a < 0.012, 0, a)); return np.dstack([sr(np.clip(p / np.maximum(a, 1e-3)[..., None], 0, 1)), a]).astype(np.float32)
     im = fora()
     if dentro and all(len(a.marca) == len(a.F) for a in s.at):
-        velhos = [(a.V.copy(), a.H.copy()) for a in s.at]; g = np.random.default_rng(3); cores = {}
+        velhos = [(a.V.copy(), a.H.copy(), a.fan) for a in s.at]; g = np.random.default_rng(3); cores = {}
         for i, a in enumerate(s.at):
-            k = 0; ult = None
+            k = 0; ult = None; a.fan = False; a.V[:, 11] = 1
             for j, ((n, m), (lugar, chapado, linha)) in enumerate(zip(a.F, a.marca)):
                 v = a.V[k:k + n * m]; k += n * m
                 if chapado:
@@ -128,12 +142,12 @@ def camada(F, cam, monta, L=(-0.55, -0.50, 0.67), luz=(1.0, 1.0, 1.0), fino=1.6,
                 q = (i, lugar) if lugar.startswith("mao") else (i, j) if linha or ult is None else ult; ult = q; c = cores.setdefault(q, g.choice([0.15, 0.5, 1.0], 3) * g.uniform(0.75, 1.0, 3)); v[:, 6:9] = c; v[:, 9] = 0; v[:, 10] = 1
             a.H[:, :3] = (0, 0, -900)
         F.P.quadro("estudio", s.camera, s.at, {q: PL.matriz((0, 0, -50), k=1e-4) for q in F.P.cenario("estudio")["soltas"]}, (), (), ceu=("#000000",) * 3 + (1.0,), nevoa=((0, 0, 0, 0), (0, 1, 0, 0)), reflexo=False); d = _cru(F.P)
-        for a, (V, H) in zip(s.at, velhos):
-            a.V, a.H = V, H
+        for a, (V, H, fan) in zip(s.at, velhos):
+            a.V, a.H, a.fan = V, H, fan
         r = np.zeros(d.shape[:2], np.float32)
         for e in (0, 1):
             r = np.maximum(r, np.abs(np.roll(d, -1, e) - np.roll(d, 1, e)).max(2))
-        k = d.shape[1] / 1280; w = max(1, int(round(dentro * k)) | 1); r = np.clip(r * 3, 0, 1); r = cv2.dilate(r, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (w, w))) if w > 1 else r; r = np.clip(cv2.GaussianBlur(r, (0, 0), 0.55 * max(k, 1)) * 1.5 - 0.25, 0, 1) * (im[..., 3] > 0.5); c = sr(lin(PRETO)); im[..., :3] = im[..., :3] * (1 - r[..., None]) + c * r[..., None]
+        k = d.shape[1] / 1280; w = max(1, int(round(dentro * k)) | 1); r = np.clip(r * 3, 0, 1); r = cv2.dilate(r, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (w, w))) if w > 1 else r; r = np.clip(cv2.GaussianBlur(r, (0, 0), 0.55 * max(k, 1)) * 1.5 - 0.25, 0, 1) * (im[..., 3] > (0.12 if vidro else 0.5)); v = im[..., 3:]; w = G.passo(1 - cv2.erode(np.where(d.max(2) > 0.02, im[..., 3], 1).astype(np.float32), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (int(9 * k) | 1,) * 2)), 0, 0.6)[..., None] if vidro else 0; c = sr(lin(PRETO) * (1 - w) + A(0.02, 0.16, 0.62) * w); im[..., :3] = im[..., :3] * (1 - r[..., None]) + c * r[..., None]; im[..., 3] = np.where(v[..., 0] < 0.985, v[..., 0] + (1 - v[..., 0]) * 0.72 * r, v[..., 0])
     if not sombra:
         return im
     l = uni(A(*L))
@@ -165,31 +179,12 @@ def olhao(B, K, s, uv=(0.36, 0.04), r=(0.31, 0.25, 0.41), sai=0.05, olha=(-0.35,
         a = math.radians(a); p = A(s * math.cos(a) * r[0], -0.06, math.sin(a) * r[2]); f = uni(A(s * math.cos(a) * 0.9, -0.15, math.sin(a) + 0.25)); q = np.stack([p * 0.98, p + f * l * 0.55, p + f * l + A(0, 0, l * 0.25)]) @ K.M.T + c; B.poe(Tubo(q, [0.036, 0.028, 0.008], 10, 10, 4).P, TINTA, 0, chapado=True)
 
 
-def sobrancelha(B, K, pts, larg=0.12, h=0.02):
-    K.traco(B, pts, [larg * 0.72, larg, larg, larg * 0.72], h=h, n=24, m=14, achata=0.6)
-
-
-def bocona(B, K, z=-0.50, w=0.27, cima=0.17, baixo=0.40, torto=0.0, dentes=True, lingua=True):
-    """boca escancarada: fundo escuro, dentes de cima e língua"""
-    t = np.linspace(0, 2 * np.pi, 56, endpoint=False); x, y = np.cos(t), np.sin(t); q = np.where(y > 0, np.abs(y) ** 0.75 * cima, -np.abs(y) ** 0.92 * baixo); lar = w * np.sign(x) * np.abs(x) ** 0.82 * np.where(y > 0, 1.0, 1.0 + 0.06 * np.abs(y)); P = np.stack([lar, z + q + torto * lar], 1); K.mancha(B, P, "#5A0F33", 0.006, 7)
-    if lingua:
-        L = np.stack([lar * 0.72, np.minimum(z + q * 0.86 + torto * lar, z - baixo * 0.36 + 0.10 * np.cos(lar / w * 4.6) * baixo)], 1); K.mancha(B, L, "#FF6F86", 0.010, 5)
-    if dentes:
-        T = np.stack([lar * 0.86, np.maximum(z + q * 0.84 + torto * lar, z + cima * 0.10 + 0.0 * lar)], 1); K.mancha(B, T, "#FFFFFF", 0.012, 4)
-    K.traco(B, np.vstack([P, P[:1]])[::2], 0.070, TINTA, 0.014, 90, 12)
-
-
 def bocao(B, K, z=-0.50, w=0.33, cima=0.18, baixo=0.34, cai=0.10, aperta=0.74, treme=0.012):
     """boca de desespero: estreita em cima, larga embaixo, com os cantos caídos e o lábio de baixo tremendo"""
     v = np.linspace(0, 2 * np.pi, 72, endpoint=False); co, se = np.cos(v), np.sin(v); q = 2 / 2.9; X, Y = np.sign(co) * np.abs(co) ** q, np.sign(se) * np.abs(se) ** q; u = (Y + 1) / 2; lar = w * X * (1 - (1 - aperta) * u); alt = np.where(Y > 0, Y * cima, Y * baixo) - cai * np.abs(X) ** 2.4 * (0.35 + 0.65 * u) + treme * np.sin(X * 10) * (Y < -0.3); P = np.stack([lar, z + alt], 1); K.mancha(B, P, "#560C30", 0.006, 7)
     lx = 0.72 * co; L = np.stack([w * lx * 0.98, z - baixo * 0.66 + np.where(se > 0, 0.15 * se * (1 - 0.22 * np.exp(-(lx / 0.14) ** 2)), 0.075 * se) - cai * 0.35 * np.abs(lx) ** 2.4], 1); K.mancha(B, L, "#FF6F86", 0.018, 8)
     x2 = np.linspace(-0.80, 0.80, 26); topo = cima * (1 - np.abs(x2) ** 2.9) ** (1 / 2.9) - cai * np.abs(x2) ** 2.4 - 0.02; T = np.vstack([np.stack([w * aperta * x2, z + topo], 1), np.stack([w * aperta * x2[::-1], z + topo[::-1] - 0.095 * (1 - (np.abs(x2[::-1]) / 0.86) ** 5)], 1)]); K.mancha(B, T, "#FFFFFF", 0.022, 5)
     K.traco(B, np.vstack([P, P[:1]])[::2], 0.080, TINTA, 0.020, 110, 12)
-
-
-def gota(B, p, d, g=0.10, cor="#7CCBFF"):
-    """uma gota voando: p = lugar, d = para onde a ponta fininha aponta"""
-    p, d = np.asarray(p, float), uni(A(*d)); B.poe(Tubo([p - d * g * 0.95, p - d * g * 0.35, p + d * g * 0.35, p + d * g * 1.25, p + d * g * 2.3], [g * 0.62, g * 0.98, g * 0.86, g * 0.42, g * 0.06], 20, 22, 6).P, cor, LINHA * 0.75, 1.0); n = uni(np.cross(d, (0, 1, 0))); B.poe(bola(p - A(0, g * 0.92, 0) - n * g * 0.22 - d * g * 0.1, (g * 0.20, g * 0.08, g * 0.30), 8, 12), "#FFFFFF", 0, chapado=True)
 
 
 def cara_mae(olha=(-0.62, -1, -0.10), k=1.0, **b):
@@ -200,24 +195,20 @@ def cara_mae(olha=(-0.62, -1, -0.10), k=1.0, **b):
     return f
 
 
-def cara_ele(ri=1.0, **b):
-    """o rosto dele, com os olhos de sempre só que enormes e cheios de lágrima, gritando"""
+def cara_confusa(olha=(-0.075, -0.035), boca="torta"):
+    """cara de "ué?": uma sobrancelha lá em cima e a outra caída, um olho maior que o outro e a boca torta
+    olha = para onde os olhos vão (direita, cima); boca = "torta" (risco em onda) ou "ha" (aberta de lado)"""
     def f(B, K, *a, **kw):
-        q = {**dict(z=-0.50), **b}; e = dict(K.e); K.e.update(boca_w=1e-3, boca_x=0.40, abre=0.0, boca_c=0.0, torta=0.0, treme=0.0, olho=1.0, agua=1.0, palp=0.0, feliz=0.0, sy_e=0.0, sy_d=0.0, sa_e=25, sa_d=25)
-        ROSTO(B, K, 0.37, 0.09, 0.235 * ri, 0.315 * ri, "#6A4BE0", (0.10, 0.54, 0.135), 0.55); K.e.update(e); ox, oz = e["gx"] * 0.075, e["gy"] * 0.06
-        for s in (-1, 1):                                        # lágrima: poça embaixo do olho e um rio na bochecha
-            c = s * 0.37 + ox; an = np.linspace(math.radians(200), math.radians(340), 11); P = [(c + 0.232 * ri * math.cos(v), 0.09 + oz + 0.312 * ri * math.sin(v)) for v in an]; K.traco(B, P, [0.03, 0.10, 0.125, 0.10, 0.03], "#7CCBFF", 0.022, 26, 12, 0.4); K.traco(B, P[3:7], [0.012, 0.030, 0.012], "#FFFFFF", 0.050, 12, 8, 0.3)
-            L = [(c + s * 0.10, -0.17), (s * 0.56, -0.32), (s * 0.62, -0.50), (s * 0.58, -0.66)]; K.traco(B, L, [0.14, 0.20, 0.22, 0.17], TINTA, 0.002, 26, 12, 0.10); K.traco(B, L, [0.09, 0.135, 0.155, 0.11], "#7CCBFF", 0.012, 26, 12, 0.10); K.traco(B, [(s * 0.545, -0.32), (s * 0.590, -0.44), (s * 0.585, -0.54)], [0.012, 0.034, 0.012], "#FFFFFF", 0.024, 14, 8, 0.3)
-        bocao(B, K, **q)
+        esc, cl = lin("#1B0A48"), lin("#6A4BE0")
+        for lado, rx, rz, sob in ((-1, 0.215, 0.275, ((-0.70, 0.36), (-0.54, 0.455), (-0.34, 0.505), (-0.14, 0.52))), (1, 0.250, 0.350, ((0.10, 0.655), (0.26, 0.785), (0.46, 0.790), (0.66, 0.665)))):
+            x, z = lado * 0.37 + olha[0], 0.06 + olha[1]; cor = lambda g: esc + (cl - esc) * (passo(-(g[..., 1] - z) / rz, 0.15, 1.05) * 0.62)[..., None]
+            K.mancha(B, G.oval(x, z, rx, rz, 120), cor, 0.006, 36); K.traco(B, [(x + rx * 1.03 * math.cos(v), z + rz * 1.03 * math.sin(v)) for v in np.radians(np.linspace(154, 26, 7))], [0.05, 0.072, 0.08, 0.08, 0.08, 0.072, 0.05], TINTA, 0.012, 24)
+            for dx, dz, r in ((-0.30, 0.34, 0.084), (0.38, -0.14, 0.044), (-0.02, -0.55, 0.030)):
+                r = r * rz / 0.35; K.mancha(B, G.oval(x + rx * dx, z + rz * dz, r, r * 1.18, 20), "#FFFFFF", 0.020, 2)
+            K.traco(B, sob, [0.10, 0.145, 0.145, 0.10], TINTA, 0.012, 24, 12, 0.6)
+        ox = olha[0] * 0.8
+        if boca == "torta":
+            u = np.linspace(-1, 1, 15); K.traco(B, np.stack([ox + 0.02 + 0.27 * u, -0.505 + 0.055 * np.sin(u * 4.1 + 0.55) + 0.045 * u], 1), 0.10, TINTA, 0.014, 60, 12)
+        else:
+            v = np.linspace(0, 2 * np.pi, 56, endpoint=False); x, y = np.cos(v), np.sin(v); P = np.stack([0.185 * x, 0.115 * y * (1 + 0.30 * x)], 1) @ np.array([[math.cos(0.30), math.sin(0.30)], [-math.sin(0.30), math.cos(0.30)]]) + (ox, -0.52); K.mancha(B, P, "#560C30", 0.006, 6); L = np.stack([0.110 * x, 0.045 * y], 1) + (ox - 0.005, -0.578); K.mancha(B, L, "#FF6F86", 0.012, 4); K.traco(B, np.vstack([P, P[:1]])[::2], 0.080, TINTA, 0.016, 90, 12)
     return f
-
-
-# ---------------------------------------------------------------- coisas voando
-def cubo(B, c, k, cor, gira=(0, 0, 0), n=7, linha=LINHA * 0.6):
-    """um quadradinho 3D de quinas macias"""
-    P = bola((0, 0, 0), (1, 1, 1), 25, 40); P = P / (np.abs(P) ** n).sum(-1, keepdims=True) ** (1 / n); B.poe(P * k / 2 @ giro(*gira).T + np.asarray(c, float), cor, linha)
-
-
-def respingo(B, pts, r, cor="#7A3B1E"):
-    """uma língua de líquido voando"""
-    T = Tubo(pts, r, 40, 26, 7); B.poe(T.P, cor, LINHA * 0.8); q, n = T.pele(np.linspace(0.12, 0.62, 9), np.full(9, 35.0), 0.004); B.tinta(q, [0.015, 0.05, 0.06, 0.04, 0.012], n, "#C98A55", n=24, m=8)

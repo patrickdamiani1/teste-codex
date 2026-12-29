@@ -126,10 +126,11 @@ def morros(W, H, c, base):
 
 # ---------------------------------------------------------------- bonecos na cena
 def cola(im, fig, k, halo=0.0, brilho=0.0):
-    """põe a figura por cima, com uma linha clara fina em volta do contorno preto (como na arte de referência)"""
+    """põe a figura por cima, com uma linha clara fina em volta do contorno preto (como na arte de referência); onde ela é transparente, a rua aparece por dentro"""
     a = fig[..., 3]
     if halo:
-        h = mole(cv2.dilate(a, bola_(int(round(halo * 2 * k)) | 1)), 0.45 * k); g = mole(cv2.dilate(a, bola_(int(round(halo * 3 * k)) | 1)), 6 * k) * brilho; g = g * (1 - h); im = im + (rgb("#FFFBE6") - im) * np.clip(g, 0, 1)[..., None]; im = im + (rgb("#FFFDF2") - im) * (h * 0.96)[..., None]
+        c = np.clip(a * 4, 0, 1); v = cv2.morphologyEx(((a > 0.04) & (a < 0.975)).astype(np.uint8), cv2.MORPH_OPEN, bola_(int(round(2.6 * k)) | 1)).astype(np.float32); v = mole(v, 0.35 * k)
+        h = mole(cv2.dilate(c, bola_(int(round(halo * 2 * k)) | 1)), 0.45 * k); g = mole(cv2.dilate(c, bola_(int(round(halo * 3 * k)) | 1)), 6 * k) * brilho; g = g * (1 - h) * (1 - v); h = h * (1 - v); im = im + (rgb("#FFFBE6") - im) * np.clip(g, 0, 1)[..., None]; im = im + (rgb("#FFFDF2") - im) * (h * 0.96)[..., None]
     return im * (1 - a[..., None]) + fig[..., :3] * a[..., None]
 
 
@@ -139,12 +140,6 @@ def limpa(fig, k):
     if not some.any():
         return fig
     b = (np.clip(fig[..., :3], 0, 1) * 255 + 0.5).astype(np.uint8); b = cv2.inpaint(b, cv2.dilate(some, bola_(int(round(2.5 * k)) | 1)), 4 * k, cv2.INPAINT_TELEA).astype(np.float32) / 255; m = mole(cv2.dilate(some, bola_(int(round(2.5 * k)) | 1)).astype(np.float32), 0.6)[..., None]; return np.dstack([fig[..., :3] * (1 - m) + b * m, fig[..., 3]]).astype(np.float32)
-
-
-def desmancha(fig, pt, k, bloco=11.5, semente=4):
-    """a mão vai virando quadradinhos: some por blocos, cada vez mais perto da ponta dos dedos"""
-    H, W = fig.shape[:2]; X, Y = np.meshgrid(np.arange(W) / k, np.arange(H) / k); p, f = A(*pt["pulso"][:2]), A(*pt["dedos"][:2]); v = f - p; t = ((X - p[0]) * v[0] + (Y - p[1]) * v[1]) / (v @ v); l = np.abs((X - p[0]) * v[1] - (Y - p[1]) * v[0]) / np.linalg.norm(v); an = math.radians(-14); bx, by = np.floor((X * math.cos(an) - Y * math.sin(an)) / bloco).astype(int), np.floor((X * math.sin(an) + Y * math.cos(an)) / bloco).astype(int); s = np.random.default_rng(semente).random((400, 400)); tc = cv2.blur(t.astype(np.float32), (int(bloco * k), int(bloco * k)))
-    some = (l < 95) & (t > 0.10) & (s[by % 400, bx % 400] < passo(tc, 0.30, 1.25) * 1.15); fica = ((fig[..., 3] > 0.5) & ~some).astype(np.uint8); fica = cv2.morphologyEx(fica, cv2.MORPH_OPEN, bola_(int(round(9 * k)) | 1)); some |= (l < 95) & (t > 0.10) & (fica == 0) & (tc > 0.55); a = fig[..., 3] * (1 - mole(some.astype(np.float32), 0.35 * k)); b = cv2.dilate(some.astype(np.float32), bola_(int(round(4.4 * k)) | 1)); b = mole(b, 0.4 * k) * (fig[..., 3] > 0.5); c = fig[..., :3] * (1 - b[..., None]) + rgb("#0B0712") * b[..., None]; return np.dstack([c, a]).astype(np.float32)
 
 
 def espanto(c, x, y, r0, r1, angs, larg=13, cor="#FFD91F"):
@@ -168,12 +163,14 @@ def letras(T, txt, cx, cy, larg, gira, cor, escuro, brilho, borda=0.115, tam=Non
 
 # ---------------------------------------------------------------- a capa
 def monta(pasta, com_letras=True):
-    q = dict(np.load(os.path.join(pasta, "fundo.npz"))); H, W = q["solido"].shape; k = W / 1280; pt = json.load(open(os.path.join(pasta, "pontos.json"))); F = {n: np.load(os.path.join(pasta, n + ".npz")) for n in ("amigo", "cao", "mae", "ele", "cubos", "choro")}
+    q = dict(np.load(os.path.join(pasta, "fundo.npz"))); H, W = q["solido"].shape; k = W / 1280; pt = json.load(open(os.path.join(pasta, "pontos.json"))); F = {n: np.load(os.path.join(pasta, n + ".npz")) for n in ("amigo", "cao", "mae", "ele")}
+    for x0, x1, y0, y1 in ((497, 527, 308, 341), (558, 592, 252, 312)):          # dois lampiões lá do fundo que só apareceriam aos pedaços atrás do braço dele
+        q["solido"][int(y0 * k):int(y1 * k), int(x0 * k):int(x1 * k)] = 0
     im = ceu(W, H); im = morros(W, H, im, 492); c, a, _ = rua(q, W, H, im); im = im * (1 - a[..., None]) + c * a[..., None]
     b = np.maximum.reduce([F[n]["sombra"] for n in ("amigo", "cao", "mae", "ele")]); im = im * (1 - 0.62 * mole(b, 0.6 * k)[..., None]) + im * rgb("#5A4A9C") * 0.62 * mole(b, 0.6 * k)[..., None]
     im = cola(im, F["amigo"]["im"], k, 1.3, 0.25); im = cola(im, F["cao"]["im"], k, 1.3, 0.25)
     im = cola(im, limpa(F["mae"]["im"], k), k, 2.0, 0.45)
-    im = cola(im, desmancha(limpa(F["ele"]["im"], k), pt, k), k, 2.2, 0.55); im = cola(im, F["cubos"]["im"], k, 1.4); im = cola(im, F["choro"]["im"], k, 1.4)
+    im = cola(im, limpa(F["ele"]["im"], k), k, 2.2, 0.55)
     T = Tela(W, H); enfeites(T, pt); im = cola(im, T.pega(), k)
     if com_letras:
         T = Tela(W, H); textos(T); im = cola(im, T.pega(), k)
