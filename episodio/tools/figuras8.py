@@ -36,7 +36,7 @@ def salva(n, i):
 
 
 def cartao(t, tam, fundo, cor="#FFFFFF", icone=None):
-    f = fonte(tam); w = int(f.getlength(t)) + tam * (2 if icone else 1) + 40; h = int(tam * 1.55); o = Image.new("RGBA", (w + 24, h + 30), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((4, 14, w + 18, h + 26), h // 2, fill=TINTA); d.rounded_rectangle((4, 4, w + 18, h + 14), h // 2, fill=TINTA); d.rounded_rectangle((12, 12, w + 10, h + 6), h // 2 - 8, fill=fundo); x = 40
+    f = fonte(tam); w = int(f.getlength(t)) + tam * (2 if icone else 1) + 40; h = int(tam * 1.55); o = Image.new("RGBA", (w + 24, h + 30), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((4, 14, w + 18, h + 26), h // 2, fill=TINTA); d.rounded_rectangle((4, 4, w + 18, h + 14), h // 2, fill=TINTA); d.rounded_rectangle((12, 12, w + 10, h + 6), h // 2 - 8, fill=fundo); x = (w + 22 - f.getlength(t) - (tam * 1.05 if icone == "volta" else tam if icone else 0)) / 2
     if icone == "volta":
         for k in (0, 1):
             a, b = x + k * tam * 0.42, h / 2 + 9; d.polygon([(a, b), (a + tam * 0.42, b - tam * 0.34), (a + tam * 0.42, b + tam * 0.34)], fill=cor)
@@ -102,6 +102,7 @@ if __name__ == "__main__":
     for n in "54321":
         salva("n" + n, letras(n, 460, "#FFE03A", "#FF8A1F", 24, 20))
     salva("inscrever", letras("INSCREVER-SE", 150, "#FFFFFF", "#FFFFFF", 2, 0, "#FFFFFF")); salva("inscrito", letras("INSCRITO!", 150, "#FFFFFF", "#FFFFFF", 2, 0, "#FFFFFF")); salva("interroga", letras("?", 300, "#FFE03A", "#FFA51F", 18, 12)); salva("exclama", letras("!", 300, "#FFE03A", "#FFA51F", 18, 12)); salva("bum", letras("POW!", 230, "#FFE03A", "#FF6A2A", 18, 14, solta=8)); salva("bum2", letras("PÁ!", 250, "#FFE03A", "#FF6A2A", 18, 14, solta=8)); salva("ploft", letras("PLOFT!", 230, "#FFF2B0", "#FFC21F", 18, 14, solta=10)); salva("toin", letras("TÓIM!", 220, "#FFFFFF", "#BFE6FF", 18, 12, solta=8)); salva("tarde", letras("MAIS TARDE...", 96, "#FFFFFF", "#DDEBFF", 10, 8))
+    b = Image.new("RGBA", (1000, 330), (0, 0, 0, 0)); d = ImageDraw.Draw(b); d.rounded_rectangle((10, 10, 990, 226), 96, fill=TINTA); d.polygon([(400, 200), (600, 200), (500, 326)], fill=TINTA); d.rounded_rectangle((24, 24, 976, 206), 84, fill="#FFFFFF"); d.polygon([(424, 196), (576, 196), (500, 300)], fill="#FFFFFF"); d.text((500, 116), "COMENTA AQUI!", font=fonte(108), fill="#7A5BE0", anchor="mm"); salva("comenta", b)
     for k in range(1, 6):
         salva(f"desenho{k}", desenho(k))
     print(len(os.listdir(D)), "imagens")

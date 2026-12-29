@@ -321,6 +321,10 @@ class Quadro:
             i = cv2.imread(os.path.join(FIG, n + ".png"), cv2.IMREAD_UNCHANGED)[..., [2, 1, 0, 3]].astype(np.float32); i[..., :3] *= i[..., 3:] / 255; s.F.img2[n] = i
         return s.F.img2[n]
 
+    def abertura(s, cena, t, zoom=1.0, x=0.5, y=0.5):
+        """usa um quadro já pronto da abertura (prévia aprovada) no lugar do desenho"""
+        d = os.path.join(RAIZ, "build", "pov", "final4", cena); n = min(len(os.listdir(d)) - 1, max(0, int(t * FPS + 0.5))); im = cv2.imread(os.path.join(d, "%04d.png" % n))[..., ::-1]; H, W = im.shape[:2]; w, h = W / zoom, H / zoom; x0, y0 = (W - w) * x, (H - h) * y; M = np.array([[s.P.W / w, 0, -x0 * s.P.W / w], [0, s.P.H / h, -y0 * s.P.H / h]], np.float32); s.base = cv2.warpAffine(im, M, (s.P.W, s.P.H), flags=cv2.INTER_LINEAR if zoom * s.P.W / W > 0.99 else cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+
     def clarao(s, a, cor=(255, 255, 255)):
         if a > 0.003:
             s.po.append(lambda im: im.__iadd__((np.array(cor, np.float32) - im) * float(min(1, a))))
@@ -347,7 +351,10 @@ class Quadro:
 
     def fim(s):
         P = s.P; sol = {k: PL.matriz((0, 0, -50), k=1e-4) for k in SOME.get(s.cen, ())}; sol.update(s.sol); im = s.base if s.base is not None else P.quadro(s.cen, s.camera, s.at, sol, s.so, s.fi, **{"luz_soltas": SOLTA.get(s.cen, (1, 1, 1)), **s.kw}).astype(np.float32)
-        x = im / 255; p = cv2.resize(x, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA); y = p @ np.array([0.299, 0.587, 0.114], np.float32); br = p * np.clip((y - 0.72) / 0.28, 0, 1)[..., None] ** 1.5; br = cv2.GaussianBlur(br, (0, 0), 14 * P.W / 1920); br = cv2.resize(br, (P.W, P.H), interpolation=cv2.INTER_LINEAR); x = 1 - (1 - x) * (1 - br * 0.16); x = x * s.F.vin * 255
+        if s.base is None:
+            x = im / 255; p = cv2.resize(x, None, fx=0.25, fy=0.25, interpolation=cv2.INTER_AREA); y = p @ np.array([0.299, 0.587, 0.114], np.float32); br = p * np.clip((y - 0.72) / 0.28, 0, 1)[..., None] ** 1.5; br = cv2.GaussianBlur(br, (0, 0), 14 * P.W / 1920); br = cv2.resize(br, (P.W, P.H), interpolation=cv2.INTER_LINEAR); x = 1 - (1 - x) * (1 - br * 0.16); x = x * s.F.vin * 255
+        else:
+            x = im.astype(np.float32)
         if s.chuva_:
             s._chuva(x)
         for f in s.po:
