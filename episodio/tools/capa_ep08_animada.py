@@ -166,15 +166,8 @@ def letras(T, txt, cx, cy, larg, gira, cor, escuro, brilho, borda=0.115, tam=Non
     c.save(); c.translate(0, t * 0.02); c.drawPath(P, tinta(brilho, 0.80, e * 3.4, t * 0.13)); c.drawPath(P, tinta(brilho, 0.75, e * 2.8, t * 0.05)); c.restore(); c.save(); c.translate(t * 0.022, t * 0.05); c.drawPath(P, tinta(escuro, 1, e * 2.75)); c.restore(); c.drawPath(P, tinta(escuro, 1, e * 2.75)); c.drawPath(P, tinta(cor, 1, e * 2.15)); c.save(); c.translate(t * 0.012, t * 0.03); c.drawPath(P, tinta(escuro, 0.55, e * 0.55)); c.drawPath(P, tinta(escuro, 0.55)); c.restore(); c.drawPath(P, tinta("#FFFFFF", 1, e * 0.42)); c.drawPath(P, tinta("#FFFFFF")); c.restore(); return t
 
 
-def seta(T, pts, cor, escuro, brilho, larg=9.0, ponta=22):
-    """seta branca curva com a mesma borda das letras"""
-    c = T.c; p = caminho(pts, False, True) if len(pts) > 3 else caminho(pts, False); a, b = A(*pts[-2]), A(*pts[-1]); d = uni(b - a); n = A(-d[1], d[0]); q = caminho([b - d * ponta + n * ponta * 0.85, b + d * 2, b - d * ponta - n * ponta * 0.85], False)
-    for cr, al, w, m in ((brilho, 0.75, larg * 3.2, 9), (escuro, 1, larg * 2.75, 0), (cor, 1, larg * 2.2, 0), ("#FFFFFF", 1, larg, 0)):
-        c.drawPath(p, tinta(cr, al, w, m)); c.drawPath(q, tinta(cr, al, w, m))
-
-
 # ---------------------------------------------------------------- a capa
-def monta(pasta, com_letras=True, frase=True):
+def monta(pasta, com_letras=True):
     q = dict(np.load(os.path.join(pasta, "fundo.npz"))); H, W = q["solido"].shape; k = W / 1280; pt = json.load(open(os.path.join(pasta, "pontos.json"))); F = {n: np.load(os.path.join(pasta, n + ".npz")) for n in ("amigo", "cao", "mae", "ele", "cubos", "choro")}
     im = ceu(W, H); im = morros(W, H, im, 492); c, a, _ = rua(q, W, H, im); im = im * (1 - a[..., None]) + c * a[..., None]
     b = np.maximum.reduce([F[n]["sombra"] for n in ("amigo", "cao", "mae", "ele")]); im = im * (1 - 0.62 * mole(b, 0.6 * k)[..., None]) + im * rgb("#5A4A9C") * 0.62 * mole(b, 0.6 * k)[..., None]
@@ -183,7 +176,7 @@ def monta(pasta, com_letras=True, frase=True):
     im = cola(im, desmancha(limpa(F["ele"]["im"], k), pt, k), k, 2.2, 0.55); im = cola(im, F["cubos"]["im"], k, 1.4); im = cola(im, F["choro"]["im"], k, 1.4)
     T = Tela(W, H); enfeites(T, pt); im = cola(im, T.pega(), k)
     if com_letras:
-        T = Tela(W, H); textos(T, frase); im = cola(im, T.pega(), k)
+        T = Tela(W, H); textos(T); im = cola(im, T.pega(), k)
     return np.clip(im, 0, 1).astype(np.float32)
 
 
@@ -197,10 +190,8 @@ def enfeites(T, pt):
     x, y = pt["amigo"][:2]; duvida(T.c, x - 34, y - 92, 62, -14); duvida(T.c, x + 30, y - 100, 46, 12); x, y = pt["cao"][:2]; duvida(T.c, x + 70, y - 66, 52, 16)
 
 
-def textos(T, frase=True):
+def textos(T):
     letras(T, "QUEM É VOCÊ?", 640, 96, 890, -2.0, "#F0212B", "#7E0A12", "#FF3B30")
-    if frase:
-        letras(T, "ELE ESTÁ", 158, 556, 236, -4, "#37C62B", "#0E5A12", "#5BFF3E"); letras(T, "SUMINDO!", 174, 624, 292, -4, "#37C62B", "#0E5A12", "#5BFF3E"); seta(T, [(112, 512), (82, 500), (64, 478), (58, 452), (64, 428)], "#37C62B", "#0E5A12", "#5BFF3E", 10.0, 19)
 
 
 if __name__ == "__main__":
