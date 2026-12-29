@@ -136,10 +136,10 @@ def cola(im, fig, k, halo=0.0, brilho=0.0):
 
 def limpa(fig, k):
     """apaga pontinhos pretos soltos (pontas de riscos escondidas na dobra do braço)"""
-    e = ((fig[..., :3].max(2) < 0.30) & (fig[..., 3] > 0.99)).astype(np.uint8); n, r, st, _ = cv2.connectedComponentsWithStats(e, connectivity=8); some = np.isin(r, [i for i in range(1, n) if st[i, 4] < 26 * k * k and max(st[i, 2], st[i, 3]) < 9 * k]).astype(np.uint8)
+    e = ((fig[..., :3].max(2) < 0.30) & (fig[..., 3] > 0.6)).astype(np.uint8); n, r, st, _ = cv2.connectedComponentsWithStats(e, connectivity=8); some = np.isin(r, [i for i in range(1, n) if st[i, 4] < 26 * k * k and max(st[i, 2], st[i, 3]) < 9 * k]).astype(np.uint8)
     if not some.any():
         return fig
-    b = (np.clip(fig[..., :3], 0, 1) * 255 + 0.5).astype(np.uint8); b = cv2.inpaint(b, cv2.dilate(some, bola_(int(round(2.5 * k)) | 1)), 4 * k, cv2.INPAINT_TELEA).astype(np.float32) / 255; m = mole(cv2.dilate(some, bola_(int(round(2.5 * k)) | 1)).astype(np.float32), 0.6)[..., None]; return np.dstack([fig[..., :3] * (1 - m) + b * m, fig[..., 3]]).astype(np.float32)
+    b = (np.clip(fig[..., :3], 0, 1) * 255 + 0.5).astype(np.uint8); m = cv2.dilate(some, bola_(int(round(6.5 * k)) | 1)) & (1 - cv2.dilate(e & (1 - some), bola_(int(round(2.5 * k)) | 1))) | some; b = cv2.inpaint(b, m, 4 * k, cv2.INPAINT_TELEA).astype(np.float32) / 255; m = mole(m.astype(np.float32), 0.6)[..., None]; return np.dstack([fig[..., :3] * (1 - m) + b * m, fig[..., 3]]).astype(np.float32)
 
 
 def espanto(c, x, y, r0, r1, angs, larg=13, cor="#FFD91F"):

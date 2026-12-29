@@ -13,7 +13,7 @@ do_corpo = lambda a, p: a.o_ + a.k_ * (a.M @ A(*p)) - A(0, 0, C.ALTO)
 
 def ele(s, z):
     """ele olha a mão ficando transparente e coça a cabeça sem entender"""
-    C.CARA[0] = C.cara_confusa((-0.09, -0.05)); C.GRANDE["mao_e"] = 1.62; cot, pul, dd = (0.78, -0.50, -0.96), (1.58, -1.14, -0.22), (0.44, -0.36, 1)
+    C.CARA[0] = C.cara_confusa((-0.09, -0.05)); C.GRANDE["mao_e"] = 1.0; cot, pul, dd = (0.84, -0.46, -0.78), (1.54, -0.96, 0.08), (0.34, -0.22, 1)         # esta mão está mais perto da câmera: com 1,0 as duas ficam do mesmo tamanho na imagem
     a = s.ele(z + onde(3.12, -0.66), GI + 12, ("neutro", dict(yaw=-18, pitch=-6, rol=9)), (cot, pul, "aberta", (0.12, -1, 0.05), dd), ((1.02, -0.24, 0.56), (0.86, -0.76, 1.52), "aberta", (-0.50, 0.85, 0), (-0.62, 0.0, 1)), incl=(-3, -4), quieto=1.0, som=0,
         pernas=(dict(j=(-0.46, -0.24, 0.96), p=(-0.56, -0.12, 0.0), a=0, g=-20), dict(j=(0.46, -0.20, 0.98), p=(0.60, 0.10, 0.0), a=0, g=22)))
     om = A(-0.58, 0.06, 3.04); v = lambda q: om + A(-q[0], q[1], q[2]); w = v(pul); PONTOS.update(cabeca=do_corpo(a, (0, -0.02, 4.74)), ombro=do_corpo(a, om), cotovelo=do_corpo(a, v(cot)), pulso=do_corpo(a, w), dedos=do_corpo(a, w + uni(A(*dd)) * 1.1))

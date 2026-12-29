@@ -39,7 +39,7 @@ void main() { vec3 n = normalize(N); if (dot(n, olho - P) < 0.) n = -n; vec3 cor
 ROSTO = G.rosto; CARA = [None]
 G.rosto = lambda B, K, *a, **k: (CARA[0] or ROSTO)(B, K, *a, **k)
 MAO, SAPATO, GRANDE = G.mao, G.sapato, dict(mao=1.20, pe=1.12)      # mãos e pés um pouco maiores, como em desenho animado
-G.mao = lambda B, pulso, d, up, k=1.0, *a, **kw: MAO(B, pulso + uni(d) * (0.13 if getattr(B, "lugar", "") in GRANDE else 0), d, up, k * GRANDE.get(getattr(B, "lugar", ""), GRANDE["mao"]), *a, **kw)
+G.mao = lambda B, pulso, d, up, k=1.0, *a, **kw: MAO(B, pulso, d, up, k * GRANDE.get(getattr(B, "lugar", ""), GRANDE["mao"]), *a, **kw)
 BRACO, PERNA = G.braco, G.perna
 
 
