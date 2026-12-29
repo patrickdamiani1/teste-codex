@@ -1,0 +1,40 @@
+# Base do projeto no Google Drive (mapa de IDs)
+
+Pasta: "YT | Canal Dj - E se" — https://drive.google.com/drive/folders/1x1AbB_uR6FAkkCygYjN1aA4uY2C5Fivu
+Conector que enxerga a pasta: Google Drive "GD Pstrick". Limite de envio: cerca de 7 MB por arquivo (o vídeo final vai pelo chat).
+Regra: antes de qualquer trabalho, ler os documentos da pasta; toda decisão nova é registrada lá (e no Histórico).
+Documentos do Drive não podem ser editados pelo conector: para atualizar, criar a versão nova com "(ATUAL · EPnn)" no nome e renomear a antiga para "(substituído · …)". Nada vai para a lixeira.
+
+## Documentos atuais (EP08, 29/12/2026)
+
+| Pasta | Documento | ID |
+|---|---|---|
+| (raiz) | 00 · LEIA-ME · COMECE AQUI (ATUAL · EP08) | 1oMhcJJWbsI-dcZKsS6eBuKTLFtC9JnEQV1PL8OpQPoY |
+| 01 | Bíblia do Projeto (ATUAL · EP08 em 3D) | 15Mg_Ddq00XVFiu5dF-GDk6EdtWhGc5aYUfHI2eJ4Zo8 |
+| 02 | Fichas dos Personagens (ATUAL · EP08 em 3D) | 1VXjzfSX3rEsGUYkeNDo-kLMrEnGu0urZn0FwHqLNhUw |
+| 02 | EP08 · Personagens em 3D (todos).jpg | 1ibXfBPMbCUsbfYuY34Bqf9PvU5Wdlwwa |
+| 02 | Foto do canal (moletom amarelo).png | 1TyLvbf3vY0WuAHctQJiOKH4eQU8cfWzj |
+| 03 | Elenco de Vozes (ATUAL · EP08 voz nova) | 1oqVYWOKcgWyG8WDaZHsxt_Aq6isadENnUau0SCWerTI |
+| 04 | Lista de episódios (ATUAL · EP08) | 1EshXsP5FfAPLf0vGMf6UCvh4d4p8f6clOPafbFTM7tw |
+| 05 | Fundos dos cenários: 11 imagens "EP08 · …" | pasta 1g1lKHhre4Flh8_jQXR2IfK-Rxc1l7yxK |
+| 06 | Pasta EP08 (capa, roteiro, título e descrição, legenda) | 10KJke0zkcxtWhlJABwEhqZrqAMm7K2qa |
+| 07 | Histórico de decisões (ATUAL · EP08 em 3D) | 1kUrPwF8KJSStWON441Ixa2cvXWppDj9I-Z8iy-2TXbE |
+
+Substituídos por estes: LEIA-ME 1L8jIiMFhF_5ei-aYTJ3P-WwOpQOzi4GHXA_0XQKceh4; Bíblia 1KhyD8kOeWgHUgDAYeS_SWxpM_Wh6ws1X7kWNt9v3Y64; Fichas 1WPS4zON9YQZeqv0mldwTsChzWSMag8_lXzUNbs_GCP0; Elenco de Vozes 19V-FapDR980WBTCRQbYJEZ9dn9aOg7tmKs1IEC2vMF8; Lista 1Ma4m0jPB5WNHlfG9RPxzvR7MFCDl52cCmmGr2qZgQFY; Histórico 1Yd6gzd2lRhKwlw-JlXbMC7Vd-eK8DAvaYB-6PFTRGO4.
+
+## Mapa das pastas
+
+| Pasta | ID | Conteúdo (ID) |
+|---|---|---|
+| (raiz) | 1x1AbB_uR6FAkkCygYjN1aA4uY2C5Fivu | 00 · LEIA-ME · COMECE AQUI (1L8jIiMFhF_5ei-aYTJ3P-WwOpQOzi4GHXA_0XQKceh4); 00 · Passo a passo do episódio diário (1jPA5Dg6nz7vxlnpQ47zEO9oGMBaIFZPulnagwk84Wpw) |
+| 01 · Projeto e Regras | 1XX1z9FgbDxjY8me0VQkggNbIvsZljOeS | Bíblia do Projeto (1KhyD8kOeWgHUgDAYeS_SWxpM_Wh6ws1X7kWNt9v3Y64); Prompt de Produção Original (1ysobJDODGoXlgqOCXUqr_DYps30SEUz_5KLWmGmnH4E) |
+| 02 · Personagens | 1u0VrQhYWwuDaw_56gOdkLrdFGSDal_f5 | Fichas dos Personagens (1WPS4zON9YQZeqv0mldwTsChzWSMag8_lXzUNbs_GCP0); Ficha dos Personagens (imagem).png (1n7SFP38AGgfITzttHlE4Wv18cXN7WdvX) |
+| 03 · Vozes | 1Vo9g_2X4NcaN4LkZ3yxC5O4nBdvOY7K6 | Elenco de Vozes (19V-FapDR980WBTCRQbYJEZ9dn9aOg7tmKs1IEC2vMF8); 4 amostras mp3; subpasta Gravações do EP01 (1hU35OCTQSJDjcmYW5U7Y05MMv1pV-tG6) com 5 tomadas; Roteiros para gravar a voz (1G1R7wRsBmiivA5rCLAIThsmNiu0u-u6CJ2RX49ZSVEM, cópia em ../roteiros_voz.md); subpasta Gravações da voz do canal, 7 áudios (1DrgBAeXyCkQ5aZDEHuEahMrIG2T8VSIw) |
+| 04 · Roteiros | 1NewMppPQBiXvCSU7fxi7Bt2nYCqwnvtU | Roteiro EP01 (18v8rAnfQUPl1oSpK4zakgFcRMV2XC439JpG-9KmIZ8s); EP01 · Texto para gravar (1HVxUDpmEJ8EFXlVJXjKpLepgANW0dbGqsEQwGWWLo38); Lista de episódios e ideias (12h26OdmRlceYDvviZ9gbJgrkuFVT1Yl_myHI4F0zXsI) |
+| 05 · Cenários e Arte | 1SAybEncLCREx2BZZsbpkettlKPWHcxIr | Ficha dos Cenários (1SYtcdUzgYrOoLcToFPSaje11dEOEgeEGZH2lOZf971Q); Ficha dos Cenários (imagem).png (1zCa2z6qj0KgdhVMt7V0QNGXOProxlqtD); subpasta Fundos dos cenários (1g1lKHhre4Flh8_jQXR2IfK-Rxc1l7yxK) com 10 png; 3 zips Blender |
+| 06 · Episódios | 1-xRVLlbcAXhkM1s8qXB0k4RRIaukuP2s | pasta EP01 (1_HbKxcmk4ED4dIvy8QOMgPOjLV6L0eVJ): LEIA-ME (1n_4NRskb8cvx10Z_b1g0XaCXxkAJ-9d8AaJRRBA1VZo), Título/Descrição (1vL1JdLCrbobmKrdY3mOZJDsrM6oHt2u-wjINSWJX6u4), Versões e Verificações (1k4zNOWWXm54r098lQfaYiKuPo7-K3ijLIvLzV6xHnbc), Miniatura (1aa6K2NrrDnpWb249U4HukQ_oU8A72qyJ), Legendas v3 (1yhCHj9NXYEFXWH913FNLdHPPPeSxhjmq), Prévia 10 s (1XruLLiILSk_L5Yvt-lI1b4IrJXbCiQ6L) |
+| 07 · Decisões e Feedback | 1xHe-7YF6M9sqe0Mkck18vHNuLn-hBHbt | Histórico de Decisões e Feedback (1zlnrAOa0DYtqx9rQjni_3ewdz5CnJTMdykpEeheyoLw) |
+| 08 · Produção Técnica | 12BxYu8W4QYje1GrnJ2YcTuZUkgJYPEqt | Produção Técnica (1cth3_3PlkMq0JTYtr0BbP2rpXp61arDcTqbfPbjrh6Y); Plano ElevenLabs e Créditos (1yux8Q7uSb7fqsGsmKiiSSk4lFtfBqKZk9LDGmJ2Syz4); Código-fonte (zip) (1D8RWXecWrXpIoksRtVFCaGd2wxjoazQ1) |
+| 09 · Modelos | 12ic6ZMuOrPPwf3SZePBzfGdXPDPgW1XP | Modelo de Roteiro (1OgbwE_9qfoY0O_q0RgK4IbRkwVn5oh1YPikrurbRNSQ); Checklist do Episódio (1RWsz0oiv_9d53iLGXkmu703BQkzg2hXb8RuDmqXPaA8); Modelo de Título e Descrição (1YaiTEzzV2zrG-WQTkzmRFip3Ep7MnevuJo_15niY-ZI) |
+
+Os .md desta pasta (drive/) são cópias locais dos documentos enviados.
