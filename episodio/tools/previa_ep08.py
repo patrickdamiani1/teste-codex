@@ -11,7 +11,7 @@ import numpy as np
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 sys.path.insert(0, os.path.join(ROOT, "src"))
 from ep8_tempos import FPS, DUR, CENAS, INICIO, TOTAL, FALAS
-B = os.path.join(ROOT, "build"); POV = os.path.join(B, "pov"); SR = 48000
+B = os.path.join(ROOT, "build"); POV = os.environ.get("POV_DIR") or os.path.join(B, "pov"); SR = 48000
 
 
 def bocas():

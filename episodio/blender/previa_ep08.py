@@ -4,6 +4,7 @@ Uso (ambiente bpy):
   python blender/previa_ep08.py -- --cena retrato                      -> as duas fotos do porta-retrato
   python blender/previa_ep08.py -- --cena entra [--de 0 --ate 90] [--passo 1] [--res 1920] [--samples 10] [--quarto quarto] [--pasta f]
 Os quadros saem em build/pov/<pasta>/<cena>/NNNN.png. As bocas seguem build/pov/bocas.json (feito por tools/previa_ep08.py).
+POV_DIR=outra pasta no lugar de build/pov (a versão em outra língua tem as bocas dela).
 """
 import sys, os, math, json, time
 import bpy
@@ -17,7 +18,7 @@ from boneco import A, lin, passo, giro, uni
 from ep8_tempos import FPS, DUR
 from blender_util import vai, vem, quique, pisca, entre
 
-POV = os.path.join(P.RAIZ, "build", "pov"); KV, KM = 0.28, 0.262            # metros por raio de cabeça: você e a mãe
+POV = os.environ.get("POV_DIR") or os.path.join(P.RAIZ, "build", "pov"); KV, KM = 0.28, 0.262            # metros por raio de cabeça: você e a mãe
 VIDRO = P.ESP["x"]
 
 
