@@ -1,36 +1,36 @@
 # Fichas dos personagens
 
-Imagem de referência: "Ficha dos Personagens (imagem).png", nesta mesma pasta (02 · Personagens). Seguir estas fichas em todos os episódios.
+A imagem de referência é "EP08 · Personagens em 3D (todos).jpg", nesta mesma pasta. Seguir estas fichas nos próximos episódios.
 
-## Tião (protagonista)
+## Personagens em 3D (a partir do EP08)
 
-- 11 anos, menino branco, cabelo castanho cacheado (#6B3F27), pele #F6CDB3.
-- Roupa do dia: moletom coral #F07D6A de manga longa, bermuda turquesa #2FAFA3, tênis brancos. Lápis amarelo atrás da orelha.
-- Roupa de dormir: pijama lilás de bolinhas, descalço.
-- Personalidade: otimista, teimoso, inventivo. Tenta resolver tudo sozinho.
-- No EP01: tudo que ele solta cai pra cima (só o que ele solta).
-- Voz: Zel (ElevenLabs), aprovada.
+| Personagem | Como é | Jeito |
+|---|---|---|
+| **Você (personagem principal, sem nome)** | Branco, careca, olhos grandes e escuros, moletom amarelo com capuz e "?" no peito, calça azul, tênis vermelhos | Curioso e atrapalhado; quem assiste se imagina no lugar dele |
+| **Mãe** | Branca, cabelo castanho com coque e cachinhos, faixa verde na cabeça, roupão vermelho com gola clara | Carinhosa; canta para ele dormir |
+| **Vó** | Cabelo branco com coque, óculos roxos redondos, xale verde-água, vestido rosa e avental | Esquece tudo, menos quem ela ama |
+| **Amigo** | Pele morena, cabelo cacheado escuro, camiseta verde com faixa e raio, calça roxa, tênis amarelos | Animado; faz o toque secreto com barrigada |
+| **Cachorro** | Caramelo, orelhas caídas, coleira vermelha com medalha dourada | Fiel; reconhece o assobio |
+| **Estrela** | Amarela, gordinha, luvas brancas, tênis roxos e prancheta | Atrapalhada; anota os pedidos num contrato que ninguém lê |
+| **Seu Zeca** | Porteiro da escola: boné e uniforme azuis, bigode grisalho | Sério por fora, sente falta do "bom dia" |
+| **Professora** | Negra, coque, óculos amarelos redondos, vestido roxo com punhos dourados | Brava com quem não estuda |
+| **Moça da cantina** | Touca branca com faixa rosa, uniforme verde e avental | Não ria desde 2009 |
+| **Sorveteiro** | Chapéu de papel, gravata-borboleta e listras vermelhas, bigode | Não vende fiado |
+| **Menina da escola** | Ruiva, maria-chiquinha, sardas, uniforme | Põe apelido em todo mundo |
+| **Colega da prova** | Cabelo castanho espetado, uniforme | Pede cola |
+| **Vizinha e vizinho** | Ela ruiva, com rolinhos e vestido verde de bolinhas; ele de toalha azul e espuma na cabeça | Abrem a porta e não reconhecem ninguém |
+| **Gato** | Cinza, listrado, coleira verde | Não quer saber de ninguém |
 
-## Bia (irmã)
+## Personagens em 2D (EP01 a EP07)
 
-- 15 anos, menina branca, cabelo castanho (#6B3F27) em rabo de cavalo, pele #F6CDB3.
-- Roupa: camiseta turquesa #3FB8AC de manga curta, calça roxa #6B5B95, tênis brancos. Elástico de cabelo amarelo (detalhe plantado no EP01: "estica até o fim do corredor e volta").
-- Personalidade: irônica, calma, sempre no celular; no fundo ajuda o irmão.
-- Voz: Celina (ElevenLabs), escolhida em 19/12/2026 (substitui Bianca).
+| Personagem | Como é | Jeito |
+|---|---|---|
+| **Tião** | Menino branco de 11 anos, cabelo castanho cacheado, moletom coral, bermuda turquesa, tênis brancos. Sem lápis na orelha | Otimista, teimoso e inventivo |
+| **Bia** | Irmã de 15 anos, branca, rabo de cavalo, camiseta turquesa, calça roxa | Irônica e calma; no fundo, ajuda o irmão |
+| **Dona Cida** | Mulher negra, cabelo grisalho em coque, óculos, vestido e avental turquesa | Calorosa; "Quarenta anos de feira!" |
 
-## Dona Cida (feirante, tia do bairro)
+## Regras
 
-- Mulher negra, mais velha, pele #8E5636, cabelo grisalho em coque (#D3CBD6), óculos.
-- Roupa: vestido/avental turquesa escuro #2E8F87, sapatos marrons. Dona da barraca de frutas na feira; organiza a festa de Natal da praça.
-- Personalidade: calorosa, confiante, bordão "Quarenta anos de feira!".
-- Voz: Ester (ElevenLabs), escolhida em 19/12/2026 (substitui Lucinda).
-
-## Narrador
-
-- Voz adulta, clara, bem-humorada, natural.
-- Voz: Pedro (ElevenLabs, modelo v3), aprovada na prévia 2 (mais aguda e humanizada que a primeira opção).
-
-## Figurantes
-
-- Crianças da praça (falas curtas): voz feminina jovem com tom mais agudo.
-- Público da praça: silhuetas sem fala.
+- Corpo inteiro sempre que possível. Nunca sem perna e nunca um pedaço de rosto na borda da tela.
+- Close no rosto só de propósito, para mostrar emoção.
+- As vozes estão no documento "Elenco de Vozes", na pasta 03.

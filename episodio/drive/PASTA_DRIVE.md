@@ -3,7 +3,26 @@
 Pasta: "YT | Canal Dj - E se" — https://drive.google.com/drive/folders/1x1AbB_uR6FAkkCygYjN1aA4uY2C5Fivu
 Conector que enxerga a pasta: Google Drive "GD Pstrick". Limite de envio: cerca de 7 MB por arquivo (o vídeo final vai pelo chat).
 Regra: antes de qualquer trabalho, ler os documentos da pasta; toda decisão nova é registrada lá (e no Histórico).
-Documentos do Drive não podem ser editados pelo conector: para atualizar, criar a versão nova e mandar a antiga para a lixeira.
+Documentos do Drive não podem ser editados pelo conector: para atualizar, criar a versão nova com "(ATUAL · EPnn)" no nome e renomear a antiga para "(substituído · …)". Nada vai para a lixeira.
+
+## Documentos atuais (EP08, 29/12/2026)
+
+| Pasta | Documento | ID |
+|---|---|---|
+| (raiz) | 00 · LEIA-ME · COMECE AQUI (ATUAL · EP08) | 1oMhcJJWbsI-dcZKsS6eBuKTLFtC9JnEQV1PL8OpQPoY |
+| 01 | Bíblia do Projeto (ATUAL · EP08 em 3D) | 15Mg_Ddq00XVFiu5dF-GDk6EdtWhGc5aYUfHI2eJ4Zo8 |
+| 02 | Fichas dos Personagens (ATUAL · EP08 em 3D) | 1VXjzfSX3rEsGUYkeNDo-kLMrEnGu0urZn0FwHqLNhUw |
+| 02 | EP08 · Personagens em 3D (todos).jpg | 1ibXfBPMbCUsbfYuY34Bqf9PvU5Wdlwwa |
+| 02 | Foto do canal (moletom amarelo).png | 1TyLvbf3vY0WuAHctQJiOKH4eQU8cfWzj |
+| 03 | Elenco de Vozes (ATUAL · EP08 voz nova) | 1oqVYWOKcgWyG8WDaZHsxt_Aq6isadENnUau0SCWerTI |
+| 04 | Lista de episódios (ATUAL · EP08) | 1EshXsP5FfAPLf0vGMf6UCvh4d4p8f6clOPafbFTM7tw |
+| 05 | Fundos dos cenários: 11 imagens "EP08 · …" | pasta 1g1lKHhre4Flh8_jQXR2IfK-Rxc1l7yxK |
+| 06 | Pasta EP08 (capa, roteiro, título e descrição, legenda) | 10KJke0zkcxtWhlJABwEhqZrqAMm7K2qa |
+| 07 | Histórico de decisões (ATUAL · EP08 em 3D) | 1kUrPwF8KJSStWON441Ixa2cvXWppDj9I-Z8iy-2TXbE |
+
+Substituídos por estes: LEIA-ME 1L8jIiMFhF_5ei-aYTJ3P-WwOpQOzi4GHXA_0XQKceh4; Bíblia 1KhyD8kOeWgHUgDAYeS_SWxpM_Wh6ws1X7kWNt9v3Y64; Fichas 1WPS4zON9YQZeqv0mldwTsChzWSMag8_lXzUNbs_GCP0; Elenco de Vozes 19V-FapDR980WBTCRQbYJEZ9dn9aOg7tmKs1IEC2vMF8; Lista 1Ma4m0jPB5WNHlfG9RPxzvR7MFCDl52cCmmGr2qZgQFY; Histórico 1Yd6gzd2lRhKwlw-JlXbMC7Vd-eK8DAvaYB-6PFTRGO4.
+
+## Mapa das pastas
 
 | Pasta | ID | Conteúdo (ID) |
 |---|---|---|

@@ -1,44 +1,48 @@
-# Elenco de vozes · ElevenLabs
+# Elenco de vozes
 
-Conta: plano gratuito (10.000 créditos/mês). Chave de API nunca é guardada em arquivo.
+Este é o documento atual. O anterior, com as vozes da ElevenLabs do começo do projeto, ficou marcado como "substituído".
 
-## Elenco atual
+## Voz do canal (a partir do EP08)
 
-| Personagem | Voz | voice_id | Modelo | Status |
-|---|---|---|---|---|
-| Narrador | Pedro – Expressive Brazilian Portuguese | nttpiX4gdPfWKzBEKOzX | eleven_v3 | Aprovada (prévia 2) |
-| Tião | Zel | O4zHchxaTYyyLhoM3tNt | eleven_multilingual_v2 | Aprovada (prévia 1) |
-| Bia | Celina – Viral, Shorts & Storytelling | oOGHmureaquK8vYEBdgu | eleven_multilingual_v2 | Escolhida em 19/12 (opção 2). Falas a gerar |
-| Dona Cida | Ester – Natural e envolvente | tafm7ExcoJRarAhYvRDv | eleven_multilingual_v2 | Escolhida em 19/12 (opção 1). Falas a gerar |
-| Crianças | voz da Bia com tom mais agudo | — | — | A gerar com a voz nova |
+- É a voz do dono do canal, feita com as 7 gravações dele (pasta "Gravações da voz do canal", aqui em 03 · Vozes).
+- Aprovada em 28/12/2026.
+- **Todos os personagens usam a mesma voz**, sem mudar o tom. O que muda é o jeito de falar.
+- A voz é gerada com o programa Chatterbox, que roda sem custo e sem voz de site.
 
-## Vozes substituídas (não usar)
+## Um jeito de falar para cada momento
 
-| Personagem | Voz | voice_id | Motivo |
-|---|---|---|---|
-| Narrador | Yuri | u7N1p4OIOc6Fl7y72WE7 | "Muito grossa e robótica" (19/12) |
-| Bia | Bianca – Raspy and Animated (modelo Flash) | HReOQZPV9tH5iTEnSbGo | "Ficou meio ruim"; pedido de voz feminina melhor (19/12) |
-| Dona Cida | Lucinda – Earthy and Wise (modelo Flash) | fs3nd19KF2GO2hLTzkBm | "Ficou meio ruim"; pedido de voz feminina melhor (19/12) |
-| Todos (versão 1) | Piper (Faber, Cadu, Jeff, Edresson) | — | Versão inicial sem ElevenLabs |
+| Jeito | Quando usar | De onde vem |
+|---|---|---|
+| Calmo, contando | Narração normal | Gravação calma |
+| Suspense | Mistério, coisas sumindo, relógio correndo | Gravação de suspense |
+| Ação | Corrida, fuga, tombo | Gravação de ação |
+| Tristeza e carinho | Choro, abraço, a mãe e a vó | Gravação triste |
+| Engraçado | Piadas e micos | Gravação engraçada |
+| Jeito do canal | Pedido de like, inscrição e recado final | Gravação do canal |
+| Reações | Susto, "Ué?", "Nossa!", "Ah, não!" | Gravação de reações |
+
+Sempre que uma frase do roteiro já existe nas gravações, usar o pedaço da gravação de verdade.
+
+## Vozes dos episódios do Tião (EP01 a EP07)
+
+Usam a voz antiga, também gravada, com um tom para cada personagem. Só usar se for preciso mexer num episódio antigo.
+
+| Personagem | Tom (semitons) |
+|---|---|
+| Narrador e Tião | Natural |
+| Dona Cida | +1 |
+| Bia | +2,5 |
+| Lara | +4 |
+| Davi | +5 |
+| Vó Zefa | +2,4 |
+| Pedrinha (filhote do monstro) | +4 |
+| Monstro de pedra | -1,2 |
+| Roberto (pai do EP02) | Opção B, a mais grave |
 
 ## Regras
 
-- Não trocar a voz de um personagem no meio de um episódio.
-- Gerar uma tomada longa por personagem (todas as falas em ordem) e cortar fala a fala: mantém a voz igual e economiza créditos.
-- Modelo Flash soa pior em português: usar multilingual_v2 ou v3 nos personagens.
-- Antes de gerar, conferir o saldo de créditos. Custo: v3 e multilingual_v2 = 1 crédito por caractere; Flash = 0,5.
-
-## Créditos (19/12/2026)
-
-- Restam 179 créditos. Renovação do plano gratuito: 28/12/2026.
-- Gerar as falas novas da Bia e da Dona Cida custa cerca de 1.550 créditos.
-
-## Arquivos nesta pasta (03 · Vozes)
-
-- Amostras das vozes escolhidas: "Bia · Celina (ESCOLHIDA) · amostra.mp3" e "Dona Cida · Ester (ESCOLHIDA) · amostra.mp3".
-- Amostras não escolhidas (só para histórico): "Bia · Nandinha (não escolhida)" e "Dona Cida · Cecília (não escolhida)".
-- Subpasta "Gravações do EP01 (ElevenLabs)": as tomadas longas usadas no episódio. Narrador e Tião estão aprovados. As tomadas da Bia e da Dona Cida são da voz antiga e serão substituídas na versão 3.
-
-## Custo e plano
-
-Ver "Plano ElevenLabs e Créditos" em 08 · Produção Técnica.
+- Nunca voz de site e nunca voz robótica ou grave demais.
+- Risadas sempre de gente de verdade (sons de uso livre).
+- Quem chora mostra lágrimas.
+- Amostras de voz de 10 a 14 segundos.
+- As gravações da voz ficam só aqui no Drive.

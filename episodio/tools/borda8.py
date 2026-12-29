@@ -1,4 +1,4 @@
-"""procura rosto cortado na borda do quadro (só a pontinha aparecendo), sem desenhar nada: python tools/borda8.py [planos...]   (ambiente bpy, a partir de episodio/)"""
+"""procura rosto cortado na borda do quadro (só a pontinha aparecendo) e cabeça cortada em cima com o pé aparecendo, sem desenhar nada: python tools/borda8.py [planos...]   (ambiente bpy, a partir de episodio/)"""
 import sys, math, os
 os.environ["LP_NUM_THREADS"]="1"; sys.path.insert(0,"blender")
 import numpy as np, diretor as D, glob, importlib, types
@@ -34,7 +34,7 @@ for n in ("obj","placa","brilho","faiscas","sombra","anel","chuva","letra","aber
 def proj(cam,p):
     c,a,ab,rol=cam; f=uni(a-c); r=uni(np.cross(f,(0,0,1))); u=np.cross(r,f); d=p-c; z=d@f; t=math.tan(math.radians(ab/2)); w=math.radians(rol); x,y=(d@r)/(z*t),(d@u)/(z*t); return x*math.cos(w)+y*math.sin(w), -x*math.sin(w)+y*math.cos(w), z, 1/(max(z,1e-3)*t)
 yy,xx=np.mgrid[-1:1:41j,-1:1:41j]; DI=(xx**2+yy**2)<=1; XX,YY=xx[DI],yy[DI]
-nomes=sys.argv[1:] or list(D.CENA); ruim={}; err=[]
+nomes=sys.argv[1:] or list(D.CENA); ruim={}; err=[]; topo={}
 for n in nomes:
     p=D.PLANO[n]; N=p["q1"]-p["q0"]
     for q in range(p["q0"],p["q1"],6):
@@ -45,8 +45,11 @@ for n in nomes:
         for quem,c,r,g in REG:
             x,y,z,e=proj(s.camera,c)
             if z<0.15: continue
-            R=r*e; asp=9/16; v=float(((np.abs(x+XX*R)<=1)&(np.abs(y+YY*R)<=asp)).mean()); lado=float((np.abs(x+XX*R)<=1).mean())
+            R=r*e; asp=9/16; ct=(y+R-asp)/(2*R); ch=proj(s.camera,A(c[0],c[1],0.0)); (topo.setdefault((n,quem),[]).append(((q-p["q0"])/30,round(ct,3),round(R,2))) if ct>0.004 and ct<0.6 and abs(x)<1 and ch[2]>0.15 and ch[1]>-asp and not quem.startswith('~') else None); v=float(((np.abs(x+XX*R)<=1)&(np.abs(y+YY*R)<=asp)).mean()); lado=float((np.abs(x+XX*R)<=1).mean())
             if 0.02<lado<0.72 and v>0.015 and R>0.045: ruim.setdefault((n,quem),[]).append(((q-p["q0"])/30,round(lado,2),round(R,2),"E" if x<0 else "D"))
 print("erros:",err[:12],len(err)); 
 for (n,quem),L in sorted(ruim.items(),key=lambda k:D.PLANO[k[0][0]]["q0"]): 
     N=(D.PLANO[n]["q1"]-D.PLANO[n]["q0"])/30; print(f"{n:5s} {quem:12s} {len(L)*0.2:4.1f}s de {N:4.1f}s  lado {L[0][3]}  aparece {min(l[1] for l in L):.2f}-{max(l[1] for l in L):.2f}  raio {L[0][2]:.2f}  de {L[0][0]:.1f} a {L[-1][0]:.1f}")
+
+print("cabeça cortada em cima com o chão aparecendo:")
+for (n,quem),L in sorted(topo.items(),key=lambda k:D.PLANO[k[0][0]]["q0"]): print(f"{n:5s} {quem:12s} {len(L)*0.2:4.1f}s de {(D.PLANO[n]['q1']-D.PLANO[n]['q0'])/30:4.1f}s  corta até {max(l[1] for l in L)*100:.0f}% da cabeça  raio {max(l[2] for l in L):.2f}  de {L[0][0]:.1f} a {L[-1][0]:.1f}")

@@ -1,30 +1,134 @@
 # Histórico de decisões e feedback
 
-Registro em ordem do que foi pedido, decidido e corrigido. Toda decisão nova entra no fim.
+Registro em ordem do que foi pedido, decidido e corrigido. Toda decisão nova entra no fim. As decisões do EP01 versões 1 a 3 estão completas no documento anterior desta pasta, marcado como "substituído".
+
+## Regras fixas do canal
+
+- Episódio entre 10 e 15 minutos.
+- Personagens sempre de corpo inteiro: nunca sem perna, nunca um pedaço de rosto na borda da tela.
+- EP01 a EP07: visual 2D, com o Tião. A partir do EP08: tudo em 3D, com o personagem sem nome (branco, careca, de moletom amarelo com "?").
+- O personagem é visto de fora. Nunca em primeira pessoa.
+- Voz do canal: a voz nova do dono do canal, feita com as 7 gravações dele. Todos os personagens usam a mesma voz, sem mudar o tom; só muda o jeito de falar. Nunca voz de site.
+- Passarinhos e música sempre bem baixinhos. Sem barulhinho agudo.
+- Quem dá soco no like e no inscrever-se é o personagem principal do episódio.
+- Thumbnail minimalista.
+- Prévia curta (20 a 25 segundos) aprovada antes do episódio completo.
+- Tião e Bia brancos; Dona Cida negra (nos episódios em 2D).
 
 ## EP01 · Tudo que o Tião Solta Cai pra Cima
 
 | Data | Pedido / decisão | O que foi feito |
 |---|---|---|
-| 18/12/2026 | Tema escolhido: "Tudo que o Tião Solta Cai pra Cima" (tópico 1), 10 min | Roteiro, fichas e cenários criados |
-| 18/12/2026 | "Cadê o corpo deles?" | Personagens passaram a ter corpo inteiro |
-| 18/12/2026 | Irmãos brancos e a tia negra | Tião e Bia brancos; Dona Cida negra |
-| 18/12/2026 | Falar comigo em português | Toda a comunicação em português |
-| 18/12/2026 | Duração de um episódio: entre 10 e 15 min | Regra fixa do canal |
-| 19/12/2026 | Versão 1 entregue (10min26s, vozes Piper) | — |
-| 19/12/2026 | "Vídeo muito quebrado, personagens sem perna, bem aleatório"; usar ElevenLabs com áudio humanizado e simples; refazer só 10 s primeiro | Câmera nova (corpo inteiro ou fora do quadro, menos cortes); prévia de 10 s com ElevenLabs |
-| 19/12/2026 | Prévia 1 aprovada, mas narrador "muito grosso e robótico"; voz do Tião aprovada | Narrador trocado de Yuri para Pedro (v3), mais agudo e natural |
-| 19/12/2026 | Prévia 2: "Aprovado, pode refazer o vídeo completo" | Versão 2 renderizada (10min48s) com todas as vozes ElevenLabs |
-| 19/12/2026 | Vozes da Bia e da tia "meio ruins": usar vozes de mulheres da ElevenLabs | Amostras enviadas; escolhidas Celina (Bia) e Ester (tia) |
-| 19/12/2026 | Personagens "travando na fala" | Corrigido: boca acompanha as sílabas (antes ficava aberta e parada) e cortes de áudio não invadem a fala seguinte |
-| 19/12/2026 | Organizar tudo nesta pasta do Drive e usá-la sempre como base | Pasta organizada |
-| 19/12/2026 | Nenhum arquivo fora do Drive; estrutura pronta para 1 vídeo por dia | Enviados imagens, fundos, amostras, gravações, legendas, prévia e código. Criados o Passo a passo diário, a Lista de episódios (não repetir), a pasta 09 · Modelos e o Plano ElevenLabs. O vídeo final (170 MB) passa do limite de 7 MB da conexão: vai pelo chat |
-| 22/12/2026 | Teste em 3D: "ficou bom, mas o outro ficou melhor" | Mantido o visual 2D; prévia 3D guardada só como teste |
-| 22/12/2026 | O dono do canal grava a narração e também as falas de todos os personagens, no lugar das vozes da ElevenLabs | Criado o "EP01 · Texto para gravar" em 04 · Roteiros. O tom de cada personagem é ajustado na edição |
-| 22/12/2026 | Clonar a voz do dono do canal, em vez de gravar fala por fala. Prévia 1 (tom mudado por personagem) reprovada: "robótica". Prévia 2 aprovada: a mesma voz original para todos, sem efeito | EP01 versão 3 pronto: 11min09s, 2D, voz clonada com Chatterbox (grátis). O vídeo (180 MB) passa do limite da conexão com o Drive: foi pelo chat |
+| 18 a 22/12/2026 | Decisões das versões 1 a 3 | Ver o documento anterior |
+| 12/2026 | Thumbnail mais minimalista e descrição | Thumbnail e descrição refeitas; aprovadas |
+| 12/2026 | Episódio publicado pelo dono do canal | Falta anotar o link |
+
+## EP02 · E se você ENTRASSE no corpo de um pai violento?
+
+| Data | Pedido / decisão | O que foi feito |
+|---|---|---|
+| 12/2026 | Três ideias recusadas; tema escolhido pelo dono do canal | Tião no corpo do Roberto, com Luciana, Lara e Davi |
+| 12/2026 | Pegar a ideia do cenário de um vídeo de referência, sem copiar os personagens | Casa rústica de madeira, antes e depois da faxina |
+| 12/2026 | "Ficou muito embaçado" | Imagem mais nítida |
+| 12/2026 | Sem lápis na orelha do pai | Retirado |
+| 12/2026 | No início a família tem medo; ele melhora aos poucos, com carinho e fala calma | Curva do medo à confiança no episódio todo |
+| 12/2026 | Prévia do medo e do carinho | Aprovada; episódio autorizado |
+| 23/12/2026 | Voz do pai mais grave, feita da voz do dono do canal | Opção B, a mais grave (tom 0,80; corpo 0,92). Vale só para o Roberto |
+| 23/12/2026 | Tião batendo no like e no botão de se inscrever | Tião pequeno no canto da tela, por uns 10 s, na cena da faxina |
+| 23/12/2026 | Episódio completo | Entregue: 10min31s. O vídeo (283 MB) passa do limite da conexão com o Drive: foi pelo chat |
+| 23/12/2026 | "Quando as crianças riam não fazia barulho" e a mãe sentava sem banquinho | Risadas gravadas com a voz clonada do dono do canal, com boca e corpo acompanhando; banquinho em todas as cenas em que ela senta; pés no chão. Versão corrigida: 10min35s |
+| 23/12/2026 | Risadas "muito robóticas"; pediu risada humana | Opção B: risadas reais de domínio público (CC0, Freesound) passadas para o timbre da voz do dono do canal; a do Roberto mais grave. Versão atual: 10min35s |
+| 23/12/2026 | Depois da prévia com todo mundo rindo, escolheu a risada A | Risadas reais de domínio público (CC0, Freesound), sem IA, em todo o episódio (não são a voz do dono do canal; as falas continuam com a voz dele). Versão atual: 10min35s |
+
+## EP03 · E se você pudesse parar o tempo?
+
+| Data | Pedido / decisão | O que foi feito |
+|---|---|---|
+| 12/2026 | Três ideias recusadas; tema escolhido pelo dono do canal | Tião ganha o relógio do avô e para o tempo para a Bia não ir embora |
+| 12/2026 | Prévia com cenários diferentes (quartos, salas, praças) | Seis cenários novos; prévia aprovada ("ficou muito bom") |
+| 12/2026 | Voz um pouco mais aguda para a irmã e tons diferentes, só com a voz do dono do canal | Tons: Bia 1,26; Tião 1,10; Dona Cida 0,90; Lara 1,32; Davi 1,40; narrador sem mudança |
+| 24/12/2026 | Episódio completo | Entregue: 10min58s, com capa, legenda e descrição. O vídeo (309 MB) foi pelo chat |
+
+## EP04 · E se você fosse um cachorro na virada do ano?
+
+| Data | Pedido / decisão | O que foi feito |
+|---|---|---|
+| 24/12/2026 | Três ideias recusadas; tema escolhido pelo dono do canal | Joãozinho, o cachorro, tem medo dos fogos; ensinamento: não soltar fogos |
+| 24/12/2026 | Cachorro que fala, outros bichos e outros humanos, com o Tião na história | Bichos: Joãozinho, Pipoca, Trovão, Sardinha, Zé Bico e Dona Lenta. Novo vizinho: Seu Nilo |
+| 24/12/2026 | Vozes da prévia "robóticas"; Tião com a voz normal do dono do canal | Todas as falas com a voz clonada dele; só o tom muda (sem efeito metálico). Tião e narrador sem mudança |
+| 24/12/2026 | Lágrimas que apareçam; o cachorro só chora quando o Tião vai consolar | Lágrimas visíveis em Joãozinho, Tião e Seu Nilo |
+| 24/12/2026 | Capa "O céu caiu!" recusada; Tião com orelhas de cachorro recusado; trocar "não solta" por "não solte" | Capa "NÃO SOLTE FOGOS!"; orelhas retiradas também do episódio |
+| 24/12/2026 | Tião dando soco no like e no inscrever-se | Aparece na cena do primeiro dia do ano |
+| 24/12/2026 | Episódio completo | Entregue: 12min50s, com capa, legenda e descrição. O vídeo (387 MB) foi pelo chat |
+| 24/12/2026 | Vozes da Dona Cida, do Trovão e do Seu Nilo muito graves e robóticas | Refeitas a partir das gravações originais: Dona Cida +1,0 semitom, Trovão +0,8, Seu Nilo no tom natural do dono do canal |
+| 24/12/2026 | Bonequinho do like também perto de 2min30; não cortar o Joãozinho nem a Bia | Bonequinho aos 2min21 e no final; câmera abre onde os dois ficavam cortados. Versão atual: 12min28s |
+
+## EP05 · E se a sua avó estivesse te treinando há 10 anos sem você saber?
+
+| Data | Pedido / decisão | O que foi feito |
+|---|---|---|
+| 24/12/2026 | Tema escolhido pelo dono do canal: avó que treina o neto escondido | Vó Zefa, ex-campeã de boxe, treina o Tião com brincadeiras; ensinamento: ser forte é ajudar |
+| 24/12/2026 | Começar no nascimento, com colo e chupeta; treino a partir de 1 ano; trajetória até os 10 | Uma cena por idade, com o caderninho vermelho |
+| 24/12/2026 | Cada personagem com o seu tom de voz | Tudo com a voz do dono do canal. Tião (a partir dos 6) e narrador sem mudança; Tião pequeno +4 semitons; Vó Zefa +2,4; mãe +1,2; Bia +2,5; Lara +4; Davi +5 |
+| 24/12/2026 | Bonequinho do like perto de 2 min e no final | Aparece aos 1min56 e aos 12min04 |
+| 24/12/2026 | Episódio completo | Entregue: 12min20s, com capa, legenda e descrição. O vídeo (376 MB) foi pelo chat |
+
+## EP06 · Especial de Natal: E se você encontrasse o Papai Noel no dia do Natal?
+
+| Data | Pedido / decisão | O que foi feito |
+|---|---|---|
+| 24/12/2026 | Tema escolhido pelo dono do canal: especial de Natal com o Papai Noel | O Papai Noel entala na chaminé, o Tião se esconde no saco, vai parar na fábrica e vira o ajudante oficial |
+| 24/12/2026 | Clima natalino: neve, casas com chaminé, outros cenários e outras casas; sem luvas de boxe na parede | Vila com neve, telhado, fábrica, céu e cinco casas novas |
+| 24/12/2026 | Papai Noel com luvas brancas e botas marrons, voz de idoso | Ajustado; voz do dono do canal, um pouco mais baixa e com jeito de velhinho |
+| 24/12/2026 | Fábrica com duendes de orelhas grandes, pontudas e gorrinho | Personagens novos: Pitoco e Nina |
+| 24/12/2026 | Tirar o barulhinho agudo; música tipo Jingle Bells no episódio inteiro, sem parar | Jingle Bells (domínio público), arranjo próprio, do primeiro ao último segundo |
+| 24/12/2026 | Bonequinho do like perto de 2 min e no final | Aparece perto dos 2 minutos e no final |
+| 24/12/2026 | Episódio completo | Pronto: 12min13s, em Full HD, com capa, legenda, título e descrição |
+
+## EP07 · E se você fosse um super-herói?
+
+| Data | Pedido / decisão | O que foi feito |
+|---|---|---|
+| 24/12/2026 | Tema escolhido pelo dono do canal: o Tião é mordido por uma aranha, ganha poderes e enfrenta um monstro de pedra | Prévia de 20 s com o soco e os nomes dos inscritos |
+| 24/12/2026 | Roupa vermelha com uma aranhazinha, capa e máscara de carnaval vermelha | Roupa própria do canal: vermelha, com capa e botas amarelas |
+| 24/12/2026 | Não é Natal: tirar a música de Natal e colocar uma musiquinha normal (a do EP06 fica como está) | Música própria do canal, do começo ao fim |
+| 24/12/2026 | Prévia aprovada: episódio completo, com o monstro destruindo prédios e o Tião salvando a cidade | 23 cenas; a cidade tem prédios que quebram e voltam |
+| 24/12/2026 | O Tião também solta teias | Ele descobre a teia no quintal e usa na bola, na gata, no carro, nas crianças que caem e no monstro |
+| 24/12/2026 | Bonequinho do Tião de super-herói no início e no final | Aparece aos 2min24 e no final |
+| 25/12/2026 | Episódio completo | Pronto: 11min28s, em Full HD, com capa, legenda, título e descrição |
+| 25/12/2026 | Vozes "muito robóticas", fora do tempo; pediu a voz dele mais humana e um tom para cada personagem | Escolheu a opção 2 (voz mais calma e natural). Todas as falas regravadas com a voz dele, com mais pausas. Tião e narrador: voz natural; Dona Cida +1; Bia +2,5; Lara +4; Davi +5; Pedrinha +4; monstro -1,2 (semitons). Versão atual: 11min45s |
+
+Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
+
+## EP08 · E se você acordasse e ninguém lembrasse de você?
+
+| Data | Pedido / decisão | O que foi feito |
+|---|---|---|
+| 28/12/2026 | Mudar para 3D, com um personagem novo e sem nome, inspirado no visual de um canal de referência, mas com roupa e detalhes próprios | Personagem branco, careca, maior, de moletom amarelo com "?" |
+| 28/12/2026 | A ideia de primeira pessoa foi cancelada | A câmera sempre mostra o personagem de fora |
+| 28/12/2026 | O quarto 3D estava embaçado | Cenários refeitos, com imagem nítida |
+| 28/12/2026 | Passarinhos muito altos; pediu bem baixinhos e uma musiquinha diferente dos episódios antigos, bem baixa | Os dois ficaram bem atrás da voz; música nova e própria |
+| 28/12/2026 | Voz do canal com a voz dele: 7 gravações, uma para cada jeito de falar | Voz nova aprovada: "ficou muito bom" |
+| 28/12/2026 | Todos os personagens com a mesma voz | Nenhuma voz muda de tom; muda só a emoção |
+| 28/12/2026 | Prévia de 22 segundos aprovada; fazer o episódio completo | A prévia virou a abertura do episódio |
+| 28/12/2026 | O personagem principal dando soco no like e no inscrever-se | Aparece aos 1min57 e aos 10min31 |
+| 28/12/2026 | Foto do canal com o personagem de moletom amarelo | Foto pronta, na pasta 02 · Personagens |
+| 29/12/2026 | Episódio completo | Pronto: 10min56s, em 3D e Full HD, com capa, legenda, título e descrição. O vídeo foi pelo chat |
 
 ## Pendências
 
-- Dono do canal assistir ao EP01 versão 3 e dizer o que ajustar.
-- Colocar o vídeo final na pasta do EP01 (arrastar do computador).
+- Dono do canal assistir ao EP02 corrigido e dizer o que ajustar.
+- Dono do canal assistir ao EP03 e dizer o que ajustar.
+- Dono do canal assistir ao EP04 e dizer o que ajustar.
+- Dono do canal assistir ao EP06 e dizer o que ajustar.
+- Dono do canal assistir ao EP07 e dizer o que ajustar.
+- Dono do canal assistir ao EP08 e dizer o que ajustar.
+- Dono do canal dizer se a foto do canal está aprovada.
+- Colocar os vídeos finais nas pastas do EP01 ao EP08 (arrastar do computador).
+- Anotar o link do EP01 na Lista de episódios.
 - Escolher o nome do canal.
+
+## 24/12/2026 · Ajustes no EP04 e capa nova do EP05
+
+- **EP04 (12min29):** o Tião pequeno que dá soco no like e no inscrever-se agora aparece aos 2min22 e bem no fim (por volta de 12min10). Antes, o segundo aparecia mais cedo, na cena do primeiro dia do ano. As falas e a legenda não mudaram.
+- **EP05, capa nova:** a avó pedindo silêncio com o dedo na boca e o Tião segurando um saco de lixo com 1000 kg de pesos. Sem texto de título, a pedido.

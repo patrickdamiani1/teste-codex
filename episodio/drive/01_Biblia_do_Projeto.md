@@ -1,57 +1,44 @@
-# Bíblia do projeto · YT | Canal Dj - E se
+# Bíblia do projeto · Regras do canal
 
-## Formato do canal
+## Formato
 
-- Comédia animada 2.5D em português brasileiro, vídeo longo para YouTube.
-- Cada episódio parte de uma pergunta "E se...?": uma situação cotidiana com uma regra inusitada, fácil de entender, cujas consequências crescem até o final.
-- A piada visual precisa funcionar mesmo sem som.
+- Animação em português do Brasil, vídeo longo para o YouTube.
+- Cada episódio parte de uma pergunta "E se...?": uma situação do dia a dia com uma regra impossível, fácil de entender, que cresce até o final.
+- **EP01 a EP07:** 2D, com o Tião. **A partir do EP08:** 3D, com o personagem sem nome.
+- A piada precisa funcionar mesmo sem som.
 
-## Regras fixas (definidas pelo dono do canal)
+## Regras fixas
 
 | Regra | Detalhe |
 |---|---|
-| Duração | Todo episódio tem **entre 10 e 15 minutos** |
-| Idioma | Tudo em português (vídeo e conversa com a equipe) |
-| Corpo inteiro | Personagens aparecem de corpo inteiro. Nunca "sem perna", nunca cabeça boiando na borda do quadro. Ou o corpo todo, ou fora do quadro |
-| Ritmo da câmera | Nada de vídeo "quebrado": poucos cortes, movimentos de câmera suaves |
-| Elenco | Tião e Bia são brancos; Dona Cida é negra |
-| Vozes | ElevenLabs, humanizadas e simples. Vozes femininas brasileiras para personagens mulheres |
-| Aprovação | Antes de refazer um episódio inteiro, entregar uma **prévia de 10 segundos** para validar imagem e áudio |
-| Fala | Boca acompanha as sílabas; nenhuma fala cortada ou "engasgada" |
+| Duração | De 10 a 15 minutos |
+| Personagem | Sem nome, branco, careca, moletom amarelo com "?". Visto de fora, nunca em primeira pessoa |
+| Corpo | Corpo inteiro sempre que possível. Nunca sem perna, nunca um pedaço de rosto na borda da tela |
+| Imagem | Nítida e colorida. Nada embaçado, nada quebrado |
+| Voz | A voz do dono do canal, igual para todos os personagens. Só muda o jeito de falar. Nunca voz de site, nunca robótica |
+| Narração | O narrador fala com "você", como se a história estivesse acontecendo agora |
+| Som | Música e passarinhos bem baixinhos, efeitos de verdade, sem barulhinho agudo. Risadas de gente de verdade |
+| Choro | Quem chora mostra lágrimas |
+| Like e inscrição | O personagem principal dá soco no like e no inscrever-se perto dos 2 minutos e no final |
+| Aprovação | Prévia de 20 a 25 segundos antes do episódio completo |
+| Capa | Minimalista, com poucas palavras |
 
 ## Estrutura do roteiro
 
-- Abertura (primeiros 30 s): o problema logo na primeira imagem e a pergunta "E se...?".
-- Capítulos de 1,5 a 3 min: objetivo, tentativa, complicação e piada de fechamento que puxa o próximo.
-- Escalada: a regra começa pequena (quarto), passa para a casa, a rua e a cidade. Nunca quebrar a própria regra.
-- Virada no meio: o protagonista descobre um efeito da regra que não tinha previsto.
-- Clímax: as consequências anteriores voltam todas juntas.
-- Final: a solução usa um detalhe plantado no começo, seguida de uma última piada curta.
-- A cada 30 a 45 s acontece algo novo. Elenco de 2 a 4 personagens, 4 a 8 cenários reaproveitados.
-- Cerca de 130 palavras por minuto como teto, com pausas para as ações.
+1. **Abertura (uns 20 segundos):** o problema já na primeira imagem e a pergunta "E se...?". Termina com "fica até o fim".
+2. **Volta um pouco no tempo:** como tudo começou.
+3. **A parte boa:** o personagem aproveita a regra impossível. É a parte mais engraçada.
+4. **A virada:** a regra cobra o preço. Aqui entra a emoção.
+5. **A corrida:** um prazo, um relógio e uma missão com etapas.
+6. **O final:** a solução usa um detalhe que já tinha aparecido antes.
+7. **Recado:** o ensinamento em uma frase, o pedido de like e a pergunta para os comentários.
+8. **Cena extra:** uma última piada curta.
 
-## Direção de arte
-
-- Personagens vetoriais 2D articulados em cenários com aparência 3D. Silhuetas arredondadas, cabeça grande, olhos expressivos, mãos com gestos legíveis.
-- Contorno ameixa escuro #321A38, linha externa mais grossa. Duas ou três faixas suaves de luz e sombra.
-- Paleta: coral #F07D6A, turquesa #3FB8AC e amarelo quente #FFC94A como destaque.
-- Fundo suave e com pouco contraste; rosto, gesto e objeto da piada nítidos.
-- Seguir as fichas de personagem e cenário no episódio inteiro.
-
-## Movimento e câmera
-
-- Olhar primeiro, depois cabeça, corpo e gesto. Antecipação, aceleração, desaceleração e acomodação.
-- Alternar plano geral, plano médio, close de objeto e reação, mudando o enquadramento a cada 3 a 8 s (corte ou movimento suave).
-- Sem trepidação, sem zoom constante, sem dedos extras, sem objetos que somem, sem textos aleatórios.
-
-## Som
-
-- Trilha instrumental leve e original, variando por capítulo, mais baixa durante as falas.
-- Passos, toques e colisões sincronizados; pausa curta antes de cada surpresa.
-- Volume final em torno de -14 LUFS.
+A cada 30 a 45 segundos acontece algo novo, com cenários diferentes.
 
 ## Entrega de cada episódio
 
-- MP4 16:9, 1920×1080, 30 fps, H.264, áudio AAC estéreo 48 kHz.
-- Versão só com música e efeitos, legendas .srt, roteiro, título, descrição com capítulos e miniatura.
-- Conferir duração, sincronia, continuidade, cortes e falas antes de entregar.
+- Vídeo em Full HD (1920 × 1080), 30 quadros por segundo.
+- Capa, título, descrição com capítulos e legenda.
+- O vídeo vai pelo chat, com menos de 400 MB.
+- Antes de entregar: conferir voz, boca, cortes, bordas da tela e volume.

@@ -71,7 +71,7 @@ def i5(s):
     for i, (q, x, y) in enumerate((("c1", -0.85, 0.36), ("c5", 0.80, 0.42), ("c6", 0.0, 0.62), ("menina", -1.10, -0.42), ("colega", 1.32, -0.12), ("c3", -0.38, 0.55))):
         s.figurante("joga_" + q, q, (x, y, 0), rumo((x, y), (0, -0.1)) * 0.75, int(round(9 * (1 - am))), mo)
     s.pessoa("amigo", (0.98, -0.78, 0), 126, ("rimuito", dict(pitch=16)), "cima", "cima", k=KC, sobe=0.25 * (1 - am))
-    s.ele((0.02, -0.08, z - 2.6 * KV), 90, ("rimuito", dict(abre=0.14, yaw=-66 + 10 * a, pitch=6)), mv("aberto", (0.1, 0.2 * a, 0.4)), mv("aberto", (0.1, -0.2 * a, 0.4)), incl=(-(82 - 16 * a * am), 5 * a), piv=(0, 0, 2.6), pernas=((0.30 * a, 0.12), (-0.30 * a, 0.12)), chao=0.0, som=0.5)
+    s.ele((0.02, -0.08, z - 2.6 * KV), 90, ("rimuito", dict(abre=0.14, yaw=-66 + 10 * a, pitch=6)), mv("aberto", (0.1, 0.2 * a, 0.4)), mv("aberto", (0.1, -0.2 * a, 0.4)), incl=(-(82 - 16 * a * am), 5 * a), piv=(0, 0, 2.6), pernas=((0.30 * a, 0.12), (-0.30 * a, 0.12)), chao=0.0, som=0.5, mac=0.35 + 0.35 * abs(a))
     for t0, f, img, x, y in ((um, 1.0, "vez1", 0.16, 0.30), (du, 1.0, "vez2", 0.84, 0.30), (de, 1.9, "n10", 0.17, 0.30)):
         w = s.t - t0; (s.letra(img, x, y, 0.52 * mola(w / 0.14, 0.35), 1 - vai(w, f - 0.25, f), 7 * math.sin(14 * w) * math.exp(-3 * w)) if 0 < w < f else None)
     s.faiscas((0, -0.4, 1.9), 1.6, 18, None, dura=60, tam=0.09)
@@ -99,7 +99,7 @@ def meu_lugar(s, e, be="mesa", bd="mesa", gira=180, **kw):
 @cena
 def i7(s):
     mo, va = s.f("mocinho") - 0.05, s.f("mocinho", "vai") - 0.1; a = math.sin(11 * s.t); s.trav(((0.42, -1.25, 1.52), (-0.72, 1.45, 1.16), 52), ((0.22, -0.95, 1.46), (-0.76, 1.45, 1.20), 48)); turma(s, (0, 4, 5, 6)); prova(s)
-    s.pessoa("prof", PROF, 14, ke(s.t, (0, ("firme", {})), (mo + 0.2, ("malandro", dict(palp=0.4)), 0.2), (va, ("firme", dict(sa_e=-3, sa_d=-3)), 0.2), (s.ff("mocinho"), ("malandro", {}), 0.25), yaw=-4), kb(s.t, (0, "cintura")), kb(s.t, (0, "solto"), (mo, mv("apontacima", (0.12 * a, 0, 0)), 0.2), (va, mv("aponta", (-0.1, 0, -0.45 + 0.08 * a)), 0.18), (s.ff("mocinho") + 0.05, "cintura", 0.25)), k=KA); meu_lugar(s, ke(s.t, (0, ("susto", {})), (0.6, ("sem_graca", dict(pitch=14)), 0.3)), "mesa", kb(s.t, (0, "mesa"), (va + 0.3, "coca", 0.3)), mac=0.25)
+    s.pessoa("prof", PROF, 14, ke(s.t, (0, ("firme", {})), (mo + 0.2, ("malandro", dict(palp=0.4)), 0.2), (va, ("firme", dict(sa_e=-3, sa_d=-3)), 0.2), (s.ff("mocinho"), ("malandro", {}), 0.25), yaw=-4), kb(s.t, (0, "cintura")), kb(s.t, (0, "solto"), (mo, mv("apontacima", (0.12 * a, 0, 0)), 0.2), (va, mv("aponta", (-0.1, 0, -0.45 + 0.08 * a)), 0.18), (s.ff("mocinho") + 0.05, "cintura", 0.25)), k=KA); meu_lugar(s, ke(s.t, (0, ("susto", {})), (0.6, ("sem_graca", dict(pitch=14)), 0.3)), "mesa", kb(s.t, (0, "mesa"), (va + 0.3, "coca", 0.3)))
 
 
 @cena
