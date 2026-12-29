@@ -103,7 +103,7 @@ def d27(s):
 
 @cena
 def d28(s):
-    porta(s, "porta_avo", 1.0); dv = s.f("devagar", "bem") - 0.15; q = vai(s.t, 0.5, dv + 1.1); s.trav(((11.05, 1.45, 1.42), (12.92, 3.12, 1.16), 50), ((11.45, 1.95, 1.38), (12.96, 3.36, 1.24), 45)); s.chuva(1.0); s.pessoa("avo", AV + A(0.02, 3.55, 0.017), -14, ke(s.t, (0, ("duvida", dict(palp=0.40, palp_ang=0, pitch=-2))), (dv, ("duvida", dict(palp=0.30, pitch=-4, olho=1.05)), 0.4), (dv + 1.25, ("pasmo", dict(olho=1.15)), 0.25)), "solto", kb(s.t, (0, "solto"), (0.35, mv("rosto", (0.35, 0, 0.75 - 0.35 * q)), 0.4), (dv + 1.2, "coracao", 0.35)), oc_testa=1.0 - q, inclina=0.05 + 0.16 * vai(s.t, dv - 0.2, dv + 0.9), k=KA, luz=QUENTE); s.ele(AV + A(-0.10, 2.22, 0), 174, ("medo", {}), "solto", "solto", alfas=FRA); s.brilho((13.0, 3.6, 1.2), 2.6, "#FFC46A", 0.18)
+    porta(s, "porta_avo", 1.0); dv = s.f("devagar", "bem") - 0.15; q = vai(s.t, 0.5, dv + 1.1); s.trav(((10.55, 1.30, 1.42), (12.90, 2.78, 1.14), 50), ((10.85, 1.55, 1.38), (12.92, 2.86, 1.18), 46)); s.chuva(1.0); s.pessoa("avo", AV + A(0.02, 3.55, 0.017), -14, ke(s.t, (0, ("duvida", dict(palp=0.40, palp_ang=0, pitch=-2))), (dv, ("duvida", dict(palp=0.30, pitch=-4, olho=1.05)), 0.4), (dv + 1.25, ("pasmo", dict(olho=1.15)), 0.25)), "solto", kb(s.t, (0, "solto"), (0.35, mv("rosto", (0.35, 0, 0.75 - 0.35 * q)), 0.4), (dv + 1.2, "coracao", 0.35)), oc_testa=1.0 - q, inclina=0.05 + 0.16 * vai(s.t, dv - 0.2, dv + 0.9), k=KA, luz=QUENTE); s.ele(AV + A(-0.10, 2.22, 0), 174, ("medo", {}), "solto", "solto", alfas=FRA); s.brilho((13.0, 3.6, 1.2), 2.6, "#FFC46A", 0.18)
 
 
 @cena
@@ -131,7 +131,7 @@ def eu(s, e, be="mesa", bd="mesa", alfas=FRA, gira=84, **kw):
 
 @cena
 def e1(s):
-    s.trav(((0.75, -2.62, 1.55), (0.30, -0.55, 1.14), 66), ((0.40, -2.35, 1.42), (-0.22, -0.55, 1.22), 52)); mesa_bolo(s); eu(s, ke(s.t, (0, ("triste", dict(yaw=-14, pitch=-10, gy=-0.4))), (0.45, ("medo", dict(yaw=-18, olho=1.1)), 0.3)), "coracao", "mesa"); sentada(s, ("sorri", dict(yaw=22)))
+    s.trav(((0.46, -2.62, 1.50), (0.36, -0.55, 1.20), 72), ((0.34, -2.46, 1.47), (0.31, -0.55, 1.21), 69)); mesa_bolo(s); eu(s, ke(s.t, (0, ("triste", dict(yaw=-14, pitch=-10, gy=-0.4))), (0.45, ("medo", dict(yaw=-18, olho=1.1)), 0.3)), "coracao", "mesa"); sentada(s, ("sorri", dict(yaw=22)))
 
 
 @cena

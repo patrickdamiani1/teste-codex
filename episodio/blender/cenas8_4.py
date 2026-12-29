@@ -33,28 +33,28 @@ def desenhos_geladeira(s, some=None, vem_=None, balanca=0.0):
 # ---------------------------------------------------------------- a janela da cozinha
 @cena
 def d1(s):
-    o = s.f("escurece", "olha") - 0.1; c = s.f("escurece", "você") - 0.12; s.cam((-0.6 - 0.25 * s.t, -5.9 + 0.35 * s.t, 2.1), (-1.0, 2.6, 1.50), 60) if s.t < c else s.cam((-4.75 + 0.10 * (s.t - c), 0.70, 1.50), (-1.75, 2.95, 1.28), 50 - 1.5 * (s.t - c)); s.ele(JAN + A(-0.30, -0.62, 0), -138 - 12 * vai(s.t, o, o + 0.8), ke(s.t, (0, "triste"), (o + 0.3, ("triste", dict(yaw=-10, olho=1.12, agua=0.5)), 0.5)), kb(s.t, (0, "solto"), (o + 0.2, "pede", 0.5)), kb(s.t, (0, "solto"), (o + 0.35, "pede", 0.5))); s.mae((-1.28, 4.72, 0.013), 24, ("triste", dict(pitch=-16, gy=-0.5)), "coracao", "solto", luz=(1.05, 0.94, 0.80), som=0.3)
+    o = s.f("escurece", "olha") - 0.1; c = s.f("escurece", "você") - 0.12; s.cam((-0.6 - 0.25 * s.t, -5.9 + 0.35 * s.t, 2.1), (-1.0, 2.6, 1.50), 60) if s.t < c else s.cam((-0.10 - 0.06 * (s.t - c), 0.95, 1.50), (-1.66, 3.10, 1.24), 52 - 1.5 * (s.t - c)); s.ele(JAN + A(-0.30, -0.62, 0), -138 - 12 * vai(s.t, o, o + 0.8), ke(s.t, (0, "triste"), (o + 0.3, ("triste", dict(yaw=-10, olho=1.12, agua=0.5)), 0.5)), kb(s.t, (0, "solto"), (o + 0.2, "pede", 0.5)), kb(s.t, (0, "solto"), (o + 0.35, "pede", 0.5))); s.mae((-1.58, 4.72, 0.013), 24, ("triste", dict(pitch=-16, gy=-0.5)), "coracao", "solto", luz=(1.05, 0.94, 0.80), som=0.3)
 
 
 @cena
 def d2(s):
-    h = s.f("desenhos", "somem") - 0.10; u1, u2 = s.f("desenhos", "um", 0), s.f("desenhos", "um", 1); T = [h, h + 0.42, h + 0.84, u1 + 0.05, u2 + 0.10]; s.trav(((0.9, -1.0, 1.45), (-2.25, 0.76, 1.34), 60), ((-0.75, -0.62, 1.40), (-2.36, 0.92, 1.27), 66)); desenhos_geladeira(s, T); s.ele((-3.22, -0.34, 0.12), 58, ke(s.t, (0, ("triste", dict(olho=1.1))), (h + 0.2, ("medo", dict(yaw=16, olho=1.12)), 0.2), (u1, ("arrasado", dict(yaw=16, agua=0.7)), 0.4)), mv("abraco", (0.30, 0, 0.35)), mv("abraco", (0.30, 0, 0.35)), chao=-9, som=0.0, luz=(0.80, 0.80, 0.98))
+    h = s.f("desenhos", "somem") - 0.10; u1, u2 = s.f("desenhos", "um", 0), s.f("desenhos", "um", 1); T = [h, h + 0.42, h + 0.84, u1 + 0.05, u2 + 0.10]; s.trav(((0.9, -1.0, 1.45), (-2.25, 0.76, 1.34), 60), ((0.35, -0.86, 1.42), (-2.40, 0.66, 1.30), 60)); desenhos_geladeira(s, T); s.ele((-3.22, -0.34, 0.12), 58, ke(s.t, (0, ("triste", dict(olho=1.1))), (h + 0.2, ("medo", dict(yaw=16, olho=1.12)), 0.2), (u1, ("arrasado", dict(yaw=16, agua=0.7)), 0.4)), mv("abraco", (0.30, 0, 0.35)), mv("abraco", (0.30, 0, 0.35)), chao=-9, som=0.0, luz=(0.80, 0.80, 0.98))
 
 
 @cena
 def d3(s):
-    n = s.f("cadeira", "nem") - 0.1; tr = s.f("cadeira", "triste") - 0.2; s.trav(((2.05, -1.95, 1.50), (-0.75, -0.10, 0.98), 54), ((1.05, -1.45, 1.42), (-0.62, 0.05, 1.18), 48)); s.mae((-0.62, 0.22, 0.0), K(s.t, (0, 14), (n, 14), (n + 0.6, 26)), ke(s.t, (0, ("triste", dict(pitch=-20, gy=-0.7, yaw=6))), (n, ("duvida", dict(pitch=-10, gy=-0.5)), 0.5), (tr, ("chora", dict(pitch=-12, gota=-1, gota2=-1)), 0.5), gota=(s.t - tr - 0.15) / 1.5 if s.t > tr + 0.15 else -1), kb(s.t, (0, "pede"), (n, "coracao", 0.6)), kb(s.t, (0, mv("pede", (-0.1, 0.1, -0.3))), (tr, mv("pede", (-0.1, 0.1, -0.3)), 0.4)))
+    n = s.f("cadeira", "nem") - 0.1; tr = s.f("cadeira", "triste") - 0.2; s.trav(((2.05, -1.95, 1.50), (-0.75, -0.10, 0.98), 54), ((1.55, -1.75, 1.45), (-0.98, -0.02, 1.10), 52)); s.mae((-0.62, 0.22, 0.0), K(s.t, (0, 14), (n, 14), (n + 0.6, 26)), ke(s.t, (0, ("triste", dict(pitch=-20, gy=-0.7, yaw=6))), (n, ("duvida", dict(pitch=-10, gy=-0.5)), 0.5), (tr, ("chora", dict(pitch=-12, gota=-1, gota2=-1)), 0.5), gota=(s.t - tr - 0.15) / 1.5 if s.t > tr + 0.15 else -1), kb(s.t, (0, "pede"), (n, "coracao", 0.6)), kb(s.t, (0, mv("pede", (-0.1, 0.1, -0.3))), (tr, mv("pede", (-0.1, 0.1, -0.3)), 0.4)))
     s.ele((-3.22, -0.34, 0.12), 64, ("triste", dict(olho=1.12, agua=0.7)), mv("abraco", (0.30, 0, 0.35)), mv("abraco", (0.30, 0, 0.35)), chao=-9, som=0.0, luz=(0.80, 0.80, 0.98))
 
 
 @cena
 def d4(s):
-    s.trav(((-2.02, 4.62, 1.02), (-1.84, 2.8, 1.24), 50), ((-1.98, 4.40, 1.04), (-1.84, 2.8, 1.27), 44)); s.ele(JAN + A(-0.36, -0.52, 0), 176, ke(s.t, (0, ("triste", dict(agua=0.7))), (1.3, ("carinho", dict(palp=1.0, pitch=-6)), 0.6)), "coracao", mv("pede", (0.2, 0, 0.75)), luz=(1.0, 0.93, 0.92), L=(0.25, 0.75, 0.60)); s.clarao(vai(s.t, s.d - 0.30, s.d), (255, 246, 222))
+    s.trav(((-2.02, 4.62, 1.02), (-1.84, 2.8, 1.24), 50), ((-1.98, 4.40, 1.04), (-1.84, 2.8, 1.27), 44)); s.ele(JAN + A(-0.36, -0.52, 0), 176, ke(s.t, (0, ("triste", dict(agua=0.7))), (1.3, ("carinho", dict(palp=1.0, pitch=-6)), 0.6)), "coracao", "solto", luz=(1.0, 0.93, 0.92), L=(0.25, 0.75, 0.60)); s.clarao(vai(s.t, s.d - 0.30, s.d), (255, 246, 222))
 
 
 @cena
 def d5(s):
-    s.trav(((-0.75, -2.45, 1.32), (-1.30, -0.05, 1.06), 50), ((-0.95, -2.30, 1.30), (-1.30, -0.05, 1.12), 47)); abraco(s, (-1.32, -0.02, 0), 90, ("carinho", dict(palp=1.0, pitch=-4)), ("carinho", dict(palp=1.0))); lembranca(s); s.clarao(1 - s.t / 0.35 if s.t < 0.35 else vai(s.t, s.d - 0.30, s.d), (255, 246, 222)); s.faiscas((-1.32, -0.3, 1.2), 0.9, 10, None, dura=60, tam=0.08)
+    s.trav(((-1.02, -2.25, 1.32), (-1.30, -0.05, 1.08), 54), ((-1.12, -2.12, 1.30), (-1.30, -0.05, 1.13), 51)); abraco(s, (-1.32, -0.02, 0), 90, ("carinho", dict(palp=1.0, pitch=-4)), ("carinho", dict(palp=1.0))); lembranca(s); s.clarao(1 - s.t / 0.35 if s.t < 0.35 else vai(s.t, s.d - 0.30, s.d), (255, 246, 222)); s.faiscas((-1.32, -0.3, 1.2), 0.9, 10, None, dura=60, tam=0.08)
 
 
 # ---------------------------------------------------------------- a chuva
@@ -109,7 +109,7 @@ def est(s, e, be, bd, g=-30, dz=0.0, **kw):
 @cena
 def d12(s):
     t1, qd, vc = s.f("somedevez", "todo"), s.f("somedevez", "quando"), s.f("somedevez", "você") - 0.05; s.trav(((4.75, -2.55, 1.16), (5.55, -0.3, 1.16), 47), ((5.05, -2.20, 1.18), (5.62, -0.3, 1.17), 45)); s.chuva(1.0); est(s, ke(s.t, (0, ("feliz", dict(abre=0.10))), (t1, ("alegre", dict(gy=-0.3)), 0.2), (qd, ("malandro", dict(yaw=-14)), 0.25), (vc, ("rimuito", dict(abre=0.10)), 0.2)), "segura", kb(s.t, (0, "vitoria"), (t1, mv("caneta", (0.05 * math.sin(12 * s.t), 0, 0.05 * math.sin(12 * s.t))), 0.2), (qd, "apontacima", 0.2), (vc, mv("acena", (0.18 * math.sin(16 * s.t), 0, 0)), 0.2)), dz=0.06 * abs(math.sin(5 * s.t)), roda=5 * math.sin(3 * s.t), caneta=s.t < vc)
-    s.ele(MEIO + A(-0.10, 0, COLO[0]), 40, ("medo", dict(yaw=20, pitch=14)), "solto", "coracao", pernas=COLO[1], chao=0.0, som=0.7, alfas=MAO1)
+    # ele fica fora do quadro: aqui é só a estrela, sem pedaço de rosto na borda
     if s.t > vc:
         s.faiscas(ES + A(0.4, -0.5, 0.35), 0.5, 14, s.t - vc, "#BFE4FF", 0.13, dura=1.0)
 

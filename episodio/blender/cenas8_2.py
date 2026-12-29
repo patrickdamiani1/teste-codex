@@ -225,7 +225,7 @@ def b11(s):
 
 @cena
 def b12(s):
-    s.trav(((0.05, 2.25, 1.22), (-0.72, 0.35, 0.90), 50), ((-0.12, 2.0, 1.20), (-0.80, 0.35, 0.94), 48)); se = s.f("sete", "quanto"); z, p = sentado(0.455, KC, 0.34); q = math.sin(12 * s.t); s.pessoa("colega", (-0.95 + 0.10 * vai(s.t, 0.1, 0.35), 0.31, z), 172, ke(s.t, (0, "medo"), (0.15, ("neutro", dict(olho=1.1, abre=0.03)), 0.15), (se - 0.05, ("medo", dict(olho=1.1)), 0.2), yaw=-28, rol=-6), "mesa", mv("boca", (0.42, 0.10, 0.02 * q)), pernas=p, inclina=0.16, incl=(0, -9), som=0, w=0.10); turma(s, (0, 4, 5)); s.obj("cadeira", cadeira, LUGAR, np.eye(3), 1.0); s.ele(LUGAR + A(0, -0.02, ZS), 0, ("calmo", dict(yaw=-24)), "segura", "solto", pernas=PS, chao=0.0, extra=lambda B, C, Kb: E.pipoca(B, (-0.28, -1.32, 2.36), 1.35))
+    s.trav(((0.05, 2.25, 1.22), (-0.68, 0.35, 0.97), 52), ((-0.05, 2.12, 1.21), (-0.74, 0.35, 1.00), 51)); se = s.f("sete", "quanto"); z, p = sentado(0.455, KC, 0.34); q = math.sin(12 * s.t); s.pessoa("colega", (-0.95 + 0.10 * vai(s.t, 0.1, 0.35), 0.31, z), 172, ke(s.t, (0, "medo"), (0.15, ("neutro", dict(olho=1.1, abre=0.03)), 0.15), (se - 0.05, ("medo", dict(olho=1.1)), 0.2), yaw=-28, rol=-6), "mesa", mv("boca", (0.42, 0.10, 0.02 * q)), pernas=p, inclina=0.16, incl=(0, -9), som=0, w=0.10); turma(s, (0, 4, 5))
 
 
 @cena
