@@ -62,6 +62,7 @@ Fonte: conjunto FSD50K, gravações do Freesound. Recortados e com o volume ajus
 - latido.wav: Freesound 170015
 - latidos.wav: Freesound 418155
 - fareja.wav: Freesound 118965
+- rosna.wav: Freesound 393573
 - ofega.wav: Freesound 235915
 - bandeja_bate.wav: Freesound 164581
 - bandeja_roda.wav: Freesound 417724
