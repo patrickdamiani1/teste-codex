@@ -116,7 +116,7 @@ def some():
 
 
 def grave(d=1.6, f=52):
-    t = _t(d); return (np.sin(2 * np.pi * (f * t + 9 * 0.08 * (1 - np.exp(-t / 0.08)))) * np.exp(-t / (d * 0.28)) * np.minimum(1, t / 0.006) * 0.8).astype(np.float32)
+    t = _t(d); return (np.sin(2 * np.pi * (f * t + 9 * 0.08 * (1 - np.exp(-t / 0.08)))) * np.exp(-t / (d * 0.28)) * np.minimum(1, t / 0.006) * np.clip((d - t) / (0.45 * d), 0, 1) * 0.8).astype(np.float32)
 
 
 def rebobina():
@@ -169,7 +169,7 @@ def soco(p, fala):
     """o personagem principal batendo no LIKE e no INSCREVER-SE"""
     a, b, c = W(fala, "like") + .10, W(fala, "inscreve") + .12, W(fala, "comenta") + .1
     for t, s, x in ((a, "soco_mao1", -.30), (b, "soco_mao2", .30)):
-        e(t - .20, "zunido1", .22, x); e(t - .015, s, .95, x); e(t - .005, "baque3", .50, x); e(t + .05, "estalo", .30, x)
+        e(t - .20, "zunido1", .34, x); e(t - .015, s, 1.70, x * .6); e(t - .005, "baque3", .95, x * .6); e(t + .05, "estalo", .40, x)
     e(c - .02, "estalo", .50); e(b + .30, "torcida", .10, ate=b + 2.2, sobe=.3)
 
 
@@ -212,7 +212,7 @@ def tabela():
     e(T("b12", .1), "lapis", .20, .3); e(E("sete") - .02, "lapis", .18, -.3); e(T("b13", .0), "pipoca_come", .26, ate=T("b13", .4)); e(E("estudo") + .02, "pipoca_come", .46)
     passos("b14", .02, .60, .16, .55); e(T("b14", .60), "pano_voa", .36); [e(T("b14", t), k, g) for t, k, g in ((1.37, "tenis4", .62), (1.37, "baque2", .30), (1.87, "tenis1", .50), (2.37, "tenis6", .44))]
     [e(T("b15", .24 + .476 * i), f"tenis{i % 7 + 1}", .36, (-.15, .15)[i % 2]) for i in range(8)]; q = W("vergonha", "mas"); [e(T("b16", .12 + .476 * i), f"tenis{(i + 3) % 7 + 1}", .36) for i in range(6) if T("b16", .12 + .476 * i) < q - .1]; e(q + .02, "tenis_chia", .10)
-    e(T("b17", .08), "torcida", .26, ate=T("b18", .20)); e(T("b18", .42), "barriga", .85); e(T("b19", .75), "geladeira_abre", .26, .3); e(W("fiado", "mas") - .05, "pano_voa", .30, .2); e(T("b21", 1.66), "barriga2", .62); e(E("falha") + .06, "barriga", .55, ate=T("c1", .1))
+    e(T("b17", .08), "torcida", .26, ate=T("b18", .20)); e(T("b18", .42), "barriga", .52); e(T("b19", .75), "geladeira_abre", .26, .3); e(W("fiado", "mas") - .05, "pano_voa", .30, .2); e(T("b21", 1.66), "barriga2", .44); e(E("falha") + .06, "barriga", .46, ate=T("c1", .1))
     # ------------------------------------------------ o amigo
     [e(T("c1", .02 + .7407 * i), "baque2", .16, .30, lp=1500) for i in range(1, 5)]; passos("c1", .15, 2.9, .27, .30, x0=-.4, x1=-.1)
     e(T("c2", -.10), "lembra", .22); m = T("c2", .55)
@@ -223,7 +223,7 @@ def tabela():
     [e(t - .08, "pano_voa", g) for t, g in ((m1, .24), (m2, .24), (co, .24), (gi, .30))]; e(ba - .06, "zunido3", .34); e(ba + .42, "baque1", .85); e(ba + .55, "baque4", .30, .1); e(ba + .44, "toim", .13, lp=900)
     e(T("c6", 1.72), "funga1", .36); e(T("c5", 3.72), "suspiro", .22); o = W("olhapratras", "olha"); q = W("olhapratras", "coisa") - .1; passos("c7", .1, o - .15 - T("c7"), .46, .26, x0=0, x1=.25); passos("c7", q - T("c7"), D("c7"), .42, .24, x0=.25, x1=.45, cresce=.5)
     [e(T("c8", t), "balanco_range", g, x, ate=T("c8", t + 1.55)) for t, g, x in ((.10, .32, -.05), (1.70, .26, .10), (3.35, .30, -.05), (5.0, .24, .1))]
-    e(T("c9", -.32), "latido", .60, -.35); e(T("c9", .75), "latidos", .34, -.2); e(T("c9", 2.2), "ofega", .26, .05, ate=T("c10", .28)); e(T("c10", .22), "rosna", .62, -.1); e(T("c10", .48), "ar_susto", .28, .15)
+    e(T("c9", -.32), "latido", .60, -.35); e(T("c9", .75), "latidos", .34, -.2); e(T("c9", 2.2), "ofega", .26, .05, ate=T("c10", .28)); e(T("c10", .10), "rosna", .60, -.1, ate=F["esquecesim"][0] + .55); e(T("c10", .48), "ar_susto", .28, .15)
     ra = W("rabinho", "rabinho") - .15; e(T("c11", .55), "fareja", .62, -.05, ate=ra + .1); e(ra + .05, "ofega", .26, -.05, ate=T("c12", .5)); [e(ra + .2 + .185 * 2 * i, "pano_real", .10, -.25, lp=2500) for i in range(5)]; e(T("c12", 1.35), "choro2", .34, -.25); e(T("c12", 2.6), "ofega", .13, -.45, ate=T("c12", 4.6))
     # ------------------------------------------------ sumindo
     h = W("desenhos", "somem") - .10
@@ -239,7 +239,7 @@ def tabela():
     e(T("d24", .12), "geladeira_abre", .52, .15); e(T("d24", .95), "baque4", .16, .2, lp=2500); e(T("d24", 1.6), "geladeira_fecha", .36, .15); e(T("d25", .38), "estalo", .24); e(T("d26", 3.42), "toc_porta", .85, .05, ate=T("d26", 3.98)); e(T("d27", -.04), "macaneta", .50, .05); e(T("d27", .06), "porta_range", .40, .05)
     en = W("neto", "entra") - .1; passos("d29", en - T("d29") + .3, en - T("d29") + 1.5, .36, .28, "chinelo", .05, .1); e(T("d29", .12), "baque2", .16)
     # ------------------------------------------------ na mesa da vó
-    e(E("todomundo") + .04, "funga1", .32, -.1); aq = W("guardoaqui", "aqui") - .25; [e(aq + .2 + .75 * i, "coracao", .40) for i in range(2)]; m = W("maovolta", "a", 0) - .05; e(m + .10, "dourado", 1.0); [e(T("e7", .383 * i), f"tenis{(2 * i) % 7 + 1}", .40, -.2) for i in range(1, 8)]; e(E("consegui") - .15, "riso_davi_curta", .34, -.2, ate=T("e8", .35))
+    e(E("todomundo") + .04, "funga1", .32, -.1); aq = W("guardoaqui", "aqui") - .25; [e(aq + .2 + .75 * i, "coracao", .40) for i in range(2)]; m = W("maovolta", "a", 0) - .05; e(m + .10, "dourado", .85); [e(T("e7", .383 * i), f"tenis{(2 * i) % 7 + 1}", .40, -.2) for i in range(1, 8)]; e(E("consegui") - .15, "riso_davi_curta", .34, -.2, ate=T("e8", .35))
     [e(T(p, -.22), "lembra", .20) for p in ("e9", "e10", "e11")]; e(T("e10", .15), "ofega", .24, .1, ate=T("e11", -.02)); co = W("coracao", "mas") - .1; e(co + .3, "tenis2", .36); passos("e13", .15, 3.6, .235, .46, x0=-.1, x1=-.35, cresce=.6)
     f = W("fogao", "está") - .2; e(f - .04, "fogo_acende", .62, .2); e(f + .05, "chama", .46, .2, ate=T("f1", .1)); passos("e14", f - T("e14") + .3, f - T("e14") + 1.0, .20, .32, "chinelo", .1, .2)
     # ------------------------------------------------ a corrida
@@ -247,21 +247,21 @@ def tabela():
     e(T("f3", .05), "pano_voa", .40); e(T("f3", .86), "poca4", .80); e(T("f3", .87), "baque2", .36); passos("f4", .0, .40, .20, .50, "poca"); e(T("f4", .42), "zunido1", .34); e(T("f4", .75), "tenis_chia", .10); passos("f4", .80, 1.37, .2, .50, "poca", 0, -.1); e(T("f5", .05), "zunido2", .30); e(T("f5", .12), "agua_bate", .36); e(T("f5", .30), "tenis_chia", .12, lp=2200); e(T("f5", 1.25), "poca3", .46)
     pe = W("cerca", "bolo") - .15 + .28; e(T("f6", .12), "talheres", .22, .15); e(T("f6", .55), "talheres", .18, .1); e(pe, "bate_mao", .30); e(pe + .35, "folego1", .30, sobe=.05); passos("f7", .0, .75, .2273, .52, "poca", .15, 0); e(T("f7", .56), "estalo", .24, .3)
     fz = W("assobio", "aquele") - .25; e(fz + .35, "assobio1", .30); e(E("assobio") + .15, "assobio2", .42); e(T("f8", -.42), "latidos", .46, -.45); passos("f8", 0, .6, .13, .20, "poca", -.5, -.2); e(T("f8", .60), "baque2", .42); e(T("f8", .62), "poca5", .50); e(T("f8", .85), "riso_davi_curta", .34, .1); e(T("f8", 1.2), "ofega", .24, -.1, ate=T("f9")); e(W("elelembrou", "volta") - .30, "dourado", .85)
-    passos("f9", .0, 2.13, .2273, .54, "poca"); e(T("f9", 1.75), "latido", .50, .15, de=.2); e(T("f10", .15), "portao_range", .50, .1); passos("f10", 2.0, 3.9, .2273, .46, "poca", -.5, -.2, 1.3); e(T("f11", -.12), "lembra", .20); e(T("f12", -.05), "folego1", .30, -.1); e(W("soummenino", "você") - .32, "pano_real", .24, .15); e(E("senti") + .02, "funga2", .26, .15); e(T("f15", .28), "dourado", .95)
+    passos("f9", .0, 2.13, .2273, .54, "poca"); e(T("f9", 1.75), "latido", .50, .15, de=.2); e(T("f10", .15), "portao_range", .50, .1); passos("f10", 2.0, 3.9, .2273, .46, "poca", -.5, -.2, 1.3); e(T("f11", -.12), "lembra", .20); e(T("f12", -.05), "folego1", .30, -.1); e(W("soummenino", "você") - .32, "pano_real", .24, .15); e(E("senti") + .02, "funga2", .26, .15); e(T("f15", .28), "dourado", .80)
     passos("f16", .0, 1.40, .2273, .54, "poca", .3, 0); e(T("f16", .36), "estalo", .24, .3); fz = W("janela", "faz") - .15; [e(fz + t - .08, "pano_voa", g) for t, g in ((.55, .26), (.92, .26), (1.35, .26), (1.85, .30))]; [e(fz + t, "bate_mao", .16, lp=1500) for t in (.55, .92)]; e(W("janela", "chuva") - .1, "trovao2", .34, -.2)
     for w, k in (("mão", 0), ("mão", 1)):
         t = W("maodevagar", w, k) + .05; e(t, "bate_mao", .20, -.1); e(t + .12, "bate_mao", .15, .2, lp=1400)
-    e(W("maodevagar", "girou") + .0, "zunido1", .20); e(T("f18", -.06), "porta_range", .30, .2, ate=T("f18", .4)); ba = W("barrigada", "barrigada") + .30; passos("f18", .05, ba - T("f18") - .1, .16, .55, "poca", .1, 0); e(ba - .01, "baque3", 1.0); e(ba, "soco_mao3", .55); e(ba + .01, "bate_mao", .40); e(ba + .02, "agua_bate", .36); e(ba + .45, "riso_davi_curta", .36, -.2); e(ba + .62, "riso_tiao", .30, .25, ate=T("f19", .15))
-    e(E("evoce") + .02, "riso_davi_curta", .30, -.15); e(E("nuncafoi") + .02, "funga2", .28, -.05); vo = F["historia"][0] - .05 + .85; e(vo, "dourado", .95); e(T("f22", -.05), "estrela_vem", .34, 0, tom=3); e(T("f22", .12), "estalo", .38); e(T("f22", .28), "tique1", .40, -.2)
+    e(W("maodevagar", "girou") + .0, "zunido1", .20); e(T("f18", -.06), "porta_range", .30, .2, ate=T("f18", .4)); ba = W("barrigada", "barrigada") + .30; passos("f18", .05, ba - T("f18") - .1, .16, .55, "poca", .1, 0); e(ba - .01, "baque3", 1.35); e(ba, "soco_mao3", .80); e(ba + .01, "bate_mao", .40); e(ba + .02, "agua_bate", .36); e(ba + .45, "riso_davi_curta", .36, -.2); e(ba + .62, "riso_tiao", .30, .25, ate=T("f19", .15))
+    e(E("evoce") + .02, "riso_davi_curta", .30, -.15); e(E("nuncafoi") + .02, "funga2", .28, -.05); vo = F["historia"][0] - .05 + .85; e(vo, "dourado", .80); e(T("f22", -.05), "estrela_vem", .34, 0, tom=3); e(T("f22", .12), "estalo", .38); e(T("f22", .28), "tique1", .40, -.2)
     [e(T("f23", .1 + .5 * i), f"tique{i % 2 + 1}", .34, -.1) for i in range(7)]; e(T("f24", .05), "folego1", .30); passos("f24", .33, 2.85, .1955, .62, "poca", .1, 0); do = W("junta", "dobra") - .1; e(do + .25, "tenis_chia", .14, lp=3000); e(do + .30, "agua_bate", .36, -.2)
     es = W("junta", "escorrega") + .42; passos("f25", max(0, es - T("f25") - 1.2), es - T("f25"), .1955, .62, "poca"); e(es, "tenis_chia", .22); e(es + .01, "agua_bate", .46); e(es + .06, "zunido3", .44); [e(es + .42 + .46 * i, ("zunido1", "zunido2")[i % 2], .34, (-.2, .2)[i % 2]) for i in range(5) if es + .42 + .46 * i < T("f26", -.1)]
     e(T("f26", .13), "baque1", .95); e(T("f26", .13), "poca1", .85); e(T("f26", .15), "agua_bate", .55); e(T("f26", .72), "folego1", .34); e(T("f26", 1.25), "folego2", .30)
     # ------------------------------------------------ a mãe
     e(T("h1", .04), "macaneta", .50, .1); e(T("h1", .15), "porta_range", .38, .1); r = W("lagrima", "respira"); e(T("h2", .62), "funga1", .24); e(r - .05, "folego2", .34); e(E("lagrima") - .25, "suspiro", .22); e(E("desculpa") + .06, "suspiro", .24, .1); e(W("semtoque", "assobio") - .1, "assobio_fraco", .10); e(E("aindaestou") + .02, "funga2", .24)
     for i, w in enumerate(("cinco", "quatro", "três")):
-        t = W("cinco", w) - .08; e(t, "grave", .75); e(t, "tique1", .85); e(t + .45, "tique2", .60); e(t + .1, "coracao", .50)
+        t = W("cinco", w) - .08; e(t, "grave", .58); e(t, "tique1", .72); e(t + .45, "tique2", .50); e(t + .1, "coracao", .50)
     e(T("h6", .1), "trovao1", .34, -.2); e(T("h7", .30), "pano_real", .50); e(T("h7", .44), "baque2", .18); pa = W("parou", "parou", 0) + .12; e(pa - .50, "sopro_dentro", .50, ate=pa + .02); e(pa, "grave", .55); e(T("h9", .82), "pano_real", .20); e(T("h10", .30), "suspiro", .22, .1)
-    e(T("h11", 1.95), "funga1", .30, .15); e(T("h12", .10), "dourado", 1.0); e(T("h12", 1.35), "dourado", .55, tom=0); co = W("meianoite", "continua") - .1; e(co + .55, "tenis2", .50); e(co + 1.0, "tenis5", .40); e(E("meianoite") + .08, "riso_davi_curta", .34, -.1); e(E("perdoa") + .05, "funga2", .30, .15); e(E("lembrou") + .04, "pano_real", .40)
+    e(T("h11", 1.95), "funga1", .30, .15); e(T("h12", .10), "dourado", .85); e(T("h12", 1.35), "dourado", .42); co = W("meianoite", "continua") - .1; e(co + .55, "tenis2", .50); e(co + 1.0, "tenis5", .40); e(E("meianoite") + .08, "riso_davi_curta", .34, -.1); e(E("perdoa") + .05, "funga2", .30, .15); e(E("lembrou") + .04, "pano_real", .40)
     e(T("h15", -.10), "estrela_vem", .34, tom=3); e(T("h15", .05), "estalo", .38); e(T("h15", .84), "soco_mao3", .62, .1); e(T("h15", .85), "baque2", .35, .1); na = F["nao"][0] - .06; e(na + .12, "estrela_vai", .50, .2)
     # ------------------------------------------------ tudo volta
     [e(T("h16", .10 + .20 * i), "estalo", .38, .3 - .15 * i) for i in range(5)]; de = W("voltam", "desenhos") - .22; [e(de + .10 + .17 * k, "estalo", .34, -.2 + .1 * k) for k in range(5)]; e(de - .05, "lembra", .18)
@@ -272,8 +272,8 @@ def tabela():
     passos("i1", .05, 3.0, .27, .34, x0=.1, x1=-.1); tu = W("outrodia", "todo") - .05; e(tu + .65, "talheres", .22, .3); e(W("olhala", "é") + .45, "turma_ri3", .24, .1, ate=T("i3", .5)); e(W("coca", "respira") - .10, "folego2", .40); e(T("i4", .20), "splat1", .72); e(T("i4", .34), "turma_ri1", .46, -.1, ate=T("i5", 1.2)); e(T("i4", .60), "riso_davi", .52, .05); e(T("i4", 1.5), "riso_lara_curta", .30, .3)
     d = W("pracima", "dez")
     for t, q, o in ((T("i5", .42), .62, .30), (W("pracima", "uma"), .95, 0), (W("pracima", "duas"), .95, .28), (d, .46, 0), (d + .46, .46, .30), (d + .92, .46, 0), (d + 1.38, .46, .26), (d + 1.84, .46, 0)):
-        e(t - .02, "pano_voa", .30); e(t + q, "baque2", .30); (e(t + .02, "oba", o, ate=t + 1.9) if o else None)
-    e(T("i5", .1), "torcida", .15, ate=W("ritanto", "esquece"), sobe=.4); e(T("i6", .0), "turma_ri2", .34, .1, ate=W("ritanto", "esquece") + .3); e(T("i6", .6), "riso_davi", .40, -.05); i = W("ritanto", "importante"); e(i - .15, "estalo", .38)
+        e(t - .02, "pano_voa", .30); e(t + q, "baque2", .30); (e(t + .02, "oba", o * .85, ate=t + 1.9) if o else None)
+    e(T("i5", .1), "torcida", .11, ate=W("ritanto", "esquece"), sobe=.4); e(T("i6", .0), "turma_ri2", .26, .1, ate=W("ritanto", "esquece") + .3); e(T("i6", .6), "riso_davi", .32, -.05); i = W("ritanto", "importante"); e(i - .15, "estalo", .38)
     e(T("i7", .15), "papel_puxa", .24, .1); e(E("mocinho") - .3, "lapis", .14, -.3); e(T("i9", -.10), "estrela_vem", .30, tom=4, ate=T("i9", .5)); e(T("i9", .03), "estalo", .46); nn = E("nadanao") + .1; e(nn, "lapis", .62, ate=T("j1"), tom=2)
     # ------------------------------------------------ lembrado
     tb = W("tomboesquecido", "tombo"); passos("j1", .05, tb - T("j1") - .45, .235, .32, x0=-.3, x1=0); e(tb - .42, "zunido1", .34); e(tb, "baque1", .72); e(tb + .30, "turma_ri2", .38, .1, ate=T("j2", .6)); e(tb + .55, "riso_davi", .34, -.1); e(tb + .75, "latidos", .32, -.3); e(T("j2", .20), "pano_real", .40); g = E("quemama") + .42; e(g - .33, "foto_clique", .60)
@@ -322,7 +322,11 @@ def lugares():
     ch = ["d%d" % i for i in range(6, 22)] + ["d26", "d27", "d28", "d29"] + ["f%d" % i for i in range(1, 27) if i != 11] + ["h%d" % i for i in range(1, 8)]; dentro = ["d23", "d24", "d25"] + ["e%d" % i for i in range(1, 15) if i not in (9, 10, 11)]; porta = {"d18", "d19", "d26", "d27", "d28", "d29", "f12", "f13", "f14", "f15", "f17", "f19", "f20", "f21", "h1", "h2", "h3", "h4", "h5", "h6", "h7"}
 
     def por(nome, a, b, abaixo, ent=.30, sai=.30, lp=None, seed=0, pan=0.0):
-        d = b - a
+        if .15 < ent <= .5:
+            a -= ent / 2
+        if .15 < sai <= .5:
+            b += sai / 2
+        a = max(0, a); d = b - a
         if d <= 0.1:
             return
         f = (lambda q: vento(d, seed + q)) if nome == "vento" else (lambda q: laco(nome, d, seed + q))
@@ -362,6 +366,7 @@ def lugares():
         por("escola_fundo", a, b, -35.0, lp=650, seed=11)
     for k, (a, b) in enumerate(trechos(fora("quarto_noite", ("b1",)))):
         por("grilos", a, b, -34.0, .5, .5, 3000, k)
+    por("grilos", T("d2"), T("d4"), -37.0, .3, .3, 1500, 15); por("aves_fora1", T("x1"), T("x2", D("x2")), -31.0, .5, .5, 2600, 31); por("aves_fora1", T("d22"), T("d23"), -30.0, .3, .3, 2600, 32)
     por("grilos", T("d1"), T("d2"), -33.0, .4, .3, 3600, 5); por("grilos", T("d4"), T("d5"), -33.0, .4, .3, 3600, 6); por("vento", T("d1"), T("d2"), -31.0, .5, .3, None, 7); por("vento", T("d4"), T("d5"), -31.0, .4, .3, None, 8)
     # a chuva: começa em gotas, cresce, fica lá fora quando ele entra, e para de uma vez quando o relógio para
     por("gotas_chuva", T("d6"), T("d6", 3.2), -23.0, .3, 1.4, seed=1)
@@ -454,7 +459,10 @@ def mistura():
     for _ in range(2):
         y, s = segura(x * np.float32(g)); g *= 10 ** ((-14 - forca(y)) / 20)
     y, s = segura(x * np.float32(g)); del x; print(f"voz {V:.1f} | efeitos {forca(pf, N):.1f} | lugares {forca(pl, N):.1f} | música {forca(pm, N):.1f} LUFS; tudo {forca(y):.1f}, pico {20 * math.log10(max(y.max(), -y.min())):.1f} dB; seguro em {100 * (s < .99).mean():.1f}% do tempo, no máximo {20 * math.log10(s.min()):.1f} dB")
-    grava(SOM + "/final.wav", y); np.savez(SOM + "/partes.npz", **{k: z * np.float32(g) for k, z in d.items()})
+    R = json.load(open(SOM + "/efeitos.json")); q = s.copy(); o = []
+    while len(o) < 14 and q.min() < .63:
+        i = int(q.argmin()); h = i * 48 / SR; o.append(f"{h:.1f}s {20 * math.log10(q[i]):.1f} dB ({min(R, key=lambda r: abs(r[0] - h))[1]})"); q[max(0, i - 500):i + 500] = 1
+    print("   onde mais segurou:", "; ".join(o)); grava(SOM + "/final.wav", y); np.savez(SOM + "/partes.npz", **{k: z * np.float32(g) for k, z in d.items()})
 
 
 def grava(f, x):
