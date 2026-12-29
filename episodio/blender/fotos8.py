@@ -31,15 +31,23 @@ def riso(n, ap):
 
 
 def abraco_mae(s):
-    s.cam((0.0, -3.0, 1.02), (0.0, 0.0, 0.98), 36, k=0); s.mae((-0.24, 0.02, 0), 14, ("feliz", dict(rol=9, yaw=4, abre=0.12)), "acena", ((0.80, 0.38, -0.40), (1.35, 0.50, -0.50), "solta", None, None)); s.ele((0.30, -0.10, 0), -10, ("feliz", dict(rol=-10, abre=0.15)), ((0.70, 0.42, -0.30), (1.20, 0.60, -0.30), "solta", None, None), "vitoria")
+    s.cam((0.0, -3.3, 1.12), (0.0, 0.0, 1.06), 40, k=0); s.mae((-0.24, 0.02, 0), 14, ("feliz", dict(rol=9, yaw=4, abre=0.12)), "acena", ((0.80, 0.38, -0.40), (1.35, 0.50, -0.50), "solta", None, None)); s.ele((0.30, -0.10, 0), -10, ("feliz", dict(rol=-10, abre=0.15)), ((0.70, 0.42, -0.30), (1.20, 0.60, -0.30), "solta", None, None), "vitoria")
 
 
 def com_avo(s):
-    s.cam((-0.2, -2.75, 1.05), (0.10, 0.10, 0.98), 38, k=0); s.pessoa("avo", (-0.20, 0.10, 0), 10, ("feliz", dict(rol=8)), "aberto", mv("abraco", (0.5, 0, 0.1))); s.ele((0.36, -0.06, 0), -8, ("feliz", dict(rol=-9, abre=0.14)), "coracao", "acena")
+    o = A(13.05, 1.35, 0); s.cam(o + A(-0.2, -3.05, 1.12), o + A(0.10, 0.10, 1.02), 40, k=0); s.pessoa("avo", o + A(-0.20, 0.10, 0), 10, ("feliz", dict(rol=8)), "aberto", mv("abraco", (0.5, 0, 0.1))); s.ele(o + A(0.36, -0.06, 0), -8, ("feliz", dict(rol=-9, abre=0.14)), "coracao", "acena")
+
+
+def so_ele(s):
+    s.cam((-0.3, -2.9, 1.10), (0.0, 0.0, 1.02), 58, k=0); s.ele((0, 0, 0), -4, ("rimuito", dict(rol=6, abre=0.10)), "vitoria", "vitoria", sobe=0.5)
+
+
+def com_cao(s):
+    s.cam((0.1, -2.7, 1.0), (-0.10, 0.0, 0.84), 62, k=0); s.ele((0.16, 0.05, 0), -6, ("feliz", dict(rol=-8, yaw=-14, abre=0.12)), mv("abraco", (0.3, 0, -0.5)), "acena"); s.bicho("cao", (-0.42, -0.10, 0), 24, ("alegre", {}), lingua=0.9, rabo=0.4, senta=1.0)
 
 
 def com_amigo(s):
-    s.cam((0.0, -2.9, 1.0), (0.0, 0.0, 0.95), 38, k=0); s.pessoa("amigo", (-0.36, 0.05, 0), 8, ("rimuito", dict(rol=7, pitch=4)), "vitoria", mv("aberto", (-0.25, 0.2, 0.3))); s.ele((0.34, 0.0, 0), -8, ("feliz", dict(rol=-7, abre=0.16)), mv("aberto", (-0.3, 0.25, 0.2)), "vitoria")
+    s.cam((0.0, -2.9, 1.08), (0.0, 0.0, 1.04), 45, k=0); s.pessoa("amigo", (-0.36, 0.05, 0), 8, ("rimuito", dict(rol=7, pitch=4)), "vitoria", mv("aberto", (-0.25, 0.2, 0.3))); s.ele((0.34, 0.0, 0), -8, ("feliz", dict(rol=-7, abre=0.16)), mv("aberto", (-0.3, 0.25, 0.2)), "vitoria")
 
 
 if __name__ == "__main__":
@@ -48,5 +56,7 @@ if __name__ == "__main__":
     m = np.zeros((420, 420), np.uint8); cv2.circle(m, (210, 210), 190, 255, -1, cv2.LINE_AA); m = cv2.GaussianBlur(m, (0, 0), 6)
     for i, (n, ap) in enumerate((("menina", 0), ("colega", 0), ("c1", 0)), 1):
         if q("riso"): im = corta(chapa(F, "estudio", riso(n, ap)), 420, 420).copy(); cv2.circle(im, (210, 210), 193, (255, 255, 255), 9, cv2.LINE_AA); guarda(f"riso{i}", im, m)
-    for n, c, f in (("foto_amigo", "pracinha", com_amigo), ("foto_mae", "pracinha", abraco_mae), ("foto_avo", "casa_avo", com_avo)):
+    for n, c, f in (("foto_amigo", "pracinha", com_amigo), ("foto_mae", "pracinha", abraco_mae), ("foto_avo", "rua_dia", com_avo)):
         if q(n): guarda(n, corta(chapa(F, c, f), 800, 620))
+    for n, f in (("foto_ele", so_ele), ("foto_cao", com_cao)):
+        if q(n): guarda(n, corta(chapa(F, "pracinha", f), 556, 700))

@@ -92,9 +92,60 @@ def celular():
     y = balao(y, "kkkkkkkkkkk", "#C9F2D6", True); y = balao(y, "KKKKKKKKKK", "#FFFFFF", nome="Beto"); balao(y, "salvei a figurinha!", "#C9F2D6", True); return o
 
 
+def contrato(w=560, h=1500):
+    """contrato comprido da estrela, assinado com um ponto de interrogação (o personagem não tem nome)"""
+    s = 2; o = Image.new("RGBA", (w * s, h * s), (0, 0, 0, 0)); d = ImageDraw.Draw(o); P = [(x, y * s) for y, x in [(10, 10 * s), (10, (w - 10) * s)]] + [((w - 10 - 4 * math.sin(i * 0.9)) * s, (10 + (h - 20) * i / 30) * s) for i in range(31)] + [((10 + 4 * math.sin(i * 0.9)) * s, (h - 10 - (h - 20) * i / 30) * s) for i in range(31)]; d.polygon(P, fill="#FFF8E2", outline="#D9B978"); g = random.Random(4)
+    t = lambda x, y, q, f, c, a="mm": d.text((x * s, y * s), q, font=fonte(f * s, 700), fill=c, anchor=a); t(w / 2, 96, "CONTRATO", 84, "#5A3BC4"); t(w / 2, 168, "de pedido para estrela", 36, "#8B6BE0"); d.line([(60 * s, 206 * s), ((w - 60) * s, 206 * s)], fill="#F2B632", width=5 * s)
+    for i, q in enumerate(("Eu queria que", "todo mundo", "esquecesse de mim.")):
+        t(w / 2, 280 + 62 * i, q, 50, "#2A1A4A")
+    y = 480
+    while y < 1130:
+        x = 60; fim = w - 60 - (g.random() * 160 if g.random() < 0.3 else 0)
+        while x < fim:
+            l = min(fim - x, 24 + g.random() * 70); d.line([(x * s, y * s), ((x + l) * s, y * s)], fill="#B9AED6", width=7 * s); x += l + 14
+        y += 34
+    t(w / 2, 1168, "(ninguém lê essa parte)", 28, "#A79BC8"); d.line([(80 * s, 1390 * s), ((w - 80) * s, 1390 * s)], fill="#2A1A4A", width=5 * s); t(w / 2, 1424, "assinatura", 32, "#8B6BE0"); t(w / 2, 1300, "?", 210, "#E8453C"); d.ellipse(((w - 190) * s, 1210 * s, (w - 60) * s, 1340 * s), outline="#F2A21F", width=9 * s); t(w - 125, 1276, "OK", 56, "#F2A21F"); return o.resize((w, h), Image.LANCZOS)
+
+
+def coracao(w=420):
+    """coração vermelho com contorno e brilho"""
+    s = 3; o = Image.new("RGBA", (w * s, w * s), (0, 0, 0, 0)); d = ImageDraw.Draw(o); f = lambda k: [((w / 2 + k * 16 * math.sin(a) ** 3 * w / 40) * s, (w * 0.47 - k * (13 * math.cos(a) - 5 * math.cos(2 * a) - 2 * math.cos(3 * a) - math.cos(4 * a)) * w / 40) * s) for a in (i * math.pi / 90 for i in range(180))]; d.polygon(f(1.13), fill=TINTA); d.polygon(f(1.0), fill="#F0445A"); d.ellipse((w * 0.27 * s, w * 0.22 * s, w * 0.41 * s, w * 0.35 * s), fill="#FFB3BE"); return o.resize((w, w), Image.LANCZOS)
+
+
+def nota(dupla=False, w=300, c0="#FFE98A", c1="#FFB52E"):
+    """nota de música dourada, gordinha, com contorno"""
+    m = Image.new("L", (w * 3, w * 3), 0); d = ImageDraw.Draw(m); k = w * 3 / 300.0; R = lambda *q: tuple(v * k for v in q)
+    if dupla:
+        d.ellipse(R(44, 190, 124, 250), fill=255); d.ellipse(R(172, 172, 252, 232), fill=255); d.rectangle(R(100, 74, 124, 220), fill=255); d.rectangle(R(228, 56, 252, 202), fill=255); d.polygon([v for p in ((100, 60), (252, 38), (252, 88), (100, 110)) for v in R(*p)], fill=255)
+    else:
+        d.ellipse(R(66, 180, 158, 250), fill=255); d.rectangle(R(132, 46, 158, 214), fill=255); d.polygon([v for p in ((132, 46), (158, 42), (222, 98), (226, 140), (158, 100)) for v in R(*p)], fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(5 * k)).point(lambda v: 255 if v > 118 else 0); e = m.filter(ImageFilter.GaussianBlur(9 * k)).point(lambda v: 255 if v > 26 else 0); G = Image.new("RGB", m.size); g = ImageDraw.Draw(G); a, b = [tuple(int(c[j:j + 2], 16) for j in (1, 3, 5)) for c in (c0, c1)]
+    [g.line((0, y, m.width, y), tuple(int(p + (q - p) * y / m.height) for p, q in zip(a, b))) for y in range(m.height)]; o = Image.new("RGBA", m.size, (0, 0, 0, 0)); o.paste(Image.new("RGB", m.size, TINTA), (0, 0), e); o.paste(G, (0, 0), m); return o.resize((w, w), Image.LANCZOS)
+
+
+def gota(w=120, h=180):
+    """gota de chuva parada no ar, com contorno e brilho"""
+    s = 6; m = Image.new("L", (w * s, h * s), 0); d = ImageDraw.Draw(m); r = 0.36 * w * s; cx, cy = w * s / 2, h * s * 0.66; d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=255); d.polygon([(cx, h * s * 0.07)] + [(cx + r * math.cos(a), cy - r * math.sin(a)) for a in (0.42, math.pi - 0.42)], fill=255); m = m.filter(ImageFilter.GaussianBlur(4 * s)).point(lambda v: 255 if v > 120 else 0)
+    e = m.filter(ImageFilter.GaussianBlur(4 * s)).point(lambda v: 255 if v > 30 else 0); G = Image.new("RGB", m.size); g = ImageDraw.Draw(G); [g.line((0, y, m.width, y), tuple(int(p + (q - p) * y / m.height) for p, q in zip((236, 246, 255), (96, 168, 240)))) for y in range(m.height)]; o = Image.new("RGBA", m.size, (0, 0, 0, 0)); o.paste(Image.new("RGB", m.size, "#2C4FA8"), (0, 0), e); o.paste(G, (0, 0), m); d = ImageDraw.Draw(o); d.ellipse((cx - 0.55 * r, cy - 0.35 * r, cx - 0.15 * r, cy + 0.25 * r), fill=(255, 255, 255, 255)); d.ellipse((cx - 0.30 * r, cy + 0.38 * r, cx - 0.08 * r, cy + 0.60 * r), fill=(255, 255, 255, 230)); return o.resize((w, h), Image.LANCZOS)
+
+
+def carimbo(t="CANCELADO", cor="#E8323A"):
+    """carimbo vermelho"""
+    f = fonte(150); W = int(f.getlength(t)) + 130; H = 260; m = Image.new("L", (W, H), 0); d = ImageDraw.Draw(m); d.rounded_rectangle((10, 10, W - 10, H - 10), 40, outline=255, width=18); d.text((W / 2, H / 2), t, font=f, fill=255, anchor="mm"); o = Image.new("RGBA", (W, H), (0, 0, 0, 0)); o.paste(Image.new("RGB", (W, H), "#FFFFFF"), (0, 0), m.filter(ImageFilter.MaxFilter(15))); o.paste(Image.new("RGB", (W, H), cor), (0, 0), m); return o.rotate(10, expand=True, resample=Image.BICUBIC)
+
+
+def quadros():
+    """fotos do tamanho de cada moldura da cozinha"""
+    for i, (n, w, h, cx) in enumerate((("foto_ele", 0.52, 0.66, 0.5), ("foto_mae", 0.60, 0.46, 0.5), ("foto_amigo", 0.40, 0.40, 0.55), ("foto_cao", 0.54, 0.70, 0.5), ("foto_avo", 0.62, 0.48, 0.5)), 1):
+        im = Image.open(os.path.join(D, n + ".png")).convert("RGB"); W, H = im.size; r = w / h; cw, ch = (W, W / r) if W / H < r else (H * r, H); x = (W - cw) * cx; y = (H - ch) * 0.4; im = im.crop((int(x), int(y), int(x + cw), int(y + ch))).resize((int(900 * w), int(900 * h)), Image.LANCZOS); salva(f"quadro{i}", im.convert("RGBA"))
+
+
 if __name__ == "__main__":
     if "celular" in sys.argv:
         salva("tela_figurinha", celular()); sys.exit()
+    if "quadros" in sys.argv:
+        quadros(); sys.exit()
+    salva("gota", gota()); salva("nota1", nota()); salva("nota2", nota(True)); salva("cancelado", carimbo())
     salva("tit_a", letras("E SE NINGUÉM", 178, "#FFFFFF", "#DDEBFF", 16, 14, solta=5)); salva("tit_b", letras("LEMBRASSE DE VOCÊ", 178, "#FFFFFF", "#DDEBFF", 16, 14, solta=5)); salva("tit_q", letras("?", 420, "#FFE03A", "#FFA51F", 22, 20))
     salva("ontem", cartao("1 DIA ANTES", 124, "#F0503F", icone="volta")); salva("hoje", cartao("HOJE", 124, "#2BA89A"))
     for a, b in (("r2330", "23:30"), ("r2338", "23:38"), ("r2345", "23:45"), ("r2352", "23:52"), ("r2359", "23:59"), ("r0000", "00:00")):
@@ -103,6 +154,7 @@ if __name__ == "__main__":
         salva("n" + n, letras(n, 460, "#FFE03A", "#FF8A1F", 24, 20))
     salva("inscrever", letras("INSCREVER-SE", 150, "#FFFFFF", "#FFFFFF", 2, 0, "#FFFFFF")); salva("inscrito", letras("INSCRITO!", 150, "#FFFFFF", "#FFFFFF", 2, 0, "#FFFFFF")); salva("interroga", letras("?", 300, "#FFE03A", "#FFA51F", 18, 12)); salva("exclama", letras("!", 300, "#FFE03A", "#FFA51F", 18, 12)); salva("bum", letras("POW!", 230, "#FFE03A", "#FF6A2A", 18, 14, solta=8)); salva("bum2", letras("PÁ!", 250, "#FFE03A", "#FF6A2A", 18, 14, solta=8)); salva("ploft", letras("PLOFT!", 230, "#FFF2B0", "#FFC21F", 18, 14, solta=10)); salva("toin", letras("TÓIM!", 220, "#FFFFFF", "#BFE6FF", 18, 12, solta=8)); salva("tarde", letras("MAIS TARDE...", 96, "#FFFFFF", "#DDEBFF", 10, 8))
     b = Image.new("RGBA", (1000, 330), (0, 0, 0, 0)); d = ImageDraw.Draw(b); d.rounded_rectangle((10, 10, 990, 226), 96, fill=TINTA); d.polygon([(400, 200), (600, 200), (500, 326)], fill=TINTA); d.rounded_rectangle((24, 24, 976, 206), 84, fill="#FFFFFF"); d.polygon([(424, 196), (576, 196), (500, 300)], fill="#FFFFFF"); d.text((500, 116), "COMENTA AQUI!", font=fonte(108), fill="#7A5BE0", anchor="mm"); salva("comenta", b)
+    salva("contrato", contrato()); salva("coracao", coracao())
     for k in range(1, 6):
         salva(f"desenho{k}", desenho(k))
     print(len(os.listdir(D)), "imagens")
