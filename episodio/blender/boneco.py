@@ -244,7 +244,8 @@ def _malha(nome, V, F, mat):
 
 # ---------------------------------------------------------------- rosto
 NEUTRO = dict(yaw=0.0, pitch=0.0, rol=0.0, olho=1.0, palp=0.0, palp_ang=0.0, gx=0.0, gy=0.0, feliz=0.0, sy_e=0.0, sy_d=0.0, sa_e=0.0, sa_d=0.0,
-              boca_w=0.13, boca_c=0.0, torta=0.0, boca_x=0.0, abre=0.0, redonda=0.0, treme=0.0, rubor=0.0, agua=0.0, gota=-1.0, gota2=-1.0, t=0.0)
+              boca_w=0.13, boca_c=0.0, torta=0.0, boca_x=0.0, abre=0.0, redonda=0.0, treme=0.0, rubor=0.0, agua=0.0, gota=-1.0, gota2=-1.0, t=0.0,
+              bochecha=0.0, cor=0.0, roxo=0.0)            # bochecha cheia de ar (0 a 1); cor = até onde o rosto ficou vermelho (0 a 1), roxo = 0 vermelho, 1 roxo
 
 
 class Cabeca:
@@ -252,9 +253,19 @@ class Cabeca:
     def __init__(s, c, e, r=(1.0, 0.97, 1.02)):
         s.c, s.e, s.r = np.asarray(c, float), e, A(*r); s.M = giro(e["yaw"], e["pitch"], e["rol"])
 
+    def incha(s, p):
+        """bochechas cheias de ar: empurra para fora os pontos p (dentro da cabeça) perto das bochechas"""
+        k = s.e.get("bochecha", 0.0)
+        if not k:
+            return p
+        d = uni(p); f = np.ones(d.shape[:-1])
+        for l in (-1, 1):                                        # cada bochecha é uma bola que sai da cabeça, com a emenda macia
+            q = d @ uni(A(l * 0.80, -0.54, -0.33)); g = 0.50 ** 2 - 0.86 ** 2 * (1 - q * q); b = np.where((g > 0) & (q > 0), 0.86 * q + np.sqrt(np.maximum(g, 0)), 0.0); f = np.logaddexp(16 * f, 16 * b) / 16
+        return p * (1 + k * (f - np.logaddexp(16.0, 0.0) / 16))[..., None]
+
     def em(s, u, v, h=0.0):
         u, v = np.broadcast_arrays(np.asarray(u, float), np.asarray(v, float)); a, b = u / s.r[0], v / s.r[2]; q = np.hypot(a, b); f = np.where(q > 0.97, 0.97 / np.maximum(q, 1e-9), 1); a, b = a * f, b * f; y = -np.sqrt(1 - a * a - b * b)
-        p = np.stack([a * s.r[0], y * s.r[1], b * s.r[2]], -1); n = uni(np.stack([a / s.r[0], y / s.r[1], b / s.r[2]], -1)); return (p + n * np.asarray(h, float)[..., None]) @ s.M.T + s.c, n @ s.M.T
+        p = s.incha(np.stack([a * s.r[0], y * s.r[1], b * s.r[2]], -1)); n = uni(np.stack([a / s.r[0], y / s.r[1], b / s.r[2]], -1)); return (p + n * np.asarray(h, float)[..., None]) @ s.M.T + s.c, n @ s.M.T
 
     def traco(s, B, uv, larg, cor=TINTA, h=0.004, n=18, m=10, achata=0.5):
         uv = fio(np.asarray(uv, float), n); p, nn = s.em(uv[:, 0], uv[:, 1], h); q = Tubo(p, np.atleast_1d(np.asarray(larg, float)) / 2, n, m, 5, nn, achata); B.poe(q.P, cor, 0, chapado=True); return q
@@ -471,7 +482,10 @@ def voce(B, e=None, braco_e=None, braco_d=None, mao_e="solta", mao_d="solta", pe
         if s not in sem:
             membro(B, s, b, mo, Q, dir_e if s < 0 else dir_d, palma_e if s < 0 else palma_d)
     if cabeca:
-        B.parte("cabeca"); P = bola((0, 0, 0), K.r, 60, 84) @ K.M.T + K.c; B.poe(P, "#FFFFFF", pele=True); rosto(B, K)
+        B.parte("cabeca"); P0 = bola((0, 0, 0), K.r, 60, 84); cor = "#FFFFFF"
+        if e.get("cor", 0.0) > 0:                                # o rosto vai enchendo de cor, de baixo para cima
+            w = passo(-1.10 + 2.35 * e["cor"] - P0[..., 2], -0.10, 0.20)[..., None]; cor = lin("#FFFFFF") * (1 - 0.90 * w) + mix("#FF4A3E", "#8E3FE0", e["roxo"]) * 0.90 * w
+        B.poe(K.incha(P0) @ K.M.T + K.c, cor, pele=True); rosto(B, K)
     B.parte("corpo"); return C, K
 
 

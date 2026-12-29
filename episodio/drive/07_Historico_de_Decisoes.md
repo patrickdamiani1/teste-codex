@@ -8,11 +8,12 @@ Registro em ordem do que foi pedido, decidido e corrigido. Toda decisão nova en
 - Personagens sempre de corpo inteiro: nunca sem perna, nunca um pedaço de rosto na borda da tela.
 - EP01 a EP07: visual 2D, com o Tião. A partir do EP08: tudo em 3D, com o personagem sem nome (branco, careca, de moletom amarelo com "?").
 - O personagem é visto de fora. Nunca em primeira pessoa.
-- Voz do canal: a voz nova do dono do canal, feita com as 7 gravações dele. Todos os personagens usam a mesma voz, sem mudar o tom; só muda o jeito de falar. Nunca voz de site.
+- Voz do canal: a voz nova do dono do canal, feita com as 7 gravações dele. Todos os personagens usam a mesma voz, sem mudar o tom; só muda o jeito de falar. Nunca voz de site. Vozes criadas no computador foram testadas e descartadas em 29/12/2026: não oferecer de novo.
+- Os episódios não precisam começar com o personagem acordando na cama. Cada um começa num lugar e num jeito diferentes.
 - Passarinhos e música sempre bem baixinhos. Sem barulhinho agudo.
 - Quem dá soco no like e no inscrever-se é o personagem principal do episódio.
 - Thumbnail minimalista.
-- Prévia curta (20 a 25 segundos) aprovada antes do episódio completo.
+- Prévia curta (20 a 25 segundos) antes do episódio completo. O episódio completo só começa quando o dono do canal autorizar.
 - Tião e Bia brancos; Dona Cida negra (nos episódios em 2D).
 
 ## EP01 · Tudo que o Tião Solta Cai pra Cima
@@ -114,6 +115,16 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 | 28/12/2026 | O personagem principal dando soco no like e no inscrever-se | Aparece aos 1min57 e aos 10min31 |
 | 28/12/2026 | Foto do canal com o personagem de moletom amarelo | Foto pronta, na pasta 02 · Personagens |
 | 29/12/2026 | Episódio completo | Pronto: 10min56s, em 3D e Full HD, com capa, legenda, título e descrição. O vídeo foi pelo chat |
+| 29/12/2026 | Testar outras vozes na mesma prévia | Vozes criadas no computador foram testadas e recusadas. Decisão: "prefiro continuar com a minha" |
+
+## EP09 · E se você pudesse respirar debaixo d'água?
+
+| Data | Pedido / decisão | O que foi feito |
+|---|---|---|
+| 29/12/2026 | Tema escolhido pelo dono do canal | Mesmo personagem e mesmos gráficos do EP08, com cenários novos de mar |
+| 29/12/2026 | A voz é a do dono do canal, a das 7 gravações | Narração e personagens com a voz dele |
+| 29/12/2026 | Não precisa começar todo episódio com ele acordando na cama | A prévia começa com ele pescando num píer |
+| 29/12/2026 | Por enquanto só a prévia; o episódio só com autorização | Prévia de 25 segundos: píer, recife de corais e um navio afundado no escuro. Esperando a resposta |
 
 ## Pendências
 

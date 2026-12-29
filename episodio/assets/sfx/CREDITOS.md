@@ -123,6 +123,21 @@ Fonte: conjunto FSD50K, gravações do Freesound. Recortados e com o volume ajus
 - soco_mao2.wav: Freesound 413292
 - soco_mao3.wav: Freesound 413292
 
+Episódio 9 (mar), também CC0:
+
+- mar_praia.wav: Freesound 425074 (hmilleo, ilha do Superagui, Paraná)
+- gaivotas.wav: Freesound 166703 (Snapper4298)
+- mergulho.wav: Freesound 195877 (blaukreuz, salto de verdade num porto)
+- splash_limpo.wav: Freesound 212143 (qubodup, a partir do 195877, também CC0)
+- bolhas_sopro.wav: Freesound 423959 (Infernus2)
+- bolhas_tubo.wav: Freesound 332658 (vjoe1985)
+- bolha1.wav: Freesound 317654 (bernalchaves)
+- bolha2.wav: Freesound 317656 (bernalchaves)
+- bolhas_finas.wav: Freesound 217206 (13henand)
+- bicho_fundo.wav: Freesound 20208 (ubecareful)
+- palpebra.wav: Freesound 164632 (Adam_N, porta de um vagão antigo)
+- borracha.wav: Freesound 128331 (Plexant)
+
 ## Instrumentos da música do estilo 3D (src/trilha3d.py), também CC0
 
 - Piano de parede "Manthey", gravado por Meg: Freesound 83116, 83118, 83122, 83124, 83127, 83129, 83131, 83132, 83133

@@ -218,6 +218,7 @@ class Palco:
         for k, v in zip(("alto", "baixo", "chao"), ce[:3]):
             p[k].value = tuple(map(float, v))
         p["curva"].value = float(ce[3]); s.vceu.render(moderngl.TRIANGLES, vertices=3)
+        s.depois_do_ceu(VP, olho, camera)
         if corte is not None:
             c.enable_direct(0x3000)
         c.enable(moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; alvo.depth_mask = False
@@ -231,6 +232,9 @@ class Palco:
         for a in fan:                                            # transparente: primeiro só a profundidade, depois a cor uma vez só
             alvo.depth_mask = True; c.blend_func = moderngl.ZERO, moderngl.ONE; boneco(a); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; alvo.depth_mask = False; pb["fantasma"].value = pt["fantasma"].value = True; boneco(a); pb["fantasma"].value = pt["fantasma"].value = False
         alvo.depth_mask = True; c.disable(moderngl.BLEND); c.disable_direct(0x3000)
+
+    def depois_do_ceu(s, VP, olho, camera):
+        """lugar para desenhar algo depois do cenário e do céu (o mar de blender/mar9.py); aqui não faz nada"""
 
     def quadro(s, nome, cam, atores=(), soltas=None, sombras=(), figuras=(), ceu=None, nevoa=None, forca=(1, 1, 1), luz_soltas=(1, 1, 1), reflexo=True):
         """cam = (posição, alvo, abertura em graus na horizontal, inclinação); devolve a imagem (altura, largura, 3) em RGB"""

@@ -5,7 +5,8 @@ Este é o documento atual. O anterior, com as vozes da ElevenLabs do começo do 
 ## Voz do canal (a partir do EP08)
 
 - É a voz do dono do canal, feita com as 7 gravações dele (pasta "Gravações da voz do canal", aqui em 03 · Vozes).
-- Aprovada em 28/12/2026.
+- Aprovada em 28/12/2026 e confirmada em 29/12/2026: "prefiro continuar com a minha".
+- Outras vozes, criadas no computador, foram testadas em 29/12/2026 e descartadas. Não oferecer de novo.
 - **Todos os personagens usam a mesma voz**, sem mudar o tom. O que muda é o jeito de falar.
 - A voz é gerada com o programa Chatterbox, que roda sem custo e sem voz de site.
 

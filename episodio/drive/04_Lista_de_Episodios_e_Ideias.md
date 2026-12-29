@@ -21,7 +21,7 @@ Quando uma ideia virar episódio, mover para a tabela de cima.
 
 | Ideia | Pergunta "E se...?" | Observação |
 |---|---|---|
-| (vazio) | | |
+| Respirar debaixo d'água (EP09) | E se você pudesse respirar debaixo d'água? | Tema escolhido em 29/12/2026. Prévia feita; o episódio completo espera a autorização |
 
 ## Regras para não repetir
 
