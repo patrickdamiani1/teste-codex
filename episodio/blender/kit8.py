@@ -13,7 +13,7 @@ import sets as B
 from sets import box, cyl, sphere, area, sun, point, mat, link, arg
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FONTE = os.path.join(RAIZ, "assets", "fonts", "Fredoka.ttf")
+FONTE = os.path.join(RAIZ, "assets", "fonts", "Fredoka_3D.ttf")          # a mesma Fredoka, no peso 600 e sem contornos sobrepostos (senão o "A" e o "H" saem preenchidos em 3D)
 CREME, MAD, MAD2, MAD3 = "#FBF3E4", "#E0A35C", "#B9713C", "#8A5632"
 VERM, AMAR, TURQ, ROXO, LAR, VERDE, AZUL, ROSA = "#E8604F", "#FFC94A", "#3FB8AC", "#7E63C4", "#F08A3C", "#6DB56F", "#3E8FD0", "#F58FA8"
 CORES = (VERM, AMAR, TURQ, ROXO, LAR, VERDE, AZUL, ROSA)
@@ -50,7 +50,7 @@ def gira(o, x=0, y=0, z=0):
 
 def texto(t, c, alt, cor, giro=(90, 0, 0), prof=0.012, emit=0.0, peso=0.02, nome="p"):
     """letreiro de verdade, em relevo; alt = altura das letras"""
-    f = bpy.data.fonts.get("Fredoka") or bpy.data.fonts.load(FONTE); f.name = "Fredoka"; d = bpy.data.curves.new(nome, "FONT"); d.body = t; d.font = f; d.size = alt * 1.38; d.align_x = "CENTER"; d.align_y = "CENTER"; d.extrude = prof; d.offset = peso * alt; d.resolution_u = 3; d.space_line = 0.95; o = bpy.data.objects.new(nome, d); o.location = c; o.rotation_euler = tuple(rad(a) for a in giro); link(o); d.materials.append(mat(cor, 0.8, emit)); return o
+    f = bpy.data.fonts.get("Fredoka") or bpy.data.fonts.load(FONTE); f.name = "Fredoka"; d = bpy.data.curves.new(nome, "FONT"); d.body = t; d.font = f; d.size = alt * 1.38; d.align_x = "CENTER"; d.align_y = "CENTER"; d.extrude = prof; d.offset = min(peso, 0.012) * alt; d.resolution_u = 3; d.space_line = 0.95; o = bpy.data.objects.new(nome, d); o.location = c; o.rotation_euler = tuple(rad(a) for a in giro); link(o); d.materials.append(mat(cor, 0.8, emit)); return o
 
 
 class Em:

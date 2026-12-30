@@ -309,7 +309,7 @@ def rosto(B, K, sep=0.37, ez=-0.16, rx=0.185, rz=0.225, iris="#6A4BE0", sob=(0.1
     cima, baixo = boca_z + (0.10 + 0.0 * c_) * ab, boca_z - 1.0 * ab; curva_ = lambda x: -c_ * 0.16 * (1 - x * x); sn = np.sin(t); z = np.where(sn > 0, boca_z + sn * alt * (0.28 + 0.62 * red), boca_z + sn * alt * (1.15 - 0.25 * red)) - c_ * 0.10 * (1 - x * x) + c_ * 0.05; q = 1.0 if aberta else 1e-4
     B0 = np.stack([w_ * x * q, boca_z + (z - boca_z) * q], 1); K.mancha(B, B0, "#4A1036", 0.006, 4)
     li = B0.copy(); cen = A(0, z.min() + alt * 0.30); li = cen + (np.stack([0.60 * w_ * x, 0.42 * alt * sn], 1) if aberta else np.stack([x, sn], 1) * 1e-4); li[:, 1] = np.maximum(li[:, 1], z.min() + 0.012); K.mancha(B, li, "#F07C8C", 0.010, 3)
-    de = (np.stack([0.66 * w_ * x, z.max() - 0.018 - alt * 0.13 + sn * alt * 0.13 + curva_(x) * 0.25], 1) if aberta and red < 0.6 and ab > 0.07 else np.stack([x, sn], 1) * 1e-4 + A(0, boca_z)); K.mancha(B, de, "#FFFFFF", 0.010, 3)
+    de = (np.stack([0.66 * w_ * x, z.max() - 0.018 - alt * 0.13 + sn * alt * 0.13 + curva_(x) * 0.25], 1) if aberta and red < 0.6 and ab > 0.07 and not e.get("banguela") else np.stack([x, sn], 1) * 1e-4 + A(0, boca_z)); K.mancha(B, de, "#FFFFFF", 0.010, 3)
     if aberta:
         L = np.vstack([B0, B0[:1]]); K.traco(B, L[::4] if len(L[::4]) > 3 else L, 0.058, TINTA, 0.012, 40, 10)
     else:

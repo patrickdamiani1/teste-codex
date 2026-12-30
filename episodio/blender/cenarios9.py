@@ -211,7 +211,7 @@ def praia_z(x, y):
     b = 7.0 + 0.9 * math.sin(x * 0.23) + 0.5 * math.sin(x * 0.61 + 1); t = y - b; return (0.055 * t if t > 0 else 0.16 * t) + 0.05 * ruido(x, y, 0, 0.55) + 0.5 * max(0, t - 9) * 0.05
 
 
-def pier():
+def pier(placa="PROIBIDO\nCAIR", borda=VERM, tinta="#D8433A"):
     LEVE[0] = True; g = random.Random(5); AR, AR2 = "#FFE7B8", "#FBD89B"
     terreno(praia_z, -30, 30, 3.0, 34, 0.42, (AR, AR2), lambda x, y, z: 0.10 - z)
     # píer: tábuas, vigas, estacas com corda e boias
@@ -227,7 +227,7 @@ def pier():
         for a, b in zip(EST[1:], EST[2:]):
             arco([(s * 1.33, a + (b - a) * t / 10, PIER_Z + 0.80 - 0.26 * (1 - (2 * t / 10 - 1) ** 2)) for t in range(11)], 0.024, "#F2DDB4", v=8)
     # ponta do píer: placa, lampião, boia salva-vidas, balde, caixa de pesca
-    cl((1.12, PIER_Y + 0.62, PIER_Z + 0.62), 0.045, 1.24, MAD3, 0.01, 14); gira(cx((1.12, PIER_Y + 0.56, PIER_Z + 1.32), (1.16, 0.06, 0.50), "#FFF3DC", 0.05, 3), 0, -4); gira(cx((1.12, PIER_Y + 0.585, PIER_Z + 1.32), (1.26, 0.05, 0.60), VERM, 0.06, 3), 0, -4); o = texto("PROIBIDO\nCAIR", (1.12, PIER_Y + 0.520, PIER_Z + 1.325), 0.155, "#D8433A", peso=0.05); o.rotation_euler[1] = rad(-4)
+    cl((1.12, PIER_Y + 0.62, PIER_Z + 0.62), 0.045, 1.24, MAD3, 0.01, 14); gira(cx((1.12, PIER_Y + 0.56, PIER_Z + 1.32), (1.16, 0.06, 0.50), "#FFF3DC", 0.05, 3), 0, -4); gira(cx((1.12, PIER_Y + 0.585, PIER_Z + 1.32), (1.26, 0.05, 0.60), borda, 0.06, 3), 0, -4); o = texto(placa, (1.12, PIER_Y + 0.520, PIER_Z + 1.325), 0.155, tinta, peso=0.05); o.rotation_euler[1] = rad(-4)
     cl((-1.12, PIER_Y + 0.60, PIER_Z + 0.95), 0.040, 1.90, "#4A4570", 0.01, 14); arco([(-1.12, PIER_Y + 0.60, PIER_Z + 1.88), (-1.12, PIER_Y + 0.45, PIER_Z + 2.05), (-1.12, PIER_Y + 0.24, PIER_Z + 2.02)], 0.028, "#4A4570"); cl((-1.12, PIER_Y + 0.24, PIER_Z + 1.86), 0.10, 0.22, "#FFF0B8", 0.03, 18, r2=0.075, emit=0.35); cl((-1.12, PIER_Y + 0.24, PIER_Z + 1.99), 0.125, 0.05, "#4A4570", 0.02, 18, r2=0.05)
     for i in range(24):                                              # boia redonda na estaca
         a, b = i * math.pi / 12, (i + 1.02) * math.pi / 12; R_ = 0.27; y = EST[1] - 0.17; arco([(-1.33 + R_ * math.cos(a + (b - a) * t), y, PIER_Z + 0.52 + R_ * math.sin(a + (b - a) * t)) for t in (0, 0.5, 1)], 0.070, VERM if (i // 3) % 2 else "#FFFDF6", v=12)

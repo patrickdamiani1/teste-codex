@@ -22,11 +22,12 @@ def nadadeira(a, b, r, up, achata=0.16, n=10, m=12):
 PEIXES = dict(
     amarelo=("#FFD23A", "#FFF3B0", "#2F8FE8", "faixa"), laranja=("#FF8A2B", "#FFFFFF", "#FF6A1F", "palhaco"), azul=("#2F9BF0", "#BDEBFF", "#FFD23A", "liso"),
     rosa=("#FF6FA5", "#FFD3E4", "#9A6BE8", "faixa"), verde=("#3FCF8E", "#D9FFE9", "#FF8A2B", "liso"))
+PRATA = dict(sardinha=("#8FB4E0", "#F2F8FF", "#5E7FC0", "liso"))          # só para o ônibus (não entra no sorteio dos cardumes)
 
 
 def peixinho(B, o, M, k, tipo="amarelo", f=0.0, linha=0.012, olho=1.0):
     """peixe gordinho de 1 de comprimento (vezes k); balança o rabo na fase f"""
-    c1, c2, c3, est = PEIXES[tipo]; o = np.asarray(o, float); L = linha
+    c1, c2, c3, est = PEIXES.get(tipo) or PRATA[tipo]; o = np.asarray(o, float); L = linha
 
     def Q(P):                                                     # o corpo faz um "s" quando nada
         P = np.array(P, float); y = P[..., 1]; P[..., 0] = P[..., 0] + 0.30 * np.maximum(0, y + 0.30) ** 1.5 * np.sin(f - 2.6 * y); return P @ M.T * k + o
@@ -137,18 +138,22 @@ def vara(B, mao, ponta, boia, curva=0.0, solta=False):
 
 
 # ---------------------------------------------------------------- o olho gigante (1 = raio do olho)
-def olhao(B, abre=1.0, gx=0.0, gy=0.0, pupila=0.5, t=0.0):
+def olhao(B, abre=1.0, gx=0.0, gy=0.0, pupila=0.5, t=0.0, pal=("#5A4BB0", "#8C7BE0", "#1B2A78"), leve=False):
     """olho de monstro com pálpebras grossas; abre de 0 a 1; pupila = largura da fenda; gx, gy = para onde olha"""
-    M = giro(gx * 26, gy * 20); n, m = 64, 96; f = (np.linspace(0, 1, n) ** 0.85)[:, None] * 2.0; a = np.linspace(0, 2 * np.pi, m, endpoint=False)[None]; D = np.stack([np.sin(f) * np.cos(a), -np.cos(f) * np.ones_like(a), np.sin(f) * np.sin(a)], -1); u, v = D[..., 0], D[..., 2]; r = f * np.ones_like(a)
+    M = giro(gx * 26, gy * 20); n, m = (34, 56) if leve else (64, 96); f = (np.linspace(0, 1, n) ** 0.85)[:, None] * (1.32 if leve else 2.0); a = np.linspace(0, 2 * np.pi, m, endpoint=False)[None]; D = np.stack([np.sin(f) * np.cos(a), -np.cos(f) * np.ones_like(a), np.sin(f) * np.sin(a)], -1); u, v = D[..., 0], D[..., 2]; r = f * np.ones_like(a)
     raia = 0.5 + 0.5 * np.sin(a * 21 + 2.2 * np.sin(a * 5)) * np.ones_like(f); ir = passo(r, 0.16, 0.74); C = lin("#FFF06A") + (lin("#FF8A1E") - lin("#FFF06A")) * passo(ir + 0.22 * (raia - 0.5), 0.10, 0.62)[..., None]; w = passo(ir + 0.12 * (raia - 0.5), 0.62, 0.98)[..., None]; C = C * (1 - w) + lin("#B8330E") * w; w = passo(r, 0.735, 0.765)[..., None]; C = C * (1 - w) + lin("#3A0F2E") * w; w = passo(r, 0.80, 0.84)[..., None]; bra = lin("#FFF3CF") * (1 - 0.35 * passo(r, 0.9, 1.5))[..., None]; ve = passo(np.abs(np.sin(a * 6.5 + 1.8 * np.sin(r * 5 + a * 2))) * np.ones_like(f), 0.975, 0.995)[..., None] * 0.7; bra = bra * (1 - ve) + lin("#E0523A") * ve; C = C * (1 - w) + bra * w
-    B.poe(D @ M.T, C, 0, chapado=True); lw = 0.070 + 0.25 * pupila; h_ = np.linspace(-1, 1, 41)[:, None]; la = np.linspace(-1, 1, 11)[None]
+    if leve:                                                     # o globo encolhe onde a pálpebra cobre, para nunca atravessar
+        W_ = D @ M.T; q = np.where(W_[..., 2] > 0, 0.86, 0.74) * abre; W_ = W_ * (1 - 0.24 * passo(np.abs(W_[..., 2]) - q, 0.03, 0.30))[..., None]
+    B.poe(W_ if leve else D @ M.T, C, 0, chapado=True); lw = 0.070 + 0.25 * pupila; h_ = np.linspace(-1, 1, 41)[:, None]; la = np.linspace(-1, 1, 11)[None]
     for q, c, h in ((1.22, "#7A1F12", 1.006), (1.0, "#12062A", 1.010)):       # fenda: borda queimada e o preto
-        U, V = la * (lw * q + 0.012 * (q > 1)) * (1 - np.abs(h_) ** 2.1), h_ * 0.57 * (1 + 0.05 * (q > 1)) * np.ones_like(la); B.poe(np.stack([U, -np.sqrt(np.maximum(0, 1 - U * U - V * V)), V], -1) @ M.T * h, c, 0, chapado=True)
+        if leve and abre < 0.10:
+            continue
+        U, V = la * (lw * q + 0.012 * (q > 1)) * (1 - np.abs(h_) ** 2.1), h_ * (min(0.57, 0.62 * abre) if leve else 0.57) * (1 + 0.05 * (q > 1)) * np.ones_like(la); B.poe(np.stack([U, -np.sqrt(np.maximum(0, 1 - U * U - V * V)), V], -1) @ M.T * h, c, 0, chapado=True)
     for (x, z, q) in ((-0.30, 0.36, 0.115), (0.24, -0.20, 0.050)):
         d = uni(A(x, -1, z)); T = np.stack([np.cross(d, A(0, 0, 1)), np.cross(d, A(1, 0, 0))], 0); th = np.linspace(0, 2 * np.pi, 24, endpoint=False); ro = np.linspace(0, 1, 4)[:, None]; P = d * 1.012 + (ro * np.cos(th))[..., None] * uni(T[0]) * q + (ro * np.sin(th))[..., None] * uni(T[1]) * q * 1.25; B.poe(P, "#FFFFFF", 0, chapado=True)
-    PE, PE2 = lin("#5A4BB0"), lin("#8C7BE0"); s_ = 1 - abre
+    PE, PE2 = lin(pal[0]), lin(pal[1]); s_ = 1 - abre
     for s in (1, -1):                                            # pálpebras: cascas que se encontram nos cantos, em forma de amêndoa
         h = (0.86 if s > 0 else 0.74) * abre * s - 0.07 * s_; az = np.linspace(-1, 1, 72) * math.radians(104); x = np.minimum(np.abs(np.sin(az)), 1) + (np.abs(az) > math.pi / 2) * 2; b = np.zeros(72)
         for _ in range(8):
             b = np.arcsin(np.clip(h * np.maximum(0, 1 - (np.cos(b) * x / 0.99) ** 2), -0.98, 0.98))
-        b = b[None]; el = np.linspace(0, 1, 26)[:, None]; E = b + (s * math.radians(112) - b) * el; R_ = 1.075 + 0.10 * np.exp(-el * 9) + 0.030 * np.sin(E * 9 + 0.6 * np.sin(az * 6)[None]) * (1 - np.exp(-el * 6)); P = np.stack([R_ * np.cos(E) * np.sin(az)[None], -R_ * np.cos(E) * np.cos(az)[None], R_ * np.sin(E)], -1); w = np.exp(-el * 4.2)[..., None]; w2 = passo(el, 0.18, 0.75)[..., None]; B.poe(P if s > 0 else P[::-1], (PE * (1 - w) + PE2 * w) * (1 - w2) + lin("#1B2A78") * w2 * np.ones((26, 72, 1)), 0.020); L = np.stack([1.10 * np.cos(b[0]) * np.sin(az), -1.10 * np.cos(b[0]) * np.cos(az), 1.10 * np.sin(b[0])], -1); B.poe(Tubo(L[6:-6:4], [0.03, 0.070, 0.082, 0.070, 0.03], 64, 12, 5).P, "#3B2C86", 0.022)
+        b = b[None]; el = np.linspace(0, 1, 26)[:, None]; E = b + (s * math.radians(84 if leve else 112) - b) * el; R_ = 1.075 + 0.10 * np.exp(-el * 9) + 0.030 * np.sin(E * 9 + 0.6 * np.sin(az * 6)[None]) * (1 - np.exp(-el * 6)); R_ = R_ - (0.16 * passo(el, 0.35, 1.0) if leve else 0); P = np.stack([R_ * np.cos(E) * np.sin(az)[None], -R_ * np.cos(E) * np.cos(az)[None], R_ * np.sin(E)], -1); w = np.exp(-el * 4.2)[..., None]; w2 = passo(el, 0.18, 0.75)[..., None]; B.poe(P if s > 0 else P[::-1], (PE * (1 - w) + PE2 * w) * (1 - w2) + lin(pal[2]) * w2 * np.ones((26, 72, 1)), 0.020); L = np.stack([1.10 * np.cos(b[0]) * np.sin(az), -1.10 * np.cos(b[0]) * np.cos(az), 1.10 * np.sin(b[0])], -1); B.poe(Tubo(L[6:-6:4], [0.03, 0.070, 0.082, 0.070, 0.03], 64, 12, 5).P, "#3B2C86", 0.022)

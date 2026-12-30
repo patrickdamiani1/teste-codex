@@ -289,6 +289,8 @@ def pessoa(B, F, be=BR["baixo"], bd=BR["baixo"], e=None, pernas=((0, 0), (0, 0))
             T, onde = G.perna(B, s, L, z0, pele, 0.36, 1.95, (0.27, 0.22, 0.17), 0.90)
         else:
             T, onde = G.perna(B, s, L, z0, F["calca"], 0.36 if cri else 0.38, 1.62 if cri else 1.95, (0.29, 0.28, 0.26) if cri else (0.33, 0.30, 0.27), 0.88 if cri else 0.98); x, n = T.pele(np.full(5, 0.93), np.linspace(-80, 80, 5), 0.004); B.tinta(x, 0.022, n, n=10, m=6, cap=2)
+        if F.get("pes"):                                         # pé descalço ou de chinelo de dedo (EP09): uma função para cada pé
+            F["pes"][0 if s < 0 else 1](B, *onde, pele, G.onde_pe(L)); continue
         sapato(B, *onde, F["sapato"], F.get("sola", "#FFFFFF"), G.onde_pe(L), F.get("chinelo", False))
     # tronco
     if cri:

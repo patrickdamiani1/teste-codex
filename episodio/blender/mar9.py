@@ -58,6 +58,9 @@ ONDAS = dict(mar_pier=ondas((78, 6.4, 0.050, 1.25), (110, 3.9, 0.034, 1.7), (40,
 AGUA = dict(mar_pier=dict(tipo="cima", nivel=0.0, centro=(0, -4), raso="#8FF2E2", medio="#1FC3D6", fundo="#1488D0", ceu0="#E4F8FF", ceu1="#5BB9F5"),
             mar_recife=dict(tipo="baixo", nivel=7.2, centro=(0, 0), agua=(6.0, 0.030, 1.35, 0.80), agua2=(0.175, 0.24, 0.022, 7.2), medio="#39C4E6", fundo="#2AA9D6", raso="#FFFFFF", ceu0="#FFFFFF", ceu1="#D8FFFF", claro=1.0),
             mar_fundo=dict(tipo=None, agua=(6.0, 0.027, 0.50, 0.75), agua2=(0.12, 0.22, 0.05, 16.0)))
+AGUA.update(mar_pier_festa=dict(AGUA["mar_pier"]), mar_cidade=dict(AGUA["mar_recife"], agua=(8.0, 0.028, 1.15, 0.80)), mar_azul=dict(AGUA["mar_recife"], agua=(9.0, 0.030, 0.0, 0.80)), escritorio=dict(tipo=None, agua=(9.0, 0.016, 0.0, 0.75), agua2=(0.12, 0.22, 0.05, 16.0)),
+            mar_pier_tarde=dict(tipo="cima", nivel=0.0, centro=(0, -4), raso="#FFD2A0", medio="#D07AA6", fundo="#6D5FC0", ceu0="#FFE2B0", ceu1="#8E84EA"))
+ONDAS.update(mar_pier_festa=ONDAS["mar_pier"], mar_pier_tarde=ONDAS["mar_pier"], mar_cidade=ONDAS["mar_recife"], mar_azul=ONDAS["mar_recife"])
 
 
 def textura(n=512):

@@ -9,7 +9,7 @@ import cv2
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit8 as K
 from kit8 import B, arg, RAIZ
-import cenarios8, cenarios8_fora, cenarios9
+import cenarios8, cenarios8_fora, cenarios9, cenarios9_vila, cenarios9_fundo
 
 T0 = time.time(); TAM = int(arg("--tam", 4096)); SPP = int(arg("--samples", 32)); CEN = os.path.join(RAIZ, "build", "ep8", "cenarios"); TMP = os.path.join(CEN, "tmp")
 diz = lambda *a: print("[%6.1fs]" % (time.time() - T0), *a, flush=True)
@@ -87,7 +87,7 @@ def limpa(img, tam, nome):
 
 
 def main():
-    nome = arg("--cenario"); f = dict(cenarios8.DENTRO, **cenarios8_fora.FORA, **cenarios9.MAR)[nome]; sc = B.reset(); sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 1; sc.cycles.use_denoising = sc.cycles.use_adaptive_sampling = False; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False; info = f(); K.retos(); diz(nome, "montado:", len(bpy.data.objects), "peças")
+    nome = arg("--cenario"); f = dict(cenarios8.DENTRO, **cenarios8_fora.FORA, **cenarios9.MAR, **cenarios9_vila.VILA, **cenarios9_fundo.FUNDO)[nome]; sc = B.reset(); sc.cycles.max_bounces = 4; sc.cycles.diffuse_bounces = 3; sc.cycles.glossy_bounces = 1; sc.cycles.use_denoising = sc.cycles.use_adaptive_sampling = False; sc.cycles.caustics_reflective = sc.cycles.caustics_refractive = False; info = f(); K.retos(); diz(nome, "montado:", len(bpy.data.objects), "peças")
     for m in bpy.data.materials:
         m.cycles.emission_sampling = "NONE"
     for o in sc.objects:
