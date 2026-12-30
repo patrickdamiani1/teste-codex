@@ -181,6 +181,12 @@ def extras():
     o = Image.new("RGBA", (760, 560), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.line([(380, 0), (356, 60), (380, 118)], fill=TINTA, width=30); d.line([(380, 4), (358, 60), (380, 112)], fill="#E0483F", width=14)     # etiqueta de papel com barbante
     d.rounded_rectangle((0, 84, 759, 559), 74, fill=TINTA); d.rounded_rectangle((20, 104, 739, 539), 56, fill="#FFF4D8"); d.ellipse((346, 116, 414, 184), fill=TINTA); d.ellipse((360, 130, 400, 170), fill="#E0483F")
     d.text((380, 236), "OBJETO", font=fonte(112), fill="#5A3BC4", anchor="mm"); d.text((380, 362), "3.000.001", font=fonte(132), fill="#E8402F", anchor="mm"); d.text((380, 472), "SEM DONO", font=fonte(76, 600), fill="#8A6A3A", anchor="mm"); salva("etiqueta", o)
+    o = Image.new("RGBA", (980, 600), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((0, 0, 979, 599), 60, fill=TINTA); d.rounded_rectangle((18, 18, 961, 581), 46, fill="#2FB573"); d.rounded_rectangle((56, 56, 923, 543), 30, fill="#FFF6E2")     # placa que o polvo deixa no balcão
+    d.text((490, 210), "JÁ VOLTO", font=fonte(170), fill="#2A9A60", anchor="mm"); d.text((490, 398), "fui ver um amigo", font=fonte(92, 600), fill="#5A3BC4", anchor="mm"); salva("placa_volto", o)
+    g = np.random.default_rng(5); o = Image.new("RGBA", (900, 640), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.rounded_rectangle((4, 4, 895, 635), 26, fill="#FFF1C9", outline="#D9B878", width=6)      # a carta vista de costas
+    for _ in range(9):
+        x, y, r = g.uniform(60, 840), g.uniform(60, 580), g.uniform(30, 90); d.ellipse((x - r, y - r * .7, x + r, y + r * .7), outline="#F3DDA6", width=5)
+    d.line([(10, 214), (890, 226)], fill="#E6CB92", width=6); d.line([(10, 428), (890, 418)], fill="#E6CB92", width=6); salva("carta_verso", o)
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(FEITAS):

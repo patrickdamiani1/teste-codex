@@ -92,11 +92,11 @@ def alto(cen, x, y, t):
 
 class PalcoMar(PL.Palco):
     def __init__(s, res=1920, ss=2):
-        super().__init__(res, ss); c = s.ctx; P = lambda fs: c.program(vertex_shader=PL.VS, fragment_shader=fs.replace(PL.CAB, CAB)); velhos = [s.p[k] for k in ("luz", "simples", "boneco", "tinta")]
+        super().__init__(res, ss); c = s.ctx; P = lambda fs: c.program(vertex_shader=PL.VS, fragment_shader=PL.pula(fs.replace(PL.CAB, CAB))); velhos = [s.p[k] for k in ("luz", "simples", "boneco", "tinta")]
         s.p.update(luz=P(PL.FS_LUZ), simples=P(PL.FS_SIMPLES), boneco=P(PL.FS_BONECO), tinta=P(PL.FS_TINTA.replace("vec4(tinta, 1)", "vec4(mar > .5 ? turva(tinta) : tinta, 1)"))); [p.release() for p in velhos]
         p = s.p["boneco"]; p["kE"].value, p["kM"].value, p["kA"].value = (tuple(map(float, lin(x))) for x in ("#B79BDC", "#D9C6F0", "#8F6FC4")); s.p["tinta"]["tinta"].value = tuple(map(float, lin(PL.TINTA)))
         a = textura(); s.caus = c.texture((a.shape[1], a.shape[0]), 4, a.tobytes()); s.caus.build_mipmaps(); s.caus.filter = moderngl.LINEAR_MIPMAP_LINEAR, moderngl.LINEAR; s.caus.repeat_x = s.caus.repeat_y = True; s.m = None
-        s.pm = dict(cima=c.program(vertex_shader=VS_MAR, fragment_shader=FS_CIMA), baixo=c.program(vertex_shader=VS_MAR, fragment_shader=FS_BAIXO)); n, m = 168, 260; r = 0.22 * 1.0445 ** np.arange(n); th = np.arange(m) * 2 * np.pi / m; r[0] = 0
+        s.pm = dict(cima=c.program(vertex_shader=VS_MAR, fragment_shader=PL.pula(FS_CIMA)), baixo=c.program(vertex_shader=VS_MAR, fragment_shader=PL.pula(FS_BAIXO))); n, m = 168, 260; r = 0.22 * 1.0445 ** np.arange(n); th = np.arange(m) * 2 * np.pi / m; r[0] = 0
         G_ = np.stack([np.outer(r, np.cos(th)), np.outer(r, np.sin(th))], -1).astype(np.float32); i, j = np.mgrid[0:n - 1, 0:m]; k = (j + 1) % m; q = lambda a, b: (a * m + b).ravel(); I = np.stack([q(i, j), q(i + 1, j), q(i + 1, k), q(i, j), q(i + 1, k), q(i, k)], 1).astype(np.int32); s.gm = c.buffer(G_.tobytes()); s.im = c.buffer(I.tobytes()); s.vm = {k_: c.vertex_array(p_, [(s.gm, "2f", "g")], s.im) for k_, p_ in s.pm.items()}
 
     def quadro(s, nome, cam, *a, mar=None, **k):

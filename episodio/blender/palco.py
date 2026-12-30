@@ -26,6 +26,15 @@ in vec3 P; in vec3 N; in vec2 T; in vec4 C; in vec4 X; out vec4 S; uniform vec3 
 float faixa(float v, float a, float b) { float t = clamp((v - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
 vec3 longe(vec3 c) { return nevoa.a > 0. ? mix(c, nevoa.rgb, nevoa.a * faixa(distance(P, olho), nevoa2.x, nevoa2.y)) : c; }
 """
+
+
+def pula(fs):
+    """ponto escondido atrás de outra coisa não faz a conta da luz (o processador fazia e jogava fora); a imagem fica idêntica.  PULA=0 desliga, para comparar"""
+    if os.environ.get("PULA") == "0" or fs.count("void main() {") != 1:
+        return fs
+    return fs.replace("#version 450\n", "#version 450\n#extension GL_ARB_post_depth_coverage : require\nlayout(early_fragment_tests) in; layout(post_depth_coverage) in;\n", 1).replace("void main() {", "void pinta() {") + "\nvoid main() { if (gl_SampleMaskIn[0] != 0) pinta(); }"
+
+
 FS_LUZ = CAB + """uniform sampler2D luz, reflexo; uniform vec3 cera, sala0, sala1, forca; uniform bool tem; uniform mat4 VP;
 float fresnel(float c, float ior) { float g = ior * ior - 1. + c * c; if (g <= 0.) return 1.; g = sqrt(g); float a = (g - c) / (g + c), b = (c * (g + c) - 1.) / (c * (g - c) + 1.); return .5 * a * a * (1. + b * b); }
 void main() { vec3 c = texture(luz, T).rgb * forca * C.rgb + X.rgb; if (C.a > .5 && tem) { vec3 n = normalize(N), v = normalize(olho - P); float k = clamp(fresnel(abs(dot(n, v)), cera.x) * cera.y + cera.z, 0., 1.);
@@ -115,7 +124,7 @@ class Ator(G.Boneco):
 # ---------------------------------------------------------------- desenho
 class Palco:
     def __init__(s, res=1920, ss=2):
-        s.W, s.H, s.ss, s.poupa = res, res * 9 // 16, ss, True; c = s.ctx = moderngl.create_context(standalone=True, backend="egl"); W2, H2 = ss * s.W, ss * s.H; P = lambda fs: c.program(vertex_shader=VS, fragment_shader=fs)
+        s.W, s.H, s.ss, s.poupa = res, res * 9 // 16, ss, True; c = s.ctx = moderngl.create_context(standalone=True, backend="egl"); W2, H2 = ss * s.W, ss * s.H; P = lambda fs: c.program(vertex_shader=VS, fragment_shader=pula(fs))
         s.p = dict(luz=P(FS_LUZ), simples=P(FS_SIMPLES), boneco=P(FS_BONECO), tinta=P(FS_TINTA), sombra=P(FS_SOMBRA), figura=P(FS_FIGURA)); s.fim = c.program(vertex_shader=VS_FIM, fragment_shader=FS_FIM); s.pceu = c.program(vertex_shader=VS_FIM, fragment_shader=FS_CEU); s.vfim, s.vceu = c.vertex_array(s.fim, []), c.vertex_array(s.pceu, [])
         s.mc = c.texture((W2, H2), 4, samples=4, dtype="f2"); s.ms = c.framebuffer([s.mc], c.depth_texture((W2, H2), samples=4)); s.rw, s.rh = s.W, s.H; s.rc = c.texture((s.rw, s.rh), 4, samples=4, dtype="f2"); s.rms = c.framebuffer([s.rc], c.depth_texture((s.rw, s.rh), samples=4))          # o reflexo do chão não precisa de tantos pontos
         s.tref = c.texture((s.rw, s.rh), 4, dtype="f2"); s.tref.filter = moderngl.LINEAR, moderngl.LINEAR; s.tref.repeat_x = s.tref.repeat_y = False; s.fref = c.framebuffer([s.tref]); s.saida = c.framebuffer([c.texture((s.W, s.H), 3)])

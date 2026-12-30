@@ -30,7 +30,7 @@ def carta_mao(s, a, img="carta_borrada", w=0.80, z=2.35, y=-1.35, dz=0.0):
     h = w * 640 / 900; p = a.o_ + a.k_ * (a.M @ A(0, y, z + dz)); s.placa(img, p, w, h, M=a.M); return p
 
 
-SEGURA_CARTA = (mv("segura", (-0.12, -0.45, 0.12)), mv("segura", (0.12, -0.45, 0.12)))
+SEGURA_CARTA = (mv("segura", (-0.12, -0.45, 0.12)), mv("segura", (0.12, -0.45, 0.12))); CARTA_GRANDE = (mv("segura", (-0.46, -0.50, -0.22)), mv("segura", (0.46, -0.50, -0.22)))
 
 
 @cena
@@ -57,10 +57,10 @@ def h2(s):
         else:
             na_mao(s, a, -1, be, COISAS[0], giro(0, 0, -14), 0.34, nome="chin"); s.faiscas(A(*TON, 1.2), 0.7, 14, t - pega, "#FFE27A", 0.2, 3, 1.2)
         return
-    q = vai(t, pi - 0.60, pi + 0.02); w = K(t, (pi + 0.35, 0.0), (pi + 1.25, 1.0)); s.cam(A(7.25, -0.75, 0.34) * (1 - w) + A(7.35, -2.25, 1.35) * w, A(7.86, 1.05, 0.26) * (1 - w) + A(7.75, 1.05, 1.18) * w, 46); foi = t > pi; gi = -14; p1 = A(*TON, 0) + KA * (giro(gi) @ A(-0.40, 0, 0)); pe = (dict(j=(-0.40, -0.52 + 0.45 * q, 0.98 - 0.16 * q), p=(-0.40, 0.30 * (1 - q), 0.72 * (1 - q) + 0.10), a=-40 * (1 - q)), (0, 0)) if not foi else None
+    q = max(vai(t, pi - 0.42, pi + 0.02), 0.42 * pulso(t, dp + 0.10, 0.95), 0.72 * pulso(t, dp + 1.05, 0.95)) if t < pi else 1.0; w = K(t, (pi + 0.35, 0.0), (pi + 1.25, 1.0)); ti = 0.035 * math.sin(31 * t) * (t < pi - 0.3); s.cam(A(7.25, -0.75, 0.34) * (1 - w) + A(7.22, -3.05, 1.40) * w, A(7.86, 1.05, 0.26) * (1 - w) + A(7.30, 1.05, 1.13) * w, 46 + 2 * w); foi = t > pi; gi = -14; p1 = A(*TON, 0) + KA * (giro(gi) @ A(-0.40, 0, 0)); pe = (dict(j=(-0.40, -0.52 + 0.45 * q, 0.98 - 0.16 * q), p=(-0.40 + ti, 0.30 * (1 - q), 0.72 * (1 - q) + 0.10 + ti), a=-40 * (1 - q) + 260 * ti), (0, 0)) if not foi else None
     s.pessoa("tonico_b", (*TON, 0.02 * abs(math.sin(9 * t)) * foi), gi, ke(t, (0, ("esforco", dict(pitch=-10, gy=-0.6))), (pi, ("pasmo", dict(pitch=-6)), 0.1), (pi + 0.8, ("chorafeliz", dict(pitch=6)), 0.3)), kb(t, (0, "aberto"), (pi + 0.7, mv("cima", (0.08 * math.sin(12 * t), 0, 0)), 0.3)), kb(t, (0, "aberto"), (pi + 0.7, mv("cima", (0.08 * math.sin(12 * t + 1), 0, 0)), 0.3)), pernas=pe, ficha="tonico2" if foi else "tonico", chao=0, k=KA)
     if not foi:
-        s.obj("chin_ch", lambda B: Y.chinelo(B), p1 + A(0, 0, 0.004), giro(gi), KA, som=0.5, chao=0)
+        s.obj("chin_ch", lambda B: Y.chinelo(B), p1 + A(0, 0, 0.004), giro(gi), KA, som=0.5, chao=0); s.brilho(p1 + A(0, 0.02, 0.05), 0.5 + 0.7 * s.t / max(pi, 0.1) + 0.06 * math.sin(9 * t), "#FFE9A0", 0.30 + 0.30 * min(1.0, t / max(pi, 0.1)), img="raios", rot=25 * t)
     u = t - pi
     if u > 0:
         s.brilho(p1 + A(0, -0.1, 0.05), 1.6 + 2.0 * u, "#FFF2B0", max(0, 0.9 - 0.9 * u), img="raios", rot=30 * u); s.anel(p1 + A(0, 0, 0.02), 0.2 + 1.6 * u, 0.05, max(0, 0.8 - u), "#FFFFFF", 30); s.papelinhos(p1 + A(0, 0.2, 0.3), u - 0.05, 34, 6, 0.9, 2.6, 1.2, 0.02); s.linhas(0.35 * max(0, 1 - 2.4 * u), 0.5, 0.62)
@@ -77,18 +77,23 @@ def h3(s):
         if foi:
             p = lanca(v, (7.80, 0.30, 1.00), (7.10, -4.6, 3.3), 0.85, 0.75); s.obj("chin_v", COISAS[0], p, giro(300 * v, 200 * v, 240 * v), 0.36)
         s.papelinhos((7.9, 0.9, 1.2), t - 0.1, 30, 9, 1.0, 2.2, 1.2, 0.02); return
-    w = t - no + 0.12; d = max(0.75, s.f("nomar", "mar") - no + 0.25); s.trav(((8.35, 3.05, 1.72), (7.15, -5.6, 1.22), 58), ((8.20, 2.75, 1.70), (7.15, -5.6, 1.22), 56)); p1 = (6.2, -10.5, 0.15); lado = vai(w, d + 0.42, d + 0.70); pe, z = pula_num_pe(max(0, w - d - 0.5), 2.0, 0.14 * (w > d + 0.5))
+    w = t - no + 0.12; d = max(0.75, s.f("nomar", "mar") - no + 0.25); s.trav(((7.25, -10.5, 1.80), (7.28, 1.0, 1.00), 40), ((7.25, -9.7, 1.74), (7.28, 1.0, 1.00), 37)); lado = vai(w, d + 0.42, d + 0.70); pe, z = pula_num_pe(max(0, w - d - 0.5), 2.0, 0.14 * (w > d + 0.5))
     if w < d:
-        s.obj("chin_v", COISAS[0], lanca(w, (7.5, -2.2, 3.4), p1, d, 1.1), giro(300 * w, 200 * w, 240 * w), 0.40)
-    s.pessoa("tonico_d", (*TON, z * KA), -4 - 78 * lado, ke(t, (0, "pasmo"), (no + d + 0.4, ("sem_graca", dict(yaw=-14)), 0.2)), "solto", kb(t, (0, "solto"), (no + d + 0.5, "nada" if False else "ombros", 0.25)), pernas=pe, ficha="tonico", chao=0, k=KA); cuia(s, (6.62, 0.75, 0), 4 + 74 * lado, ke(t, (0, "pasmo"), (no + d + 0.4, ("sem_graca", dict(yaw=14, palp=0.4)), 0.2)), kb(t, (0, "bochecha"), (no + d + 0.45, "solto", 0.25)), kb(t, (0, "bochecha"), (no + d + 0.45, "solto", 0.25)), 12, 0, "sem_graca", gb=0)
-    s.grito("plop", p1, w - d, 0.72, -6, 1.2, 0.0, -0.08)
+        s.obj("chin_v", COISAS[0], lanca(w, (7.62, -1.6, 2.9), (7.05, -8.2, 0.5), d, 1.25), giro(300 * w, 200 * w, 240 * w), 0.40)
+    s.pessoa("tonico_d", (*TON, z * KA), -4 - 74 * lado, ke(t, (0, ("pasmo", dict(pitch=10 - 16 * vai(w, 0.2, d), gy=0.4 - 0.9 * vai(w, 0.2, d)))), (no + d + 0.4, ("sem_graca", dict(yaw=-14)), 0.2)), "solto", kb(t, (0, "solto"), (no + d + 0.5, "ombros", 0.25)), pernas=pe, ficha="tonico", chao=0, k=KA); cuia(s, (6.62, 0.75, 0), 4 + 70 * lado, ke(t, (0, ("pasmo", dict(pitch=10 - 16 * vai(w, 0.2, d), gy=0.4 - 0.9 * vai(w, 0.2, d)))), (no + d + 0.4, ("sem_graca", dict(yaw=14, palp=0.4)), 0.2)), kb(t, (0, "bochecha"), (no + d + 0.45, "solto", 0.25)), kb(t, (0, "bochecha"), (no + d + 0.45, "solto", 0.25)), 12, 0, "sem_graca", gb=0)
+    u = w - d
+    if 0 < u < 1.0:                                              # respingos que sobem na frente da câmera
+        g_ = np.random.default_rng(5)
+        for i in range(26):
+            vx, vz, y0 = g_.normal(0, 0.75), g_.uniform(1.6, 3.4), g_.uniform(-0.5, 0.5); q = A(7.15 + vx * u, -7.3 + y0, 0.55 + vz * u - 4.2 * u * u); s.placa("bola", q, 0.085 * g_.uniform(0.5, 1.1), cor="#E4FAFF", a=max(0.0, 1.0 - u))
+    s.grito("plop", (7.15, -6.4, 0.75), u, 0.62, -6, 1.2, 0.0, 0.10)
 
 
 @cena
 def h4(s):
     t = s.t; ex_ = s.f("experimenta", "experimentar"); v = 1.75; x = 5.4 - v * t; r = corrida(v * t); s.cam((x - 1.85, -1.55, 1.42), (x + 0.02, -0.30, 1.20), 48); q = vai(t, ex_ + 0.2, ex_ + 0.45); cl = 0.5 + 0.5 * math.sin(24 * t); a = cuia(s, (x, -0.30, 0), -52, ke(t, (0, ("firme", dict())), (ex_ + 0.35, ("duvida", dict(yaw=16, gx=0.9)), 0.15), (ex_ + 1.2, ("sem_graca", dict(yaw=20, gx=1.0, palp=0.3)), 0.2)), r["be"], r["bd"], 12, 0, ke(t, (0, "malandro"), (ex_ + 0.3, "feliz", 0.15)), (0.70, -0.44, 0.10), 0.105, 14, dente=q * (0.75 + 0.25 * cl), pernas=r["pernas"], sobe=0.7 * r["sobe"])
     if q > 0.5:
-        s.faiscas(s.aq + a.M @ A(0.30, -0.22, 0.02), 0.22, 7, None, "#FFFFFF", 0.10, 3, 60, 0.1, 0.9); s.grito("clac", s.aq + A(0.2, 0, 0.40), (t - ex_ - 0.45) % 0.7, 0.50, 7, 0.36, 0.17, -0.02)
+        s.faiscas(s.aq + a.M @ A(0.30, -0.22, 0.02), 0.22, 7, None, "#FFFFFF", 0.10, 3, 60, 0.1, 0.9); s.grito("clac", s.aq + A(0.2, 0, 0.40), (t - ex_ - 0.45) % 0.7, 0.40, 7, 0.36, 0.11, -0.04)
 
 
 FLO, HE5 = (-0.95, 1.25), (-2.02, 0.35)
@@ -96,9 +101,9 @@ FLO, HE5 = (-0.95, 1.25), (-2.02, 0.35)
 
 @cena
 def h5(s):
-    t = s.t; so, mo = s.f("sorri", "sorri"), s.f("maca", "morder"); pg = so - 0.75; ma = s.f("maca"); w = K(t, (so - 0.45, 0.0), (so + 0.25, 1.0)); s.cam(A(0.10, -3.15, 1.42) * (1 - w) + A(-0.62, -1.75, 1.48) * w, A(-1.48, 1.0, 1.08) * (1 - w) + A(-1.10, 1.25, 1.30) * w, 48 - 3 * w); tem = t > so - 0.05; be = kb(t, (0, "boca"), (pg - 0.25, "estica", 0.2), (pg + 0.15, "boca", 0.15), (so - 0.05, "aberto", 0.12), (ma - 0.1, "coracao", 0.25)); bd = kb(t, (0, "solto"), (so - 0.05, "aberto", 0.12), (ma - 0.2, "segura", 0.25), (mo - 0.22, "boca", 0.16), (mo + 0.32, "segura", 0.2)); mord = 0.35 * pulso(t, mo - 0.06, 0.22)
+    t = s.t; so, mo = s.f("sorri", "sorri"), s.f("maca", "morder"); pg = so - 0.75; ma = s.f("maca"); w = K(t, (so - 0.45, 0.0), (so + 0.25, 1.0)); s.cam(A(0.10, -3.15, 1.42) * (1 - w) + A(-0.62, -1.75, 1.48) * w, A(-1.48, 1.0, 1.08) * (1 - w) + A(-1.06, 1.25, 1.22) * w, 48 - 4 * w); tem = t > so - 0.05; be = kb(t, (0, "boca"), (pg - 0.25, "estica", 0.2), (pg + 0.15, "boca", 0.15), (so - 0.05, "aberto", 0.12), (ma - 0.1, "coracao", 0.25)); bd = kb(t, (0, "solto"), (so - 0.05, "aberto", 0.12), (ma - 0.2, "segura", 0.25), (mo - 0.22, "boca", 0.16), (mo + 0.32, "segura", 0.2)); mord = 0.35 * pulso(t, mo - 0.06, 0.22)
     e = ke(t, (0, ("triste", dict(yaw=-10, boca_w=0.08))), (pg, ("pasmo", dict(yaw=-14)), 0.12), (so - 0.05, ("feliz", dict(pitch=6, yaw=0)), 0.10), (ma - 0.1, ("alegre", dict(pitch=3)), 0.2), (mo - 0.05, ("feliz", dict(pitch=-2)), 0.08)); fl = s.pessoa("flora", (*FLO, 0), -20 + 14 * w, e, be, bd, chao=0, sobe=0.10 * abs(math.sin(8 * t)) * (so < t < ma), extra=(lambda a, C, Kb: (a.parte("cabeca"), Y.dentes(a, Kb, -0.52, 0.46, 0.17, abre=mord + 0.06 * (math.sin(16 * t) > 0) * (ma < t < s.f("maca", "maca") + 0.3)))) if tem else None)
-    bh = kb(t, (0, "estica"), (pg + 0.2, "coracao", 0.3)); h = cuia(s, (*HE5, 0), 66 - 26 * w, ke(t, (0, ("alegre", dict(pitch=6))), (so, "feliz", 0.15)), "solto", bh, 12, 0, ke(t, (0, "firme"), (so, "feliz", 0.15)), gb=0)
+    bh = kb(t, (0, "estica"), (pg + 0.2, "coracao", 0.3)); h = cuia(s, (HE5[0] - 0.42 * w, HE5[1] - 0.12 * w, 0), 66 - 26 * w, ke(t, (0, ("alegre", dict(pitch=6))), (so, "feliz", 0.15)), "solto", bh, 12, 0, ke(t, (0, "firme"), (so, "feliz", 0.15)), gb=0)
     if t < pg:
         na_mao(s, h, 1, bh, DENTADURA(6 + 6 * abs(math.sin(9 * t))), giro(0, -10, 0), 0.22, nome="dent")
     if t > ma - 0.12:
@@ -138,26 +143,26 @@ def h7(s):
 
 @cena
 def h8(s):
-    t = s.t; ma, so, o_ = s.f("letra", "mas"), s.f("letra", "sobrou"), s.f("letra", "o", 1); o_ = max(o_, so + 0.6); w = K(t, (ma - 0.35, 0.0), (ma + 0.35, 1.0)); z = K(t, (so - 0.2, 0.0), (o_ + 0.1, 1.0)); s.cam(A(-9.75, -1.55, 1.42) * (1 - w) + A(-9.30, -2.70, 1.32) * w + A(0.13, -0.55, -0.12) * z, A(-9.15, -4.4, 1.02) * (1 - w) + A(-9.28, -4.4, 0.98) * w + A(0.10, 0, -0.10) * z, 48 - 6 * z); sol_poente(s, 0.35); s.hora(3, t - 0.2)
+    t = s.t; ma, so, o_ = s.f("letra", "mas"), s.f("letra", "sobrou"), s.f("letra", "o", 1); o_ = max(o_, so + 0.6); w = K(t, (ma - 0.35, 0.0), (ma + 0.35, 1.0)); z = K(t, (so - 0.2, 0.0), (o_ + 0.1, 1.0)); s.cam(A(-9.75, -1.55, 1.42) * (1 - w) + A(-9.28, -2.25, 1.24) * w + A(0.01, -0.40, -0.12) * z, A(-9.15, -4.4, 1.02) * (1 - w) + A(-9.28, -4.4, 1.02) * w + A(0.01, 0, -0.10) * z, 48 - 6 * z); sol_poente(s, 0.35); s.hora(3, t - 0.2)
     if w < 0.5:
-        a = tapado(s, (-9.28, -4.42, 0), 176, ke(t, (0, ("firme", dict(pitch=-4, gy=-0.4)))), mv("segura", (-0.05, -0.2, 0.25)), mv("segura", (0.05, -0.2, 0.25)), 8); m = (mao_mundo(a, -1, mv("segura", (-0.05, -0.2, 0.25))) + mao_mundo(a, 1, mv("segura", (0.05, -0.2, 0.25)))) / 2; s.obj("garrafa", GARRAFA, m + A(0, 0.08, 0.05), giro(176, 0, 8 * math.sin(2 * t)), 0.52); s.brilho(m, 1.1, "#FFF0B8", 0.35); return
-    a = tapado(s, (-9.28, -4.42, 0), 180, ke(t, (0, ("duvida", dict(pitch=-8, gy=-0.6))), (so, ("triste", dict(pitch=-8, gy=-0.6)), 0.25)), *SEGURA_CARTA, 8, "duvida"); p = carta_mao(s, a, w=0.86, z=2.15); u = t - o_ + 0.05
+        a = tapado(s, (-9.28, -4.42, 0), 176, ke(t, (0, ("firme", dict(pitch=-4, gy=-0.4)))), mv("segura", (-0.05, -0.25, -0.10)), mv("segura", (0.05, -0.25, -0.10)), 8); m = (mao_mundo(a, -1, mv("segura", (-0.05, -0.25, -0.10))) + mao_mundo(a, 1, mv("segura", (0.05, -0.25, -0.10)))) / 2; s.obj("garrafa", GARRAFA, m + A(0, 0.08, 0.05), giro(176, 0, 8 * math.sin(2 * t)), 0.44); s.brilho(m, 0.62, "#FFF0B8", 0.22); return
+    a = tapado(s, (-9.28, -4.42, 0), 180, ke(t, (0, ("duvida", dict(pitch=-8, gy=-0.6))), (so, ("triste", dict(pitch=-8, gy=-0.6)), 0.25)), *CARTA_GRANDE, 8, "duvida"); p = carta_mao(s, a, w=0.64, z=2.95, y=-1.55); u = t - o_ + 0.05
     if u > 0:                                                    # a única letra que sobrou
-        q = p + s.lado * (0.86 * (0.52 - 0.5)) + s.cima * (0.86 * 640 / 900 * (0.5 - 0.27)) - s.dir * 0.05; s.brilho(q, 0.9 * mola(u / 0.25, 0.2), "#FFD75A", 0.8, img="raios", rot=40 * t); s.placa("letraO", q, 0.21 * mola(u / 0.2, 0.3), 0.23 * mola(u / 0.2, 0.3))
+        q = p + s.lado * (0.64 * (0.52 - 0.5)) + s.cima * (0.64 * 640 / 900 * (0.5 - 0.27)) - s.dir * 0.05; s.brilho(q, 0.62 * mola(u / 0.25, 0.2), "#FFD75A", 0.65, img="raios", rot=40 * t); s.placa("letraO", q, 0.17 * mola(u / 0.2, 0.3), 0.186 * mola(u / 0.2, 0.3))
 
 
 @cena
 def h9(s):
     t = s.t; na, ov, ol, orl, ov2 = s.f("nao"), s.f("ovo"), s.f("ovo", "olivia"), s.f("ovo", "orlando"), s.f("ovo", "ovo"); nega = lambda t0, f=17: 26 * math.sin(f * max(0, t - t0)) * (1 - vai(t, t0 + 0.55, t0 + 0.9)); C = SEGURA_CARTA
     if t < ov - 0.10:
-        s.cam((-5.55, -3.05, 1.42), (-7.70, 1.3, 1.12), 50); a = tapado(s, (-8.30, 0.10, 0), 104, ("duvida", dict(yaw=-10, pitch=6)), *C, 8); carta_mao(s, a, w=0.52, z=2.2); s.pessoa("padeiro", (-7.10, 1.30, 0), -52, ke(t, (0, ("duvida", dict(yaw=0))), (na - 0.05, ("bravo", dict(yaw=nega(na))), 0.1)), "cintura", kb(t, (0, "queixo"), (na - 0.05, "olhamao" if False else "cintura", 0.15)), chao=0); s.grito("nao1", (-7.1, 1.3, 1.95), t - na, 0.55, 6, 1.2, 0.12, 0.02); return
+        s.cam((-5.55, -3.05, 1.42), (-7.70, 1.3, 1.12), 50); a = tapado(s, (-8.30, 0.10, 0), 104, ("duvida", dict(yaw=-10, pitch=6)), *C, 8); carta_mao(s, a, w=0.50, z=2.60, y=-1.45); s.pessoa("padeiro", (-7.10, 1.30, 0), -52, ke(t, (0, ("duvida", dict(yaw=0))), (na - 0.05, ("bravo", dict(yaw=nega(na))), 0.1)), "cintura", kb(t, (0, "queixo"), (na - 0.05, "olhamao" if False else "cintura", 0.15)), chao=0); s.grito("nao1", (-7.1, 1.3, 1.95), t - na, 0.55, 6, 1.2, 0.12, 0.02); return
     if t < ol - 0.06:
         s.cam((3.1, -2.6, 1.42), (2.35, 1.2, 1.05), 46); a = tapado(s, (2.35, 1.0, 0), -8, ("duvida", dict(gy=0.5, pitch=8)), "queixo", "solto", 8); s.letreiro("interrogas", t - ov, 0.5, 0.12, 0.6, 3 * math.sin(4 * t)); return
     if t < orl - 0.06:
-        s.cam((-0.35, -3.0, 1.35), (-2.15, 1.2, 1.02), 48); a = tapado(s, (-2.75, 0.15, 0), 96, ("alegre", dict(yaw=-14)), *C, 8); carta_mao(s, a, w=0.52, z=2.2); s.pessoa("menina", (-1.55, 0.75, 0), -58, ("sem_graca", dict(yaw=nega(ol + 0.1), pitch=6)), "ombros", "ombros", chao=0); s.grito("nao2", (-1.5, 0.7, 1.5), t - ol - 0.15, 0.50, -6, 1.2, 0.10, -0.02); return
+        s.cam((-0.35, -3.0, 1.35), (-2.15, 1.2, 1.02), 48); a = tapado(s, (-2.75, 0.15, 0), 96, ("alegre", dict(yaw=-14)), *C, 8); carta_mao(s, a, w=0.50, z=2.60, y=-1.45); s.pessoa("menina", (-1.55, 0.75, 0), -58, ("sem_graca", dict(yaw=nega(ol + 0.1), pitch=6)), "ombros", "ombros", chao=0); s.grito("nao2", (-1.5, 0.7, 1.5), t - ol - 0.15, 0.50, -6, 1.2, 0.10, -0.02); return
     if t < ov2 - 0.06:
-        s.cam((8.6, -2.9, 1.42), (6.9, 1.2, 1.10), 48); a = tapado(s, (6.15, 0.30, 0), 96, ("alegre", dict(yaw=-14, pitch=6)), *C, 8); carta_mao(s, a, w=0.52, z=2.2); s.pessoa("vizinho", (7.45, 0.80, 0), -56, ("sem_graca", dict(yaw=nega(orl + 0.1))), "solto", "ombros", chao=0); s.grito("nao1", (7.5, 0.8, 1.9), t - orl - 0.15, 0.50, 5, 1.2, 0.10, 0.02); return
-    v = t - ov2; s.trav(((-13.1, -2.2, 1.05), (-12.2, 1.2, 0.72), 44), ((-12.95, -1.8, 0.95), (-12.1, 1.2, 0.68), 42)); a = tapado(s, (-12.95, 0.75, 0), 82, ke(v, (0, ("alegre", dict(pitch=-14, yaw=-20, gy=-0.3))), (0.8, ("sem_graca", dict(pitch=-10, yaw=-24)), 0.2)), *C, 8); carta_mao(s, a, w=0.52, z=2.2); yw = 0 if v < 0.55 else -50 * vai(v, 0.55, 0.65); eg = s.vida("galinha", ex(("bravo", dict(yaw=0))), "galinha", 0, 0.2); s.obj("galinha", lambda B: Y.galinha(B, dict(eg, yaw=yw), t), (-11.75, 0.75, 0.16), giro(8), 0.33, som=0.6, chao=0); s.obj("ovo", lambda B: B.poe(E.bola((0, 0, 0), (0.30, 0.30, 0.40), 20, 28), "#FFF3DE"), (-11.75, 0.50, 0.13), giro(0, 0, 8), 0.40, som=0.5, chao=0)
+        s.cam((8.6, -2.9, 1.42), (6.9, 1.2, 1.10), 48); a = tapado(s, (6.15, 0.30, 0), 96, ("alegre", dict(yaw=-14, pitch=6)), *C, 8); carta_mao(s, a, w=0.50, z=2.60, y=-1.45); s.pessoa("c2", (7.45, 0.80, 0), -56, ("sem_graca", dict(yaw=nega(orl + 0.1))), "solto", "ombros", chao=0); s.grito("nao1", (7.5, 0.8, 1.9), t - orl - 0.15, 0.50, 5, 1.2, 0.10, 0.02); return
+    v = t - ov2; s.trav(((-12.75, -3.15, 1.25), (-12.35, 1.0, 0.86), 50), ((-12.65, -2.85, 1.20), (-12.30, 1.0, 0.84), 49)); a = tapado(s, (-12.95, 0.75, 0), 82, ke(v, (0, ("alegre", dict(pitch=-14, yaw=-20, gy=-0.3))), (0.8, ("sem_graca", dict(pitch=-10, yaw=-24)), 0.2)), *C, 8); carta_mao(s, a, w=0.50, z=2.60, y=-1.45); yw = 0 if v < 0.55 else -50 * vai(v, 0.55, 0.65); eg = s.vida("galinha", ex(("bravo", dict(yaw=0))), "galinha", 0, 0.2); s.obj("galinha", lambda B: Y.galinha(B, dict(eg, yaw=yw), t), (-11.75, 0.72, 0.265 + 0.02 * abs(math.sin(5 * t))), giro(8), 0.33, som=0.6, chao=0); s.obj("ovo", lambda B: B.poe(E.bola((0, 0, 0), (0.30, 0.30, 0.40), 20, 28), "#FFF3DE"), (-11.75, 0.66, 0.14), giro(0, 0, 8), 0.40, som=0.5, chao=0)
 
 
 @cena
@@ -165,25 +170,25 @@ def h10(s):
     t = s.t; na = s.f("naoachou"); h = 0.70 + 0.10 * s.u
     if t < na - 0.22:
         p, g, pe, be, bd, L = andando(s, (-0.4, (0.0, -0.9)), (na - 0.4, (-0.25, -3.9)), (99, (-0.25, -3.91))); s.trav(((-1.15, 1.7, 2.15), (1.9, -9, 1.15), 54), ((-1.05, 1.0, 2.05), (2.1, -9, 1.20), 53)); sol_poente(s, h, k=1.25); a = tapado(s, (*p, PIER_Z), g, ("triste", dict(pitch=-8)), be, bd, 6, pernas=pe, chao=PIER_Z); s.hora(4, t - 0.15, 0.115); gaivotas(s, [((6.0, -30.0, 6.0), (-1.0, 0.1), 0.6), ((9.0, -34.0, 7.4), (-1.0, 0.1), 0.55)]); return
-    s.trav(((-1.55, -7.85, 1.52), (-0.30, -4.6, 1.36), 44), ((-1.40, -7.35, 1.50), (-0.32, -4.6, 1.36), 43)); a = tapado(s, (-0.42, -4.70, 0.578), 4, ke(t, (0, ("triste", dict(pitch=-10, gy=-0.5, agua=0.5)))), *SEGURA_CARTA, 5, ("triste", dict()), pernas=PENDURADO(1.60, t * 1.6), chao=0.95, som=0.5); carta_mao(s, a, w=0.50, z=2.45, y=-1.25); s.hora(4, 9, 0.115)
+    s.trav(((-1.55, -8.15, 1.68), (-0.34, -4.6, 1.58), 50), ((-1.40, -7.80, 1.66), (-0.36, -4.6, 1.58), 49)); a = tapado(s, (-0.42, -4.70, 0.578), 4, ke(t, (0, ("triste", dict(pitch=-10, gy=-0.5, agua=0.5)))), *SEGURA_CARTA, 5, ("triste", dict()), pernas=PENDURADO(1.60, t * 1.6), chao=0.95, som=0.5); carta_mao(s, a, w=0.50, z=2.45, y=-1.25); s.hora(4, 9, 0.115)
 
 
 @cena
 def h11(s):
-    t = s.t; po, bo, ot = s.f("emponto", "ponto"), s.f("apetite2"), s.f("apetite2", "otavio"); f = ot - 0.02; w = t - f; d = 1.0; q = (0.4, -9.2); s.trav(((-3.55, -8.0, 1.62), (0.15, -4.35, 1.52), 48), ((-3.25, -7.6, 1.60), (0.12, -4.45, 1.52), 47)); sol_poente(s, 0.85, k=1.1); p, g, pe, be, bd, L = andando(s, (0, (0.40, -1.9)), (bo - 0.25, (0.42, -4.15)), (99, (0.42, -4.16)), nome="nilo"); bd = mistura_b(bd, "segura", 1.0) if t < f - 0.42 else kb(t, (f - 0.42, "segura"), (f - 0.30, ((0.62, 0.40, 0.25), (0.62, 0.52, 1.05), "segura", None, None), 0.16), (f - 0.06, mv("aponta", (0, 0.05, 0.45)), 0.10), (f + 0.6, "acena", 0.3))
+    t = s.t; po, bo, ot = s.f("emponto", "ponto"), s.f("apetite2"), s.f("apetite2", "otavio"); f = ot - 0.02; w = t - f; d = 1.0; q = (1.25, -7.0); s.trav(((-0.55, -9.05, 1.66), (0.04, -4.35, 1.56), 48), ((-0.35, -8.65, 1.64), (0.03, -4.45, 1.56), 47)); sol_poente(s, 0.85, k=1.1); p, g, pe, be, bd, L = andando(s, (0, (0.40, -1.9)), (bo - 0.25, (0.42, -4.15)), (99, (0.42, -4.16)), nome="nilo"); bd = mistura_b(bd, "segura", 1.0) if t < f - 0.42 else kb(t, (f - 0.42, "segura"), (f - 0.30, ((0.62, 0.40, 0.25), (0.62, 0.52, 1.05), "segura", None, None), 0.16), (f - 0.06, mv("aponta", (0, 0.05, 0.45)), 0.10), (f + 0.6, "acena", 0.3))
     n = s.pessoa("nilo", (*p, PIER_Z), g, ke(t, (0, "calmo"), (bo - 0.2, ("carinho", dict(pitch=2)), 0.3)), be, bd, pernas=pe, extra=SEDE, chao=PIER_Z)
     if w < 0:
         pao_mao(s, n, 1, bd)
     elif w < d:
-        s.obj("pao", lambda B: Y.pao(B), lanca(w, (0.75, -4.9, 2.25), (*q, 0), d, 0.55), giro(200 * w, 380 * w, 40), 0.26)
-    respinga(s, q, w - d, 0.45); s.grito("plop", (*q, 0.0), w - d - 0.02, 0.50, -5, 0.8, 0.02, -0.17); a = tapado(s, (-0.42, -4.70, 0.578), 4, ke(t, (0, ("triste", dict(pitch=-12, gy=-0.5, agua=0.4))), (ot + 0.45, ("pasmo", dict(pitch=2, yaw=16, gx=0.6)), 0.12)), "solto", "solto", 5, ke(t, (0, "triste"), (ot + 0.45, "pasmo", 0.12)), pernas=PENDURADO(1.60, t * 1.6 * (t < ot)), chao=0.95, som=0.5); s.hora(5, t - po + 0.5, 0.115)
+        s.obj("pao", lambda B: Y.pao(B), lanca(w, (0.75, -4.9, 2.25), (*q, 0.2), d, 0.55), giro(200 * w, 380 * w, 40), 0.26)
+    respinga(s, q, w - d, 0.45); s.grito("plop", (1.05, -6.4, 0.9), w - d - 0.02, 0.50, -5, 0.8, 0.0, 0.0); a = tapado(s, (-0.42, -4.70, 0.578), 4, ke(t, (0, ("triste", dict(pitch=-12, gy=-0.5, agua=0.4))), (ot + 0.45, ("pasmo", dict(pitch=2, yaw=16, gx=0.6)), 0.12)), "solto", "solto", 5, ke(t, (0, "triste"), (ot + 0.45, "pasmo", 0.12)), pernas=PENDURADO(1.60, t * 1.6 * (t < ot)), chao=0.95, som=0.5); s.hora(5, t - po + 0.5, 0.115)
 
 
 @cena
 def h12(s):
-    t = s.t; oq, li = s.f("oque", "o"), s.f("liga"); W = [s.f("liga", "pao"), s.f("liga", "chapeu"), s.f("liga", "letra")]; z = vai(t, 0, oq + 0.3); q = vai(t, li - 0.2, li + 0.3); s.cam(A(-1.35, -7.3, 1.52) * (1 - z) + A(-0.95, -6.45, 1.50) * z + A(0.15, -1.15, 0.16) * q, A(-0.36, -4.7, 1.45) + A(0.0, 0, 0.18) * q, 44 + 4 * q); u3 = t - W[2]
+    t = s.t; oq, li = s.f("oque", "o"), s.f("liga"); W = [s.f("liga", "pao"), s.f("liga", "chapeu"), s.f("liga", "letra")]; z = vai(t, 0, oq + 0.3); q = vai(t, li - 0.2, li + 0.3); s.cam(A(-1.35, -7.6, 1.60) * (1 - z) + A(-1.02, -7.10, 1.62) * z + A(0.17, -1.45, 0.16) * q, A(-0.38, -4.7, 1.64) + A(0.0, 0, 0.16) * q, 48 + 5 * q); u3 = t - W[2]
     a = tapado(s, (-0.42, -4.70, 0.578), 4 - 10 * z, ke(t, (0, ("duvida", dict(yaw=10, gx=0.4))), (oq, "pasmo", 0.1), (W[0], ("pensa", dict(gx=-0.7, gy=0.6)), 0.15), (W[1], ("pensa", dict(gx=0, gy=0.9)), 0.15), (W[2], ("pasmo", dict(gx=0.6, gy=0.6)), 0.15), (W[2] + 0.75, ("alegre", dict(abre=0.12)), 0.15)), kb(t, (0, "solto"), (oq, "bochecha", 0.15), (li, "queixo", 0.25), (W[2] + 0.7, "bochecha", 0.15)), kb(t, (0, "solto"), (oq, "bochecha", 0.15), (li, "solto", 0.25), (W[2] + 0.7, "apontacima", 0.15)), 5, ke(t, (0, "triste"), (oq, "pasmo", 0.1)), pernas=PENDURADO(1.60, 0), chao=0.95, som=0.5); c = s.aq - s.dir * 0.35; P = []
-    for i, (w, x, y, f, k) in enumerate(((W[0], -0.80, 0.20, lambda B: Y.pao(B), 0.40), (W[1], 0.0, 0.66, lambda B: Y.capitao(B, None, Q=lambda q: np.asarray(q, float) - A(0, 0, 0.3)), 0.27), (W[2], 0.80, 0.20, None, 0.36))):
+    for i, (w, x, y, f, k) in enumerate(((W[0], -0.80, 0.20, lambda B: Y.pao(B), 0.40), (W[1], 0.0, 0.58, lambda B: Y.capitao(B, None, Q=lambda q: np.asarray(q, float) - A(0, 0, 0.3)), 0.27), (W[2], 0.80, 0.20, None, 0.36))):
         m = mola((t - w) / 0.22, 0.3) if t > w else 0.0; p = c + s.lado * x + s.cima * (y + 0.02 * math.sin(3 * t + i)); P.append(p)
         if m > 0.02:
             s.brilho(p, 1.25 * m, "#FFE08A", 0.75, img="raios", rot=30 * t + 40 * i); s.brilho(p, 0.95 * m, "#FFF6D0", 0.5); M = np.stack([s.lado, s.dir, s.cima], 1)
@@ -202,7 +207,7 @@ def h12(s):
 
 @cena
 def h13(s):
-    t = s.t; fu = s.f("escrevi", "fui"); s.trav(((-1.80, -7.75, 1.86), (0.22, -4.1, 1.62), 44), ((-1.45, -7.15, 1.84), (0.26, -4.1, 1.66), 42)); sol_poente(s, 0.9); b = (mv("segura", (-0.10, -0.40, 0.42)), mv("segura", (0.10, -0.40, 0.42))); n = s.pessoa("nilo", (0.44, -4.12, PIER_Z), -16, ke(t, (0, ("pasmo", dict(pitch=-14, gy=-0.6))), (fu, ("chora", dict(pitch=-6, gy=-0.2, abre=0.0)), 0.3)), *b, extra=SEDE, chao=PIER_Z); carta_mao(s, n, "carta_borrada", 0.46, 2.65, -1.30, 0.012 * math.sin(30 * t) / KA); tapado(s, (-0.62, -4.30, PIER_Z), 34, ke(t, (0, ("pasmo", dict(pitch=6, yaw=8))), (fu + 0.5, ("carinho", dict(pitch=6, yaw=10)), 0.3)), "solto", "solto", 5, "pasmo", chao=PIER_Z)
+    t = s.t; fu = s.f("escrevi", "fui"); s.trav(((-1.80, -8.35, 1.90), (0.05, -4.1, 1.72), 47), ((-1.50, -7.85, 1.88), (0.05, -4.1, 1.74), 46)); sol_poente(s, 0.9); b = (mv("segura", (-0.10, -0.40, 0.42)), mv("segura", (0.10, -0.40, 0.42))); n = s.pessoa("nilo", (0.44, -4.12, PIER_Z), -16, ke(t, (0, ("pasmo", dict(pitch=-14, gy=-0.6))), (fu, ("chora", dict(pitch=-6, gy=-0.2, abre=0.0)), 0.3)), *b, extra=SEDE, chao=PIER_Z); carta_mao(s, n, "carta_borrada", 0.46, 2.65, -1.30, 0.012 * math.sin(30 * t) / KA); tapado(s, (-0.62, -4.30, PIER_Z), 34, ke(t, (0, ("pasmo", dict(pitch=6, yaw=8))), (fu + 0.5, ("carinho", dict(pitch=6, yaw=10)), 0.3)), "solto", "solto", 5, "pasmo", chao=PIER_Z)
 
 
 # ---------------------------------------------------------------- cinquenta anos atrás
@@ -211,11 +216,6 @@ def barco(B, vela=True, t=0.0):
     n, m = 34, 18; u = np.linspace(-1, 1, n)[:, None]; a = np.linspace(-math.pi / 2, math.pi / 2, m)[None]; larg = 0.62 * (1 - np.abs(u) ** 2.6) ** 0.6 + 0.04; fun = 0.62 * (1 - 0.35 * u ** 2); sob = 0.34 * u ** 2 + 0.16 * (u > 0) * u ** 2; P = np.stack([1.75 * u + 0.25 * (u > 0) * u ** 2 * np.cos(a), larg * np.sin(a), sob - fun * np.cos(a) ** 0.8], -1); B.poe(P, "#A8623A", 0.03); D_ = np.stack([1.72 * u * np.ones((1, 7)), larg * 0.94 * np.linspace(-1, 1, 7)[None], (sob - 0.10) * np.ones((1, 7))], -1); B.poe(D_, "#D9A066", 0.02); [B.poe(E.Tubo(np.stack([P[:, k, 0], P[:, k, 1], P[:, k, 2] + 0.02], 1), 0.055, 34, 8, 2).P, "#7A4326", 0.02) for k in (0, -1)]
     if vela:
         B.poe(E.Tubo([(0.05, 0, -0.1), (0.05, 0, 2.55)], 0.065, 14, 10, 2).P, "#8A5230"); u = np.linspace(-1, 1, 15)[:, None]; v = np.linspace(0, 1, 13)[None]; b = 0.32 * np.sin(math.pi * v) * (1 - 0.4 * u ** 2) * (1 + 0.15 * math.sin(6 * t)); L = np.stack([0.16 + b, (0.98 - 0.16 * v) * u, 0.72 + 1.55 * v * np.ones_like(u)], -1); B.poe(L, "#FFF6E2", 0.03); B.poe(E.Tubo([(0.14, -0.95, 2.30), (0.14, 0.95, 2.30)], 0.045, 12, 8, 2).P, "#8A5230"); w = np.linspace(0, 1, 9); B.poe(np.stack([np.stack([-w * 0.62, 0.05 * np.sin(9 * w + 9 * t), 2.55 - 0.05 + h_ * (1 - 0.7 * w)], 1) for h_ in (-0.02, 0.24)]), "#F0503F", 0.02)
-
-
-def bebe(B, t, e, olhos=True):
-    """o Otávio pequenininho dentro do chapéu virado (1 = raio do chapéu)"""
-    Y.capitao(B, None, Q=lambda q: (np.asarray(q, float) - A(0, 0, 0.55)) * A(1, 1, -1) * 1.0 + A(0, 0, 0.45))
 
 
 def chuva(s, a=0.5, n=170, seed=0):
@@ -235,9 +235,9 @@ def onda_y(s, x, y):
 def h14(s):
     t = s.t; ot = s.f("cabia", "otavio"); c0 = A(2.0, -24.0); s.acordado = True
     if t < ot - 0.12:                                            # a tempestade
-        s.trav(((0.8, -15.2, 1.7), (2.3, -24, 1.55), 50), ((1.0, -15.9, 1.4), (2.2, -24, 1.0), 48)); s.kw["forca"] = (0.55, 0.60, 0.74); s.kw["ceu"] = (0.42, 0.46, 0.58); q = vai(t, 0.9, ot + 0.3); r = 13 * math.sin(2.6 * t); s.mundo("navio", lambda B: (lambda C_: [B.poe(P * 1, *k, **w) for P, k, w in C_])(gira_grava(lambda G_: barco(G_, True, t), giro(-28) @ giro(0, 0, 0) @ incl_x(10 + r * 0.5 + 38 * q, 9 * math.sin(2.1 * t + 1) - 16 * q), A(*c0, 0.55 + 0.45 * math.sin(2.2 * t) - 1.9 * q), 1.25)), 8.0); chuva(s, 0.65); s.tinta("#B9C4DC", 0.55); s.clarao(0.75 * max(pulso(t, 0.55, 0.16), pulso(t, 0.80, 0.22), pulso(t, 2.0, 0.2)))
+        s.trav(((0.8, -15.2, 1.7), (2.3, -24, 1.55), 50), ((1.0, -15.9, 1.4), (2.2, -24, 1.0), 48)); s.kw["forca"] = (0.55, 0.60, 0.74); s.kw["ceu"] = ("#4A5878", "#8C9AB6", "#66769A", 0.55); q = vai(t, 0.9, ot + 0.3); r = 13 * math.sin(2.6 * t); s.mundo("navio", lambda B: (lambda C_: [B.poe(P * 1, *k, **w) for P, k, w in C_])(gira_grava(lambda G_: barco(G_, True, t), giro(-28) @ giro(0, 0, 0) @ incl_x(10 + r * 0.5 + 38 * q, 9 * math.sin(2.1 * t + 1) - 16 * q), A(*c0, 0.55 + 0.45 * math.sin(2.2 * t) - 1.9 * q), 1.25)), 8.0); chuva(s, 0.65); s.tinta("#B9C4DC", 0.35); s.clarao(0.75 * max(pulso(t, 0.55, 0.16), pulso(t, 0.80, 0.22), pulso(t, 2.0, 0.2)))
         n = A(-0.6, -19.2); z = onda_y(s, *n) ; b = (mv("cima", (0, 0, 0.15)), mv("cima", (0, 0, 0.15))); a = s.pessoa("nilo_j", (*n, z - 4.05 * KA), 14, ("esforco", dict(treme=1.0, pitch=4)), *b, ficha="jovem_sem", extra=JOVEM, som=0, k=KA); agua_de_pe(s, n, 1.0, 0.42); h = a.o_ + a.k_ * (a.M @ A(0, -0.1, 6.55)); chapeu_bebe(s, h, 14 + 5 * math.sin(3 * t), 0.36, ("medo", dict(treme=1.0)), t); return
-    v = t - ot + 0.12; p = A(-0.9, -19.0); z = onda_y(s, *p); s.trav(((-1.35, -21.1, z + 0.62), (-0.86, -19.0, z + 0.34), 40), ((-1.20, -20.6, z + 0.55), (-0.88, -19.0, z + 0.36), 38)); s.kw["forca"] = (0.92, 0.92, 0.95); chapeu_bebe(s, A(*p, z + 0.10), 10 + 6 * math.sin(1.6 * t), 0.36, ke(v, (0, ("medo", dict())), (0.7, ("alegre", dict(pitch=6)), 0.3), (1.9, ("feliz", dict(pitch=6)), 0.2)), t, alegre=vai(v, 0.6, 1.0)); agua_de_pe(s, p, 0.9, 0.34); s.tinta(SEPIA, 0.80); s.faiscas((*p, z + 0.5), 0.5, 7, None, "#FFF6D8", 0.10, 4, 60, 0.1, 0.8)
+    v = t - ot + 0.12; p = A(-0.9, -19.0); z = onda_y(s, *p); s.trav(((-1.45, -21.35, z + 0.72), (-0.86, -19.0, z + 0.50), 47), ((-1.30, -20.95, z + 0.66), (-0.88, -19.0, z + 0.50), 45)); s.kw["forca"] = (0.92, 0.92, 0.95); chapeu_bebe(s, A(*p, z + 0.10), 10 + 6 * math.sin(1.6 * t), 0.36, ke(v, (0, ("medo", dict())), (0.7, ("alegre", dict(pitch=6)), 0.3), (1.9, ("sorri", dict(pitch=6, bochecha=0.3)), 0.2)), t, alegre=vai(v, 0.6, 1.0)); agua_de_pe(s, p, 0.9, 0.34); s.tinta(SEPIA, 0.50); s.faiscas((*p, z + 0.5), 0.5, 7, None, "#FFF6D8", 0.10, 4, 60, 0.1, 0.8)
 
 
 def incl_x(rol, pitch):
@@ -260,7 +260,7 @@ def chapeu_bebe(s, o, gira, k, e, t, alegre=0.0, luz=None):
 @cena
 def h15(s):
     t = s.t; me, vo = s.f("javolto", "me"), s.f("javolto", "volto"); X0, Y0 = -1.3, -2.1; g = P9_solo(X0, Y0); sb = vai(t, vo + 0.15, vo + 1.5) ** 1.6; s.cam(K(t, (0, (-1.75, -6.0, g + 1.20)), (vo, (-1.55, -5.4, g + 1.10)), (s.d, (-1.55, -5.9, g + 1.0))), K(t, (0, (X0 + 0.35, Y0, g + 0.95)), (vo, (X0 + 0.38, Y0, g + 0.90)), (s.d, (X0 + 0.40, Y0, g + 1.35))), 46); s.mar(luz=1.0)
-    e = dict(P9.PRENDE[1]); a = s.pessoa("nilo_j", (X0, Y0, g + 3.8 * sb), 40 * (1 - sb), ke(t, (0, dict(e, pitch=-8, gy=-0.4)), (vo + 0.1, dict(e, pitch=14, gy=0.6), 0.25)), kb(t, (0, "solto"), (vo + 0.15, "cima", 0.25)), kb(t, (0, "solto"), (me - 0.1, mv("estica", (0, 0, -0.35)), 0.25), (me + 0.7, "acena", 0.25), (vo + 0.15, "cima", 0.25)), pernas=batendo(t, 13, 0.4) if sb > 0.02 else None, ficha="jovem_sem", extra=JOVEM, chao=g, k=KA, som=0.6 * (sb < 0.02), luz=(1.0, 0.98, 1.0)); q = (X0 + 0.92, Y0 - 0.15); gz = P9_solo(*q); chapeu_bebe(s, A(*q, gz + 0.02), -18, 0.34, ke(t, (0, ("alegre", dict(yaw=-16, pitch=12))), (vo + 0.4, ("pasmo", dict(yaw=-10, pitch=20, gy=0.8)), 0.3), (vo + 1.3, ("triste", dict(pitch=10, gy=0.8, agua=0.5)), 0.4)), t); s.jato(lambda b: A(X0, Y0 - 0.3, g + 1.75 + 3.8 * vai(b, vo + 0.15, vo + 1.5) ** 1.6), t, 40, s.d, 4, (0.012, 0.04), (0, 0, 0.3), 0.25, 0.9, 1.6); s.tinta(SEPIA, 0.80); s.clarao(K(t, (0, 0.6), (0.2, 0)), (255, 244, 214))
+    e = dict(P9.PRENDE[1]); a = s.pessoa("nilo_j", (X0, Y0, g + 3.8 * sb), 40 * (1 - sb), ke(t, (0, dict(e, pitch=-8, gy=-0.4)), (vo + 0.1, dict(e, pitch=14, gy=0.6), 0.25)), kb(t, (0, "solto"), (vo + 0.15, "cima", 0.25)), kb(t, (0, "solto"), (me - 0.1, mv("estica", (0, 0, -0.35)), 0.25), (me + 0.7, "acena", 0.25), (vo + 0.15, "cima", 0.25)), pernas=batendo(t, 13, 0.4) if sb > 0.02 else None, ficha="jovem_sem", extra=JOVEM, chao=g, k=KA, som=0.6 * (sb < 0.02), luz=(1.0, 0.98, 1.0)); q = (X0 + 0.92, Y0 - 0.15); gz = P9_solo(*q); chapeu_bebe(s, A(*q, gz + 0.02), -18, 0.34, ke(t, (0, ("alegre", dict(yaw=-16, pitch=12))), (vo + 0.4, ("pasmo", dict(yaw=-10, pitch=20, gy=0.8)), 0.3), (vo + 1.3, ("triste", dict(pitch=10, gy=0.8, agua=0.5)), 0.4)), t); s.jato(lambda b: A(X0, Y0 - 0.3, g + 1.75 + 3.8 * vai(b, vo + 0.15, vo + 1.5) ** 1.6), t, 40, s.d, 4, (0.012, 0.04), (0, 0, 0.3), 0.25, 0.9, 1.6); s.tinta(SEPIA, 0.50); s.clarao(K(t, (0, 0.6), (0.2, 0)), (255, 244, 214))
 
 
 def P9_solo(x, y):
@@ -270,7 +270,7 @@ def P9_solo(x, y):
 
 @cena
 def h15b(s):
-    t = s.t; c = A(1.2, -23.0); z = onda_y(s, *c); w = 20 * math.sin(1.1 * t); s.trav(((0.2, -14.6, 4.2), (1.2, -23.5, 0.3), 42), ((0.0, -12.6, 6.0), (1.2, -24.5, 0.2), 48)); s.mundo("botinho", lambda B: [B.poe(P, *a, **k) for P, a, k in gira_grava(lambda G_: barco(G_, False), giro(-30 + w) @ incl_x(4 * math.sin(2.3 * t), 4 * math.sin(1.9 * t)), A(*c, z + 0.22), 0.62)], 6.0); g = -30 + w; s.pessoa("nilo_j", (c[0], c[1], z + 0.05), 40 * math.sin(1.5 * t), ("triste", dict(yaw=24 * math.sin(2.3 * t), agua=0.4)), "olhamao", "solto", ficha="jovem_sem", extra=JOVEM, som=0, k=KA * 0.92); s.tinta(SEPIA, 0.80); s.kw["forca"] = (0.95, 0.94, 0.94)
+    t = s.t; c = A(1.2, -23.0); z = onda_y(s, *c); w = 20 * math.sin(1.1 * t); s.trav(((0.2, -14.6, 4.2), (1.2, -23.5, 0.3), 42), ((0.0, -12.6, 6.0), (1.2, -24.5, 0.2), 48)); s.mundo("botinho", lambda B: [B.poe(P, *a, **k) for P, a, k in gira_grava(lambda G_: barco(G_, False), giro(-30 + w) @ incl_x(4 * math.sin(2.3 * t), 4 * math.sin(1.9 * t)), A(*c, z + 0.22), 0.62)], 6.0); g = -30 + w; s.pessoa("nilo_j", (c[0], c[1], z + 0.05), 40 * math.sin(1.5 * t), ("triste", dict(yaw=24 * math.sin(2.3 * t), agua=0.4)), "olhamao", "solto", ficha="jovem_sem", extra=JOVEM, som=0, k=KA * 0.92); s.tinta(SEPIA, 0.50); s.kw["forca"] = (0.95, 0.94, 0.94)
 
 
 # ---------------------------------------------------------------- todo dia, durante cinquenta anos
@@ -286,9 +286,9 @@ def natal(a, C, Kb):
 def h16(s):
     t = s.t; W = [0.0, s.f("ontem", "hoje") - 0.06, s.f("ontem", "amanha") - 0.06, s.f("festas") - 0.08, s.f("festas", "feliz", 1) - 0.06, s.f("festas", "feliz", 2) - 0.06]; i = max(j for j, w in enumerate(W) if t >= w - 1e-6); v = t - W[i]; d = (W + [s.d])[i + 1] - W[i]; s.cam((-1.95, -8.5 + 0.04 * i, 1.74), (0.12, -4.2, 1.62), 44); f = min(0.45, 0.5 * d); bd = kb(v, (0, ((0.62, 0.40, 0.25), (0.62, 0.52, 1.05), "segura", None, None)), (f - 0.12, mv("aponta", (0, 0.05, 0.45)), 0.10), (f + 0.35, "acena", 0.2)); jov = i == 0
     if i == 1:
-        s.kw["forca"] = (0.66, 0.70, 0.80); s.kw["ceu"] = (0.60, 0.65, 0.74); chuva(s, 0.7)
+        s.kw["forca"] = (0.66, 0.70, 0.80); s.kw["ceu"] = ("#7F93AC", "#C4D0DC", "#9DB0C4", 0.55); chuva(s, 0.7)
     if i in (2, 5):
-        s.kw["forca"] = (0.34, 0.38, 0.62); s.kw["ceu"] = (0.13, 0.15, 0.32)
+        s.kw["forca"] = (0.34, 0.38, 0.62); s.kw["ceu"] = ("#131A4C", "#3B4190", "#232A6A", 0.6)
     fi = ("nilo_j", "jovem_sem", JOVEM) if jov else ("nilo", "nilo", SEDE) if i < 3 else (("nilo", "nilo_sem", festa) if i == 3 else ("nilo", "nilo_sem", natal) if i == 4 else ("nilo", "nilo", SEDE)); lz = (0.55, 0.58, 0.80) if i in (2, 5) else (0.80, 0.84, 0.92) if i == 1 else None
     a = s.pessoa(fi[0] + str(i), (0.05, -4.20, PIER_Z), 4, ("alegre" if i != 1 else "firme", dict(pitch=3)), "cima" if i > 2 else "solto", bd, ficha=fi[1], extra=fi[2], chao=PIER_Z, k=KA, luz=lz, inclina=0.08 * pulso(v, f - 0.1, 0.4))
     if v < f - 0.04:
@@ -311,7 +311,7 @@ def h16(s):
 
 @cena
 def h17(s):
-    t = s.t; s.trav(((-1.45, -0.6, 2.05), (1.35, -9.0, 1.42), 50), ((-1.25, -1.3, 2.0), (1.45, -9.0, 1.45), 48)); sol_poente(s, 0.95, k=1.35); s.pessoa("nilo", (0.42, -4.15, PIER_Z), 2, ("carinho", dict(yaw=-6)), "solto", "coracao", extra=SEDE, chao=PIER_Z); tapado(s, (-0.52, -4.05, PIER_Z), 12, 0, ke(t, (0, ("carinho", dict(yaw=20)))), "solto", "solto", 5, "carinho", chao=PIER_Z); gaivotas(s, [((8.0, -30.0, 7.0), (-1.2, 0.1), 0.6)])
+    t = s.t; s.trav(((-1.45, -0.6, 2.05), (1.35, -9.0, 1.42), 50), ((-1.25, -1.3, 2.0), (1.45, -9.0, 1.45), 48)); sol_poente(s, 0.95, k=1.35); s.pessoa("nilo", (0.42, -4.15, PIER_Z), 2, ("carinho", dict(yaw=-6)), "solto", "coracao", extra=SEDE, chao=PIER_Z); tapado(s, (-0.52, -4.05, PIER_Z), 12, ke(t, (0, ("carinho", dict(yaw=20)))), "solto", "solto", 5, "carinho", chao=PIER_Z); gaivotas(s, [((8.0, -30.0, 7.0), (-1.2, 0.1), 0.6)])
 
 
 @cena

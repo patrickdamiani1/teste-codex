@@ -93,8 +93,9 @@ class Quadro9b(P9.Quadro9):
             if t > 0:
                 q = A(*p) + v * t * (1 / (1 + 0.6 * t)) + A(0, 0, -cai * 0.5 * t * t); q[2] = max(q[2], chao); s.placa("bola", q, 0.060 * r * tam, 0.030 * r * tam, rot=400 * t + 50 * i, cor=CORES[i % 5], a=1 - passo(t, 1.6, 2.2))
 
-    def palma(s, *a, **k):
-        pass
+    def tela(s, p):
+        """ponto do mundo -> pontos da tela, com a câmera deste mesmo quadro"""
+        c, alvo, abre, rol = s.camera; c = A(*c); f = uni(A(*alvo) - c); d = uni(np.cross(f, (0, 0, 1))); u = np.cross(d, f); r = math.radians(rol); d, u = d * math.cos(r) + u * math.sin(r), u * math.cos(r) - d * math.sin(r); q = A(*p) - c; z = max(1e-3, float(q @ f)); k = 1 / math.tan(math.radians(abre) / 2); return (float(q @ d) / z * k * 0.5 + 0.5) * s.P.W, (0.5 - float(q @ u) / z * k * s.P.W / s.P.H * 0.5) * s.P.H
 
     def letreiro(s, img, t, x=0.5, y=0.16, esc=0.8, rot=0.0, some=None):
         """letra que pula na tela: t = tempo desde que entrou; some = quanto fica"""
