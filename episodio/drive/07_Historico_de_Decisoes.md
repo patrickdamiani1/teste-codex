@@ -129,8 +129,10 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 | 29/12/2026 | Por enquanto só a prévia; o episódio só com autorização | Prévia de 25 segundos: píer, recife de corais e um navio afundado no escuro. Aprovada |
 | 29/12/2026 | "Está aprovado, pode fazer o episódio agora" | Episódio completo autorizado. A prévia vira a abertura, sem mudar a imagem |
 | 30/12/2026 | A voz do EP08 ficou um pouco robótica; deixar igual à voz dele | Voz feita de outro jeito (programa VoxCPM2), com as mesmas 7 gravações |
-| 30/12/2026 | A primeira amostra estava travada e parecia um lugar cheio de gente | Gravações limpas e fala por parágrafos inteiros. Nova amostra de 12 segundos enviada; esperando a resposta |
+| 30/12/2026 | A primeira amostra estava travada e parecia um lugar cheio de gente | Gravações limpas e fala por parágrafos inteiros. Nova amostra de 12 segundos (voz v2) enviada |
 | 30/12/2026 | Resumo completo do projeto para continuar em outro chat | Resumo na entrada da pasta e no GitHub; roteiro do EP09 na pasta do episódio. Cenas: 119 de 130 escritas |
+| 30/12/2026 | "Pode ser a amostra da voz v2" | **Voz v2 aprovada** para o EP09 e os próximos episódios |
+| 30/12/2026 | Continuar o EP09 no mesmo chat e começar o EP10 em outro chat, no Mac Mini | Skill `canal-e-se` com tudo o que foi aprendido, para o outro chat, e o mesmo conteúdo em PDF. Tema do EP10: falta confirmar |
 
 ## Pendências
 
@@ -142,7 +144,7 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 - Dono do canal assistir ao EP08 e dizer o que ajustar.
 - Dono do canal dizer se a foto do canal está aprovada.
 - Dono do canal dizer se a capa nova do EP08, no estilo animado, está aprovada.
-- Dono do canal dizer se a última amostra da voz ficou boa.
+- Dono do canal confirmar o tema do EP10 ("a evolução"?).
 - Dono do canal dizer se quer o áudio em inglês do EP08.
 - Terminar o EP09 (a lista está no Resumo completo do projeto).
 - Colocar os vídeos finais nas pastas do EP01 ao EP08 (arrastar do computador).

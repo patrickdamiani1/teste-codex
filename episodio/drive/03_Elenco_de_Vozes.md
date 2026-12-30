@@ -10,7 +10,7 @@ Este é o documento atual. O anterior, com as vozes da ElevenLabs do começo do 
 - **Todos os personagens usam a mesma voz**, sem mudar o tom. O que muda é o jeito de falar.
 - No EP08, a voz foi feita com o programa Chatterbox. Ficou um pouco robótica.
 - **A partir do EP09 (30/12/2026):** programa VoxCPM2, também sem custo. As 7 gravações foram limpas (sem o barulho do fundo), e o programa fala parágrafos inteiros, continuando uma gravação de verdade. A voz fica mais solta e mais parecida com a original.
-- A última amostra (12 segundos, 30/12/2026) espera a resposta do dono do canal.
+- **Voz v2 aprovada pelo dono do canal em 30/12/2026.** É a voz de todas as falas do EP09 e dos próximos episódios.
 
 ## Um jeito de falar para cada momento
 

@@ -19,10 +19,10 @@ vec3 danca(vec3 c, vec3 n) { if (agua.z <= 0.) return c; vec2 q = P.xy + solm.xy
 """
 _velho = "vec3 longe(vec3 c) {"
 CAB = PL.CAB.replace(_velho, AGUA_GL + _velho + " if (mar > .5) return turva(danca(c, normalize(N)));")
-VS_MAR = """#version 450
+VS_MAR = PL.VER + """
 in vec2 g; uniform mat4 VP; uniform float tm, nivel; uniform vec2 centro; uniform vec4 on[6]; out vec3 P;
 void main() { vec2 q = centro + g; float f = 1. / (1. + dot(g, g) * .0012), z = 0.; for (int i = 0; i < 6; i++) z += on[i].z * sin(dot(on[i].xy, q) + on[i].w * tm + float(i) * 1.7); P = vec3(q, nivel + z * f); gl_Position = VP * vec4(P, 1); }"""
-CAB_MAR = """#version 450
+CAB_MAR = PL.VER + """
 in vec3 P; out vec4 S; uniform vec3 olho, L; uniform float tm, nivel; uniform vec2 centro; uniform vec4 on[6]; uniform sampler2D caus; uniform vec3 raso, medio, fundo, ceu0, ceu1; uniform vec4 pulo;
 float faixa(float v, float a, float b) { float t = clamp((v - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
 vec2 onda() { vec2 g = vec2(0), q = P.xy - centro; float f = 1. / (1. + dot(q, q) * .0012); for (int i = 0; i < 6; i++) g += on[i].xy * on[i].z * cos(dot(on[i].xy, P.xy) + on[i].w * tm + float(i) * 1.7); return g * f; }

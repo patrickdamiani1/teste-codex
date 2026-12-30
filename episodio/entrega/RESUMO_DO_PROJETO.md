@@ -144,7 +144,7 @@ No chat antigo faltam de 3h30 a 4 horas. **Num chat novo, some de 1 hora a 1h30*
 
 ### Perguntas que ainda não foram respondidas
 
-1. A última amostra da voz (12 segundos, sem barulho de fundo) ficou boa?
+1. ~~A última amostra da voz ficou boa?~~ Sim: a **voz v2 foi aprovada** em 30/12/2026.
 2. A capa nova do EP08 está aprovada?
 3. A foto de perfil do canal está aprovada?
 4. Quer o áudio em inglês do EP08? Só começa com um sim.

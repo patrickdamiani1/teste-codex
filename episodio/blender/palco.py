@@ -7,7 +7,7 @@
 
 A conta de cor é a mesma dos materiais aprovados na prévia (blender/rapido.py).
 """
-import os, math
+import os, math, sys
 os.environ.setdefault("LP_NUM_THREADS", "1")
 import moderngl
 import numpy as np
@@ -16,12 +16,14 @@ from boneco import A, lin, uni, passo, giro, mix, TINTA
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CEN = os.path.join(RAIZ, "build", "ep8", "cenarios")
+MAC = sys.platform == "darwin" or os.environ.get("PALCO_GL") == "410"       # o Mac só tem OpenGL 4.1 (PALCO_GL=410 testa esse caminho no Linux)
+VER = "#version 410" if MAC else "#version 450"
 
-VS = """#version 450
+VS = VER + """
 layout(location=0) in vec3 pos; layout(location=1) in vec3 nor; layout(location=2) in vec2 uv; layout(location=3) in vec4 cor; layout(location=4) in vec4 ext;
 uniform mat4 M, VP; uniform vec4 corte0; out vec3 P; out vec3 N; out vec2 T; out vec4 C; out vec4 X; invariant gl_Position;
 void main() { vec4 w = M * vec4(pos, 1); P = w.xyz; N = mat3(M) * nor; T = uv; C = cor; X = ext; gl_Position = VP * w; gl_ClipDistance[0] = dot(corte0, w); }"""
-CAB = """#version 450
+CAB = VER + """
 in vec3 P; in vec3 N; in vec2 T; in vec4 C; in vec4 X; out vec4 S; uniform vec3 olho; uniform vec4 nevoa, nevoa2;
 float faixa(float v, float a, float b) { float t = clamp((v - a) / (b - a), 0., 1.); return t * t * (3. - 2. * t); }
 vec3 longe(vec3 c) { return nevoa.a > 0. ? mix(c, nevoa.rgb, nevoa.a * faixa(distance(P, olho), nevoa2.x, nevoa2.y)) : c; }
@@ -30,7 +32,7 @@ vec3 longe(vec3 c) { return nevoa.a > 0. ? mix(c, nevoa.rgb, nevoa.a * faixa(dis
 
 def pula(fs):
     """ponto escondido atrás de outra coisa não faz a conta da luz (o processador fazia e jogava fora); a imagem fica idêntica.  PULA=0 desliga, para comparar"""
-    if os.environ.get("PULA") == "0" or fs.count("void main() {") != 1:
+    if MAC or os.environ.get("PULA") == "0" or fs.count("void main() {") != 1:
         return fs
     return fs.replace("#version 450\n", "#version 450\n#extension GL_ARB_post_depth_coverage : require\nlayout(early_fragment_tests) in; layout(post_depth_coverage) in;\n", 1).replace("void main() {", "void pinta() {") + "\nvoid main() { if (gl_SampleMaskIn[0] != 0) pinta(); }"
 
@@ -49,11 +51,11 @@ void main() { vec3 n = normalize(N); if (!gl_FrontFacing) n = -n; float nl = dot
 FS_TINTA = CAB + """uniform vec3 tinta; uniform bool fantasma; void main() { S = fantasma ? vec4(mix(tinta, vec3(.10, .30, .80), (1. - X.x) * .55), mix(X.x, 1., .45)) : vec4(tinta, 1); }"""
 FS_SOMBRA = CAB + "void main() { S = C; }"
 FS_FIGURA = CAB + """uniform sampler2D img; uniform vec4 tom; uniform vec3 soma; void main() { vec4 t = texture(img, T); vec3 c = mix(t.rgb / 12.92, pow((t.rgb + .055) / 1.055, vec3(2.4)), step(.04045, t.rgb)); S = vec4(c * tom.rgb + soma, t.a * tom.a); }"""
-VS_FIM = "#version 450\nout vec2 Q; void main() { gl_Position = vec4(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1., 1., 1.); Q = gl_Position.xy; }"
-FS_CEU = """#version 450
+VS_FIM = VER + "\nout vec2 Q; void main() { gl_Position = vec4(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1., 1., 1.); Q = gl_Position.xy; }"
+FS_CEU = VER + """
 in vec2 Q; out vec4 S; uniform mat4 inv; uniform vec3 alto, baixo, chao; uniform float curva;
 void main() { vec4 a = inv * vec4(Q, -1, 1), b = inv * vec4(Q, 1, 1); vec3 d = normalize(b.xyz / b.w - a.xyz / a.w); float z = d.z; S = vec4(z > 0. ? mix(baixo, alto, pow(clamp(z, 0., 1.), curva)) : mix(baixo, chao, clamp(-z * 6., 0., 1.)), 1); }"""
-FS_FIM = """#version 450
+FS_FIM = VER + """
 uniform sampler2DMS img; uniform sampler2D grao; uniform float peso[16]; uniform int F; out vec4 S;
 void main() { ivec2 q = ivec2(gl_FragCoord.xy) * F; vec3 c = vec3(0); for (int i = 0; i < 4 * F * F; i++) c += texelFetch(img, q + ivec2((i >> 2) & (F - 1), i >> 3), i & 3).rgb * peso[i];
   c = clamp(c, 0., 1.); c = mix(c * 12.92, 1.055 * pow(c, vec3(1. / 2.4)) - .055, step(.0031308, c)); S = vec4(c + (texelFetch(grao, ivec2(gl_FragCoord.xy), 0).r - .5) / 255., 1); }"""
@@ -124,7 +126,7 @@ class Ator(G.Boneco):
 # ---------------------------------------------------------------- desenho
 class Palco:
     def __init__(s, res=1920, ss=2):
-        s.W, s.H, s.ss, s.poupa = res, res * 9 // 16, ss, True; c = s.ctx = moderngl.create_context(standalone=True, backend="egl"); W2, H2 = ss * s.W, ss * s.H; P = lambda fs: c.program(vertex_shader=VS, fragment_shader=pula(fs))
+        s.W, s.H, s.ss, s.poupa = res, res * 9 // 16, ss, True; c = s.ctx = moderngl.create_context(standalone=True, require=410) if sys.platform == "darwin" else moderngl.create_context(standalone=True, backend="egl"); W2, H2 = ss * s.W, ss * s.H; P = lambda fs: c.program(vertex_shader=VS, fragment_shader=pula(fs))
         s.p = dict(luz=P(FS_LUZ), simples=P(FS_SIMPLES), boneco=P(FS_BONECO), tinta=P(FS_TINTA), sombra=P(FS_SOMBRA), figura=P(FS_FIGURA)); s.fim = c.program(vertex_shader=VS_FIM, fragment_shader=FS_FIM); s.pceu = c.program(vertex_shader=VS_FIM, fragment_shader=FS_CEU); s.vfim, s.vceu = c.vertex_array(s.fim, []), c.vertex_array(s.pceu, [])
         s.mc = c.texture((W2, H2), 4, samples=4, dtype="f2"); s.ms = c.framebuffer([s.mc], c.depth_texture((W2, H2), samples=4)); s.rw, s.rh = s.W, s.H; s.rc = c.texture((s.rw, s.rh), 4, samples=4, dtype="f2"); s.rms = c.framebuffer([s.rc], c.depth_texture((s.rw, s.rh), samples=4))          # o reflexo do chão não precisa de tantos pontos
         s.tref = c.texture((s.rw, s.rh), 4, dtype="f2"); s.tref.filter = moderngl.LINEAR, moderngl.LINEAR; s.tref.repeat_x = s.tref.repeat_y = False; s.fref = c.framebuffer([s.tref]); s.saida = c.framebuffer([c.texture((s.W, s.H), 3)])

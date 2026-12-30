@@ -88,7 +88,7 @@ _foto = lambda F, nome, cam, at, c, **k: li(np.array(F.P.quadro(nome, cam, at, {
 def _cru(P):
     """lê o último desenho com todos os números, sem arredondar para 256 tons"""
     if not hasattr(P, "cru"):
-        c = P.ctx; P.cru = c.program(vertex_shader=PL.VS_FIM, fragment_shader="#version 450\nuniform sampler2DMS img; uniform int F; out vec4 S; void main() { ivec2 q = ivec2(gl_FragCoord.xy) * F; vec4 c = vec4(0); for (int i = 0; i < 4 * F * F; i++) c += texelFetch(img, q + ivec2((i >> 2) & (F - 1), i >> 3), i & 3); S = c / float(4 * F * F); }"); P.cru["F"].value = P.ss; P.vcru = c.vertex_array(P.cru, []); P.fcru = c.framebuffer([c.texture((P.W, P.H), 4, dtype="f4")])
+        c = P.ctx; P.cru = c.program(vertex_shader=PL.VS_FIM, fragment_shader=PL.VER + "\nuniform sampler2DMS img; uniform int F; out vec4 S; void main() { ivec2 q = ivec2(gl_FragCoord.xy) * F; vec4 c = vec4(0); for (int i = 0; i < 4 * F * F; i++) c += texelFetch(img, q + ivec2((i >> 2) & (F - 1), i >> 3), i & 3); S = c / float(4 * F * F); }"); P.cru["F"].value = P.ss; P.vcru = c.vertex_array(P.cru, []); P.fcru = c.framebuffer([c.texture((P.W, P.H), 4, dtype="f4")])
     P.fcru.use(); P.mc.use(0); P.cru["img"].value = 0; P.vcru.render(4, vertices=3); return np.frombuffer(P.fcru.read(components=4, dtype="f4", alignment=1), np.float32).reshape(P.H, P.W, 4)[::-1, :, :3].copy()
 
 
