@@ -54,9 +54,7 @@ A primeira frase da gravação 1 é a **autorização para usar a voz**. Ela nun
 1. Escreva as falas em `src/ep10_falas.py` (copie o formato de `ep9_falas.py`): código, quem fala, texto, jeito.
 2. Junte as falas em parágrafos em `src/ep10_blocos.py`.
 3. Gere a lista de trabalho: `python src/ep10_blocos.py lista.json 0,1`.
-4. Grave:
-   - Mac: `scripts/voz_mac.py` (usa a placa de vídeo do Mac).
-   - Linux: `tools/voz_aos_poucos.sh` (abre o programa de novo a cada 16 parágrafos, porque a memória vai enchendo).
+4. Grave. No Mac, com `scripts/voz_mac.py` (usa a placa de vídeo). No Linux, com `tools/voz_aos_poucos.sh` (abre o programa de novo a cada 16 parágrafos, porque a memória vai enchendo).
 5. Corte e limpe: `tools/corta_bloco.py`. Ele escuta cada parágrafo, acha onde cada fala começa e termina e tira o fundo.
 6. Escolha a melhor versão de cada fala: texto certo, tom perto da gravação real, sem pressa nem arrasto.
 7. Guarde em `build/voz_ep10/<código>.wav` e gere a boca e o tempo das palavras com `tools/fala9.py` (copie para `fala10.py`).

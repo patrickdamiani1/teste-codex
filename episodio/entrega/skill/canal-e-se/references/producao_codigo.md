@@ -11,9 +11,11 @@ Conteúdo: 1. Onde está · 2. Como as peças se encaixam · 3. Começar o EP10 
 ## 2. Como as peças se encaixam
 
 ```
-falas (ep9_falas.py) ──> voz ──> linha do tempo (ep9_linha.py) ──> cenas (cenas9_*.py) ──> filma9.py ──> planos .mp4 ─┐
-cenário em Blender ──> assar_cenario.py (luz pronta, .npz) ────────────────^                                           ├─> monta ──> filme
-efeitos + música + voz ──> som ────────────────────────────────────────────────────────────────────────────────────────┘
+1. falas (ep9_falas.py)  ->  voz  ->  linha do tempo (ep9_linha.py)
+2. cenário em Blender  ->  assar_cenario.py  ->  cenário com a luz pronta (.npz)
+3. linha do tempo + cenários + cenas9_*.py  ->  filma9.py  ->  um .mp4 por plano
+4. voz + efeitos + música  ->  som do episódio
+5. planos + som  ->  filme pronto
 ```
 
 | Arquivo | O que faz |

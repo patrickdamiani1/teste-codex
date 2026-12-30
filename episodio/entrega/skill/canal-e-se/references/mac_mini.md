@@ -31,7 +31,7 @@ bash scripts/preparar_mac.sh ~/canal-e-se voz           # 4. voz: baixa 4,7 GB (
 bash scripts/preparar_mac.sh ~/canal-e-se desenhos cenario:mar_pier_tarde teste     # 5. cenário e foto de teste
 ```
 
-Compare `~/canal-e-se/teste.jpg` com `assets/visual/teste_do_mac.jpg`. Tem que ser a mesma cena: seu Nilo no píer, sol se pondo, pão voando.
+Compare `~/canal-e-se/teste.jpg` com `assets/visual/teste_do_mac.jpg`. Tem que ser a mesma cena: seu Nilo no píer, sol se pondo, pão voando. A posição do pão e das ondas muda um pouco enquanto não houver voz gravada; cores, contornos e formas têm que ser iguais.
 
 ## Os três ambientes
 
