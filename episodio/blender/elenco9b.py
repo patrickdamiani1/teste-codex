@@ -207,7 +207,7 @@ def otavio(B, e=None, t=0.0, tent=None, pup=None, oculos=True, viseira=True, gra
     """polvo atendente; tent = {i: [pontos]} para os tentáculos que a cena comanda (os outros balançam sozinhos). Devolve (K, {i: Tubo})"""
     e = dict(NEUTRO, **(e or {})); e["t"] = t; pup = 1.30 + 0.45 * min(1.0, e["agua"]) if pup is None else pup; r = A(1.0, 0.94, 0.90) if not bebe else A(1.0, 0.96, 0.92); K = CabPolvo((0, 0, 0), e, r); K.alto = 0.74 if not bebe else 0.42; K.treme_ = 0.012 * math.sin(t * 2.1); P = bola((0, 0, 0), r, 62, 88); d = uni(P); P = K.incha(P); z = d[..., 2]
     C = lin(ROXO) + (lin(ROXO3) - lin(ROXO)) * passo(-z, 0.05, 0.9)[..., None]; g = np.random.default_rng(5)
-    for v, w in (((0.55, 0.10, 0.80), 0.955), ((-0.50, 0.30, 0.78), 0.965), ((0.10, 0.62, 0.80), 0.95), ((-0.16, -0.12, 0.98), 0.984), ((0.86, 0.44, 0.40), 0.97), ((-0.90, 0.30, 0.42), 0.975), ((0.30, -0.24, 0.92), 0.99), ((0.36, 0.90, 0.30), 0.96), ((-0.40, 0.86, 0.36), 0.96)):
+    for v, w in (((0.55, 0.10, 0.80), 0.955), ((-0.50, 0.30, 0.78), 0.965), ((-0.16, -0.12, 0.98), 0.984), ((0.30, -0.24, 0.92), 0.99)):
         k = passo(d @ uni(A(*v)), w, w + 0.012)[..., None]; C = C * (1 - k) + lin(ROXO2) * k
     if corpo:
         B.poe(P @ K.M.T + K.c, C)

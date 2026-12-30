@@ -127,9 +127,9 @@ def a10(s):
 
 
 # ---------------------------------------------------------------- o pão com queijo das cinco
-def sol_poente(s, h=0.0, a=1.0, k=1.0):
+def sol_poente(s, h=0.0, a=1.0, k=1.0, az=None):
     """disco do sol bem longe, no rumo da luz; h = quanto já baixou (0 = alto, 1 = metade dentro do mar)"""
-    d = uni(A(0.40, -0.88, 0)); p = d * 118 + A(0, 0, 11.5 * (1 - h) - 0.4); s.brilho(p + d * 6, 62 * k, "#FF9A5A", 0.42 * a); s.brilho(p + d * 4, 34 * k, "#FFC86A", 0.55 * a); s.placa("sol", p, 11.0 * k, a=a, luz=True)
+    d = uni(A(0.40, -0.88, 0)) if az is None else A(math.sin(math.radians(az)), -math.cos(math.radians(az)), 0); s.mar(sol=(d[0], d[1], 0.25)) if az is not None else None; p = d * 118 + A(0, 0, 11.5 * (1 - h) - 0.4); s.brilho(p + d * 6, 62 * k, "#FF9A5A", 0.42 * a); s.brilho(p + d * 4, 34 * k, "#FFC86A", 0.55 * a); s.placa("sol", p, 11.0 * k, a=a, luz=True)
 
 
 def pao_mao(s, a, lado, b, k=0.24, M=None, nome="pao"):
@@ -146,11 +146,11 @@ def a11(s):
 @cena
 def a12(s):
     t = s.t; f = s.f("apetite") + 0.34; w = t - f; d = 0.95; q = (0.95, -9.3); s.trav(((5.7, -7.5, 1.85), (0.35, -6.45, 1.52), 50), ((5.6, -7.7, 1.75), (0.35, -6.75, 1.40), 50)); sol_poente(s, 0.0); bd = kb(t, (0, mv("mostra", (0.1, 0, 0.35))), (f - 0.32, ((0.62, 0.40, 0.25), (0.62, 0.52, 1.05), "segura", None, None), 0.18), (f - 0.06, mv("aponta", (0, 0.05, 0.45)), 0.10), (f + 0.6, "acena", 0.3))
-    a = s.pessoa("nilo", (0, -4.25, PIER_Z), 12, ke(t, (0, "carinho"), (f - 0.3, ("alegre", dict(pitch=4)), 0.15), (f + d, ("carinho", dict(pitch=-3)), 0.3)), kb(t, (0, "solto"), (f - 0.1, "aberto", 0.2), (f + 0.6, "solto", 0.3)), bd, extra=SEDE, chao=PIER_Z, inclina=0.10 * pulso(t, f - 0.15, 0.5))
+    a = s.pessoa("nilo", (-0.08, -4.64, PIER_Z), 12, ke(t, (0, "carinho"), (f - 0.3, ("alegre", dict(pitch=4)), 0.15), (f + d, ("carinho", dict(pitch=-3)), 0.3)), kb(t, (0, "solto"), (f - 0.1, "aberto", 0.2), (f + 0.6, "solto", 0.3)), bd, extra=SEDE, chao=PIER_Z, inclina=0.10 * pulso(t, f - 0.15, 0.5))
     if w < 0:
         pao_mao(s, a, 1, bd)
     elif w < d:
-        p = lanca(w, (0.35, -5.0, 2.30), (*q, 0), d, 0.55); s.obj("pao", lambda B: Y.pao(B), p, giro(200 * w, 380 * w, 40), 0.26)
+        p = lanca(w, (0.30, -5.35, 2.30), (*q, 0), d, 0.55); s.obj("pao", lambda B: Y.pao(B), p, giro(200 * w, 380 * w, 40), 0.26)
     respinga(s, q, w - d, 0.45); s.grito("plop", (*q, 0.0), w - d - 0.02, 0.50, -5, 0.8, 0.02, -0.17); gaivotas(s, [((-9.0, 6.0, 4.6), (1.4, -0.1), 0.50)])
 
 
