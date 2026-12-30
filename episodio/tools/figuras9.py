@@ -159,7 +159,7 @@ def folego():
 @fig
 def soltos():
     for n in ("comenta", "inscrever", "inscrito", "coracao", "exclama", "interroga", "gota", "riso1", "riso2", "riso3", "foto_amigo", "foto_cao"):
-        shutil.copy(os.path.join(F8.D, n + ".png"), os.path.join(D, n + ".png"))
+        f = os.path.join(F8.D, n + ".png"); shutil.copy(f if os.path.exists(f) else os.path.join(R, "assets", "figuras", n + ".png"), os.path.join(D, n + ".png"))
     o = Image.new("RGBA", (420, 420), (0, 0, 0, 0)); d = ImageDraw.Draw(o); d.polygon([(210, 20), (390, 220), (280, 220), (280, 400), (140, 400), (140, 220), (30, 220)], fill=TINTA); d.polygon([(210, 48), (352, 206), (264, 206), (264, 384), (156, 384), (156, 206), (68, 206)], fill="#FFE45C"); salva("seta", o)
     n = 512; x, y = grade(n); r = np.hypot(x, y); a = sm(1 - r, 0.0, 0.06); cor = np.ones((n, n, 3), np.float32) * hexa("#FFF2A8"); w = sm(r, 0.55, 1.0)[..., None]; cor = cor * (1 - w) + hexa("#FFB03A") * w; salva("sol", rgba(cor, a)); salva("fogos", rgba(np.ones((n, n, 3), np.float32) * 255, np.exp(-((((np.arctan2(y, x) / (2 * np.pi) * 18) % 1) - 0.5) / 0.13) ** 2) * sm(r, 0.10, 0.4) * (1 - sm(r, 0.80, 1.0))))
     salva("likes", letras("8 LIKES!", 210, "#8FD8FF", "#2F8FFF", 16, 15, solta=10)); salva("multa", letras("MULTA!", 150, "#FF9A8A", "#E0364A", 13, 12, ang=-7)); salva("interrogas", letras("? ? ?", 170, "#FFE45C", "#FF9A2E", 14, 12, solta=14)); salva("pode", letras("PODE!", 170, "#8FF3B0", "#2FB573", 14, 13, ang=6)); salva("dezoito", letras("18.000", 260, "#FFE45C", "#FF9A2E", 18, 16)); salva("fim_", letras("FIM", 260, "#FFFFFF", "#D8F6FF", 18, 16))
@@ -187,6 +187,14 @@ def extras():
     for _ in range(9):
         x, y, r = g.uniform(60, 840), g.uniform(60, 580), g.uniform(30, 90); d.ellipse((x - r, y - r * .7, x + r, y + r * .7), outline="#F3DDA6", width=5)
     d.line([(10, 214), (890, 226)], fill="#E6CB92", width=6); d.line([(10, 428), (890, 418)], fill="#E6CB92", width=6); salva("carta_verso", o)
+
+@fig
+def prontas():
+    """imagens tiradas do próprio 3D (porta do navio, olho na fechadura, cara de peixe): cópias prontas em assets/figuras"""
+    for n in ("olho_porta0", "olho_porta1", "olho_porta2", "olho_porta3", "porta", "rosto_peixe"):
+        if not os.path.exists(os.path.join(D, n + ".png")):
+            shutil.copy(os.path.join(R, "assets", "figuras", n + ".png"), os.path.join(D, n + ".png"))
+
 
 if __name__ == "__main__":
     for n in sys.argv[1:] or list(FEITAS):

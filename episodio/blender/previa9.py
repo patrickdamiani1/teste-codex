@@ -26,7 +26,7 @@ from elenco8 import PENDURADO
 D.CENA.clear(); D.PLANOS = R9.PLANOS; D.PLANO = {p["id"]: p for p in R9.PLANOS}; D.FALA = R9.FALA; D._FALAS_DE = {}
 for _c, (_a, _b) in R9.FALA.items():
     D._FALAS_DE.setdefault(R9.FALAS[_c][0], []).append((_a, _b, _c))
-_p = os.path.join(D.RAIZ, "build", "ep9", "voz", "bocas.json"); D.BOCA = json.load(open(_p)) if os.path.exists(_p) else {}
+_p = os.path.join(D.RAIZ, "build", "ep9", "voz", "bocas.json"); _p = _p if os.path.exists(_p) else os.path.join(D.RAIZ, "assets", "bocas_previa9.json"); D.BOCA = json.load(open(_p)) if os.path.exists(_p) else {}
 D.LUZ.update(mar_pier=((0.42, -0.62, 0.66), (1.0, 1.0, 1.0)), mar_recife=((-0.22, -0.52, 0.82), (1.0, 1.01, 1.02)), mar_fundo=((-0.25, -0.60, 0.76), (0.70, 0.80, 1.08)))
 E.BR.update(frente=((0.30, -0.06, 0.62), (0.16, -0.10, 1.36), "punho", (0, -1, 0), None), atras=((0.42, 0.06, -0.66), (0.40, 0.14, -1.34), "solta", None, None), estica=((0.34, -0.66, -0.14), (0.08, -1.32, 0.04), "segura", (-1, -0.1, 0.15), (-0.1, -1, 0.25)), nada=((0.72, -0.16, -0.10), (1.30, -0.10, 0.30), "aberta", (0, 0, -1), None))
 CL = os.path.join(D.RAIZ, "build", "ep9", "clipes"); BOIA = (-0.92, -6.05); T0 = 7.0; KV = D.KV; MEIO = 2.6 * KV

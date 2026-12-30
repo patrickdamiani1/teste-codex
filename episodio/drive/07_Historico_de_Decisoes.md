@@ -12,7 +12,7 @@ Registro em ordem do que foi pedido, decidido e corrigido. Toda decisão nova en
 - Os episódios não precisam começar com o personagem acordando na cama. Cada um começa num lugar e num jeito diferentes.
 - Passarinhos e música sempre bem baixinhos. Sem barulhinho agudo.
 - Quem dá soco no like e no inscrever-se é o personagem principal do episódio.
-- Thumbnail minimalista.
+- Capa no estilo de desenho bem animado: contorno grosso, cores muito fortes, letras com contorno e brilho (pedido de 29/12/2026; antes era minimalista).
 - Prévia curta (20 a 25 segundos) antes do episódio completo. O episódio completo só começa quando o dono do canal autorizar.
 - Tião e Bia brancos; Dona Cida negra (nos episódios em 2D).
 
@@ -116,6 +116,8 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 | 28/12/2026 | Foto do canal com o personagem de moletom amarelo | Foto pronta, na pasta 02 · Personagens |
 | 29/12/2026 | Episódio completo | Pronto: 10min56s, em 3D e Full HD, com capa, legenda, título e descrição. O vídeo foi pelo chat |
 | 29/12/2026 | Testar outras vozes na mesma prévia | Vozes criadas no computador foram testadas e recusadas. Decisão: "prefiro continuar com a minha" |
+| 29/12/2026 | Capa mais animada, com os gráficos parecidos com os de uma imagem de exemplo, sem copiar a cena; ele com cara confusa e mão de tamanho normal | Capa nova feita. Esperando a aprovação |
+| 29/12/2026 | Como ter o canal também em inglês | Explicado: o mesmo vídeo pode ter uma faixa de áudio em inglês no YouTube. O áudio em inglês do EP08 só será feito com um sim |
 
 ## EP09 · E se você pudesse respirar debaixo d'água?
 
@@ -124,7 +126,11 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 | 29/12/2026 | Tema escolhido pelo dono do canal | Mesmo personagem e mesmos gráficos do EP08, com cenários novos de mar |
 | 29/12/2026 | A voz é a do dono do canal, a das 7 gravações | Narração e personagens com a voz dele |
 | 29/12/2026 | Não precisa começar todo episódio com ele acordando na cama | A prévia começa com ele pescando num píer |
-| 29/12/2026 | Por enquanto só a prévia; o episódio só com autorização | Prévia de 25 segundos: píer, recife de corais e um navio afundado no escuro. Esperando a resposta |
+| 29/12/2026 | Por enquanto só a prévia; o episódio só com autorização | Prévia de 25 segundos: píer, recife de corais e um navio afundado no escuro. Aprovada |
+| 29/12/2026 | "Está aprovado, pode fazer o episódio agora" | Episódio completo autorizado. A prévia vira a abertura, sem mudar a imagem |
+| 30/12/2026 | A voz do EP08 ficou um pouco robótica; deixar igual à voz dele | Voz feita de outro jeito (programa VoxCPM2), com as mesmas 7 gravações |
+| 30/12/2026 | A primeira amostra estava travada e parecia um lugar cheio de gente | Gravações limpas e fala por parágrafos inteiros. Nova amostra de 12 segundos enviada; esperando a resposta |
+| 30/12/2026 | Resumo completo do projeto para continuar em outro chat | Resumo na entrada da pasta e no GitHub; roteiro do EP09 na pasta do episódio. Cenas: 119 de 130 escritas |
 
 ## Pendências
 
@@ -135,6 +141,10 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 - Dono do canal assistir ao EP07 e dizer o que ajustar.
 - Dono do canal assistir ao EP08 e dizer o que ajustar.
 - Dono do canal dizer se a foto do canal está aprovada.
+- Dono do canal dizer se a capa nova do EP08, no estilo animado, está aprovada.
+- Dono do canal dizer se a última amostra da voz ficou boa.
+- Dono do canal dizer se quer o áudio em inglês do EP08.
+- Terminar o EP09 (a lista está no Resumo completo do projeto).
 - Colocar os vídeos finais nas pastas do EP01 ao EP08 (arrastar do computador).
 - Anotar o link do EP01 na Lista de episódios.
 - Escolher o nome do canal.

@@ -14,6 +14,7 @@ Antes de escrever um roteiro novo, conferir esta lista. Premissa, piada principa
 | EP06 | E Se Você Encontrasse o PAPAI NOEL no Dia do NATAL? | E se você encontrasse o Papai Noel no dia do Natal? | O Papai Noel entala na chaminé e machuca o pé; o Tião se esconde no saco e vira o ajudante oficial | "Só um enfeite, tia"; trezentos biscoitos; o gato que fala no trenó; "a outra direita"; pé de elefante; a mão embrulhada | O Tião dá o próprio presente ao Davi, ganha um sininho e um amigo; recado: o melhor presente é o que a gente divide | — | — |
 | EP07 | E Se Você Fosse um SUPER-HERÓI? | E se você fosse um super-herói? | Uma aranha brilhante morde o Tião, ele ganha poderes e defende a cidade de um monstro de pedra que come prédios | Dormir no teto; sofá que voa com a tia; roupa feita da cortina e a meia na aranha; prédios com sabor de fruta; "voltou, formiguinha?"; um inscrito a cada soco | O monstro era só um bebê com fome; a Dona Cida dá pão de queijo e ele ajuda a reconstruir a cidade; na cena extra, a aranha morde a Dona Cida | — | — |
 | EP08 | E Se NINGUÉM Lembrasse de Você? | E se você acordasse e ninguém lembrasse de você? | Primeiro episódio em 3D. Depois de pagar mico com o macarrão, você pede para uma estrela que todo mundo te esqueça; no outro dia ninguém te conhece e você começa a sumir | Cabelo de macarrão; pipoca na prova de matemática; rei do mundo sem dinheiro para o sorvete; toque secreto com barrigada; estrela com contrato que ninguém lê; óculos na testa da vó; telefone de banana | A vó guarda quem ama no coração; o cachorro, o seu Zeca e o amigo lembram; a mãe reconhece o abraço e, à meia-noite, o pedido é cancelado; na cena extra, a vó pergunta o nome dele. Recado: é melhor ser lembrado por um tombo do que ser esquecido por todo mundo | — | — |
+| EP09 (em produção) | E se você pudesse respirar debaixo d'água? | E se você pudesse respirar debaixo d'água? | Você é o único da vila que não sabe nadar, cai do píer e descobre que respira água; só que o seu fôlego ficou perdido no fundo do mar, e o prazo é o pôr do sol | Baiacu fiscal que pede a carteirinha de peixe; cara de peixe; ônibus lata de sardinha; táxi tartaruga; elevador baleia; peixe-lanterna sem pilha; polvo no balcão dos Achados e Perdidos com senha número um; dezoito mil pães com queijo; "cadê o comprovante?"; andar com um aquário na cabeça | A letra O da carta era o Otávio, o polvo que esperava o capitão havia cinquenta anos; você pula sem boia e junta os dois. Recado: se você sente saudade de alguém, não espera o mar trazer, vai lá | — | — |
 
 ## Banco de ideias (ainda não usadas)
 
@@ -21,10 +22,10 @@ Quando uma ideia virar episódio, mover para a tabela de cima.
 
 | Ideia | Pergunta "E se...?" | Observação |
 |---|---|---|
-| Respirar debaixo d'água (EP09) | E se você pudesse respirar debaixo d'água? | Tema escolhido em 29/12/2026. Prévia feita; o episódio completo espera a autorização |
+| (vazio) | | A próxima ideia, do EP10, ainda precisa ser escolhida |
 
 ## Regras para não repetir
 
-- Uma "regra impossível" diferente por episódio (EP01: as coisas caem pra cima; EP02: troca de corpo; EP03: parar o tempo; EP04: ouvir como um cachorro; EP05: treino secreto da avó; EP06: ajudante do Papai Noel; EP07: superpoderes; EP08: ser esquecido por todo mundo e sumir aos poucos).
+- Uma "regra impossível" diferente por episódio (EP01: as coisas caem pra cima; EP02: troca de corpo; EP03: parar o tempo; EP04: ouvir como um cachorro; EP05: treino secreto da avó; EP06: ajudante do Papai Noel; EP07: superpoderes; EP08: ser esquecido por todo mundo e sumir aos poucos; EP09: respirar água).
 - Não reutilizar a mesma piada visual principal.
 - Pode repetir personagens, cenários e o jeito de cada um falar: isso é a identidade do canal.

@@ -182,7 +182,11 @@ SEQ = [
 
 
 def dur(c):
-    with wave.open(os.path.join(VOZ, c + ".wav")) as w:
+    p = os.path.join(VOZ, c + ".wav")
+    if not os.path.exists(p):                                           # máquina nova, sem as vozes do EP08: tempo aproximado (o EP09 só usa este arquivo para carregar o diretor)
+        from ep8_falas import TEXTO
+        return 0.35 + len(TEXTO[c].split()) / 2.75
+    with wave.open(p) as w:
         return w.getnframes() / w.getframerate()
 
 

@@ -1,0 +1,16 @@
+bpy==5.0.1
+certifi==2026.11.20
+charset-normalizer==3.5.3
+Cython==3.3.2
+fonttools==4.69.1
+glcontext==3.3.0
+idna==3.22
+moderngl==5.13.0
+numpy==1.26.4
+opencv-python-headless==4.10.0.84
+pillow==13.0.0
+requests==2.34.2
+skia-pathops==0.9.2
+skia-python==144.1
+urllib3==2.8.1
+zstandard==0.26.0
