@@ -111,7 +111,7 @@ def b8(s):
 
 @cena
 def b9(s):
-    t = s.t; co = s.f("peixe", "carteirinha") - 0.15; q = vai(t, co, co + 0.4); s.cam(K(t, (0, (0.25, -8.2, 2.95)), (co, (0.20, -7.8, 2.92)), (co + 0.4, (0.24, -6.85, 2.84))), K(t, (0, (0.05, -4.5, 2.78)), (co, (0.05, -4.5, 2.78)), (co + 0.4, (0.20, -4.6, 2.72))), 45); dupla(s); z = 1.72 + 0.03 * math.sin(2 * t); bd = kb(t, (0, "vitoria"), (0.5, "mostra", 0.3)); a = s.ele((-0.10, -4.45, z), 6, ke(t, (0, ("rimuito", dict())), (co, ("feliz", dict(pitch=-3)), 0.2)), kb(t, (0, "vitoria"), (0.5, "cintura", 0.3)), bd, pernas=boiando(t, 3.4, 0.28), som=0); m = mao_mundo(a, 1, bd)
+    t = s.t; co = s.f("peixe", "carteirinha") - 0.15; q = vai(t, co, co + 0.4); s.cam(K(t, (0, (0.25, -8.2, 2.95)), (co, (0.20, -7.8, 2.92)), (co + 0.4, (0.24, -7.02, 2.90))), K(t, (0, (0.05, -4.5, 2.78)), (co, (0.05, -4.5, 2.78)), (co + 0.4, (0.20, -4.6, 2.83))), 45); dupla(s); z = 1.72 + 0.03 * math.sin(2 * t); bd = kb(t, (0, "vitoria"), (0.5, "mostra", 0.3)); a = s.ele((-0.10, -4.45, z), 6, ke(t, (0, ("rimuito", dict())), (co, ("feliz", dict(pitch=-3)), 0.2)), kb(t, (0, "vitoria"), (0.5, "cintura", 0.3)), bd, pernas=boiando(t, 3.4, 0.28), som=0); m = mao_mundo(a, 1, bd)
     if t > 0.45:
         M = giro(4, 4, -4 + 2 * math.sin(3 * t)); k = 0.62 * mola((t - 0.45) / 0.2, 0.2); s.placa("carteirinha", m + A(0.27, -0.10, 0.10), k, M=M); s.faiscas(m + A(0.27, -0.14, 0.10), 0.5, 12, None, "#FFF2B0", 0.10, 4, 60, 0.05, 0.9)
     for i in range(12):                                          # os peixes comemoram

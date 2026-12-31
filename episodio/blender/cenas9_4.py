@@ -119,7 +119,7 @@ def e5(s):
 
 @cena
 def e6(s):
-    t = s.t; W = [s.f("chinelo", w) for w in ("chave", "oculos", "celular", "chinelo")]; mu, um = s.f("chinelo", "muito"), s.f("umpe"); s.cam(K(t, (0, (0.0, -3.0, 2.0)), (mu, (0.0, -2.8, 2.0)), (um - 0.15, (0.0, -3.0, 2.05)), (s.d, (0.05, -2.75, 2.05))), K(t, (0, (0, 0.2, 1.62)), (mu, (0, 0.2, 1.64)), (um - 0.15, (0.0, 0.6, 2.06)), (s.d, (0, 0.6, 2.12))), 60); X0 = (-0.95, -0.42, 0.18, 0.78)
+    t = s.t; W = [s.f("chinelo", w) for w in ("chave", "oculos", "celular", "chinelo")]; mu, um = s.f("chinelo", "muito"), s.f("umpe"); s.cam(K(t, (0, (0.0, -3.30, 2.0)), (mu, (0.0, -3.10, 2.0)), (um - 0.15, (0.0, -3.15, 2.05)), (s.d, (0.05, -2.95, 2.05))), K(t, (0, (0, 0.2, 1.93)), (mu, (0, 0.2, 1.95)), (um - 0.15, (0.0, 0.6, 2.10)), (s.d, (0, 0.6, 2.16))), 60); X0 = (-0.95, -0.42, 0.18, 0.78)
     for i, (w, f, h, M) in enumerate(zip(W, (chave, oculos, lambda B: E.celular(B, (0, 0, 0), k=0.75), COISAS[0]), (0.18, 0.11, 0.17, 0.20), (giro(14), giro(-10), giro(8, -8), giro(-14)))):
         u = t - w + 0.12
         if u > 0:
@@ -136,7 +136,7 @@ def e6(s):
 # ---------------------------------------------------------------- vim buscar o meu fôlego
 def contra(s, zoom=0.0, dx=0.0):
     """câmera na frente do balcão, olhando para o cliente (que fica em CLI)"""
-    s.cam((0.95 + dx - 0.18 * zoom, -0.66 - 0.18 * zoom, 1.34 - 0.03 * zoom), (-0.03, -2.25, 1.00 + 0.03 * zoom), 58 - 5 * zoom)
+    s.cam((0.95 + dx - 0.18 * zoom, -0.66 - 0.18 * zoom, 1.34 - 0.03 * zoom), (-0.03, -2.25, 1.11 + 0.09 * zoom), 60 - 4 * zoom)       # a cabeça inteira sempre dentro do quadro
 
 
 CLI = (0.0, -2.25, 0.02)
@@ -176,7 +176,7 @@ def e10(s):
 def e11(s):
     t = s.t; do, ob, mi, um = s.f("objeto", "dono"), s.f("objeto", "objeto"), s.f("objeto", "milhoes"), s.f("objeto", "um"); v = t - ob + 0.12
     if v < 0.42:                                                 # PÁ! o carimbo
-        s.cam((-1.95, -2.75, 1.80), (0.15, -0.55, 1.58), 52); de = 1 - vai(v, -0.12, 0.0) if v < 0.0 else 0.0; p = A(0.02, -1.02, 1.62 + 0.9 * de); T = s.balcao(); T[0] = [(0.42, 1.30, 1.95), (1.05, 0.55, 2.20), (0.55, -0.20, 2.30 + 0.5 * de), p + A(0, 0.05, 0.30)]; s.obj("carimbo", lambda B: Y.carimbo(B), p, giro(0, 24), 0.36); a = s.ele((0, -1.38 - 0.05 * (de == 0), 0.02), 180, "susto" if de == 0 else "duvida", "guarda", "guarda", chao=0.02); s.otavio(e=ke(t, (0, ("firme", dict(pitch=-10))), (ob - 0.2, ("esforco", dict(pitch=-12)), 0.1)), tent=T); s.grito("carimbada", (0.45, -1.0, 1.9), v, 0.75, 8, 0.6, 0.06, -0.08); s.linhas(0.35 * max(0, 1 - v / 0.3)) if v > 0 else None; return
+        s.cam((-1.95, -2.85, 1.80), (0.02, -0.40, 1.97), 60); de = 1 - vai(v, -0.12, 0.0) if v < 0.0 else 0.0; p = A(0.02, -1.02, 1.62 + 0.9 * de); T = s.balcao(); T[0] = [(0.42, 1.30, 1.95), (1.05, 0.55, 2.20), (0.55, -0.20, 2.30 + 0.5 * de), p + A(0, 0.05, 0.30)]; s.obj("carimbo", lambda B: Y.carimbo(B), p, giro(0, 24), 0.36); a = s.ele((0, -1.38 - 0.05 * (de == 0), 0.02), 180, "susto" if de == 0 else "duvida", "guarda", "guarda", chao=0.02); s.otavio(e=ke(t, (0, ("firme", dict(pitch=-10))), (ob - 0.2, ("esforco", dict(pitch=-12)), 0.1)), tent=T); s.grito("carimbada", (0.45, -1.0, 1.9), v, 0.75, 8, 0.6, 0.06, -0.08); s.linhas(0.35 * max(0, 1 - v / 0.3)) if v > 0 else None; return
     u = vai(v, 0.42, 1.45); w = vai(v, 1.25, 1.75); a0, a1 = A(0.4, -1.5, 1.0), A(3.86, 1.32, 1.93); h = a0 * (1 - u) + a1 * u + A(0, 0, 0.45 * math.sin(math.pi * u)); s.cam(A(0.55, -4.1, 1.95) * (1 - u) + A(1.35, -2.75, 2.25) * u, A(0.7, -0.6, 1.9) * (1 - u) + A(3.80, 1.4, 2.62) * u + A(0, 0, 0.35 * math.sin(math.pi * u)), 56 - 6 * u); gi = 180 - (180 + 34) * u
     a = s.ele(h + A(0, 0, 0.02 * math.sin(6 * t)), gi, ke(t, (0, "susto"), (ob + 1.45, ("sem_graca", dict(palp=0.35)), 0.2)), "solto", "solto", pernas=((0.25 * math.sin(9 * t) * (1 - w), 0.1), (-0.25 * math.sin(9 * t) * (1 - w), 0.1)) if w < 0.9 else None, som=w * 0.7, chao=1.91); cartela(s, a)
     if w < 0.98:
@@ -203,7 +203,7 @@ def e13(s):
 
 @cena
 def e14(s):
-    t = s.t; va = s.f("todos", "vai"); s.trav(((0.85, -2.5, 1.95), (0.30, 0.6, 2.20), 46), ((0.70, -2.25, 1.95), (0.30, 0.6, 2.20), 46)); p = A(0.66, -0.12, 1.86 + 0.02 * math.sin(3 * t)); f = 0.16 * math.sin(11 * t); T = {0: braco_t(1, p + A(0.10, 0.12, -0.12), 0.05, 0.40), 7: [(-0.42, 1.30, 1.95), (-0.95, 0.60, 1.70), (-0.35, -0.10, 2.05), (0.42 + f, -0.28, 2.22 + 0.04 * math.sin(22 * t))]}; s.obj("pao_ot", lambda B: Y.pao(B), p + A(0, 0, 0.10), giro(-8, 70, 0), 0.46)
+    t = s.t; va = s.f("todos", "vai"); s.trav(((0.85, -2.55, 1.95), (0.30, 0.6, 2.28), 47), ((0.70, -2.35, 1.95), (0.30, 0.6, 2.36), 48)); p = A(0.66, -0.12, 1.86 + 0.02 * math.sin(3 * t)); f = 0.16 * math.sin(11 * t); T = {0: braco_t(1, p + A(0.10, 0.12, -0.12), 0.05, 0.40), 7: [(-0.42, 1.30, 1.95), (-0.95, 0.60, 1.70), (-0.35, -0.10, 2.05), (0.42 + f, -0.28, 2.22 + 0.04 * math.sin(22 * t))]}; s.obj("pao_ot", lambda B: Y.pao(B), p + A(0, 0, 0.10), giro(-8, 70, 0), 0.46)
 
     def paninho(B):
         B.poe(E.bola((0, 0, 0), (0.30, 0.14, 0.24), 12, 18), "#FF9FC4", 0.03); [B.poe(E.bola((0.24 * math.cos(a), -0.02, 0.20 * math.sin(a)), (0.14, 0.11, 0.13), 10, 12), "#FFC4DC", 0.03) for a in np.linspace(0, 6.28, 7)[:6]]
@@ -229,7 +229,7 @@ def e16(s):
 
 @cena
 def e17(s):
-    t = s.t; me, vo, fa = s.f("espera", "me"), s.f("espera", "volto"), s.f("faz50"); u = vai(t, 0, s.d); s.cam(A(-0.55, -2.80, 1.95) * (1 - u) + A(-0.40, -1.95, 2.05) * u, A(0.03, 0.9, 1.90) * (1 - u) + A(0.03, 0.9, 2.28) * u, 55 - 9 * u); k = 1 - 0.24 * vai(t, 0.2, fa); s.kw["forca"] = (k, k * 0.97, min(1.0, k * 1.08)); p = cupula(s, (0.05, 0.02, 1.13), 0.45, (1.05 * k, 1.03 * k, k)); s.otavio(o=A(0, 1.62, 2.50), e=ke(t, (0, ("triste", dict(gy=-0.5, agua=0.5))), (me - 0.1, ("carinho", dict(gy=0.35, agua=0.6)), 0.4), (vo + 0.3, ("triste", dict(gy=0.0, agua=0.8)), 0.4), (fa - 0.1, ("triste", dict(gy=-0.45, agua=1.0)), 0.4)), tent=abraca(s, p, t, 1), luz=(k, 0.97 * k, 1.03 * k))
+    t = s.t; me, vo, fa = s.f("espera", "me"), s.f("espera", "volto"), s.f("faz50"); u = vai(t, 0, s.d); s.cam(A(-0.55, -2.80, 1.95) * (1 - u) + A(-0.40, -1.95, 2.05) * u, A(0.03, 0.9, 2.08) * (1 - u) + A(0.03, 0.9, 2.34) * u, 56 - 7 * u); k = 1 - 0.24 * vai(t, 0.2, fa); s.kw["forca"] = (k, k * 0.97, min(1.0, k * 1.08)); p = cupula(s, (0.05, 0.02, 1.13), 0.45, (1.05 * k, 1.03 * k, k)); s.otavio(o=A(0, 1.62, 2.50), e=ke(t, (0, ("triste", dict(gy=-0.5, agua=0.5))), (me - 0.1, ("carinho", dict(gy=0.35, agua=0.6)), 0.4), (vo + 0.3, ("triste", dict(gy=0.0, agua=0.8)), 0.4), (fa - 0.1, ("triste", dict(gy=-0.45, agua=1.0)), 0.4)), tent=abraca(s, p, t, 1), luz=(k, 0.97 * k, 1.03 * k))
 
 
 @cena
@@ -274,7 +274,7 @@ def f4(s):
     t = s.t; se, ag = s.f("astronauta"), s.f("astronauta", "agua"); ve = s.f("astronauta", "voce")
     if t < se + 0.05:
         contra(s, 0.3 + 0.4 * t / se); a = s.ele(CLI, 152, ke(t, (0, ("susto", dict())), (0.5, ("medo", dict(yaw=10)), 0.2)), kb(t, (0, "bochecha"), (0.6, "ombros", 0.2)), kb(t, (0, "bochecha"), (0.6, "ombros", 0.2)), chao=0.02); cartela(s, a); return
-    v = t - se; q = vai(v, 0.15, 0.95); s.cam(K(t, (se, (-1.15, -3.95, 1.75)), (ve, (-0.75, -3.45, 1.50)), (s.d, (-0.45, -3.55, 1.05))), K(t, (se, (0.0, -1.3, 1.45)), (ve, (0, -1.4, 1.18)), (s.d, (0, -1.4, 1.20))), 55); n = 12 * vai(v, 0.9, 1.9); e = ke(t, (se, ("susto", dict(gy=0.8, pitch=10))), (se + 0.9, dict(P9.PRENDE[1]), 0.15), (se + 2.0, ("alegre", dict()), 0.2), (ve, ("firme", dict(pitch=4)), 0.25), (ag, ("feliz", dict(pitch=6)), 0.2)); gi = 8 * math.sin(1.2 * t)
+    v = t - se; q = vai(v, 0.15, 0.95); s.cam(K(t, (se, (-1.15, -4.02, 1.40)), (ve, (-1.00, -3.72, 1.16)), (s.d, (-0.88, -3.66, 0.94))), K(t, (se, (0.0, -1.3, 1.64)), (ve, (0, -1.35, 1.60)), (s.d, (0, -1.4, 1.58))), 58); n = 12 * vai(v, 0.9, 1.9); e = ke(t, (se, ("susto", dict(gy=0.8, pitch=10))), (se + 0.9, dict(P9.PRENDE[1]), 0.15), (se + 2.0, ("alegre", dict()), 0.2), (ve, ("firme", dict(pitch=4)), 0.25), (ag, ("feliz", dict(pitch=6)), 0.2)); gi = 8 * math.sin(1.2 * t)
     be = kb(t, (se, "ombros"), (se + 1.0, "guarda", 0.2), (ve - 0.1, "cintura", 0.25)); bd = kb(t, (se, "ombros"), (se + 1.0, "guarda", 0.2), (ve - 0.1, "cintura", 0.25), (ag + 0.2, "vitoria", 0.25))
     if q < 1:                                                    # o aquário desce na cabeça dele
         a = s.ele((0, -1.45, 0.02), gi, e, be, bd, chao=0.02); c = A(0, -1.45, 0.02 + 5.0 * KV * 0.955 + 1.05 * (1 - q)); w = 2 * 1.42 * KV * 1.02; s.placa("aquario00", c - s.dir * 0.36, w); T = {i: [(sg * 0.42, 1.30, 1.95), (sg * 1.1, 0.3, 2.3), c + A(sg * 0.75, 0.40, 0.25), c + A(sg * 0.38, 0.0, 0.12)] for i, sg in ((0, 1), (7, -1))}
@@ -285,7 +285,7 @@ def f4(s):
 
 @cena
 def f5(s):
-    t = s.t; fi, ju = s.f("fiscal", "fiscalizacao"), s.f("fiscal", "junto"); s.trav(((-0.60, -4.25, 1.62), (-0.08, -1.4, 1.28), 50), ((-0.50, -3.95, 1.60), (-0.05, -1.4, 1.28), 50)); pl = min(ju + 0.05, s.d - 0.9); d = vai(t, pl - 0.42, pl); den = t > pl; ti = math.sin(30 * (t - pl)) * math.exp(-5 * (t - pl)) if den else 0
+    t = s.t; fi, ju = s.f("fiscal", "fiscalizacao"), s.f("fiscal", "junto"); s.trav(((-1.00, -4.40, 1.22), (-0.10, -1.4, 1.57), 54), ((-0.90, -4.12, 1.16), (-0.08, -1.4, 1.57), 54)); pl = min(ju + 0.05, s.d - 0.9); d = vai(t, pl - 0.42, pl); den = t > pl; ti = math.sin(30 * (t - pl)) * math.exp(-5 * (t - pl)) if den else 0
     a = s.aquario((0, -1.45, 0.02), 4 + 6 * ti, ke(t, (0, ("alegre", dict(yaw=-14))), (fi, ("susto", dict(yaw=-28, gx=-0.7)), 0.12), (pl, dict(P9.PRENDE[1]), 0.08), (pl + 0.35, ("feliz", dict(yaw=10, gx=0.7)), 0.2)), kb(t, (0, "cintura"), (pl, "guarda", 0.1), (pl + 0.4, "solto", 0.25)), kb(t, (0, "cintura"), (pl, "guarda", 0.1), (pl + 0.4, "vitoria", 0.25)), 12, beto=dict(em=(0.60, -0.80, 0.36), gira=-6, e=ke(t, (0, "firme"), (pl + 0.3, ("firme", dict(boca_c=0.6)), 0.2)), k=0.088) if den else None, chao=0.02)
     if not den:
         p0, p1 = A(-1.55 + 0.72 * vai(t, 0, fi), -1.75, 1.52), s.aq + A(0.05, -0.1, 0.35); p = p0 * (1 - d) + p1 * d + A(0, 0, 0.75 * math.sin(math.pi * d)); s.beto(p, 20 - 30 * d, ke(t, (0, ("firme", dict())), (fi, ("bravo", dict(abre=0.05)), 0.1)), 0.24 * (1 - 0.62 * d), bate=1.5, rol=-360 * d)

@@ -143,7 +143,7 @@ def h7(s):
 
 @cena
 def h8(s):
-    t = s.t; ma, so, o_ = s.f("letra", "mas"), s.f("letra", "sobrou"), s.f("letra", "o", 1); o_ = max(o_, so + 0.6); w = K(t, (ma - 0.35, 0.0), (ma + 0.35, 1.0)); z = K(t, (so - 0.2, 0.0), (o_ + 0.1, 1.0)); s.cam(A(-9.75, -1.55, 1.42) * (1 - w) + A(-9.28, -2.25, 1.24) * w + A(0.01, -0.40, -0.12) * z, A(-9.15, -4.4, 1.02) * (1 - w) + A(-9.28, -4.4, 1.02) * w + A(0.01, 0, -0.10) * z, 48 - 6 * z); sol_poente(s, 0.35); s.hora(3, t - 0.2)
+    t = s.t; ma, so, o_ = s.f("letra", "mas"), s.f("letra", "sobrou"), s.f("letra", "o", 1); o_ = max(o_, so + 0.6); w = K(t, (ma - 0.35, 0.0), (ma + 0.35, 1.0)); z = K(t, (so - 0.2, 0.0), (o_ + 0.1, 1.0)); s.cam(A(-9.75, -1.55, 1.42) * (1 - w) + A(-9.28, -2.12, 1.30) * w + A(0.01, -0.13, -0.02) * z, A(-9.15, -4.4, 1.02) * (1 - w) + A(-9.28, -4.4, 1.16) * w + A(0.01, 0, -0.01) * z, 48 + 6 * w - 3 * z); sol_poente(s, 0.35); s.hora(3, t - 0.2)
     if w < 0.5:
         a = tapado(s, (-9.28, -4.42, 0), 176, ke(t, (0, ("firme", dict(pitch=-4, gy=-0.4)))), mv("segura", (-0.05, -0.25, -0.10)), mv("segura", (0.05, -0.25, -0.10)), 8); m = (mao_mundo(a, -1, mv("segura", (-0.05, -0.25, -0.10))) + mao_mundo(a, 1, mv("segura", (0.05, -0.25, -0.10)))) / 2; s.obj("garrafa", GARRAFA, m + A(0, 0.08, 0.05), giro(176, 0, 8 * math.sin(2 * t)), 0.44); s.brilho(m, 0.62, "#FFF0B8", 0.22); return
     a = tapado(s, (-9.28, -4.42, 0), 180, ke(t, (0, ("duvida", dict(pitch=-8, gy=-0.6))), (so, ("triste", dict(pitch=-8, gy=-0.6)), 0.25)), *CARTA_GRANDE, 8, "duvida"); p = carta_mao(s, a, w=0.64, z=2.95, y=-1.55); u = t - o_ + 0.05
@@ -311,7 +311,7 @@ def h16(s):
 
 @cena
 def h17(s):
-    t = s.t; s.trav(((-1.45, -0.6, 2.05), (1.35, -9.0, 1.42), 50), ((-1.25, -1.3, 2.0), (1.45, -9.0, 1.45), 48)); sol_poente(s, 0.95, k=1.35); s.pessoa("nilo", (0.42, -4.15, PIER_Z), 2, ("carinho", dict(yaw=-6)), "solto", "coracao", extra=SEDE, chao=PIER_Z); tapado(s, (-0.52, -4.05, PIER_Z), 12, ke(t, (0, ("carinho", dict(yaw=20)))), "solto", "solto", 5, "carinho", chao=PIER_Z); gaivotas(s, [((8.0, -30.0, 7.0), (-1.2, 0.1), 0.6)])
+    t = s.t; s.trav(((-1.45, -0.6, 2.05), (1.35, -9.0, 1.50), 50), ((-1.25, -1.25, 2.0), (1.45, -9.0, 1.72), 49)); sol_poente(s, 0.95, k=1.35); s.pessoa("nilo", (0.42, -4.15, PIER_Z), 2, ("carinho", dict(yaw=-6)), "solto", "coracao", extra=SEDE, chao=PIER_Z); tapado(s, (-0.52, -4.05, PIER_Z), 12, ke(t, (0, ("carinho", dict(yaw=20)))), "solto", "solto", 5, "carinho", chao=PIER_Z); gaivotas(s, [((8.0, -30.0, 7.0), (-1.2, 0.1), 0.6)])
 
 
 @cena

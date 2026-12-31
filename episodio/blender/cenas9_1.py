@@ -72,7 +72,7 @@ def a5(s):
 
 @cena
 def a6(s):
-    t = s.t; pe, z = pula_num_pe(t, 2.45, 0.30); x = 9.7 - 1.15 * t; de = s.f("tonico", "desde"); q = vai(t, de - 0.1, de + 0.5); s.cam((x - 1.75 + 0.2 * q, -3.05 + 0.55 * q, 1.18 - 0.32 * q), (x - 0.02, 0.4, 0.92 - 0.24 * q), 48); u = (t * 2.45) % 1
+    t = s.t; pe, z = pula_num_pe(t, 2.45, 0.30); x = 9.7 - 1.15 * t; de = s.f("tonico", "desde"); q = vai(t, de - 0.1, de + 0.5); s.cam((x - 1.75 + 0.2 * q, -3.05 + 0.25 * q, 1.18 - 0.32 * q), (x - 0.02, 0.4, 0.98 - 0.06 * q), 50); u = (t * 2.45) % 1
     s.pessoa("tonico", (x, 0.35, z * KA), -58, ke(t, (0, ("esforco", dict(palp=0.0, olho=1.0))), (0.7, ("alegre", dict(pitch=2)), 0.2), (de, ("sem_graca", dict(pitch=-8, gy=-0.6)), 0.25)), mv("aberto", (0.05, 0, 0.30 * math.sin(6.28 * u))), mv("aberto", (0.05, 0, 0.30 * math.sin(6.28 * u + 0.5))), pernas=pe, chao=0, tomba=4 * math.sin(6.28 * u))
     s.ele((x + 1.95, 1.55, 0), -88, ("duvida", dict(yaw=10)), "solto", kb(t, (0, "solto"), (0.8, "queixo", 0.3)))
 

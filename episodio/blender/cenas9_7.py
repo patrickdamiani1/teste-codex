@@ -167,10 +167,10 @@ def esquerda(o, k, t, acena=0.0):
 def k1(s):
     t = s.t; re, qu, oq, mu = s.f("evoce", "respirasse"), s.f("evoce", "qual"), s.f("quero"), s.f("quero", "eu"); perto = t >= oq - 0.18
     if perto:
-        v = vai(t, oq - 0.18, s.d); s.cam(A(0.16, -8.55, 2.04) * (1 - v) + A(0.12, -8.30, 2.02) * v, A(0.04, -4.55, 2.00), 49)
+        v = vai(t, oq - 0.18, s.d); s.cam(A(0.16, -8.55, 2.04) * (1 - v) + A(0.12, -8.30, 2.02) * v, A(0.04, -4.55, 2.03), 45)
     else:
         v = vai(t, 0, oq); s.cam(A(-0.30, -14.3, 2.75) * (1 - v) + A(-0.36, -13.5, 2.70) * v, A(-0.40, -3.6, 2.36), 52)
-    a = s.otavio(o=OL, gira=22, k=KL, e=ke(t, (0, ("alegre", dict(yaw=8))), (re, ("duvida", dict(yaw=6)), 0.3), (oq, "feliz", 0.3)), tent=esquerda(OL, KL, t), viseira=False); quepe_grande(s, a, 0.343); turma(s, t, ("sorri", "alegre", "feliz")); s.beto(BALDE + A(0, -0.02, 0.42 + 0.03 * math.sin(5 * t)), -14, ("alegre", dict()), 0.115, nada=0)
+    a = s.otavio(o=OL, gira=22, k=KL, e=ke(t, (0, ("alegre", dict(yaw=8))), (re, ("duvida", dict(yaw=6)), 0.3), (oq, "feliz", 0.3)), tent=esquerda(OL, KL, t), viseira=False); quepe_grande(s, a, 0.343); turma(s, t, ("sorri", "alegre", "feliz"), sem=("flora", "tonico_b", "c2", "menina", "c5") if perto else ()); s.beto(BALDE + A(0, -0.02, 0.42 + 0.03 * math.sin(5 * t)), -14, ("alegre", dict()), 0.115, nada=0)
     s.ele((0.10, -4.62, PIER_Z), -3 + 5 * math.sin(0.8 * t), ke(t, (0, "alegre"), (re - 0.1, ("duvida", dict(gy=0.4)), 0.2), (qu, ("alegre", dict(pitch=2)), 0.2), (oq - 0.1, ("duvida", dict(rol=8)), 0.2), (mu, ("feliz", dict()), 0.2)), kb(t, (0, "solto"), (re, "queixo", 0.3), (qu, "cintura", 0.3), (mu, "coracao", 0.25)), kb(t, (0, mv("aponta", (-0.05, 0, 0))), (re, "cintura", 0.3), (qu, mv("aponta", (0, 0, 0.06 * math.sin(8 * t))), 0.25), (oq, "concha", 0.25), (mu, "coracao", 0.25)), chao=PIER_Z)
     if perto:
         s.letreiro("interrogas", t - oq, 0.80, 0.14, 0.62, 8, 1.2)
