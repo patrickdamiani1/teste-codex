@@ -136,6 +136,9 @@ def som(nome):
 EV = []; _pr = np.random.default_rng(9); SECO = 1.45; MOLHADO = ("bolha", "bracada", "mergulho", "splash", "agua_", "afunda", "apito", "motor", "tesoura", "coracao", "grave")
 
 
+MACIO = (("nilo", "ponto"), ("emponto", "ponto"))                 # palavras baixinhas em que um passo batia bem em cima: ali o barulho fica mais fraco
+
+
 def e(p, d, nome, g, pan=0.0, lp=None, tom=0.0, dura=None, de=0.0, sobe=0.0):
     """p = plano, d = segundos dentro dele; lp = abafa; tom = semitons; dura = corta (macio) depois de tantos segundos; de = pula o começo da gravação; sobe = entrada macia. Dentro d'água tudo que não é água fica abafado"""
     if lp is None and Q[p]["cen"] in AGUA and not nome.startswith(MOLHADO):
@@ -433,7 +436,9 @@ def tabela():
 def efeitos():
     tabela(); y = np.zeros((N + SR, 2), np.float32); falta = []; k0 = int(ABRE * SR)
     ab = PV.efeitos(); y[:len(ab)] += ab; R_ = [[round(t, 2), n] for t, n, *_ in PV.tabela()]                    # a abertura: a mesma tabela da prévia
+    J = [(W(c, w) - .12, W(c, w) + .32) for c, w in MACIO]
     for t, nome, g, pan, lp, tom, dura, de, sobe in EV:
+        g = g * .28 if any(a <= t <= b for a, b in J) else g
         if t < ABRE - .3 or t > TOTAL:
             falta.append((round(t, 2), nome)); continue
         x = trilha3d.nota(nome[1], nome[2], 2.0).astype(np.float32) if isinstance(nome, tuple) else som(nome); x = x[int(de * SR):]
@@ -578,8 +583,21 @@ def partes():
     fx = q("efeitos"); fx *= (.56 * (1 - .66 * fala))[:, None]; mu = q("musica"); mu *= (10 ** ((V + PV.MUSICA + 40) / 20) * 10 ** (-4 / 20 * fala)).astype(np.float32)[:, None]; av = q("aves"); av *= (1 - .35 * fala)[:, None]; lu = q("lugares"); lu *= (.80 * (1 - .40 * fala))[:, None]; return v, V, dict(efeitos=fx, musica=mu, aves=av, lugares=lu)
 
 
+def abre_espaco(x, v, quanto=0.55, lo=850.0, hi=5200.0):
+    """enquanto alguém fala, o fundo abaixa só na faixa que deixa a fala clara (850 a 5200 Hz, até -7 dB); o resto dele continua igual"""
+    n = len(x); b = 480; m = n // b * b; a = (np.abs(v[:m]).reshape(-1, b).max(1) > 0.02).astype(np.float64); me = lambda y, s: np.convolve(y, np.hanning(int(s * SR / b) | 1) / np.hanning(int(s * SR / b) | 1).sum(), "same")
+    w = me(np.clip(me(a, 0.30) * 2.2, 0, 1), 0.12) * quanto; h = (np.arange(len(w)) + 0.5) * b / SR
+    for c, p in MACIO:                                            # nas palavras baixinhas ele abaixa mais, com entrada e saída macias
+        w = np.maximum(w, np.interp(h, [W(c, p) - .25, W(c, p) - .05, W(c, p) + .36, W(c, p) + .60], [0, .88, .88, 0]))
+    w = np.interp(np.arange(n), h * SR, w).astype(np.float32); q = np.fft.rfftfreq(n, 1 / SR); q[0] = 1e-6
+    H = (1 / (1 + (lo / q) ** 4) / (1 + (q / hi) ** 4)).astype(np.float32)
+    for c in range(x.shape[1]):
+        x[:, c] -= np.fft.irfft(np.fft.rfft(x[:, c]) * H, n).astype(np.float32) * w
+    return x
+
+
 def mistura():
-    v, V, P = partes(); eco = np.load(SOM + "/eco.npy"); x = sum(P.values()); x[:len(eco)] += eco; sem = {k: forca(p) for k, p in P.items()}; aqui = v[::480]; d = {k: p[::480, 0].copy() for k, p in P.items()}; del P
+    v, V, P = partes(); eco = np.load(SOM + "/eco.npy"); x = sum(P.values()); x[:len(eco)] += eco; abre_espaco(x, v); sem = {k: forca(p) for k, p in P.items()}; aqui = v[::480]; d = {k: p[::480, 0].copy() for k, p in P.items()}; del P
     np.save(SOM + "/fundo.npy", x); x += v[:, None]; f = int(.5 * SR); x[-f:] *= np.linspace(1, 0, f, dtype=np.float32)[:, None]; g = 10 ** ((-14 - forca(x)) / 20)
     for _ in range(2):
         y, s = segura(x * np.float32(g)); g *= 10 ** ((-14 - forca(y)) / 20)

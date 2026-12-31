@@ -105,14 +105,23 @@ def enfeites(T, pt):
     duvida(T.c, 428, 232, 64, 10); duvida(T.c, 474, 268, 42, 22)
 
 
-def textos(T):
-    letras(T, "CADÊ MEU AR?", 640, 98, 890, -2.0, "#F0212B", "#7E0A12", "#FF3B30")
+FRASE = "TÔ RESPIRANDO?!"                                     # só um exemplo: a frase da capa quem decide é o dono do canal ("CADÊ MEU AR?" foi recusada)
 
 
-if __name__ == "__main__":
-    im = monta(sys.argv[1]); s = sys.argv[2]; larg = int(sys.argv[3]) if len(sys.argv) > 3 else 1920; im = cv2.resize(im, (larg, larg * 9 // 16), interpolation=cv2.INTER_AREA) if im.shape[1] != larg else im; im = np.clip(im + (im - mole(im, 0.8)) * 0.35, 0, 1); b = (im[..., ::-1] * 255 + 0.5).astype(np.uint8); cv2.imwrite(s + ".png", b)
+def textos(T, frase=None):
+    letras(T, frase or FRASE, 640, 98, 890, -2.0, "#F0212B", "#7E0A12", "#FF3B30")
+
+
+def grava(im, s, larg=1920):
+    im = cv2.resize(im, (larg, larg * 9 // 16), interpolation=cv2.INTER_AREA) if im.shape[1] != larg else im; im = np.clip(im + (im - mole(im, 0.8)) * 0.35, 0, 1); b = (im[..., ::-1] * 255 + 0.5).astype(np.uint8); cv2.imwrite(s + ".png", b)
     for q in (95, 93, 90, 87, 84):                               # o YouTube aceita capa de até 2 MB
         cv2.imwrite(s + ".jpg", b, [1, q, 2, 1])
         if os.path.getsize(s + ".jpg") < 1_900_000:
             break
     print(s, b.shape, q, os.path.getsize(s + ".jpg"))
+
+
+if __name__ == "__main__":                                      # PASTA SAIDA [frase] [outra frase] ...   (com mais de uma frase, sai uma capa por frase: SAIDA_1, SAIDA_2...)
+    im = monta(sys.argv[1], False); s = sys.argv[2]; Q = sys.argv[3:] or [FRASE]; H, W = im.shape[:2]
+    for i, q in enumerate(Q):
+        T = Tela(W, H); textos(T, q); grava(np.clip(cola(im.copy(), T.pega(), W / 1280), 0, 1).astype(np.float32), s if len(Q) == 1 else f"{s}_{i + 1}")

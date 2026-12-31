@@ -133,6 +133,8 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 | 30/12/2026 | Resumo completo do projeto para continuar em outro chat | Resumo na entrada da pasta e no GitHub; roteiro do EP09 na pasta do episódio. Cenas: 119 de 130 escritas |
 | 30/12/2026 | "Pode ser a amostra da voz v2" | **Voz v2 aprovada** para o EP09 e os próximos episódios |
 | 30/12/2026 | Continuar o EP09 no mesmo chat e começar o EP10 em outro chat, no Mac Mini | Skill `canal-e-se` com tudo o que foi aprendido, para o outro chat, e o mesmo conteúdo em PDF. Tema do EP10: falta confirmar |
+| 31/12/2026 | A frase "CADÊ MEU AR?" na capa do EP09 não ficou legal | Capa parada: o dono do canal vai dizer como quer. Não usar essa frase |
+| 31/12/2026 | Terminar o EP09 | Pronto: 10min30s, em 3D e Full HD, com a voz v2, legenda, título e descrição. O vídeo foi pelo chat |
 
 ## Pendências
 
@@ -146,8 +148,9 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 - Dono do canal dizer se a capa nova do EP08, no estilo animado, está aprovada.
 - Dono do canal confirmar o tema do EP10 ("a evolução"?).
 - Dono do canal dizer se quer o áudio em inglês do EP08.
-- Terminar o EP09 (a lista está no Resumo completo do projeto).
-- Colocar os vídeos finais nas pastas do EP01 ao EP08 (arrastar do computador).
+- Dono do canal assistir ao EP09 e dizer o que ajustar.
+- Dono do canal dizer como quer a capa do EP09.
+- Colocar os vídeos finais nas pastas do EP01 ao EP09 (arrastar do computador).
 - Anotar o link do EP01 na Lista de episódios.
 - Escolher o nome do canal.
 

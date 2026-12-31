@@ -9,7 +9,7 @@ Pelo menos 1 episódio por dia. Cada episódio é uma animação original de 10 
 ## Como o canal está agora
 
 - **A partir do EP08, tudo em 3D**, com o personagem sem nome: branco, careca, de moletom amarelo com "?".
-- **Voz do canal:** a voz nova do dono do canal, feita com as 7 gravações dele. Todos os personagens usam a mesma voz; só muda o jeito de falar.
+- **Voz do canal:** a voz do dono do canal, feita com as 7 gravações dele. A versão que vale é a **voz v2**, aprovada em 30/12/2026. Todos os personagens usam a mesma voz; só muda o jeito de falar.
 - Os episódios do Tião (EP01 a EP07) são em 2D e continuam guardados aqui.
 
 ## Mapa da pasta
@@ -23,7 +23,7 @@ Pelo menos 1 episódio por dia. Cada episódio é uma animação original de 10 
 | 05 · Cenários e Arte | Imagens dos cenários | Ao escolher onde a história acontece |
 | 06 · Episódios | Uma pasta por episódio, com o que vai para o YouTube | Na hora de publicar |
 | 07 · Decisões e Feedback | Tudo o que foi pedido, aprovado ou corrigido | Sempre que houver um pedido novo |
-| 08 · Produção Técnica | Como o vídeo é feito | Na produção |
+| 08 · Produção Técnica | Como o vídeo é feito, e a skill canal-e-se em PDF (ensina tudo para outro chat) | Na produção |
 | 09 · Modelos | Modelos de roteiro, checklist, título e descrição | No começo de cada episódio |
 
 ## Regras da pasta
@@ -46,9 +46,11 @@ Pelo menos 1 episódio por dia. Cada episódio é uma animação original de 10 
 | EP06 | E Se Você Encontrasse o PAPAI NOEL no Dia do NATAL? | Entregue (12min13s) |
 | EP07 | E Se Você Fosse um SUPER-HERÓI? | Entregue (11min45s) |
 | EP08 | E Se NINGUÉM Lembrasse de Você? | Entregue (10min56s), o primeiro em 3D |
+| EP09 | E Se Você Pudesse RESPIRAR Debaixo D'Água? | Entregue (10min30s), em 3D, o primeiro com a voz v2 |
+| EP10 | (tema a confirmar) | Começando em outro chat, no Mac Mini |
 
 ## Os vídeos
 
 A conexão com o Drive só aceita arquivos de até cerca de 7 MB. Por isso, o vídeo de cada episódio vai pelo chat, e você arrasta para a pasta dele em 06.
 
-Última atualização: 29/12/2026
+Última atualização: 31/12/2026
