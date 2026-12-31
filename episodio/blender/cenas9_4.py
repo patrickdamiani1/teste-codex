@@ -166,10 +166,10 @@ def e9(s):
 # ---------------------------------------------------------------- o sinal das coisas sem dono
 @cena
 def e10(s):
-    t = s.t; pe, si, no, na = s.f("sinal", "peito"), s.f("sinal", "sinal", 1), s.f("nome"), s.f("naosei"); w = K(t, (0, 0.0), (pe, 0.5), (no, 1.0), (na, 1.7)); contra(s, w); s.acordado = True; tq = vai(t, pe - 0.35, pe) * (1 - vai(t, no - 0.2, no + 0.2)); z = 0.02
+    t = s.t; pe, si, no, na = s.f("sinal", "peito"), s.f("sinal", "sinal", 1), s.f("nome"), s.f("naosei"); w = K(t, (0, 0.0), (no - 0.25, 0.1), (na, 1.0), (s.d, 1.5)); contra(s, w); s.acordado = True; tq = vai(t, pe - 0.35, pe) * (1 - vai(t, no - 0.2, no + 0.2)); z = 0.02
     a = s.ele(CLI, 152, ke(t, (0, ("duvida", dict())), (pe - 0.1, ("duvida", dict(pitch=-16, gy=-0.8)), 0.2), (si + 0.6, ("pasmo", dict(pitch=0)), 0.2), (no + 0.1, ("duvida", dict(gy=0.4, gx=0.3)), 0.25), (na - 0.15, ("triste", dict(agua=0.55, gy=-0.3)), 0.25)), kb(t, (0, "solto"), (pe - 0.2, "mostra", 0.3), (no, "solto", 0.3)), kb(t, (0, "solto"), (na - 0.1, "coracao", 0.3)), chao=0.02)
     if tq > 0.02:                                                # a pontinha do tentáculo aponta o "?"
-        c = a.o_ + a.k_ * (a.M @ A(0.12, -0.80, 2.55)); b = c + A(0.05, 0.10, -0.01) * tq + A(0.2, 1.3, -0.5) * (1 - tq); P = [(-1.7, -0.45, 0.55), (-1.05, -0.95, 0.62), (-0.55, -1.45, 0.62), b]; s.obj("tent_f", lambda B: Y.tentaculo(B, P, (0.22, 0.17, 0.11, 0.04)), (0, 0, 0), k=1.0); s.brilho(c, 0.9, "#FFE27A", 0.35 * tq) if t > si - 0.2 else None
+        c = a.o_ + a.k_ * (a.M @ A(0.12, -0.80, 2.55)); b = c + A(0.05, 0.10, -0.01) * tq + A(0.2, 1.3, -0.5) * (1 - tq); P = [(-1.7, -0.45, 0.55), (-1.05, -0.95, 0.62), (-0.55, -1.45, 0.62), b]; s.obj("tent_f", lambda B: Y.tentaculo(B, P, (0.22, 0.17, 0.11, 0.04)), (0, 0, 0), k=1.0); s.brilho(a.o_ + a.k_ * (a.M @ A(0, 1.3, 2.7)), 1.9 + 0.12 * math.sin(5 * t), "#FFE27A", 0.60 * tq, img="raios", rot=12 * t) if t > si - 0.2 else None      # a luz fica atrás dele, para o "?" continuar escuro
 
 
 @cena
@@ -188,7 +188,7 @@ def e11(s):
 @cena
 def e12(s):
     t = s.t; pr, ni = s.f("placa", "proibido"), s.f("placa", "ninguem"); s.trav(((0.75, -4.35, 2.05), (1.30, 0.9, 2.22), 62), ((0.85, -4.10, 2.05), (1.32, 0.9, 2.24), 62)); b = 0.10 * pulso(t, pr, 0.2) + 0.10 * pulso(t, s.f("placa", "cair"), 0.2); q = vai(t, 0.9, pr - 0.15); p = A(-0.42, -0.35, 1.30 + 0.62 * q + b); T = {7: braco_t(-1, p + A(-0.20, 0.10, -0.38), 0.05, 0.30), 0: [(0.42, 1.30, 1.95), (1.15, 0.65, 1.85), (1.75, 0.45, 2.45), (1.45, 0.25, 2.85 + 0.20 * math.sin(14 * t) * (t > ni))]}
-    s.otavio(gira=14, e=ke(t, (0, ("bravo", dict(pitch=2, yaw=8))), (pr - 0.1, ("bravo", dict(yaw=-18, pitch=-4)), 0.15), (ni - 0.1, ("arrasado", dict(yaw=20, agua=0.6, pitch=6)), 0.15)), tent=T, luz=(1.04, 0.98, 0.98)); s.obj("pau_pl", lambda B: B.poe(E.Tubo([(0, 0.03, -0.50), (0, 0.03, 0.10)], 0.030, 6, 10, 2).P, "#C58A52"), p, k=1.0); s.placa("placa_cair", p + A(0, 0, 0.12), 0.98, 0.60, rot=3 * math.sin(20 * t) * (t > pr)); a = s.ele((3.95, 1.45, 1.92), -38, ke(t, (0, ("sem_graca", dict(yaw=-16))), (pr, ("sem_graca", dict(yaw=-24, gx=-0.6)), 0.2), (ni + 0.3, ("vergonha", dict(yaw=-10)), 0.25)), "solto", kb(t, (0, "solto"), (ni + 0.2, "nada" if False else "costas", 0.3)), chao=1.91, som=0.6); cartela(s, a)
+    s.otavio(gira=14, e=ke(t, (0, ("bravo", dict(pitch=2, yaw=8))), (pr - 0.1, ("bravo", dict(yaw=-18, pitch=-4)), 0.15), (ni - 0.1, ("arrasado", dict(yaw=20, agua=0.6, pitch=6)), 0.15)), tent=T, luz=(1.04, 0.98, 0.98)); s.obj("pau_pl", lambda B: B.poe(E.Tubo([(0, 0.05, -0.50), (0, 0.05, -0.10)], 0.030, 6, 10, 2).P, "#C58A52"), p, k=1.0); s.placa("placa_cair", p + A(0, 0, 0.12), 0.98, 0.60, rot=3 * math.sin(20 * t) * (t > pr)); a = s.ele((3.83, 1.30, 1.92), -38, ke(t, (0, ("sem_graca", dict(yaw=-16))), (pr, ("sem_graca", dict(yaw=-24, gx=-0.6)), 0.2), (ni + 0.3, ("vergonha", dict(yaw=-10)), 0.25)), "solto", kb(t, (0, "solto"), (ni + 0.2, "nada" if False else "costas", 0.3)), chao=1.91, som=0.6); cartela(s, a)
 
 
 # ---------------------------------------------------------------- 18 mil pães
@@ -242,7 +242,7 @@ def e18(s):
 def f1(s):
     t = s.t; do, la, ni = s.f("levar", "donos"), s.f("levar", "la"), s.f("nunca")
     if t < ni - 0.15:
-        contra(s, 0.6 * t / max(1, ni)); a = s.ele(A(*CLI) + A(0, 0, 0.10 * abs(math.sin(9 * t)) * (t > la)), 152, ke(t, (0, ("pensa", dict())), (0.35, ("alegre", dict(pitch=4)), 0.12), (la, ("feliz", dict(pitch=14)), 0.2)), kb(t, (0, "queixo"), (0.35, "apontacima", 0.15), (do, "aberto", 0.25), (la, "solto", 0.25)), kb(t, (0, "solto"), (do, "aberto", 0.25), (la - 0.1, "cima", 0.2)), chao=0.02); cartela(s, a)
+        contra(s, 0.12 * t / max(1, ni)); a = s.ele(A(*CLI) + A(0, 0, 0.07 * abs(math.sin(9 * t)) * (t > la)), 152, ke(t, (0, ("pensa", dict())), (0.35, ("alegre", dict(pitch=4)), 0.12), (la, ("feliz", dict(pitch=14)), 0.2)), kb(t, (0, "queixo"), (0.35, "apontacima", 0.15), (do, "aberto", 0.25), (la, "solto", 0.25)), kb(t, (0, "solto"), (do, "aberto", 0.25), (la - 0.1, "cima", 0.2)), chao=0.02); cartela(s, a)
         if 0.35 < t < 1.5:
             s.placa("exclama", (0.44, -2.15, 1.36), 0.13 * mola((t - 0.35) / 0.18, 0.3), 0.34 * mola((t - 0.35) / 0.18, 0.3))
         return

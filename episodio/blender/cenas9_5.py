@@ -175,12 +175,12 @@ def h10(s):
 
 @cena
 def h11(s):
-    t = s.t; po, bo, ot = s.f("emponto", "ponto"), s.f("apetite2"), s.f("apetite2", "otavio"); f = ot - 0.02; w = t - f; d = 1.0; q = (1.25, -7.0); s.trav(((-0.55, -9.05, 1.66), (0.04, -4.35, 1.56), 48), ((-0.35, -8.65, 1.64), (0.03, -4.45, 1.56), 47)); sol_poente(s, 0.85, k=1.1); p, g, pe, be, bd, L = andando(s, (0, (0.40, -1.9)), (bo - 0.25, (0.42, -4.15)), (99, (0.42, -4.16)), nome="nilo"); bd = mistura_b(bd, "segura", 1.0) if t < f - 0.42 else kb(t, (f - 0.42, "segura"), (f - 0.30, ((0.62, 0.40, 0.25), (0.62, 0.52, 1.05), "segura", None, None), 0.16), (f - 0.06, mv("aponta", (0, 0.05, 0.45)), 0.10), (f + 0.6, "acena", 0.3))
+    t = s.t; po, bo, ot = s.f("emponto", "ponto"), s.f("apetite2"), s.f("apetite2", "otavio"); f = ot - 0.02; w = t - f; d = 1.0; q = (1.25, -7.0); s.trav(((-0.55, -9.05, 1.66), (0.04, -4.35, 1.56), 48), ((-0.35, -8.65, 1.64), (0.03, -4.45, 1.56), 47)); sol_poente(s, 0.85, k=1.1); p, g, pe, be, bd, L = andando(s, (0, (0.34, -1.9)), (bo - 0.25, (0.21, -4.15)), (99, (0.21, -4.16)), nome="nilo"); bd = mistura_b(bd, "segura", 1.0) if t < f - 0.42 else kb(t, (f - 0.42, "segura"), (f - 0.30, ((0.62, 0.40, 0.25), (0.62, 0.52, 1.05), "segura", None, None), 0.16), (f - 0.06, mv("aponta", (0, 0.05, 0.45)), 0.10), (f + 0.6, "acena", 0.3))
     n = s.pessoa("nilo", (*p, PIER_Z), g, ke(t, (0, "calmo"), (bo - 0.2, ("carinho", dict(pitch=2)), 0.3)), be, bd, pernas=pe, extra=SEDE, chao=PIER_Z)
     if w < 0:
         pao_mao(s, n, 1, bd)
     elif w < d:
-        s.obj("pao", lambda B: Y.pao(B), lanca(w, (0.75, -4.9, 2.25), (*q, 0.2), d, 0.55), giro(200 * w, 380 * w, 40), 0.26)
+        s.obj("pao", lambda B: Y.pao(B), lanca(w, (0.54, -4.9, 2.25), (*q, 0.2), d, 0.55), giro(200 * w, 380 * w, 40), 0.26)
     respinga(s, q, w - d, 0.45); s.grito("plop", (1.05, -6.4, 0.9), w - d - 0.02, 0.50, -5, 0.8, 0.0, 0.0); a = tapado(s, (-0.42, -4.70, 0.578), 4, ke(t, (0, ("triste", dict(pitch=-12, gy=-0.5, agua=0.4))), (ot + 0.45, ("pasmo", dict(pitch=2, yaw=16, gx=0.6)), 0.12)), "solto", "solto", 5, ke(t, (0, "triste"), (ot + 0.45, "pasmo", 0.12)), pernas=PENDURADO(1.60, t * 1.6 * (t < ot)), chao=0.95, som=0.5); s.hora(5, t - po + 0.5, 0.115)
 
 

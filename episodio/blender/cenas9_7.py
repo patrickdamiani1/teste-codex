@@ -5,7 +5,7 @@ from cenas9_4 import braco_t, cartela
 from cenas9_5 import na_mao
 from cenas9_6 import ABERTA, BALDE, KG, OT14, borda, gigante, quepe_grande
 E.FICHAS["tonico3"] = dict(Y.PESCA["tonico"], pes=(Y.pe_chinelo(), Y.pe_descalco))          # agora é o outro pé que ficou sem chinelo
-VAGA = (3.95, 1.45, 1.92)                                        # a vaga dele na estante SEM DONO
+VAGA = (3.83, 1.30, 1.92)                                        # a vaga dele na estante SEM DONO
 OF, KF = A(6.35, -2.45, 2.0), 1.5                                # o Otávio atendendo do lado da plataforma
 onda = lambda s, x, y: mar9.alto("mar_pier", x, y, s.T + T0)
 
@@ -102,8 +102,8 @@ def crawl(t, lado, v=5.4):
 @cena
 def j4(s):
     t = s.t; ap, sb = s.f("nadar", "aprendeu"), s.f("nadar", "sem"); w = vai(t, sb - 0.18, sb + 0.30); x = 1.75 - 0.95 * min(t, sb) - 0.10 * max(0, t - sb); y = -8.0; z = onda(s, x, y); s.trav(((0.60, -14.2, 1.62), (0.35, -7.7, 1.02), 45), ((-0.55, -13.4, 1.50), (-0.52, -7.7, 1.02), 44))
-    ang = 19 + 69 * w; gi = -80 * (1 - w) + 6 * w; e = ex(ke(t, (0, ("alegre", dict(abre=0.05))), (ap, "feliz", 0.2), (sb, ("rimuito", dict()), 0.15))); inc = (-(90 - ang), 0); e = dict(e, **olha(gi, inc, -10 * (1 - w), 4)) if w < 0.6 else e; al = mv("vitoria", (0, 0, 0.10 * math.sin(10 * t))); be, bd = mistura_b(crawl(t, -1), al, w), mistura_b(crawl(t, 1), al, w); pe = batendo(t, 15.0, 0.42) if w < 0.5 else boiando(t, 3.4, 0.30)
-    s.ele((x, y, z + 0.13 + 0.02 * w - MEIO + 0.06 * abs(math.sin(5 * t)) * w), gi, e, be, bd, pernas=pe, incl=inc, piv=(0, 0, 2.6), som=0); agua_de_pe(s, (x - 0.1 * (1 - w), y), 0.95, 0.34); g = np.random.default_rng(3)
+    ang = 7 + 81 * w; gi = -80 * (1 - w) + 6 * w; e = ex(ke(t, (0, ("alegre", dict(abre=0.05))), (ap, "feliz", 0.2), (sb, ("rimuito", dict()), 0.15))); inc = (-(90 - ang), 0); e = dict(e, **olha(gi, inc, -10 * (1 - w), 4)) if w < 0.6 else e; al = mv("vitoria", (0, 0, 0.10 * math.sin(10 * t))); be, bd = mistura_b(crawl(t, -1), al, w), mistura_b(crawl(t, 1), al, w); pe = batendo(t, 15.0, 0.42) if w < 0.5 else boiando(t, 3.4, 0.30)
+    s.ele((x, y, z + 0.24 - 0.09 * w - MEIO + 0.06 * abs(math.sin(5 * t)) * w), gi, e, be, bd, pernas=pe, incl=inc, piv=(0, 0, 2.6), som=0); agua_de_pe(s, (x - 0.1 * (1 - w), y), 0.95, 0.34); g = np.random.default_rng(3)
     for i in range(34):                                          # espuma das pernas e dos braços
         q = (t * 2.2 + i / 34) % 1.0; o = A(x + 0.95, y, 0.02) if i % 3 else A(x - 0.75, y - 0.1, 0.02); v = A(g.normal(0.35, 0.5), g.normal(0, 0.5), 1.2 + 1.5 * g.random()); p = o + v * q * 0.55 - A(0, 0, 4.9 * (0.55 * q) ** 2)
         if p[2] > 0 and w < 0.9:
@@ -145,10 +145,10 @@ OL, KL = A(-3.42, -3.55, 1.95), 1.5                                       # Otá
 
 def turma(s, t, e="sorri", bate=0.0, sem=()):
     """a turma toda atrás dele na ponta do píer; bate = 1: todo mundo acenando"""
-    w = lambda i: mv("cima", (0.14 * math.sin(9 * t + i), 0, 0.03 * math.sin(18 * t + i))); L = [("nilo", "nilo", -0.98, -4.55, -8, SEDE), ("flora", "flora", 2.05, -3.42, 4, None), ("padeiro", "padeiro", -0.42, -2.75, 0, None), ("tonico_b", "tonico3", 2.95, -3.30, 4, None), ("c2", "c2", 2.52, -2.35, 0, None), ("menina", "menina", 3.72, -3.35, 4, None), ("c5", "c5", 4.32, -3.20, 6, None)]
+    w = lambda i: mv("cima", (0.14 * math.sin(9 * t + i), 0, 0.03 * math.sin(18 * t + i))); L = [("nilo", "nilo", -0.98, -4.55, -8, SEDE), ("flora", "flora", 2.05, -3.42, 4, None), ("padeiro", "padeiro", -0.43, -3.98, 0, None), ("tonico_b", "tonico3", 2.95, -3.30, 4, None), ("c2", "c2", 2.52, -2.35, 0, None), ("menina", "menina", 3.72, -3.35, 4, None), ("c5", "c5", 4.32, -3.20, 6, None)]
     for i, (n, f, x, y, g, ex_) in enumerate(L):
         if n not in sem:
-            k = {} if n != "tonico_b" else dict(zip(("pernas", "sobe"), pula_outro(t + 0.3, 2.3, 0.24))); s.pessoa(n, (x, y, PIER_Z), g, e if isinstance(e, str) else e[i % len(e)], w(i) if bate and i % 2 else "solto", w(i + 3) if bate else ("cintura" if i % 3 == 0 else "solto"), extra=ex_, ficha=f, quem="tonico" if n == "tonico_b" else None, chao=PIER_Z, **k)
+            k = {} if n != "tonico_b" else dict(zip(("pernas", "sobe"), pula_outro(t + 0.3, 2.3, 0.24))); s.pessoa(n, (x, y, PIER_Z), g, e if isinstance(e, str) else e[i % len(e)], w(i) if bate and (i % 2 or not i) else "solto", w(i + 3) if bate and i else ("cintura" if i % 3 == 0 else "solto"), extra=ex_, ficha=f, quem="tonico" if n == "tonico_b" else None, chao=PIER_Z, **k)
 
 
 def esquerda(o, k, t, acena=0.0):
@@ -203,11 +203,11 @@ def k2(s):
 
 @cena
 def k3(s):
-    t = s.t; s.trav(((-0.34, -13.6, 2.70), (-0.40, -3.6, 2.36), 52), ((-0.34, -14.6, 3.00), (-0.40, -3.6, 2.42), 52)); ac = vai(t, 0.0, 0.35); a = s.otavio(o=OL, gira=20, k=KL, e="feliz", tent=esquerda(OL, KL, t, max(0.02, ac)), viseira=False); quepe_grande(s, a, 0.343); turma(s, t, ("feliz", "rimuito", "alegre"), 1); w = mv("cima", (0.18 * math.sin(9 * t), 0, 0)); s.ele((0.10, -4.62, PIER_Z), 0, ke(t, (0, "alegre"), (0.9, "feliz", 0.2)), w, mv("cima", (-0.18 * math.sin(9 * t), 0, 0)), sobe=0.22 * abs(math.sin(5 * t)), chao=PIER_Z)
-    u = (t - 0.55) / 1.15; q0, q1 = A(2.05, -7.4, -0.3), A(3.35, -6.6, -0.3)                                     # o Beto pula da água e dá tchau
+    t = s.t; s.trav(((-0.34, -13.6, 2.70), (-0.40, -3.6, 2.36), 52), ((-0.34, -14.6, 3.00), (-0.40, -3.6, 2.42), 52)); ac = vai(t, 0.0, 0.35); a = s.otavio(o=OL, gira=20, k=KL, e="feliz", tent=esquerda(OL, KL, t, max(0.02, ac)), viseira=False); quepe_grande(s, a, 0.343); turma(s, t, ("feliz", "rimuito", "alegre"), 1); w = mv("cima", (0.18 * math.sin(9 * t), 0, 0)); s.ele((0.10, -4.62, PIER_Z), 0, ke(t, (0, "alegre"), (0.9, "feliz", 0.2)), "cintura", w, sobe=0.22 * abs(math.sin(5 * t)), chao=PIER_Z)
+    u = (t - 0.55) / 1.15; q0, q1 = A(1.80, -6.3, -0.3), A(2.80, -6.1, -0.3)                                     # o Beto pula da água e dá tchau
     if 0 < u < 1:
         s.beto(lanca(t - 0.55, q0, q1, 1.15, 2.1), 10 + 30 * u, "rimuito", 0.27, rol=-40 + 80 * u, nada=0)
-    respinga(s, (2.05, -7.4), t - 0.60, 0.42, 0.7); respinga(s, (3.35, -6.6), t - 1.70, 0.42, 0.7); gaivotas(s, [((-5.0, 14.0, 7.0), (1.4, 0.1), 0.55), ((-6.4, 15.0, 7.7), (1.4, 0.1), 0.5)]); [s.papelinhos((x, -4.2, PIER_Z + 1.6), t - 0.25, 22, 7 + i, 1.15, 2.6, 1.5, 0.02) for i, x in enumerate((-1.6, 0.3, 2.0))]; s.letreiro("fim_", t - (s.d - 1.05), 0.66, 0.20, 0.95, -3)
+    respinga(s, (1.80, -6.3), t - 0.60, 0.42, 0.7); respinga(s, (2.80, -6.1), t - 1.70, 0.42, 0.7); gaivotas(s, [((-5.0, 14.0, 7.0), (1.4, 0.1), 0.55), ((-6.4, 15.0, 7.7), (1.4, 0.1), 0.5)]); [s.papelinhos((x, -4.2, PIER_Z + 1.6), t - 0.25, 22, 7 + i, 1.15, 2.6, 1.5, 0.02) for i, x in enumerate((-1.6, 0.3, 2.0))]; s.letreiro("fim_", t - (s.d - 1.05), 0.66, 0.20, 0.95, -3)
 
 
 # ---------------------------------------------------------------- cena extra

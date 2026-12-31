@@ -112,7 +112,7 @@ def i6(s):
         s.trav(((-0.82, -3.85, 2.00), (0.02, 0.6, 2.36), 53), ((-0.70, -3.55, 2.02), (0.02, 0.6, 2.38), 52)); q = vai(t, 0.0, 0.35); p = A(0.02, -0.22, 1.42 + 0.34 * q); T = le_carta(s, p, 0.52, img="carta_verso"); s.otavio(e=ke(t, (0, ("duvida", dict(pitch=-12, gy=-0.6))), (ot + 0.1, ("pasmo", dict(pitch=-12, gy=-0.6)), 0.25)), tent=T); return
     v = t - co; u = vai(v, 0, s.d - co); c = A(0.0, 0.15, 1.95); s.cam(c + A(0.12 - 0.10 * u, 1.34 - 0.18 * u, 0.10), c + A(0, 0, 0.01), 44); s.kw["forca"] = (0.92, 0.90, 0.92); w = 0.62; h = w * 640 / 900; s.placa("carta", c, w, h, M=giro(180)); s.brilho(c + A(0, -0.25, 0), 2.6, "#FFE2A0", 0.55)
     for i, sg in ((0, 1), (1, -1)):                              # as pontas dos tentáculos seguram o papel
-        s.obj(f"ponta{i}", lambda B, sg=sg: Y.tentaculo(B, [c + A(sg * 1.05, 0.30, -0.70), c + A(sg * 0.72, 0.18, -0.42), c + A(sg * 0.44, 0.06, -0.20), c + A(sg * 0.285, 0.03, -0.13 + 0.01 * math.sin(3 * t))], (0.11, 0.085, 0.055, 0.022)), (0, 0, 0), k=1.0)
+        s.obj(f"ponta{i}", lambda B, sg=sg: Y.tentaculo(B, [c + A(sg * 1.05, 0.34, -0.70), c + A(sg * 0.72, 0.25, -0.42), c + A(sg * 0.43, 0.15, -0.20), c + A(sg * 0.275, 0.10, -0.13 + 0.01 * math.sin(3 * t))], (0.11, 0.085, 0.060, 0.030), linha=0.015), (0, 0, 0), k=1.0)
     s.faiscas(c + A(0, 0.1, 0), 0.45, 12, None, "#FFF0B0", 0.05, 5, 60, 0.12, 0.8)
 
 
@@ -126,7 +126,7 @@ def i7(s):
         else:
             w = t - f; s.obj("pao", lambda B: Y.pao(B), lanca(w, (0.60, -4.95, 2.30), (-0.5, -9.4, 0.0), 1.0, 0.7), giro(200 * w, 380 * w, 40), 0.26); respinga(s, (-0.5, -9.4), w - 1.0, 0.45)
         gaivotas(s, [((6.0, 20.0, 9.0), (-1.0, 0.1), 0.6)]); return
-    v = t - se + 0.22; b = (mv("segura", (-0.06, -0.34, 0.36)), mv("segura", (0.06, -0.34, 0.36))); s.trav(((-0.95, -7.50, 2.05), (0.15, -4.45, 1.93), 42), ((-0.85, -7.20, 2.05), (0.16, -4.45, 1.95), 41)); a = s.pessoa("nilo", (0.25, -4.45, PIER_Z), -14, ke(v, (0, ("sorri", dict(pitch=-14, gy=-0.6))), (max(0.4, do - se), ("carinho", dict(pitch=-4)), 0.3)), *b, extra=SEDE, chao=PIER_Z); m = (mao_mundo(a, 1, b[1]) + mao_mundo(a, -1, b[0])) / 2 + a.M @ A(0, -0.06, 0.05); s.obj("pao", lambda B: Y.pao(B), m, a.M @ giro(0, 58, 0), 0.30); u = v - 0.25
+    v = t - se + 0.22; b = (mv("segura", (-0.06, -0.34, 0.36)), mv("segura", (0.06, -0.34, 0.36))); s.trav(((-0.95, -7.60, 2.05), (0.15, -4.45, 1.99), 42), ((-0.85, -7.35, 2.05), (0.16, -4.45, 2.01), 41)); a = s.pessoa("nilo", (0.25, -4.45, PIER_Z), -14, ke(v, (0, ("sorri", dict(pitch=-14, gy=-0.6))), (max(0.4, do - se), ("carinho", dict(pitch=-4)), 0.3)), *b, extra=SEDE, chao=PIER_Z); m = (mao_mundo(a, 1, b[1]) + mao_mundo(a, -1, b[0])) / 2 + a.M @ A(0, -0.06, 0.05); s.obj("pao", lambda B: Y.pao(B), m, a.M @ giro(0, 58, 0), 0.30); u = v - 0.25
     if 0 < u < 1.4:                                              # a casca vai embora
         s.obj("casca", lambda B: B.poe(E.Tubo([(-0.9, 0, 0.10), (-0.3, 0, -0.06), (0.3, 0, 0.06), (0.9, 0, -0.10)], [0.05, 0.10, 0.10, 0.05], 22, 10, 4).P, "#B9743A", 0.02), m + A(0.25 + 0.75 * u, -0.10, 0.10 + 1.1 * u - 2.2 * u * u), giro(200 * u, 60 * u, 90 * u), 0.15)
     s.placa("coracao", m + A(-0.52, -0.1, 0.30 + 0.22 * vai(v, do - se, do - se + 0.6)), 0.16 * mola((v - (do - se) - 0.1) / 0.25, 0.3) if v > do - se + 0.1 else 0.0001)
