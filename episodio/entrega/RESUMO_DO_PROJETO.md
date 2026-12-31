@@ -566,7 +566,7 @@ Hashtags: #animação #animação3d #desenhoanimado #ese #historiaanimada
 **NARRADOR:** E você? Se respirasse debaixo d'água, qual seria a primeira coisa que ia fazer?  
 **NARRADOR:** O que você faria? Eu quero muito saber!  
 **NARRADOR:** Dá um soco no like! Dá um soco no inscrever! O Otávio dá oito!  
-**NARRADOR:** Então, até o próximo vídeo!  
+**NARRADOR:** Valeu por assistir! A gente se vê no próximo vídeo. Tchau!  
 
 ### CENA EXTRA · COZINHA, DE NOITE
 
