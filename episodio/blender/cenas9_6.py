@@ -155,7 +155,11 @@ def i9(s):
         s.cam(A(2.05 + 0.12 * u, -5.12 + 0.20 * u, 2.25), A(3.12, -0.9, 2.66), 64 - 2 * u)
     for i in range(54):                                          # cada pão acende como uma luzinha
         y, z, f = g.uniform(-3.5, -0.25), g.uniform(0.45, 4.6), g.uniform(0, 6.28); l = vai(t, 0.1 + 0.05 * i, 0.4 + 0.05 * i); s.brilho((X_ - 0.12, y, z), 0.62, "#FFD67A", (0.35 + 0.22 * math.sin(3 * t + f)) * l)
-    s.brilho((X_ - 0.5, -1.9, 2.6), 6.5, "#FFC25A", 0.38 * a); s.faiscas((X_ - 0.5, -1.9, 2.6), 2.0, 26, None, "#FFF0B0", 0.09, 7, 60, 0.4, 0.9 * a)
+    if v < 0:
+        s.brilho((X_ - 0.5, -1.9, 2.6), 6.5, "#FFC25A", 0.38 * a)
+    else:                                                        # luz colada na parede (não corta o corpo dele) + um banho dourado por cima de tudo
+        s.brilho((X_ - 0.35, -1.9, 2.6), 6.5, "#FFC25A", 0.42 * a, M=giro(-90)); s.brilho(np.asarray(s.camera[0], float) + s.dir * 1.6 + s.lado * 1.30, 3.4, "#FFC25A", 0.20 * a, por_cima=True)
+    s.faiscas((X_ - 0.5, -1.9, 2.6), 2.0, 26, None, "#FFF0B0", 0.09, 7, 60, 0.4, 0.9 * a)
     if v < 0:
         o = A(3.05, -0.10 - 0.15 * vai(t, 0.2, co), 2.38 + 0.03 * math.sin(1.6 * t)); T = flutua(o, KO, 42, t); s.otavio(o=o, gira=42, e=("triste", dict(agua=1.0, pitch=4)), tent=T); s.ele((3.05, -2.98, 0.02), 168, ke(t, (0, ("pasmo", dict(pitch=14))), (m2, ("carinho", dict(pitch=12)), 0.3)), "solto", kb(t, (0, "solto"), (m2, "coracao", 0.3)), chao=0.02); return
     o = A(3.05, -0.85, 2.40 + 0.03 * math.sin(1.6 * t)); gi = 26; ab = vai(t, eu - 0.35, eu + 0.45); T = flutua(o, KO, gi, t)
