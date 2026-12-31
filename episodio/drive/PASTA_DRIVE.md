@@ -5,28 +5,28 @@ Conector que enxerga a pasta: Google Drive "GD Pstrick". Limite de envio: cerca 
 Regra: antes de qualquer trabalho, ler os documentos da pasta; toda decisão nova é registrada lá (e no Histórico).
 Documentos do Drive não podem ser editados pelo conector: para atualizar, criar a versão nova com "(ATUAL · EPnn)" no nome e renomear a antiga para "(substituído · …)". Nada vai para a lixeira.
 
-## Documentos atuais (EP09 em produção, 30/12/2026)
+## Documentos atuais (EP09 entregue, 31/12/2026)
 
 | Pasta | Documento | ID |
 |---|---|---|
 | (raiz) | 00 · RESUMO COMPLETO DO PROJETO (30/12/2026) · para continuar em outro chat | 1cfjlQ6XIzlBDTAf3HLDA5p0dtwKbT2SFPmJZ4ljMdiU |
-| (raiz) | 00 · LEIA-ME · COMECE AQUI (ATUAL · EP08) | 1oMhcJJWbsI-dcZKsS6eBuKTLFtC9JnEQV1PL8OpQPoY |
+| (raiz) | 00 · LEIA-ME · COMECE AQUI (ATUAL · EP09) | 1B1W6n6CSGJd0bpRw3HF_I1Iwq9tI-dRd08ZP2TWJ8VM |
 | 01 | Bíblia do Projeto (ATUAL · 30/12) | 1z1DHUvIcigjGYFSjs5t-AI5Oo52IiTBiCAhmReRNIV4 |
 | 02 | Fichas dos Personagens (ATUAL · EP08 em 3D) | 1VXjzfSX3rEsGUYkeNDo-kLMrEnGu0urZn0FwHqLNhUw |
 | 02 | EP08 · Personagens em 3D (todos).jpg | 1ibXfBPMbCUsbfYuY34Bqf9PvU5Wdlwwa |
 | 02 | Foto do canal (moletom amarelo).png | 1TyLvbf3vY0WuAHctQJiOKH4eQU8cfWzj |
 | 03 | Elenco de Vozes (ATUAL · voz v2, 31/12) | 1Ej4QZa8I3WPL59d2opx7lUnkq5ANfXWuVO9ktvCkoJw |
-| 04 | Lista de episódios (ATUAL · 30/12) | 1ns3dQinnqYt8ubnDVWMZZ7Qah4V2gbTnib4pWLltRI4 |
+| 04 | Lista de episódios (ATUAL · 31/12) | 17mcq3ArF1AuujkYwLAl5Za2HddWkD3NS3sJ4yQBlGSk |
 | 05 | Fundos dos cenários: 11 imagens "EP08 · …" | pasta 1g1lKHhre4Flh8_jQXR2IfK-Rxc1l7yxK |
 | 06 | Pasta EP08 (capa, roteiro, título e descrição, legenda) | 10KJke0zkcxtWhlJABwEhqZrqAMm7K2qa |
 | 06 | Pasta EP09 | 1Ng6I46DlBxLT7wIfz8Gb1MpGJxypJoRz |
 | 06/EP09 | Roteiro (ATUAL · versão final) | 1AlMZRXC99N68Hx6oi4VHcPtb8ydfwuII_NbdaTHXECE |
 | 06/EP09 | Título e descrição | 1PgX2l1qqXk6zXi8x0Ijxx7Gn3LrpQvN9Oq9y0fdlHsE |
 | 06/EP09 | Legenda (.srt) | 1gojmjdD-vzf-psSuk1giTCf6-yVeD3XU |
-| 07 | Histórico de decisões (ATUAL · 30/12) | 1SsSouptMDtsM1fO8nM0R-AonjnzD39R8GyEdnq-6zjk |
+| 07 | Histórico de decisões (ATUAL · 31/12) | 16_cUtR0CMpagUCPgMJoXsh-PDllxJfDG6AiLS6IP7D0 |
 | 08 | Skill canal-e-se (PDF, para usar em outro chat) | 1jiAsBtBC-MB7slAzxL8Rq9ob3SPps7Zc |
 
-Substituídos por estes: em 31/12/2026: Elenco de Vozes 1n_HeBhwkpqmQZHOjPBW26xS-3BLjGs3MiioseMxNrUo; Roteiro do EP09 1bPw_z6NZFioBowH1vz_xSQkM2W_RZq2MQqx-4N8j93o; cópia da skill virada em texto 17gFw-wc_L1CxUWue9RttZSu1vKaFGzyLmVq307oPn0M. do EP09 (30/12/2026): Bíblia 18W75EoZuE7E1P7OQLiZFtdyR50pfhWPj9EU00edH7fY; Elenco de Vozes 1CZBSinHCDD-0GIlu-EaGjd-0oUzNMHapXQexlNYXrns; Lista 1tULt57hJZd3vGGM6i3YYFxFQv7seNosuecFETu3TM1k; Histórico 1M5i-hPVmk6GwUoY8phuUN9qxs8KDGBEYVCEzmbhaem4. do EP08 (29/12/2026): Bíblia 15Mg_Ddq00XVFiu5dF-GDk6EdtWhGc5aYUfHI2eJ4Zo8; Elenco de Vozes 1oqVYWOKcgWyG8WDaZHsxt_Aq6isadENnUau0SCWerTI; Lista 1EshXsP5FfAPLf0vGMf6UCvh4d4p8f6clOPafbFTM7tw; Histórico 1kUrPwF8KJSStWON441Ixa2cvXWppDj9I-Z8iy-2TXbE. Mais antigos: LEIA-ME 1L8jIiMFhF_5ei-aYTJ3P-WwOpQOzi4GHXA_0XQKceh4; Bíblia 1KhyD8kOeWgHUgDAYeS_SWxpM_Wh6ws1X7kWNt9v3Y64; Fichas 1WPS4zON9YQZeqv0mldwTsChzWSMag8_lXzUNbs_GCP0; Elenco de Vozes 19V-FapDR980WBTCRQbYJEZ9dn9aOg7tmKs1IEC2vMF8; Lista 1Ma4m0jPB5WNHlfG9RPxzvR7MFCDl52cCmmGr2qZgQFY; Histórico 1Yd6gzd2lRhKwlw-JlXbMC7Vd-eK8DAvaYB-6PFTRGO4.
+Substituídos por estes: na entrega do EP09 (31/12/2026): LEIA-ME 1oMhcJJWbsI-dcZKsS6eBuKTLFtC9JnEQV1PL8OpQPoY; Lista 1ns3dQinnqYt8ubnDVWMZZ7Qah4V2gbTnib4pWLltRI4; Histórico 1SsSouptMDtsM1fO8nM0R-AonjnzD39R8GyEdnq-6zjk; em 31/12/2026: Elenco de Vozes 1n_HeBhwkpqmQZHOjPBW26xS-3BLjGs3MiioseMxNrUo; Roteiro do EP09 1bPw_z6NZFioBowH1vz_xSQkM2W_RZq2MQqx-4N8j93o; cópia da skill virada em texto 17gFw-wc_L1CxUWue9RttZSu1vKaFGzyLmVq307oPn0M. do EP09 (30/12/2026): Bíblia 18W75EoZuE7E1P7OQLiZFtdyR50pfhWPj9EU00edH7fY; Elenco de Vozes 1CZBSinHCDD-0GIlu-EaGjd-0oUzNMHapXQexlNYXrns; Lista 1tULt57hJZd3vGGM6i3YYFxFQv7seNosuecFETu3TM1k; Histórico 1M5i-hPVmk6GwUoY8phuUN9qxs8KDGBEYVCEzmbhaem4. do EP08 (29/12/2026): Bíblia 15Mg_Ddq00XVFiu5dF-GDk6EdtWhGc5aYUfHI2eJ4Zo8; Elenco de Vozes 1oqVYWOKcgWyG8WDaZHsxt_Aq6isadENnUau0SCWerTI; Lista 1EshXsP5FfAPLf0vGMf6UCvh4d4p8f6clOPafbFTM7tw; Histórico 1kUrPwF8KJSStWON441Ixa2cvXWppDj9I-Z8iy-2TXbE. Mais antigos: LEIA-ME 1L8jIiMFhF_5ei-aYTJ3P-WwOpQOzi4GHXA_0XQKceh4; Bíblia 1KhyD8kOeWgHUgDAYeS_SWxpM_Wh6ws1X7kWNt9v3Y64; Fichas 1WPS4zON9YQZeqv0mldwTsChzWSMag8_lXzUNbs_GCP0; Elenco de Vozes 19V-FapDR980WBTCRQbYJEZ9dn9aOg7tmKs1IEC2vMF8; Lista 1Ma4m0jPB5WNHlfG9RPxzvR7MFCDl52cCmmGr2qZgQFY; Histórico 1Yd6gzd2lRhKwlw-JlXbMC7Vd-eK8DAvaYB-6PFTRGO4.
 
 ## Mapa das pastas
 
