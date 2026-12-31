@@ -22,7 +22,7 @@ Quando uma ideia virar episódio, mover para a tabela de cima.
 
 | Ideia | Pergunta "E se...?" | Observação |
 |---|---|---|
-| (vazio) | | A próxima ideia, do EP10, ainda precisa ser escolhida |
+| EP10 | E se a cada passo você ganhasse 1 dólar? | Em produção no chat do Mac Mini; falas prontas em 31/12 |
 
 ## Regras para não repetir
 

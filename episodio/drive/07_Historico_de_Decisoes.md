@@ -136,6 +136,12 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 | 31/12/2026 | A frase "CADÊ MEU AR?" na capa do EP09 não ficou legal | Capa parada: o dono do canal vai dizer como quer. Não usar essa frase |
 | 31/12/2026 | Terminar o EP09 | Pronto: 10min30s, em 3D e Full HD, com a voz v2, legenda, título e descrição. O vídeo foi pelo chat |
 
+## EP10 · E se a cada passo você ganhasse 1 dólar?
+
+| Data | Pedido ou decisão | Como ficou |
+|---|---|---|
+| 31/12/2026 | O vídeo do EP10 é feito no chat do Mac Mini; as 98 falas novas são gravadas neste chat, com a voz do dono do canal (voz v2), sem nenhuma palavra robótica | Falas gravadas em até 5 tentativas cada, escolhidas palavra por palavra e entregues em 3 zips (`vozes_ep10_1.zip` a `vozes_ep10_3.zip`) na pasta 03 · Vozes e na conversa |
+
 ## Pendências
 
 - Dono do canal assistir ao EP02 corrigido e dizer o que ajustar.
@@ -146,10 +152,10 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 - Dono do canal assistir ao EP08 e dizer o que ajustar.
 - Dono do canal dizer se a foto do canal está aprovada.
 - Dono do canal dizer se a capa nova do EP08, no estilo animado, está aprovada.
-- Dono do canal confirmar o tema do EP10 ("a evolução"?).
+- Chat do Mac Mini juntar as falas com as cenas do EP10.
 - Dono do canal dizer se quer o áudio em inglês do EP08.
 - Dono do canal assistir ao EP09 e dizer o que ajustar.
-- Dono do canal dizer como quer a capa do EP09.
+- Dono do canal aprovar a capa do EP09.
 - Colocar os vídeos finais nas pastas do EP01 ao EP09 (arrastar do computador).
 - Anotar o link do EP01 na Lista de episódios.
 - Escolher o nome do canal.
