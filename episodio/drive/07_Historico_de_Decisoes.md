@@ -141,6 +141,7 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 | Data | Pedido ou decisão | Como ficou |
 |---|---|---|
 | 31/12/2026 | O vídeo do EP10 é feito no chat do Mac Mini; as 98 falas novas são gravadas neste chat, com a voz do dono do canal (voz v2), sem nenhuma palavra robótica | Falas gravadas em até 5 tentativas cada, escolhidas palavra por palavra e entregues em 3 zips (`vozes_ep10_1.zip` a `vozes_ep10_3.zip`) na pasta 03 · Vozes e na conversa |
+| 31/12/2026 | Episódio completo, montado no chat do Mac Mini | Pronto, segundo o registro desse chat: 10min02s, em 3D e Full HD, com capa, legenda, roteiro, título e descrição na pasta do EP10. As decisões de lá estão no documento "Histórico de decisões · EP10 (31/12)", na pasta 07. O vídeo está no Mac Mini e não foi visto neste chat |
 
 ## Pendências
 
@@ -152,11 +153,11 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 - Dono do canal assistir ao EP08 e dizer o que ajustar.
 - Dono do canal dizer se a foto do canal está aprovada.
 - Dono do canal dizer se a capa nova do EP08, no estilo animado, está aprovada.
-- Chat do Mac Mini juntar as falas com as cenas do EP10.
+- Dono do canal assistir ao EP10 e dizer o que ajustar.
 - Dono do canal dizer se quer o áudio em inglês do EP08.
 - Dono do canal assistir ao EP09 e dizer o que ajustar.
 - Dono do canal aprovar a capa do EP09.
-- Colocar os vídeos finais nas pastas do EP01 ao EP09 (arrastar do computador).
+- Colocar os vídeos finais nas pastas do EP01 ao EP10 (arrastar do computador).
 - Anotar o link do EP01 na Lista de episódios.
 - Escolher o nome do canal.
 

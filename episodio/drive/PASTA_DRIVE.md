@@ -23,7 +23,13 @@ Documentos do Drive não podem ser editados pelo conector: para atualizar, criar
 | 06/EP09 | Roteiro (ATUAL · versão final) | 1AlMZRXC99N68Hx6oi4VHcPtb8ydfwuII_NbdaTHXECE |
 | 06/EP09 | Título e descrição | 1PgX2l1qqXk6zXi8x0Ijxx7Gn3LrpQvN9Oq9y0fdlHsE |
 | 06/EP09 | Legenda (.srt) | 1gojmjdD-vzf-psSuk1giTCf6-yVeD3XU |
+| 06 | Pasta EP10 (feita pelo chat do Mac Mini) | 1FJeqCCW2iTe-xqKEsLVbp449gtH_sXAR |
+| 06/EP10 | Roteiro | 1GX71p2h9rk3XjTtCKgt-hEdL8S54qwVP4XMw8FVtjPI |
+| 06/EP10 | Título e descrição (com capítulos) | 149l7f-1TjxXIq4AhfUn5g0Kg3I0TcVtvjzBhJknXTUI |
+| 06/EP10 | Legenda (.srt) | 1kDc6d-PYH39d4WkFzavAm1TfV-kYtghZ |
+| 06/EP10 | Capa (thumbnail).png | 1PKnAN86Nq0tqdD9fpEvCFDTnk70wGZRJ |
 | 07 | Histórico de decisões (ATUAL · 31/12) | 16_cUtR0CMpagUCPgMJoXsh-PDllxJfDG6AiLS6IP7D0 |
+| 07 | Histórico de decisões · EP10 (31/12), do chat do Mac Mini | 10quzA0dgX-ZtPAdkh-Idxenjhp0M96QjZS-UEBkGdh0 |
 | 08 | Skill canal-e-se (PDF, para usar em outro chat) | 1jiAsBtBC-MB7slAzxL8Rq9ob3SPps7Zc |
 
 Substituídos por estes: na entrega do EP09 (31/12/2026): LEIA-ME 1oMhcJJWbsI-dcZKsS6eBuKTLFtC9JnEQV1PL8OpQPoY; Lista 1ns3dQinnqYt8ubnDVWMZZ7Qah4V2gbTnib4pWLltRI4; Histórico 1SsSouptMDtsM1fO8nM0R-AonjnzD39R8GyEdnq-6zjk; em 31/12/2026: Elenco de Vozes 1n_HeBhwkpqmQZHOjPBW26xS-3BLjGs3MiioseMxNrUo; Roteiro do EP09 1bPw_z6NZFioBowH1vz_xSQkM2W_RZq2MQqx-4N8j93o; cópia da skill virada em texto 17gFw-wc_L1CxUWue9RttZSu1vKaFGzyLmVq307oPn0M. do EP09 (30/12/2026): Bíblia 18W75EoZuE7E1P7OQLiZFtdyR50pfhWPj9EU00edH7fY; Elenco de Vozes 1CZBSinHCDD-0GIlu-EaGjd-0oUzNMHapXQexlNYXrns; Lista 1tULt57hJZd3vGGM6i3YYFxFQv7seNosuecFETu3TM1k; Histórico 1M5i-hPVmk6GwUoY8phuUN9qxs8KDGBEYVCEzmbhaem4. do EP08 (29/12/2026): Bíblia 15Mg_Ddq00XVFiu5dF-GDk6EdtWhGc5aYUfHI2eJ4Zo8; Elenco de Vozes 1oqVYWOKcgWyG8WDaZHsxt_Aq6isadENnUau0SCWerTI; Lista 1EshXsP5FfAPLf0vGMf6UCvh4d4p8f6clOPafbFTM7tw; Histórico 1kUrPwF8KJSStWON441Ixa2cvXWppDj9I-Z8iy-2TXbE. Mais antigos: LEIA-ME 1L8jIiMFhF_5ei-aYTJ3P-WwOpQOzi4GHXA_0XQKceh4; Bíblia 1KhyD8kOeWgHUgDAYeS_SWxpM_Wh6ws1X7kWNt9v3Y64; Fichas 1WPS4zON9YQZeqv0mldwTsChzWSMag8_lXzUNbs_GCP0; Elenco de Vozes 19V-FapDR980WBTCRQbYJEZ9dn9aOg7tmKs1IEC2vMF8; Lista 1Ma4m0jPB5WNHlfG9RPxzvR7MFCDl52cCmmGr2qZgQFY; Histórico 1Yd6gzd2lRhKwlw-JlXbMC7Vd-eK8DAvaYB-6PFTRGO4.

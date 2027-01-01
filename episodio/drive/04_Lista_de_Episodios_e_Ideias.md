@@ -22,7 +22,7 @@ Quando uma ideia virar episódio, mover para a tabela de cima.
 
 | Ideia | Pergunta "E se...?" | Observação |
 |---|---|---|
-| EP10 | E se a cada passo você ganhasse 1 dólar? | Em produção no chat do Mac Mini; falas prontas em 31/12 |
+| EP10 | E Se Você GANHASSE 1 DÓLAR Por Passo? | Pronto no chat do Mac Mini (10min02s), em 3D, com a voz v2; o vídeo está no Mac Mini |
 
 ## Regras para não repetir
 
