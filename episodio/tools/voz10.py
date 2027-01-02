@@ -3,8 +3,8 @@
   python tools/voz10.py corta  FALAS REDE TB TC i/n        escuta cada parágrafo, limpa o fundo e corta fala por fala (com o tempo de cada palavra)
   python tools/voz10.py escolhe FALAS TC SAIDA             fica com a melhor gravação de cada fala
   python tools/voz10.py reapara FALAS TC                   tira chiado, resto de outra fala e som inventado das beiradas
-  python tools/voz10.py entrega FALAS SAIDA PASTA          faz os .flac e os zips
-  FALAS = pasta com ep10_falas.py e ep10_blocos.py; REDE = pasta do DeepFilterNet; TB = parágrafos; TC = falas cortadas
+  python tools/voz10.py entrega FALAS SAIDA PASTA [NOME]   faz os .flac e os zips (NOME_1.zip, NOME_2.zip...)
+  FALAS = pasta com ep10_falas.py e ep10_blocos.py (só entram as falas que estão nos blocos do pedido); REDE = pasta do DeepFilterNet; TB = parágrafos; TC = falas cortadas
 
 Não muda o tom, a velocidade, o timbre nem o volume: é a voz do jeito que saiu, com o fundo limpo.
 """
@@ -36,7 +36,10 @@ def corta(falas, rede, ent, sai, parte):
         nm = os.path.basename(p)[:-4]; b = nm.split("__")[0]
         if b not in B or any(k.startswith(nm + "|") for k in D): continue
         z = LF.le(p); x, snr = LF.limpa(z, rede, lim); y = x[:len(x) // 3 * 3].reshape(-1, 3).mean(1).astype(np.float32); T = [TX[c] for c in B[b]]
-        ws = [(w.start, w.end, w.word, w.probability) for s in m.transcribe(y, language="pt", word_timestamps=True, condition_on_previous_text=False, initial_prompt=" ".join(T))[0] for w in s.words]; R = CB.alinha(T, [w[:3] for w in ws]); C = CB.cortes(x, R)
+        for dica in (" ".join(T), None, "Conversa em português do Brasil."):  # com a dica do texto quem escuta às vezes se perde: aí escuta de novo sem ela
+            ws = [(w.start, w.end, w.word, w.probability) for s in m.transcribe(y, language="pt", word_timestamps=True, condition_on_previous_text=False, initial_prompt=dica)[0] for w in s.words]; R = CB.alinha(T, [w[:3] for w in ws])
+            if min(r[2] for r in R) > 0.6: break
+        C = CB.cortes(x, R)
         for k, c in enumerate(B[b]):
             if C[k] is None or C[k + 1] is None or R[k][0] is None or C[k + 1] - C[k] < 0.15: D[f"{nm}|{c}"] = dict(ok=0.0); continue
             q = x[int(C[k] * SR):int(C[k + 1] * SR)]; a, f = bordas(q); o, t0 = recorta(x, C[k], C[k + 1], C[k] + a, C[k] + f); LF.grava(f"{sai}/{c}@{nm}.wav", o); u = CB.buracos(o, TX[c])
@@ -130,7 +133,7 @@ def nota(tc, c, nm, v, x, texto):
 
 def escolhe(falas, tc, sai):
     """melhor gravação de cada fala; as pausas compridas demais ficam do tamanho das pausas da voz aprovada"""
-    sys.path.insert(0, falas); from ep10_blocos import BLOCOS, NOVAS, TEXTO as TX; from escolhe_bloco import pausas; D = {}; E = {}; os.makedirs(sai, exist_ok=True)
+    sys.path.insert(0, falas); from ep10_blocos import BLOCOS, TEXTO as TX; from escolhe_bloco import pausas; NOVAS = list(dict.fromkeys(c for b in BLOCOS for c in b[2])); D = {}; E = {}; os.makedirs(sai, exist_ok=True)
     for f in sorted(glob.glob(f"{tc}/info_*.json")): D.update(json.load(open(f)))
     F = json.load(open(f"{os.path.dirname(tc.rstrip('/'))}/forca.json")) if os.path.exists(f"{os.path.dirname(tc.rstrip('/'))}/forca.json") else {}
     for k, v in D.items():
@@ -143,12 +146,12 @@ def escolhe(falas, tc, sai):
     print(len(E), "falas escolhidas; sem gravação:", falta)
 
 
-def entrega(falas, ent, sai, prefixo="vozes_ep10", teto=4.8):
-    """uma fala por arquivo (<código>.flac, 48 kHz, mono, 16 bits, volume do jeito que saiu), em zips de até 5 MB"""
-    import subprocess, zipfile; sys.path.insert(0, falas); from ep10_blocos import NOVAS; os.makedirs(sai, exist_ok=True); Z = []; soma = 0
+def entrega(falas, ent, sai, prefixo="vozes_ep10", teto=4.8, depois=""):
+    """uma fala por arquivo (<código>.flac, 48 kHz, mono, 16 bits, volume do jeito que saiu), em zips de até 5 MB; as de `depois` (a,b,c) vão para o fim da fila, no último zip"""
+    import subprocess, zipfile; sys.path.insert(0, falas); from ep10_blocos import BLOCOS; NOVAS = list(dict.fromkeys(c for b in BLOCOS for c in b[2])); NOVAS.sort(key=lambda c: c in depois.split(",")); os.makedirs(sai, exist_ok=True); Z = []; soma = 0
     for c in NOVAS:
         q = f"{sai}/{c}.flac"; subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", f"{ent}/{c}.wav", "-map_metadata", "-1", "-ac", "1", "-ar", str(SR), "-sample_fmt", "s16", "-c:a", "flac", "-compression_level", "12", q], check=True); n = os.path.getsize(q) + 200
-        if not Z or soma + n > teto * 1e6: Z.append([]); soma = 0
+        if not Z or soma + n > float(teto) * 1e6: Z.append([]); soma = 0
         Z[-1].append(q); soma += n
     for i, L in enumerate(Z, 1):
         with zipfile.ZipFile(f"{sai}/{prefixo}_{i}.zip", "w", zipfile.ZIP_STORED) as z: [z.write(q, os.path.basename(q)) for q in L]

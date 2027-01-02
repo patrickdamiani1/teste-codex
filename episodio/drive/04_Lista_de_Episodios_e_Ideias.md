@@ -22,7 +22,7 @@ Quando uma ideia virar episódio, mover para a tabela de cima.
 
 | Ideia | Pergunta "E se...?" | Observação |
 |---|---|---|
-| EP10 | E Se Você GANHASSE 1 DÓLAR Por Passo? | Pronto no chat do Mac Mini (10min02s), em 3D, com a voz v2; o vídeo está no Mac Mini |
+| EP10 | E Se Você GANHASSE 1 DÓLAR Por Passo? | Primeira versão pronta no chat do Mac Mini (10min02s), em 3D, com a voz v2. Segunda versão em produção lá, com história no começo, mais conversa e cenas novas (97 falas novas gravadas neste chat); o vídeo está no Mac Mini |
 
 ## Regras para não repetir
 

@@ -46,14 +46,49 @@ def prepara(torch):
     At.forward, At.forward_step = inteiro, passo
 
 
+def sem_bf16():
+    """este processador não faz contas em bf16 sozinho?"""
+    try: f = open("/proc/cpuinfo").read()
+    except OSError: return False
+    return "amx_bf16" not in f and "avx512_bf16" not in f
+
+
+def largo(torch, m):
+    """processador sem bf16: as partes com muitas contas de uma vez passam para float32 (a mesma voz, umas 4 vezes mais rápido); o que anda passo a passo fica em bf16, para caber na memória"""
+    import copy; D = torch.bfloat16; enc, dec = m.feat_encoder.float(), m.feat_decoder.float(); fe, sd = enc.forward, dec.solve_euler
+    enc.forward = lambda x: fe(x.float()).to(D)
+    dec.solve_euler = lambda x, t_span, mu, cond, cfg_value: sd(x=x.float(), t_span=t_span.float(), mu=mu.float(), cond=cond.float(), cfg_value=cfg_value).to(D)
+
+    def comeco(M):
+        """o começo de cada gravação (a voz de exemplo inteira de uma vez) passa por uma camada de trabalho em float32"""
+        sobra = copy.deepcopy(M.layers[0]).float(); anda, velho = sobra.forward, M.forward
+
+        def arruma(c):
+            de, pra, curto = list(c.parameters()), list(sobra.parameters()), c.forward
+
+            def frente(h, pe, causal):
+                if h.shape[0] * h.shape[1] <= 48: return curto(h, pe, causal)
+                for a, b in zip(pra, de): a.data.copy_(b.data)
+                return anda(h.float(), pe, causal)
+            c.forward = frente
+        for c in M.layers: arruma(c)
+
+        def tudo(inputs_embeds, is_causal=True): h, kv = velho(inputs_embeds, is_causal); return h.to(D), kv
+        M.forward = tudo
+    comeco(m.base_lm); comeco(m.residual_lm)
+
+
 class Voz:
     def __init__(s, modelo, refs):
         import torch; s.t = torch; prepara(torch); from voxcpm import VoxCPM
         s.m = VoxCPM(modelo, enable_denoiser=False, optimize=False, device="cpu").tts_model; s.refs, s.ex = refs, {}; s.sr = s.m.sample_rate
+        if sem_bf16(): largo(torch, s.m)
 
     def exemplo(s, jeito):
         if jeito not in s.ex:
-            p = f"{s.refs}/{jeito}.wav"; s.ex[jeito] = s.m._encode_wav(p, "right"), s.m._encode_wav(p, "left")
+            p = f"{s.refs}/{jeito}.wav"; g = f"{s.refs}/.pronto_{jeito}.pt"            # o exemplo já preparado fica guardado: cada rodada começa mais cedo
+            if not (os.path.exists(g) and os.path.getmtime(g) > os.path.getmtime(p)): s.t.save((s.m._encode_wav(p, "right"), s.m._encode_wav(p, "left")), f"{g}.{os.getpid()}"); os.replace(f"{g}.{os.getpid()}", g)
+            s.ex[jeito] = s.t.load(g, weights_only=True)
         return s.ex[jeito]
 
     def lote(s, L):
@@ -68,15 +103,15 @@ class Voz:
             for b, i in enumerate(IT): val[b, T - len(i[0]):] = True
             tok, fe, tm, am = en(0, t.int32), en(1, D), en(2, t.int32), en(3, t.int32); MASC[0] = val; cfg, passos = L[0][2], L[0][3]; G = [t.Generator().manual_seed(i) for i in [i[4] for i in L] + [0]]
             em = m.enc_to_lm_proj(m.feat_encoder(fe)); sc = m.config.lm_config.scale_emb if m.config.lm_config.use_mup else 1.0; h, kv = m.base_lm(inputs_embeds=tm[..., None] * (m.base_lm.embed_tokens(tok) * sc) + am[..., None] * em, is_causal=True); m.base_lm.setup_cache(B, T + teto + 2, "cpu", D); m.base_lm.kv_cache.fill_caches(kv)
-            h = m.fsq_layer(h) * am[..., None] + h * tm[..., None]; lm = h[:, -1]; r, kv = m.residual_lm(inputs_embeds=m.fusion_concat_proj(t.cat((h, am[..., None] * em), -1)), is_causal=True); m.residual_lm.setup_cache(B, T + teto + 2, "cpu", D); m.residual_lm.kv_cache.fill_caches(kv); re = r[:, -1]; an = fe[:, -1]; S = [list(fe[b, -3:]) for b in range(B)]; vivo = list(range(B)); F = m.feat_decoder
+            h = m.fsq_layer(h) * am[..., None] + h * tm[..., None]; lm = h[:, -1]; r, kv = m.residual_lm(inputs_embeds=m.fusion_concat_proj(t.cat((h, am[..., None] * em), -1)), is_causal=True); m.residual_lm.setup_cache(B, T + teto + 2, "cpu", D); m.residual_lm.kv_cache.fill_caches(kv); re = r[:, -1]; an = fe[:, -1]; S = [list(fe[b, -3:]) for b in range(B)]; vivo = list(range(B)); pronto = set(); F = m.feat_decoder
             ts = t.linspace(1, 0, passos + 1, dtype=D); ts = ts + (t.cos(t.pi / 2 * ts) - 1 + ts)
             for i in range(teto):
                 z = t.cat([t.randn((1, F.in_channels, P), generator=G[b], dtype=D) for b in vivo]); y = F.solve_euler(x=z, t_span=ts, mu=t.cat((m.lm_to_dit_proj(lm), m.res_to_dit_proj(re)), -1), cond=an.transpose(1, 2).contiguous(), cfg_value=cfg).transpose(1, 2); c = m.enc_to_lm_proj(m.feat_encoder(y[:, None]))[:, 0]; an = y
                 fim = m.stop_head(m.stop_actn(m.stop_proj(lm))).argmax(-1); q = []
                 for j, b in enumerate(vivo):
-                    if b == B: continue                                 # só faz companhia
+                    if b == B or b in pronto: continue                  # só faz companhia
                     S[b].append(y[j])
-                    if (i > 2 and fim[j] == 1) or len(S[b]) - 3 >= IT[b][4] * 6 + 10: continue
+                    if (i > 2 and fim[j] == 1) or len(S[b]) - 3 >= IT[b][4] * 6 + 10: pronto.add(b); continue
                     q.append(j)
                 if not q: break
                 if len(q) < len(vivo) and len(vivo) > 2:                # quem terminou sai do lote (nunca menos de 2)
@@ -86,7 +121,9 @@ class Voz:
                 p = t.tensor([m.base_lm.kv_cache.step()]); lm = m.fsq_layer(m.base_lm.forward_step(c, p)); re = m.residual_lm.forward_step(m.fusion_concat_proj(t.cat((lm, c), -1)), t.tensor([m.residual_lm.kv_cache.step()]))
             MASC[0] = None; sai = []
             for b in range(B):
-                f = t.stack(S[b]).reshape(-1, Q).T[None]; w = m.audio_vae.decode(f.float())[..., P * m._decode_chunk_size * 3:]; sai.append(w.reshape(-1).numpy())
+                f = t.stack(S[b]).reshape(-1, Q).T[None].float()
+                with m.audio_vae.streaming_decode() as d: w = t.cat([d.decode_chunk(f[..., i:i + 24]) for i in range(0, f.shape[-1], 24)], -1)[..., P * m._decode_chunk_size * 3:]      # aos pedaços: o mesmo som, com menos memória
+                sai.append(w.reshape(-1).numpy())
         return sai
 
 

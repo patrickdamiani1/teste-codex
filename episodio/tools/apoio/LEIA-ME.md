@@ -15,3 +15,4 @@ As gravações de voz e os modelos não ficam no GitHub.
 | `borda.py` | procura rosto cortado na borda da tela, sem desenhar nada |
 | `ve_el.py`, `ve_cen.py` | desenham um personagem ou um cenário para olhar |
 | `igual.py`, `difere.py`, `perfil9.py`, `importa.py`, `av9b.py`, `escolhe9b.py`, `baixa_par.py` | testes de velocidade, de imagem igual, de escolha de fala e de download |
+| `voz10/` | conferência das falas do EP10, na ordem: `ep10_passa4.sh` (corta, limpa, dá nota e escolhe), `ep10_sobe.py` (a voz sobe na pergunta?), `ep10_par.py` (escolhe por conversa), `ep10_outras.sh` + `ep10_ve.py` (escuta às cegas todas as tentativas de uma fala), `ep10_certo.sh` (cada palavra do texto está mesmo no som?), `ep10_fim.sh` + `ep10_conf.py` (escuta os arquivos prontos), `ep10_flac.py` (nomes, formato, folga e volume), `ep10_quem.py` (é a mesma voz?) |

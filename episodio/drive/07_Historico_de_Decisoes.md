@@ -142,6 +142,8 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 |---|---|---|
 | 31/12/2026 | O vídeo do EP10 é feito no chat do Mac Mini; as 98 falas novas são gravadas neste chat, com a voz do dono do canal (voz v2), sem nenhuma palavra robótica | Falas gravadas em até 5 tentativas cada, escolhidas palavra por palavra e entregues em 3 zips (`vozes_ep10_1.zip` a `vozes_ep10_3.zip`) na pasta 03 · Vozes e na conversa |
 | 31/12/2026 | Episódio completo, montado no chat do Mac Mini | Pronto, segundo o registro desse chat: 10min02s, em 3D e Full HD, com capa, legenda, roteiro, título e descrição na pasta do EP10. As decisões de lá estão no documento "Histórico de decisões · EP10 (31/12)", na pasta 07. O vídeo está no Mac Mini e não foi visto neste chat |
+| 01/01/2027 | Mudanças pedidas pelo dono do canal depois de ver o EP10: história no começo, mais conversa e cenas novas | Segunda versão em produção no chat do Mac Mini. Faltavam 97 falas novas; as 98 de antes continuam valendo |
+| 02/01/2027 | Gravar as 97 falas novas neste chat, com a voz do dono do canal (voz v2), igual da outra vez | As 97 falas ficaram prontas, com 2 a 11 tentativas cada, escolhidas palavra por palavra (texto certo, sem palavra engolida, no nível de naturalidade da voz aprovada ou acima; 24 das 27 perguntas sobem no fim, e as outras 3, com "quem", "quanto" e "o que", descem como na fala normal) e entregues em 2 zips (`vozes_ep10_v2_1.zip` com 47 falas e `vozes_ep10_v2_2.zip` com 50) na pasta 03 · Vozes e na conversa. Aprendido: quando a palavra é o verbo parar ("Ah, para!"), escrever "pára" no texto da gravação deixa a fala certa |
 
 ## Pendências
 
@@ -153,7 +155,7 @@ Vozes do EP07: monstro de pedra -1,2 semitom; Pedrinha (filhote) +4.
 - Dono do canal assistir ao EP08 e dizer o que ajustar.
 - Dono do canal dizer se a foto do canal está aprovada.
 - Dono do canal dizer se a capa nova do EP08, no estilo animado, está aprovada.
-- Dono do canal assistir ao EP10 e dizer o que ajustar.
+- Chat do Mac Mini terminar a segunda versão do EP10 com as 97 falas novas; depois, dono do canal assistir e dizer o que ajustar.
 - Dono do canal dizer se quer o áudio em inglês do EP08.
 - Dono do canal assistir ao EP09 e dizer o que ajustar.
 - Dono do canal aprovar a capa do EP09.
